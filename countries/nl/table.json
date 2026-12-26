@@ -1,0 +1,45 @@
+{
+ "country": "nl", "name": "Netherlands", "language": "nl",
+ "publisher": "KOOP, Basiswettenbestand (BWB)", "site": "https://repository.officiele-overheidspublicaties.nl/bwb/",
+ "official": "The gazette (Staatsblad) is authentic; the consolidated text is for information.",
+ "acts": [
+  {"key": "grondwet", "id": "https://wetten.overheid.nl/BWBR0001840", "same_as": ["BWBR0001840"], "title": "Grondwet voor het Koninkrijk der Nederlanden", "enacted": "1815-08-24",
+   "gaps": [{"to": "2002-03-21", "why": "the publisher's dated versions start on 21 March 2002: what already read the same then is dated that day"}]},
+  {"key": "awgb", "id": "https://wetten.overheid.nl/BWBR0006502", "same_as": ["BWBR0006502"], "title": "Algemene wet gelijke behandeling", "enacted": "1994-03-02",
+   "gaps": [{"to": "2002-01-01", "why": "the publisher's dated versions start on 1 January 2002: what already read the same then is dated that day"}]}
+ ],
+ "read": {
+  "format": "xml",
+  "blocks": ["al", "lid", "li", "lijst", "wij", "considerans", "considerans.al", "afkondiging", "slotformulering", "gegeven", "dagtekening", "plaats", "datum", "koning", "ondertekening", "functie", "naam", "uitgifte"],
+  "spaced": ["lidnr", "li.nr", "achternaam"],
+  "provisions": [
+   {"match": "wettekst/artikel", "kind": "art", "id": "@label", "re": "^Artikel (.+)$"},
+   {"match": "paragraaf/artikel", "kind": "art", "id": "@label", "re": "^Artikel (.+)$"},
+   {"match": "hoofdstuk[@status=goed]/artikel", "kind": "art", "id": "@label", "re": "^Artikel (.+)$"},
+   {"match": "hoofdstuk/artikel[@status=goed]", "kind": "art", "id": "@label", "re": "^Artikel (.+)$"},
+   {"match": "wettekst/artikel", "kind": "art", "id": "kop/titel"},
+   {"match": "hoofdstuk/paragraaf", "kind": "sec", "id": "kop/nr", "nest": true},
+   {"match": "wettekst/hoofdstuk", "kind": "chp", "id": "kop/nr"},
+   {"match": "wettekst/hoofdstuk", "kind": "chp", "id": "kop/titel"},
+   {"match": "wetgeving/intitule", "name": "preface"},
+   {"match": "wet-besluit/aanhef", "name": "preamble"},
+   {"match": "wet-besluit/wetsluiting", "name": "conclusions"}
+  ],
+  "roles": [
+   {"match": "meta-data", "role": "out", "why": "metadata"},
+   {"match": "toestand/bwb-inputbestand", "role": "out", "why": "metadata"},
+   {"match": "wetgeving/citeertitel", "role": "out", "why": "short title field of the database"},
+   {"match": "hoofdstuk[@status=vervallen]/artikel[@status=vervallen]/kop", "role": "gone", "why": "repealed with its chapter"},
+   {"match": "artikel[@status=nogniet]/al/redactie", "role": "gone", "why": "not yet in force"},
+   {"match": "artikel/al/redactie[.^=Vervallen]", "role": "gone", "why": "repeal notice"},
+   {"match": "redactie", "role": "out", "why": "editorial note", "keep": true},
+   {"match": "kop/label", "role": "num"},
+   {"match": "kop/nr", "role": "num"},
+   {"match": "kop/titel", "role": "heading"},
+   {"match": "wetgeving/intitule", "role": "heading"},
+   {"match": "artikel", "role": "text"},
+   {"match": "wet-besluit/aanhef", "role": "text"},
+   {"match": "wet-besluit/wetsluiting", "role": "text"}
+  ]
+ }
+}

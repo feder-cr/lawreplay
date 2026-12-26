@@ -1,0 +1,305 @@
+{
+ "country": "cr",
+ "name": "Costa Rica",
+ "language": "es",
+ "publisher": "Tribunal Supremo de Elecciones; La Gaceta holds the authentic acts",
+ "site": "https://www.tse.go.cr",
+ "official": "The Electoral Tribunal's consolidated PDF of the Constitution with notes on each amendment; La Gaceta is authentic.",
+ "acts": [
+  {
+   "key": "constitucion",
+   "id": "https://www.tse.go.cr/pdf/normativa/constitucion.pdf",
+   "url": "https://www.tse.go.cr/pdf/normativa/constitucion.pdf",
+   "title": "Constitución Política de la República de Costa Rica",
+   "enacted": "1949-11-07",
+   "has": "Esta Constitución entrará en plena vigencia el ocho de noviembre de 1949, y deroga las anteriores."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@running]",
+    "as": "runner"
+   },
+   {
+    "name": "line[@size=10]",
+    "as": "note"
+   },
+   {
+    "name": "line[@size=14]",
+    "re": "^\\(Y SUS REFORMAS\\)$",
+    "as": "edtitle"
+   },
+   {
+    "name": "line[@size=14]",
+    "as": "doctitle"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^CONSTITUCIÓN POLÍTICA DE LA REPÚBLICA DE COSTA RICA$",
+    "as": "promulgated"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^TÍTULO [IVXL]+$",
+    "as": "titlehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^(CAPÍTULO [IVX]+|Capítulo Único)$",
+    "as": "chaphead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^DISPOSICIONES TRANSITORIAS$",
+    "as": "trhead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Artículo \\d+\\.? ?-",
+    "as": "arthead"
+   },
+   {
+    "name": "line",
+    "re": "^(\\((Artículo)[^)]*\\)\\.-|ARTÍCULO 50-XX\\.)",
+    "as": "trart"
+   },
+   {
+    "name": "line[@bold][@x~=^(1|2)\\d\\d$]",
+    "as": "subhead"
+   },
+   {
+    "name": "line",
+    "re": "^Dado en el Salón de Sesiones",
+    "as": "closing"
+   },
+   {
+    "name": "line[@gap~=^(18|19|2\\d|3\\d|4\\d)$]",
+    "re": "^([A-ZÁÉÍÓÚÑ¿“\"(\\-]|\\d+\\)|[a-z]\\) )",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "re": "^(\\d{1,2}\\) |[a-z]\\) )",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "re": "^(No producirán efectos legales, la corres|Los consumidores y usuarios tienen derec|No procede la delegación si se trata de |La Asamblea Legislativa podrá decretar, |Mientras no se haya promulgado una ley d)",
+    "as": "first"
+   },
+   {
+    "mark": "arthead",
+    "re": "Artículo \\d+\\.? ?-",
+    "as": "artno"
+   },
+   {
+    "mark": "trart",
+    "re": "\\(Artículo[^)]*\\)\\.-|ARTÍCULO 50-XX\\.",
+    "as": "trlabel"
+   },
+   {
+    "mark": "titlehead",
+    "re": "TÍTULO [IVXL]+",
+    "as": "no"
+   },
+   {
+    "mark": "chaphead",
+    "re": "CAPÍTULO [IVX]+|Capítulo Único",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "preamble",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "tit"
+     },
+     {
+      "match": "trhead",
+      "as": "trans"
+     },
+     {
+      "match": "closing",
+      "as": "final"
+     }
+    ]
+   },
+   {
+    "group": "tit",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": [
+     "tit",
+     "chap"
+    ],
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "chap",
+      "as": "chapwrap"
+     }
+    ]
+   },
+   {
+    "group": "trans",
+    "starts": [
+     {
+      "match": "trart",
+      "as": "entry"
+     }
+    ]
+   },
+   {
+    "group": [
+     "art",
+     "entry",
+     "preamble",
+     "final"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "tit",
+    "kind": "tit",
+    "id": "titlehead/no",
+    "re": "TÍTULO ([IVXL]+)"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chaphead/no",
+    "re": "(?:CAPÍTULO|Capítulo) (\\S+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead/artno",
+    "re": "Artículo (\\d+)"
+   },
+   {
+    "match": "trans",
+    "name": "transitory"
+   },
+   {
+    "match": "entry[.~=^ARTÍCULO 50-XX]",
+    "name": "art_50-XX",
+    "nest": true
+   },
+   {
+    "match": "entry",
+    "kind": "art",
+    "id": "trart/trlabel",
+    "re": "\\(Artículo ([^)]*)\\)",
+    "nest": true
+   },
+   {
+    "match": "final",
+    "name": "closing"
+   }
+  ],
+  "roles": [
+   {
+    "match": "runner",
+    "role": "out",
+    "why": "page header and footer of the publisher"
+   },
+   {
+    "match": "note",
+    "role": "out",
+    "why": "publisher's note on the law that amended the provision",
+    "keep": true
+   },
+   {
+    "match": "edtitle",
+    "role": "out",
+    "why": "publisher's note that the text is consolidated with its amendments"
+   },
+   {
+    "match": "artno",
+    "role": "num"
+   },
+   {
+    "match": "trlabel",
+    "role": "num"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "doctitle",
+    "role": "heading"
+   },
+   {
+    "match": "subhead",
+    "role": "heading"
+   },
+   {
+    "match": "trhead",
+    "role": "heading"
+   },
+   {
+    "match": "preamble",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "entry",
+    "role": "text"
+   },
+   {
+    "match": "final",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "subhead",
+   "titlehead",
+   "chaphead",
+   "trhead",
+   "doctitle",
+   "promulgated"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "artno",
+   "trlabel",
+   "no",
+   "arthead",
+   "trart",
+   "closing"
+  ]
+ }
+}

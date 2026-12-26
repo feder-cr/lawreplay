@@ -1,0 +1,326 @@
+{
+ "country": "sr",
+ "name": "Suriname",
+ "language": "nl",
+ "publisher": "Republiek Suriname, gov.sr",
+ "site": "https://gov.sr",
+ "official": "The Staatsblad is the official gazette; this is the government's PDF of the 1987 Constitution as amended by S.B. 1992 no. 38.",
+ "acts": [
+  {
+   "key": "grondwet",
+   "id": "https://gov.sr/wp-content/uploads/2023/09/grondwet_suriname.pdf",
+   "url": "https://gov.sr/wp-content/uploads/2023/09/grondwet_suriname.pdf",
+   "title": "Grondwet van de Republiek Suriname",
+   "has": "het beoordelen van de verenigbaarheid van besluiten van overheidsorganen",
+   "outdated": "For articles 60, 61, 161 and 163: the Act of 25 October 2023 (S.B. 2023 no. 157), in force since 27 October 2023, changes them. This government PDF stops at S.B. 1992 no. 38, and the National Assembly publishes the 2023 act only as a scan: https://www.dna.sr/media/o4jhmh2z/sb_2023___157.pdf"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "group": "page",
+    "starts": [
+     {
+      "match": "line[@size=9][.~=^\\d]",
+      "as": "footnote"
+     },
+     {
+      "match": "line[@size=6.5]",
+      "as": "footnote"
+     }
+    ]
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "mark": "footnote",
+    "re": "\\d+",
+    "as": "fnum"
+   },
+   {
+    "name": "footnote//sup",
+    "as": "notenumber"
+   },
+   {
+    "name": "line",
+    "re": "^HOOFDSTUK [IVXL]+\\d*$",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line",
+    "re": "^[A-Z]+ AFDELING( A)?\\d*$",
+    "as": "sectionhead"
+   },
+   {
+    "name": "line",
+    "re": "^Artikel \\d+$",
+    "as": "articlehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Preambule\\d*$",
+    "as": "preamblehead"
+   },
+   {
+    "group": [
+     "articlehead",
+     "chapterhead",
+     "sectionhead",
+     "preamblehead"
+    ],
+    "before": "no",
+    "starts": [
+     {
+      "match": "sup",
+      "as": "raised"
+     }
+    ]
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "line[@y~=^(185|186)$][.=WERKWIJZE]",
+      "as": "titled"
+     },
+     {
+      "match": "articlehead",
+      "as": "fromarticle"
+     }
+    ]
+   },
+   {
+    "unwrap": "fromarticle"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^(UITVOERENDE TAKEN|BEVOEGDHEDEN MET BETREKKING|BEVOEGDHEDEN IN INTERNATIONALE|BEVOEGDHEDEN VAN DE STAATSRAAD|TAKEN VAN DE RAAD|TAKEN VAN DE LEDEN|BEGROTING$|DISTRICTSRADEN$|RESSORTRADEN$)",
+    "as": "subhead"
+   },
+   {
+    "group": "document",
+    "before": "preamble",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "sectionhead",
+      "as": "section"
+     },
+     {
+      "match": "titled",
+      "as": "section"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chapter",
+     "section"
+    ],
+    "starts": [
+     {
+      "match": "subhead",
+      "as": "division"
+     },
+     {
+      "match": "section",
+      "as": "after"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chapter",
+     "section",
+     "division"
+    ],
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "art"
+     },
+     {
+      "match": "division",
+      "as": "after"
+     },
+     {
+      "match": "section",
+      "as": "after"
+     },
+     {
+      "match": "after",
+      "as": "after"
+     }
+    ]
+   },
+   {
+    "name": "preamble/line",
+    "re": "^(WIJ,|geïnspireerd|geleid|in aanmerking|bewust|vastbesloten|overtuigd|bezield|VERKLAREN)",
+    "as": "first"
+   },
+   {
+    "name": "art/line",
+    "re": "^(\\d{1,2}[a-z]?\\.|[a-z]\\.|-|\"? ?Ik zweer|Zo waarlijk) ",
+    "as": "first"
+   },
+   {
+    "name": "art/line[@gap~=^(2|3|4)\\d$]",
+    "as": "first"
+   },
+   {
+    "group": [
+     "preamble",
+     "art"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "footnotes": [
+   {
+    "mark": "sup",
+    "to": ".",
+    "note": "footnote",
+    "id": "fnum",
+    "drop": "^\\d+ "
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead/no",
+    "re": "HOOFDSTUK ([IVXL]+)"
+   },
+   {
+    "match": "section[.~=^ZESDE AFDELING A\\d]",
+    "kind": "sec",
+    "name": "ZESDE-A",
+    "nest": true
+   },
+   {
+    "match": "section",
+    "kind": "sec",
+    "id": "sectionhead/no",
+    "re": "^([A-Z]+) AFDELING",
+    "nest": true
+   },
+   {
+    "match": "section",
+    "kind": "sec",
+    "id": "titled/sectionhead/no",
+    "re": "^([A-Z]+) AFDELING",
+    "nest": true
+   },
+   {
+    "match": "division",
+    "kind": "sub",
+    "id": "subhead",
+    "re": "(.+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "articlehead/no",
+    "re": "Artikel (\\d+)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "footnote",
+    "role": "out",
+    "why": "footnote on the amendment (S.B. 1992 no. 38)"
+   },
+   {
+    "match": "sup",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "art//*[.=Vervallen.]",
+    "role": "gone",
+    "why": "repealed, and the number is still printed"
+   },
+   {
+    "match": "preamblehead/no",
+    "role": "heading"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "preamblehead",
+    "role": "heading"
+   },
+   {
+    "match": "preamble/line[.~=^(GRONDWET VAN|de daarin)]",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "section/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "titled/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "subhead",
+    "role": "heading"
+   },
+   {
+    "match": "division/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "preamble",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "chapterhead",
+   "sectionhead",
+   "articlehead",
+   "preamblehead",
+   "subhead"
+  ]
+ }
+}

@@ -1,0 +1,228 @@
+{
+ "country": "ad",
+ "name": "Andorra",
+ "language": "ca",
+ "publisher": "Consell General (Parlament d'Andorra)",
+ "site": "https://www.consellgeneral.ad",
+ "official": "The Butlletí Oficial del Principat d'Andorra is the gazette; this is the parliament's copy of the Constitution.",
+ "acts": [
+  {
+   "key": "constitucio",
+   "id": "https://www.consellgeneral.ad/fitxers/documents/constitucio/copy_of_constitucio-dandorra-catala.pdf",
+   "url": "https://www.consellgeneral.ad/fitxers/documents/constitucio/copy_of_constitucio-dandorra-catala.pdf",
+   "title": "Constitució del Principat d'Andorra",
+   "enacted": "1993-04-28",
+   "has": "La Constitució entra en vigor el dia de la seva publicació en el Butlletí Oficial del Principat d'Andorra."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Títol [IVX]+$",
+    "as": "titlehead"
+   },
+   {
+    "name": "line",
+    "re": "^Capítol [IVX]+\\. ",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line",
+    "re": "^Article \\d+$",
+    "as": "articlehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Disposició (addicional|transitòria|derogatòria|final)( |$)",
+    "as": "disphead"
+   },
+   {
+    "name": "line",
+    "re": "^I nosaltres els coprínceps",
+    "as": "sighead"
+   },
+   {
+    "group": "document",
+    "before": "preamble",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "titlesec"
+     },
+     {
+      "match": "disphead",
+      "as": "disposition"
+     },
+     {
+      "match": "sighead",
+      "as": "signatures"
+     }
+    ]
+   },
+   {
+    "group": "titlesec",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": [
+     "titlesec",
+     "chapter"
+    ],
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "art"
+     },
+     {
+      "match": "chapter",
+      "as": "after"
+     }
+    ]
+   },
+   {
+    "name": "preamble/line",
+    "re": "^(El poble|Conscient|Convençut|Decidit|Amb la voluntat|Amb el desig|Aprova sobiranament)",
+    "as": "first"
+   },
+   {
+    "name": "art/line",
+    "re": "^(\\d{1,2}\\.|[a-z]\\)) ",
+    "as": "first"
+   },
+   {
+    "name": "disposition/line",
+    "re": "^(\\d{1,2}\\.|[a-z]\\)) ",
+    "as": "first"
+   },
+   {
+    "name": "art/line[@gap~=^(18|19|2\\d|3\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "disposition/line[@gap~=^(18|19|2\\d|3\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "sighead",
+    "as": "first"
+   },
+   {
+    "name": "signatures/line[@gap~=^(18|19|2\\d|3\\d)$]",
+    "as": "first"
+   },
+   {
+    "group": [
+     "preamble",
+     "art",
+     "disposition",
+     "signatures"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "titlesec",
+    "kind": "tit",
+    "id": "titlehead",
+    "re": "Títol ([IVX]+)"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead",
+    "re": "^Capítol ([IVX]+)\\.",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "articlehead",
+    "re": "Article (\\d+)"
+   },
+   {
+    "match": "disposition",
+    "kind": "disp",
+    "id": "disphead",
+    "re": "Disposició (.+)"
+   },
+   {
+    "match": "signatures",
+    "name": "signatures"
+   }
+  ],
+  "roles": [
+   {
+    "match": "titlehead",
+    "role": "num"
+   },
+   {
+    "match": "articlehead",
+    "role": "num"
+   },
+   {
+    "match": "disphead",
+    "role": "num"
+   },
+   {
+    "match": "chapterhead",
+    "role": "head",
+    "split": "^(Capítol [IVX]+\\.) (.+)$"
+   },
+   {
+    "match": "preamble/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "titlesec/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "preamble",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "disposition",
+    "role": "text"
+   },
+   {
+    "match": "signatures",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "titlehead",
+   "articlehead",
+   "disphead",
+   "chapterhead"
+  ]
+ }
+}

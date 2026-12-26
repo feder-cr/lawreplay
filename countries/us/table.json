@@ -1,0 +1,54 @@
+{
+ "country": "us", "name": "United States (federal law)", "language": "en",
+ "publisher": "Office of the Law Revision Counsel, U.S. House of Representatives; U.S. Government Publishing Office (govinfo)",
+ "site": "https://www.govinfo.gov/", "licence": "No copyright in works of the United States Government (17 U.S.C. 105)",
+ "official": "The Code is prima facie evidence of the law; the text of a title enacted into positive law, as titles 1 and 5, is legal evidence of it (1 U.S.C. 204(a)).",
+ "acts": [
+  {"key": "1-usc-ch1-rules-of-construction", "id": "/us/usc/t1/ch1", "same_as": ["1 U.S.C. ch. 1"], "title": "Title 1, United States Code, Chapter 1 - Rules of Construction", "enacted": "1947-07-30", "dates": "edition",
+   "usc": ["1", "chap1"], "own": "chp_1",
+   "gaps": [
+    {"from": "1947-07-30", "to": "1995-01-04", "why": "govinfo's yearly editions of the Code start with the 1994 edition: the text current through 4 January 1995 is the first in the record"},
+    {"why": "one edition a year: a day in the record is the day an edition is current through, not the day a change took effect; a provision changed twice between two editions shows only the later text"},
+    {"why": "laws enacted after the day the newest edition is current through are not in the record until the next edition"}
+   ]},
+  {"key": "5-usc-ch5-administrative-procedure", "id": "/us/usc/t5/ptI/ch5/schII", "same_as": ["5 U.S.C. ch. 5, subch. II"], "title": "Title 5, United States Code, Chapter 5, Subchapter II - Administrative Procedure", "enacted": "1966-09-06", "dates": "edition",
+   "usc": ["5", "partI-chap5-subchapII"], "own": "subchp_II",
+   "known_errors": [{"at": "sec_552a", "why": "the editions from 1994 to 1999 print no \"(1)\" before the first paragraph of subsection (l), though paragraphs (2) and (3) follow it; the 2000 edition prints it and names no law for the change"}],
+   "gaps": [
+    {"from": "1966-09-06", "to": "1995-01-04", "why": "govinfo's yearly editions of the Code start with the 1994 edition: the text current through 4 January 1995 is the first in the record"},
+    {"why": "one edition a year: a day in the record is the day an edition is current through, not the day a change took effect; a provision changed twice between two editions shows only the later text; an amendment with a later day of effect can be printed before that day (see the notes)"},
+    {"from": "2001-01-02", "to": "2003-01-06", "why": "govinfo lists no 2001 edition of title 5: what changed in 2001 appears with the 2002 edition"},
+    {"why": "laws enacted after the day the newest edition is current through are not in the record until the next edition"}
+   ]}
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [{"name": "div[@class=analysis]/div/div", "as": "cell"}],
+  "blocks": ["p", "div", "h3", "h4", "tr", "br"], "spaced": ["cell", "td", "th"],
+  "provisions": [
+   {"match": "usc-doc", "kind": "sec", "id": "@docid", "re": "^\\d+_(\\d+[a-z]*)$"},
+   {"match": "usc-doc", "kind": "chp", "id": "@docid", "re": "^\\d+_-ch(\\w+)$"},
+   {"match": "usc-doc", "kind": "subchp", "id": "@docid", "re": "-sc([IVXL]+)$"}
+  ],
+  "roles": [
+   {"match": "title", "role": "out", "why": "title of the web page"},
+   {"match": "body/span", "role": "out", "why": "page header: citation, edition and the publisher's name"},
+   {"match": "sup/a[@href^=#]", "role": "out", "why": "footnote mark added by the publisher"},
+   {"match": "usc-field[@name=structuralhead]", "role": "head", "split": "^((?:SUB)?CHAPTER [\\dIVXL]+[A-Z]?)\\s*—\\s*(.*)$"},
+   {"match": "usc-field[@name=analysis]", "role": "text"},
+   {"match": "usc-field[@name=head]", "role": "head", "split": "^(§\\s*\\d+[a-z]*\\.)\\s*(.*)$"},
+   {"match": "usc-field[@name=statute]", "role": "text"},
+   {"match": "usc-field[@name=sourcecredit]", "role": "out", "why": "source credit: the publisher's list of the laws that enacted and amended the section"},
+   {"match": "usc-field[@name=footnote]", "role": "out", "why": "footnote added by the publisher", "keep": true},
+   {"match": "usc-field[@name=amendment-note]", "role": "out", "why": "amendment history written by the publisher"},
+   {"match": "usc-field[@name=historicalandrevision-note]", "role": "out", "why": "revision notes: where the section came from when the title was enacted"},
+   {"match": "usc-field[@name=secref]", "role": "out", "why": "list of the sections that refer to this one, compiled by the publisher"},
+   {"match": "usc-field[@name=sectionreferredto]", "role": "out", "why": "list of the sections that refer to this one, compiled by the publisher"},
+   {"match": "usc-field[@name=executivedocument-note]", "role": "out", "why": "executive order or other presidential document printed as a note", "keep": true},
+   {"match": "usc-field[@name~=-note$]", "role": "out", "why": "note printed below the section, outside the text of the Code: statutory provisions not made part of it, and editorial notes", "keep": true}
+  ],
+  "clean": [
+   {"re": "\\x00", "why": "NUL byte in the publisher's file"}
+  ]
+ }
+}

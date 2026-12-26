@@ -1,0 +1,12 @@
+{
+ "state": "Afghanistan",
+ "language": "en",
+ "publisher": "Ministry of Justice (Official Gazette)",
+ "site": "https://moj.gov.af",
+ "laws": "https://moj.gov.af/en/official-gazette",
+ "act": "The Constitution of Afghanistan (3 January 2004)",
+ "gazette": {
+  "name": "رسمی جریده"
+ },
+ "note": "moj.gov.af does not answer: connections time out. The Ministry's 'Enforced Constitution of Afghanistan' page is moj.gov.af/en/enforced-constitution-afghanistan. Gazette publications are in Dari and Pashto."
+}

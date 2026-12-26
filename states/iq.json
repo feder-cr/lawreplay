@@ -1,0 +1,11 @@
+{
+ "state": "Iraq",
+ "publisher": "Iraqi Legal Database (e-sjc-services), per the register",
+ "site": "https://iraqld.e-sjc-services.iq",
+ "laws": "https://iraqld.e-sjc-services.iq",
+ "gazette": {
+  "name": "الوقائع العراقية",
+  "site": "https://www.moj.gov.iq"
+ },
+ "note": "robots.txt closes the site to AI agents. www.moj.gov.iq times out."
+}

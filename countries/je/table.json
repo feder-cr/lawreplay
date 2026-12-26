@@ -1,0 +1,431 @@
+{
+ "country": "je",
+ "name": "Jersey",
+ "language": "en",
+ "publisher": "Jersey Legal Information Board",
+ "site": "https://www.jerseylaw.je",
+ "licence": "Open States Assembly Licence (OSAL-J) v.1",
+ "official": "The Official Consolidated Version issued under the Legislation (Jersey) Law 2021, showing the law from 16 July 2026.",
+ "acts": [
+  {
+   "key": "states-of-jersey-law",
+   "id": "https://www.jerseylaw.je/laws/current/PDFs/L_8_2005.pdf",
+   "url": "https://www.jerseylaw.je/laws/current/PDFs/L_8_2005.pdf",
+   "title": "States of Jersey Law 2005",
+   "has": "No prosecutions for an offence under this Law shall be instituted except by or with the consent of the Attorney General."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n=1]/line",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n~=^(2|3|4|5)$]/line",
+    "as": "contents"
+   },
+   {
+    "name": "page/line[@size=9]",
+    "as": "header"
+   },
+   {
+    "name": "page[@n~=^(44|45|46)$]/line",
+    "as": "endnote",
+    "re": "^\\d{1,3} "
+   },
+   {
+    "name": "page[@n=43]/line[@y~=^(5(8|9)\\d|6\\d\\d|7\\d\\d)$]",
+    "as": "endnote",
+    "re": "^\\d{1,3} "
+   },
+   {
+    "name": "page[@n~=^(43|44|45|46)$]/line[@x~=^(19|20)\\d$]",
+    "as": "endcont"
+   },
+   {
+    "name": "page[@n~=^(39|40|41|42|43|44|45|46)$]/line",
+    "as": "history"
+   },
+   {
+    "name": "page[@n=36]/line[@size=7]",
+    "as": "sup"
+   },
+   {
+    "name": "page[@n=36]/line[@size=11]",
+    "as": "first"
+   },
+   {
+    "name": "page[@n=38]/line[@bold][@size=12][@x~=^8(5|6)$]",
+    "as": "parahead",
+    "re": "^\\d "
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "document/line[@size=7][@x~=^8(5|6)$]",
+    "as": "repealed",
+    "re": "^\\d{1,2}[A-Z]? \\d"
+   },
+   {
+    "name": "document/line[@size=7]",
+    "as": "sup"
+   },
+   {
+    "name": "document/line[@size=14]",
+    "as": "parthead",
+    "re": "^PART \\d[A-Z]?"
+   },
+   {
+    "name": "document/line[@size=14]",
+    "as": "schedhead",
+    "re": "^SCHEDULE \\d"
+   },
+   {
+    "name": "document/line[@size=16]",
+    "as": "title"
+   },
+   {
+    "name": "document/line[@size=12]",
+    "as": "divhead",
+    "re": "^DIVISION \\d"
+   },
+   {
+    "name": "document/line[@size=12][@bold]",
+    "as": "schpart",
+    "re": "^PART \\d$"
+   },
+   {
+    "name": "document/line[@size=12][@bold][@x~=^8(5|6)$]",
+    "as": "arthead",
+    "re": "^\\d{1,2}[A-Z]?( |$)"
+   },
+   {
+    "name": "document/line[@size=12][@bold][@x~=^11(3|4)$]",
+    "as": "headmore"
+   },
+   {
+    "name": "document/line[@size=12][@bold][@x~=^92$]",
+    "as": "boldtitle"
+   },
+   {
+    "name": "document/line[@size=12][@x~=^(1|2)\\d\\d$]",
+    "as": "boldtitle"
+   },
+   {
+    "name": "document/line",
+    "as": "commencement",
+    "re": "^Commencement \\[see endnotes\\]$"
+   },
+   {
+    "name": "document/line[@x~=^(113|114|142|170|171|199)$]",
+    "as": "first",
+    "re": "^\\([0-9A-Za-z]{1,5}\\)"
+   },
+   {
+    "name": "document/line[@x=142][@gap~=^-]",
+    "as": "first",
+    "re": "^“"
+   },
+   {
+    "name": "document/line[@x~=^(113|114|142)$][@gap~=^(17|18|19|(2|3|4)\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "document/line[@gap~=^(16|17|18|19|(2|3|4|5|6|7|8|9)\\d)$]",
+    "as": "first",
+    "re": "^[A-Z0-9“(]"
+   },
+   {
+    "mark": "arthead",
+    "re": "\\d{1,2}[A-Z]?",
+    "as": "no"
+   },
+   {
+    "mark": "repealed",
+    "re": "\\d{1,2}[A-Z]?",
+    "as": "no"
+   },
+   {
+    "name": "document/repealed",
+    "as": "arthead"
+   },
+   {
+    "mark": "parahead",
+    "re": "\\d",
+    "as": "no"
+   },
+   {
+    "mark": "endnote",
+    "re": "\\d{1,3}",
+    "as": "fnum"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "schedhead",
+      "as": "schedule"
+     },
+     {
+      "match": "history",
+      "as": "back"
+     }
+    ],
+    "before": "top"
+   },
+   {
+    "group": "back",
+    "starts": [
+     {
+      "match": "endnote",
+      "as": "fn"
+     },
+     {
+      "match": "header",
+      "as": "hdr"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "divhead",
+      "as": "div"
+     }
+    ]
+   },
+   {
+    "group": [
+     "part",
+     "part/div"
+    ],
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": "schedule",
+    "starts": [
+     {
+      "match": "schpart",
+      "as": "spart"
+     },
+     {
+      "match": "parahead",
+      "as": "para"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "art",
+     "schedule",
+     "spart",
+     "para"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead",
+    "re": "PART (\\d[A-Z]?)"
+   },
+   {
+    "match": "div",
+    "kind": "div",
+    "id": "divhead",
+    "re": "DIVISION (\\d+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead/no",
+    "re": "(\\d+[A-Z]?)"
+   },
+   {
+    "match": "schedule",
+    "kind": "sched",
+    "id": "schedhead",
+    "re": "SCHEDULE (\\d)"
+   },
+   {
+    "match": "spart",
+    "kind": "part",
+    "id": "schpart",
+    "re": "PART (\\d)",
+    "nest": true
+   },
+   {
+    "match": "para",
+    "kind": "para",
+    "id": "parahead/no",
+    "re": "(\\d)",
+    "nest": true
+   }
+  ],
+  "footnotes": [
+   {
+    "mark": "sup",
+    "to": ".",
+    "note": "fn",
+    "id": "endnote/fnum",
+    "drop": "endnote/fnum"
+   }
+  ],
+  "roles": [
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "cover of the consolidated version"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "running head, footer and page number"
+   },
+   {
+    "match": "history",
+    "role": "out",
+    "why": "endnotes: tables of legislation history and renumbered provisions"
+   },
+   {
+    "match": "commencement",
+    "role": "out",
+    "why": "publisher's reference to the endnotes for commencement"
+   },
+   {
+    "match": "fn",
+    "role": "out",
+    "why": "endnote of the consolidated version on an amendment"
+   },
+   {
+    "match": "sup",
+    "role": "out",
+    "why": "endnote mark"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "parthead",
+    "role": "num"
+   },
+   {
+    "match": "schedhead",
+    "role": "num"
+   },
+   {
+    "match": "schpart",
+    "role": "num"
+   },
+   {
+    "match": "divhead",
+    "role": "head",
+    "split": "^(DIVISION \\d+) ?[–-] ?(.*)$"
+   },
+   {
+    "match": "arthead",
+    "role": "heading"
+   },
+   {
+    "match": "headmore",
+    "role": "heading"
+   },
+   {
+    "match": "parahead",
+    "role": "heading"
+   },
+   {
+    "match": "boldtitle",
+    "role": "heading"
+   },
+   {
+    "match": "title",
+    "role": "text"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "div",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "schedule",
+    "role": "text"
+   },
+   {
+    "match": "spart",
+    "role": "text"
+   },
+   {
+    "match": "para",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "clean": [
+   {
+    "re": "^\\s*13(5|6)\\s*$",
+    "why": "endnote mark"
+   }
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "title",
+   "boldtitle",
+   "headmore",
+   "arthead",
+   "parthead",
+   "divhead",
+   "schedhead",
+   "schpart",
+   "parahead",
+   "endnote",
+   "endcont"
+  ]
+ }
+}

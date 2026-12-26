@@ -1,0 +1,15 @@
+{
+ "state": "Cambodia",
+ "language": "en",
+ "publisher": "Secretariat General of the Senate (the Senate's English edition, in the library of the National Committee for Sub-National Democratic Development)",
+ "site": "https://lib.ncdd.gov.kh",
+ "act": "Constitution of the Kingdom of Cambodia (1993, amended to February 2008)",
+ "sample": "https://lib.ncdd.gov.kh/storage/app/public/library_backend/CAT_1241_1/2008-Cambodia-Constitution-EN.pdf",
+ "has": "shall come into force from the beginning of this current legislature and onward",
+ "past": "none",
+ "official": "A government body's English translation; its foreword says only the Khmer text is authentic and the translations have no official character.",
+ "gazette": {
+  "name": "រាជកិច្ច"
+ },
+ "note": "The text stops at 2008. Some official Khmer PDFs have broken letter codes. nac.org.kh shows no text. moj.gov.kh and ccc.gov.kh refuse programs."
+}

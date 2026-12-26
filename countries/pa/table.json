@@ -1,0 +1,70 @@
+{
+ "country": "pa",
+ "name": "Panama",
+ "language": "es",
+ "publisher": "Ministerio de Gobierno de Panamá",
+ "site": "https://www.mingob.gob.pa",
+ "official": "The Ministry's PDF of the constitution with the reforms of 2004; the authentic publication is the Gaceta Oficial (N° 25176 of 15 November 2004).",
+ "acts": [
+  {
+   "key": "constitucion",
+   "id": "https://www.mingob.gob.pa/wp-content/uploads/2025/10/Constitucion-Politica-de-la-Republica-de-Panama.pdf",
+   "url": "https://www.mingob.gob.pa/wp-content/uploads/2025/10/Constitucion-Politica-de-la-Republica-de-Panama.pdf",
+   "title": "Constitución Política de la República de Panamá",
+   "enacted": "1972-10-11",
+   "has": "Publicada en la Gaceta oficial N° 25176 del 15 de noviembre de 2004."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {"unwrap": "page"},
+   {"name": "line[@bold]", "re": "^(Constitución Política de la República de Panamá|\\(Con reformas de noviembre de 2004\\))$", "as": "titleline"},
+   {"name": "line[@bold]", "re": "^PREÁMBULO\\.$", "as": "prehead"},
+   {"name": "line[@bold]", "re": "^TITULO [IVXL]+$", "as": "tithead"},
+   {"name": "line[@bold]", "re": "^CAP(I|Í)TULO \\d+ ?[º°]$", "as": "caphead"},
+   {"name": "line[@bold]", "re": "^ARTICULO \\d+\\.", "as": "arthead"},
+   {"name": "line", "re": "^“Dada en la ciudad de Panamá", "as": "signed"},
+   {"mark": "tithead", "re": "TITULO [IVXL]+", "as": "no"},
+   {"mark": "caphead", "re": "CAP(I|Í)TULO \\d+ ?[º°]", "as": "no"},
+   {"mark": "arthead", "re": "ARTICULO \\d+\\.", "as": "no"},
+   {
+    "group": "document",
+    "before": "cover",
+    "starts": [
+     {"match": "prehead", "as": "preamble"},
+     {"match": "tithead", "as": "titulo"},
+     {"match": "signed", "as": "signatures"}
+    ]
+   },
+   {"group": "titulo", "starts": [{"match": "caphead", "as": "capitulo"}]},
+   {"group": ["titulo", "capitulo"], "starts": [{"match": "arthead", "as": "art"}]},
+   {"name": "art/line", "re": "^(\\d{1,2}\\.|[a-z]\\.|[a-z]\\)) ", "as": "item"},
+   {"group": "art", "starts": [{"match": "item", "as": "p"}]}
+  ],
+  "provisions": [
+   {"match": "preamble", "name": "preamble"},
+   {"match": "titulo", "kind": "tit", "id": "tithead/no", "re": "TITULO ([IVXL]+)"},
+   {"match": "capitulo", "kind": "chp", "id": "caphead/no", "re": "(\\d+)", "nest": true},
+   {"match": "art", "kind": "art", "id": "arthead/no", "re": "ARTICULO (\\d+)"},
+   {"match": "signatures", "name": "signatures"}
+  ],
+  "roles": [
+   {"match": "line[@running]", "role": "out", "why": "running head and page number"},
+   {"match": "cover", "role": "out", "why": "title of the document and the reforms it includes"},
+   {"match": "no", "role": "num"},
+   {"match": "prehead", "role": "heading"},
+   {"match": "tithead", "role": "heading"},
+   {"match": "titulo/line", "role": "heading"},
+   {"match": "caphead", "role": "heading"},
+   {"match": "capitulo/line", "role": "heading"},
+   {"match": "preamble", "role": "text"},
+   {"match": "titulo", "role": "text"},
+   {"match": "capitulo", "role": "text"},
+   {"match": "art", "role": "text"},
+   {"match": "signatures", "role": "text"}
+  ],
+  "blocks": ["p"],
+  "spaced": ["line", "arthead", "item", "signed", "tithead", "caphead", "prehead", "titleline"]
+ }
+}

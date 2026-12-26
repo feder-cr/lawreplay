@@ -1,0 +1,215 @@
+{
+ "country": "mh",
+ "name": "Marshall Islands",
+ "language": "en",
+ "publisher": "Judiciary of the Republic of the Marshall Islands",
+ "site": "https://rmicourts.org",
+ "official": "The Judiciary's copy of the Constitution with the amendments certified on 26 May 2025. The Marshallese and English texts are equally authentic; the Marshallese prevails if they differ.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://rmicourts.org/wp-content/uploads/2025-Const.pdf",
+   "url": "https://rmicourts.org/wp-content/uploads/2025-Const.pdf",
+   "title": "Constitution of the Republic of the Marshall Islands",
+   "has": "the effective date of this Constitution shall be May 1, 1979."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2|3|4|5)$]/line",
+    "as": "contents"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@size=10][@y~=^(43|44|55)$]",
+    "re": "(Constitution of the Republic of the Marshall Islands|^ARTICLE [IVX]+§\\d+|^Ombudsman\\.$)",
+    "as": "pageheader"
+   },
+   {
+    "name": "line",
+    "re": "^(Republic of|s|the Marshall Islands|Jepilpilin Ke Ejukaan)$",
+    "as": "emblem"
+   },
+   {
+    "name": "line[@size=8]",
+    "as": "amendnote"
+   },
+   {
+    "name": "line[@size=14][@bold]",
+    "re": "^ARTICLE [IVX]+ - ",
+    "as": "articlehead"
+   },
+   {
+    "name": "line[@size=13][@bold]",
+    "re": "^§\\d+\\. ",
+    "as": "sectionhead"
+   },
+   {
+    "name": "line",
+    "re": "^NOTE 1:$",
+    "as": "notehead"
+   },
+   {
+    "name": "line[@x~=^(97|98|99|151|152|153|155)$]",
+    "re": "^(\\(\\d+\\) |“)",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^(133|134|135|169|170|187|188|189|223|224)$]",
+    "re": "^\\([a-z]{1,4}\\) (?!of )",
+    "as": "first"
+   },
+   {
+    "name": "line[@size=10]",
+    "re": "(^from |\\.{4,})",
+    "as": "first"
+   },
+   {
+    "name": "line[@size=12]",
+    "re": "^Narikrik, ",
+    "as": "first"
+   },
+   {
+    "mark": "articlehead",
+    "re": "ARTICLE [IVX]+",
+    "as": "no"
+   },
+   {
+    "mark": "sectionhead",
+    "re": "§\\d+\\.",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "art"
+     },
+     {
+      "match": "notehead",
+      "as": "endnotes"
+     }
+    ]
+   },
+   {
+    "group": "art",
+    "starts": [
+     {
+      "match": "sectionhead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": [
+     "sec"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "articlehead/no",
+    "re": "ARTICLE ([IVX]+)"
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "sectionhead/no",
+    "re": "(\\d+)",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number printed at the foot of each page"
+   },
+   {
+    "match": "pageheader",
+    "role": "out",
+    "why": "running header at the top of each page"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "cover and index (table of contents)"
+   },
+   {
+    "match": "emblem",
+    "role": "out",
+    "why": "emblem of the Republic with its motto, printed above the title"
+   },
+   {
+    "match": "amendnote",
+    "role": "out",
+    "why": "note in brackets saying which amendment changed the provision",
+    "keep": true
+   },
+   {
+    "match": "endnotes",
+    "role": "out",
+    "why": "notes printed after the text on the referendums of 1990 and 2025: the amending provisions, already carried into the articles, and the operative provision No. 40 of the 1990 Convention"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "articlehead",
+    "role": "heading"
+   },
+   {
+    "match": "sectionhead",
+    "role": "heading"
+   },
+   {
+    "match": "sec/line[@size=13]",
+    "role": "heading"
+   },
+   {
+    "match": "top/line[.=PREAMBLE]",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "sec",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "articlehead",
+   "sectionhead"
+  ]
+ }
+}

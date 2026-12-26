@@ -1,0 +1,17 @@
+{
+ "state": "Costa Rica",
+ "language": "es",
+ "publisher": "Tribunal Supremo de Elecciones; La Gaceta holds the authentic acts",
+ "site": "https://www.tse.go.cr",
+ "laws": "https://www.sinalevi.go.cr",
+ "act": "Constitución Política de la República de Costa Rica (1949)",
+ "sample": "https://www.tse.go.cr/pdf/normativa/constitucion.pdf",
+ "has": "Esta Constitución entrará en plena vigencia el ocho de noviembre de 1949, y deroga las anteriores.",
+ "past": "none",
+ "official": "PDF with a text layer, the text in force with a note under each amended article; the latest amendment noted is Law 10730 of 2025.",
+ "gazette": {
+  "name": "La Gaceta, Diario Oficial",
+  "site": "https://www.imprentanacional.go.cr/gaceta/"
+ },
+ "note": "SCIJ (pgrweb.go.cr, nValor2=871) loads its text by script; the TSE PDF is a readable copy. Notes are in smaller print (size 10)."
+}

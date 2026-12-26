@@ -1,0 +1,30 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://laws.bahamas.gov.bs/cms/images/LEGISLATION/PRINCIPAL/1973/1973-1080/1973-1080.pdf",
+ "title": "The Constitution of the Commonwealth of The Bahamas",
+ "country": "bs",
+ "language": "en",
+ "publisher": "Bahamas Laws Online (Law Revision Office)",
+ "site": "https://laws.bahamas.gov.bs",
+ "official": "The Statute Law of The Bahamas, print of L.R.O. 1/2006, on Bahamas Laws Online, the Government's own site.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 6,
+ "method": "2b7ab30989970a54",
+ "print": {
+  "day": "2026-12-26",
+  "words": "2161c7499f8c95d57966b57caf89a8ff61e47fe5f726f8c00262714a4614f04b",
+  "exact": "e6508d36c912475c06070fba4ba902f4922d6a793fb7d4f453aa0117861a77ef",
+  "provisions": 164
+ }
+}

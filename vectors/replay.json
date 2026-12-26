@@ -1,0 +1,203 @@
+{
+ "log": [
+  {
+   "at": "art_1",
+   "from": "1948-01-01",
+   "num": "Art. 1",
+   "text": "One.",
+   "src": "0000000000000000"
+  },
+  {
+   "at": "art_2",
+   "from": "1948-01-01",
+   "num": "Art. 2",
+   "text": "Two.\nStill two.",
+   "src": "0000000000000000"
+  },
+  {
+   "at": "chp_II",
+   "from": "1948-01-01",
+   "num": "II",
+   "heading": "End",
+   "src": "0000000000000000"
+  },
+  {
+   "at": "art_3",
+   "from": "1948-01-01",
+   "num": "Art. 3",
+   "text": "Three.",
+   "src": "0000000000000000"
+  },
+  {
+   "at": "art_1-bis",
+   "from": "1971-06-01",
+   "num": "Art. 1-bis",
+   "text": "One and a half.",
+   "after": "art_1",
+   "by": [
+    "urn:x:a"
+   ],
+   "src": "0000000000000000"
+  },
+  {
+   "at": "art_0",
+   "from": "1971-06-01",
+   "num": "Art. 0",
+   "text": "Zero.",
+   "after": "^",
+   "by": [
+    "urn:x:a"
+   ],
+   "src": "0000000000000000"
+  },
+  {
+   "at": "art_2",
+   "from": "1999-12-31",
+   "num": "Art. 2",
+   "gone": true,
+   "by": [
+    "urn:x:b"
+   ],
+   "src": "0000000000000000"
+  },
+  {
+   "at": "art_2-bis",
+   "from": "2005-03-08",
+   "num": "Art. 2-bis",
+   "text": "After one that is gone.",
+   "after": "art_2",
+   "by": [
+    "urn:x:c"
+   ],
+   "src": "0000000000000000"
+  },
+  {
+   "at": "chp_II",
+   "from": "2005-03-08",
+   "num": "II",
+   "heading": "Beginning",
+   "after": "art_0",
+   "by": [
+    "urn:x:c"
+   ],
+   "src": "0000000000000000"
+  },
+  {
+   "at": "art_2",
+   "from": "2010-01-01",
+   "num": "Art. 2",
+   "text": "Two, again.",
+   "by": [
+    "urn:x:d"
+   ],
+   "src": "0000000000000000"
+  },
+  {
+   "at": "art_1",
+   "from": "2999-01-01",
+   "num": "Art. 1",
+   "text": "One, some day.",
+   "by": [
+    "urn:x:e"
+   ],
+   "src": "0000000000000000"
+  }
+ ],
+ "states": [
+  {
+   "day": "1947-12-31",
+   "provisions": []
+  },
+  {
+   "day": "1948-01-01",
+   "provisions": [
+    "art_1",
+    "art_2",
+    "chp_II",
+    "art_3"
+   ]
+  },
+  {
+   "day": "1971-06-01",
+   "provisions": [
+    "art_0",
+    "art_1",
+    "art_1-bis",
+    "art_2",
+    "chp_II",
+    "art_3"
+   ]
+  },
+  {
+   "day": "2000-01-01",
+   "provisions": [
+    "art_0",
+    "art_1",
+    "art_1-bis",
+    "chp_II",
+    "art_3"
+   ]
+  },
+  {
+   "day": "2005-03-08",
+   "provisions": [
+    "art_0",
+    "chp_II",
+    "art_1",
+    "art_1-bis",
+    "art_2-bis",
+    "art_3"
+   ]
+  },
+  {
+   "day": "2026-12-26",
+   "provisions": [
+    "art_0",
+    "chp_II",
+    "art_1",
+    "art_1-bis",
+    "art_2",
+    "art_2-bis",
+    "art_3"
+   ]
+  }
+ ],
+ "prints": [
+  {
+   "day": "1948-01-01",
+   "provisions": 4,
+   "words": "15abfc55c200aacd41786172af67c59c9073311046219809de958a681a227d76",
+   "exact": "b32b6e1d5b4a61a7e2e2039f36fb5d8d80ed55c8dd02539f75ad5a953065847d"
+  },
+  {
+   "day": "1971-06-01",
+   "provisions": 6,
+   "words": "5bc5161026543198608bbaa5ea5dc9ee74137dfdc743e2ec1375b900363f2554",
+   "exact": "3178de06ce604ef81a5b8f29a3ba67381fff5b250683b60ff052e0e932de1148"
+  },
+  {
+   "day": "1999-12-31",
+   "provisions": 5,
+   "words": "18575989c77f280610eb6248a6174561214d921d47878d74e935368b3b66f0bb",
+   "exact": "1b0a41b952db375634e90923ae49215e93549fae4a552b8a7f8f172510f046a5"
+  },
+  {
+   "day": "2005-03-08",
+   "provisions": 6,
+   "words": "a9e66bcbddd6bf2b0c356925b7c653616a8f77c9a75f5169e545fb39d87c0132",
+   "exact": "c0d06996827850e098638257a0d329bf06922a1084943cebb7ab448ce611bf3f"
+  },
+  {
+   "day": "2010-01-01",
+   "provisions": 7,
+   "words": "15f235aa13dac56e3e78e61289347962c2919827d17af389cf09aa1eefc8d4e9",
+   "exact": "ae9d143c666f5df065477fe4e5a44ca7e46bc423cc9f25a744307c41e0a592c1"
+  },
+  {
+   "day": "2999-01-01",
+   "provisions": 7,
+   "words": "b0089351fe3c9f04a82e369d67eee2926dbb9b7f8ceb67be3daa4ddbdbc2ed69",
+   "exact": "53d72690da4f2d0eeeb6ffbe00f8e59af87fa7c0e419751231d19511de335b9c"
+  }
+ ]
+}

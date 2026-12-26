@@ -1,0 +1,222 @@
+{
+ "country": "ml",
+ "name": "Mali",
+ "language": "fr",
+ "publisher": "Secrétariat Général du Gouvernement (Journal officiel de la République du Mali)",
+ "site": "https://sgg-mali.ml",
+ "official": "Special issue of the Journal officiel of 22 July 2023, with the decree that promulgates the Constitution and its full text.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://sgg-mali.ml/JO/2023/mali-jo-2023-13-sp-2.pdf",
+   "url": "https://sgg-mali.ml/JO/2023/mali-jo-2023-13-sp-2.pdf",
+   "title": "Constitution de la République du Mali",
+   "enacted": "2023-07-22",
+   "published": "2023-07-22",
+   "has": "La présente Constitution sera soumise au référendum"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n=1]/line",
+    "as": "cover"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line",
+    "re": "^TITRE [IVXL]+ ?:",
+    "as": "titlehead"
+   },
+   {
+    "name": "line",
+    "re": "^CHAPITRE [IVXL]+ ?:",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line",
+    "re": "^Article (1er|\\d+) ?:",
+    "as": "articlehead"
+   },
+   {
+    "name": "line",
+    "re": "^Bamako, le \\d",
+    "as": "signhead"
+   },
+   {
+    "name": "line",
+    "re": "^(-|–|•) ",
+    "as": "first"
+   },
+   {
+    "mark": "articlehead",
+    "re": "Article (1er|\\d+) ?:",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "title"
+     },
+     {
+      "match": "signhead",
+      "as": "signature"
+     }
+    ]
+   },
+   {
+    "group": "title",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": [
+     "title",
+     "chapter"
+    ],
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "article"
+     },
+     {
+      "match": "chapter",
+      "as": "box"
+     }
+    ]
+   },
+   {
+    "name": "top/line",
+    "re": "^(Vu |Le Président de la Transition, Chef de l.Etat, promulgue|PREAMBULE|Le Peuple souverain|Riche |Fier |Héritier |Fidèle |Considérant|Convaincu |Soucieux |Résolu |Décidé |Affirme |S.engage |Réaffirme |Souscrit )",
+    "as": "first"
+   },
+   {
+    "name": "signature/line",
+    "re": "^(Le Président de la Transition|Colonel )",
+    "as": "first"
+   },
+   {
+    "name": "article/line[@gap~=^(-|19|(2|3|4|5|6|7|8|9)\\d|\\d\\d\\d)]",
+    "re": "^[A-ZÉÈÀÂÎÔ«\"]",
+    "as": "first"
+   },
+   {
+    "group": [
+     "top",
+     "article",
+     "signature"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "title",
+    "kind": "ttl",
+    "id": "titlehead",
+    "re": "TITRE ([IVXL]+)"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead",
+    "re": "CHAPITRE ([IVXL]+)",
+    "nest": true
+   },
+   {
+    "match": "article",
+    "kind": "art",
+    "id": "articlehead/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "signature",
+    "name": "signature"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "running header of the gazette"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "masthead of the gazette issue"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "titlehead",
+    "role": "head",
+    "split": "^(TITRE [IVXL]+) ?: ?(.*)$"
+   },
+   {
+    "match": "chapterhead",
+    "role": "head",
+    "split": "^(CHAPITRE [IVXL]+) ?: ?(.*)$"
+   },
+   {
+    "match": "title/line",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/line",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "title",
+    "role": "text"
+   },
+   {
+    "match": "chapter",
+    "role": "text"
+   },
+   {
+    "match": "article",
+    "role": "text"
+   },
+   {
+    "match": "signature",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "signhead"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "titlehead",
+   "chapterhead",
+   "articlehead"
+  ]
+ }
+}

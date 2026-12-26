@@ -1,0 +1,16 @@
+{
+ "state": "Cook Islands",
+ "language": "en",
+ "publisher": "Parliament of the Cook Islands",
+ "site": "https://parliament.gov.ck",
+ "laws": "https://parliament.gov.ck/mandates/legislations/",
+ "act": "Constitution of the Cook Islands",
+ "sample": "https://parliament.gov.ck/wp-content/uploads/2022/07/Cook-Islands-Constitution-1965_consolidated-version.pdf",
+ "has": "The words of the National Anthem of the Cook Islands, (\"Te Atua Mou E\"), shall be as follows:",
+ "past": "none",
+ "official": "The Parliament's own consolidation as a text PDF, amendments up to 1993-94 only. Its June 2022 consolidation is a scan.",
+ "gazette": {
+  "name": "Cook Islands Gazette"
+ },
+ "note": "Not the text in force. The constitution page links copies on a host whose robots.txt refuses programs; parliament.gov.ck allows them (Crawl-delay 10)."
+}

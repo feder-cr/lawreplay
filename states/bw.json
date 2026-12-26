@@ -1,0 +1,12 @@
+{
+ "state": "Botswana",
+ "language": "en",
+ "publisher": "Government of Botswana, e-Laws (Attorney General)",
+ "site": "https://www.elaws.gov.bw",
+ "laws": "https://www.elaws.gov.bw",
+ "act": "Constitution of Botswana",
+ "gazette": {
+  "name": "Botswana Government Gazette"
+ },
+ "note": "robots.txt closes e-Laws to AI agents. The copy at parliament.gov.bw/images/constitution.pdf is on a site with an expired certificate."
+}

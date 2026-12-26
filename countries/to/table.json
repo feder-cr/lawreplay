@@ -1,0 +1,90 @@
+{
+ "country": "to",
+ "name": "Tonga",
+ "language": "en",
+ "publisher": "Attorney General's Office, Tonga",
+ "site": "https://ago.gov.to",
+ "official": "The Attorney General's 2020 Revised Edition of the laws, Chapter 1.01; the file does not say whether this copy is the authentic text.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://ago.gov.to/cms/images/LEGISLATION/PRINCIPAL/1988/1988-0002/ConstitutionofTonga.pdf_3.pdf",
+   "url": "https://ago.gov.to/cms/images/LEGISLATION/PRINCIPAL/1988/1988-0002/ConstitutionofTonga.pdf_3.pdf",
+   "title": "Constitution of Tonga (Act of Constitution of Tonga)",
+   "enacted": "1875-11-04",
+   "has": "appoint a person who was not a candidate at the general election to be the Interim Speaker of the Assembly",
+   "gaps": [{"why": "the publisher's copy is the 2020 Revised Edition: an amendment made after it, if any, is not in it"}],
+   "known_errors": [{"at": "art_19", "why": "the publisher's PDF prints \"s hall\" for \"shall\""}]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {"name": "page[@n~=^(1|2|3|4|5|6)$]/line", "as": "front"},
+   {"name": "line[@y~=^(44|45)$]", "as": "header"},
+   {"name": "line[@running]", "as": "header"},
+   {"name": "page[@n=7]/line", "re": "^(C|T|CONSTITUTION OF TONGA)$", "as": "emblem"},
+   {"name": "line", "re": "^ENDNOTES$", "as": "noteshead"},
+   {"name": "line[@bold]", "re": "^PART [IVX]+ - ", "as": "parthead"},
+   {"name": "line", "re": "^SCHEDULE$", "as": "schedhead"},
+   {"name": "line", "re": "^\\(Clause 50A\\)$|^PROCEDURE FOR APPOINTING A PRIME MINISTER", "as": "title"},
+   {"name": "line[@bold][@size=11]", "re": "^\\d+[A-Z]? ", "as": "arthead"},
+   {"name": "line[@size=7]", "re": "^\\d+$", "as": "footmark"},
+   {"name": "line[@size=12]", "re": "^[A-Z][A-Z ]+$", "as": "subhead"},
+   {"name": "page[@n~=^4\\d$]/line[@size=10]", "re": "^\\d{1,2} [A-Z“(]", "as": "enfirst"},
+   {"unwrap": "page"},
+   {"name": "line[@size=11]", "re": "^\\([0-9a-z]+\\)( |$)|^Provided |^PROVIDED |^\\d(st|nd|rd|th)\\. ", "as": "first"},
+   {"name": "line[@size=11][@gap~=^(16|17|18|19|20|41|42)$]", "re": "^[A-Z“‘\"]", "as": "first"},
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {"match": "parthead", "as": "part"},
+     {"match": "arthead", "as": "art"},
+     {"match": "schedhead", "as": "sched"},
+     {"match": "subhead", "as": "heading"},
+     {"match": "noteshead", "as": "notes"}
+    ]
+   },
+   {"group": "notes", "starts": [{"match": "enfirst", "as": "en"}, {"match": "footmark", "as": "en"}]},
+   {"mark": "en", "re": "\\d+", "as": "no"},
+   {"mark": "sup", "re": "\\d+", "as": "fm"},
+   {"mark": "art", "re": "\\d+[A-Z]?", "as": "no"},
+   {"group": ["top", "art", "sched"], "starts": [{"match": "first", "as": "p"}]}
+  ],
+  "provisions": [
+   {"match": "top", "name": "preamble"},
+   {"match": "part", "kind": "part", "id": "parthead", "re": "PART (\\w+)"},
+   {"match": "art", "kind": "art", "id": "no", "re": "(\\w+)"},
+   {"match": "sched", "name": "sched"},
+   {"match": "heading", "kind": "hdg", "id": "subhead"}
+  ],
+  "roles": [
+   {"match": "front", "role": "out", "why": "cover and arrangement of clauses (table of contents) of the revised edition"},
+   {"match": "header", "role": "out", "why": "running head, foot and page number"},
+   {"match": "emblem", "role": "out", "why": "title over the first page and its emblem"},
+   {"match": "notes", "role": "out", "why": "endnotes of the publisher on the acts that changed each clause", "keep": true},
+   {"match": "fm", "role": "out", "why": "mark of an endnote"},
+   {"match": "footmark", "role": "out", "why": "mark of an endnote"},
+   {"match": "art[.~=^\\d+ Repealed by Act]/arthead", "role": "gone", "why": "repealed clause, still printed with the act that repealed it"},
+   {"match": "no", "role": "num"},
+   {"match": "no/arthead", "role": "num"},
+   {"match": "parthead", "role": "head", "split": "^(PART [IVX]+) - (.*)$"},
+   {"match": "schedhead", "role": "num"},
+   {"match": "title", "role": "heading"},
+   {"match": "arthead", "role": "heading"},
+   {"match": "subhead", "role": "heading"},
+   {"match": "top", "role": "text"},
+   {"match": "part", "role": "text"},
+   {"match": "art", "role": "text"},
+   {"match": "sched", "role": "text"},
+   {"match": "heading", "role": "text"}
+  ],
+  "footnotes": [
+   {"mark": "sup", "to": ".", "note": "en", "id": "no", "drop": "^\\d+ ?| ?(Constitution of Tonga CAP\\. 1\\.01 Endnotes|Endnotes CAP\\. 1\\.01 Constitution of Tonga)| ?(Page \\d+ 2020 Revised Edition to|to 2020 Revised Edition Page \\d+)"},
+   {"mark": "footmark", "to": ".", "note": "en", "id": "no", "drop": "^\\d+ ?| ?(Constitution of Tonga CAP\\. 1\\.01 Endnotes|Endnotes CAP\\. 1\\.01 Constitution of Tonga)| ?(Page \\d+ 2020 Revised Edition to|to 2020 Revised Edition Page \\d+)"}
+  ],
+  "blocks": ["p"],
+  "spaced": ["line", "first", "subhead", "arthead", "parthead", "schedhead", "title", "footmark", "enfirst"]
+ }
+}

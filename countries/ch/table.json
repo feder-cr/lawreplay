@@ -1,0 +1,54 @@
+{
+ "country": "ch", "name": "Switzerland", "language": "de",
+ "publisher": "Federal Chancellery, Fedlex", "site": "https://www.fedlex.admin.ch/",
+ "licence": "No copyright (art. 5 Copyright Act); reuse is free under the conditions of art. 49 Publications Ordinance (SR 170.512.1)",
+ "ask_first": "robots.txt closes /filestore/ to robots, although the publisher's guide for reuse gives those addresses for download",
+ "official": "This is not an official publication. Only the publication by the Federal Chancellery is authoritative.",
+ "acts": [
+  {"key": "bundesverfassung", "id": "https://fedlex.data.admin.ch/eli/cc/1999/404", "same_as": ["SR 101"], "title": "Bundesverfassung der Schweizerischen Eidgenossenschaft", "enacted": "1999-04-18",
+   "gaps": [{"from": "2000-01-01", "to": "2021-01-01", "why": "the publisher has no XML for the versions before 1 January 2021 (only PDF and Word): what changed in them appears as the text of that day"}]},
+  {"key": "parlamentsgesetz", "id": "https://fedlex.data.admin.ch/eli/cc/2003/510", "same_as": ["SR 171.10"], "title": "Bundesgesetz über die Bundesversammlung (Parlamentsgesetz)", "enacted": "2002-12-13",
+   "gaps": [{"from": "2003-08-01", "to": "2020-12-11", "why": "the publisher has no XML for the versions before 11 December 2020 (only PDF): what changed in them appears as the text of that day"}]}
+ ],
+ "read": {
+  "format": "xml",
+  "blocks": ["p", "paragraph", "item", "subdivision", "level", "listIntroduction", "heading", "block", "tr", "br"], "spaced": ["num", "td", "th"],
+  "provisions": [
+   {"match": "body//article", "id": "@eId"},
+   {"match": "body/proviso", "id": "@eId"},
+   {"match": "body/transitional", "id": "@eId"},
+   {"match": "body/title", "id": "@eId"},
+   {"match": "body//chapter", "id": "@eId", "re": "([^/]+)$", "nest": true},
+   {"match": "body//section", "id": "@eId", "re": "([^/]+)$", "nest": true},
+   {"match": "section/level", "id": "@eId", "re": "([^/]+)$", "nest": true},
+   {"match": "component/doc", "kind": "annex", "id": "preface//block", "re": "^Anhang (\\d+)"},
+   {"match": "component/doc", "name": "annex_1"},
+   {"match": "act/preface", "name": "preface"},
+   {"match": "act/preamble", "name": "preamble"}
+  ],
+  "roles": [
+   {"match": "meta", "role": "out", "why": "metadata"},
+   {"match": "proviso[.~=^Sachverzeichnis.*keine rechtliche Verbindlichkeit]", "role": "out", "why": "subject index added by the publisher, which says it is not binding"},
+   {"match": "placeholder", "role": "out", "why": "layout placeholder"},
+   {"match": "article[.~=^Art\\. \\d+\\w*( und \\d+\\w*)?\\s*(Angenommen|Aufgehoben|Eingefügt)(?!.*\\)\\.(?=\\S)).*(mit Wirkung seit|in Kraft vom).*\\.$]/num//authorialNote", "role": "gone", "why": "repeal notice"},
+   {"match": "authorialNote", "role": "out", "why": "footnote added by the publisher", "keep": true},
+   {"match": "preface/p/docNumber", "role": "out", "why": "number in the systematic collection"},
+   {"match": "act/preface", "role": "heading"},
+   {"match": "preamble/p[@role=heading]", "role": "heading"},
+   {"match": "preamble", "role": "text"},
+   {"match": "title/num", "role": "num"}, {"match": "title/heading", "role": "heading"},
+   {"match": "chapter/num", "role": "num"}, {"match": "chapter/heading", "role": "heading"},
+   {"match": "section/num", "role": "num"}, {"match": "section/heading", "role": "heading"},
+   {"match": "section/level/num", "role": "num"}, {"match": "section/level/heading", "role": "heading"},
+   {"match": "article/num", "role": "num"}, {"match": "article/heading", "role": "heading"},
+   {"match": "proviso/heading", "role": "heading"}, {"match": "transitional/heading", "role": "heading"},
+   {"match": "container/block[@name=num]", "role": "num"}, {"match": "container/block[@name=heading]", "role": "heading"},
+   {"match": "article", "role": "text"}, {"match": "proviso", "role": "text"},
+   {"match": "transitional", "role": "text"}, {"match": "doc/mainBody", "role": "text"}
+  ],
+  "clean": [
+   {"re": "\\(Stand am \\d{1,2}\\.\\s\\w+\\.?\\s\\d{4}\\)", "why": "consolidation date added by the publisher"},
+   {"re": "^\\s*\\*\\s*$", "why": "footnote mark added by the publisher"}
+  ]
+ }
+}

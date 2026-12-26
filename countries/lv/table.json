@@ -1,0 +1,67 @@
+{
+ "country": "lv",
+ "name": "Latvia",
+ "language": "lv",
+ "publisher": "Likumi.lv (Latvijas Vēstnesis)",
+ "site": "https://likumi.lv",
+ "official": "The consolidated text of the official publisher, Latvijas Vēstnesis. The site says consolidated acts are for information: in case of conflict the official publication prevails.",
+ "acts": [
+  {
+   "key": "satversme",
+   "id": "https://likumi.lv/ta/id/57980",
+   "url": "https://likumi.lv/ta/id/57980",
+   "title": "Latvijas Republikas Satversme",
+   "enacted": "1922-02-15",
+   "has": "Uz šajā pantā minēto nosacījumu pamata var ierobežot arī reliģiskās pārliecības paušanu."
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {"name": "div[@class=doc-body]/div[@class~=^TV20(6|7)$]", "as": "titleline"},
+   {"name": "div[@class=doc-body]/div[@class=TV212]", "as": "chapterhead"},
+   {"name": "div[@class=doc-body]/div[@data-num]", "as": "point"},
+   {"name": "div[@class=doc-body]/div[@class=TV216]", "as": "signed"},
+   {"mark": "chapterhead", "re": "[IVX]+ nodaļa\\.", "as": "no"},
+   {"group": "div[@class=doc-body]", "before": "top", "starts": [
+     {"match": "chapterhead", "as": "chapter"},
+     {"match": "point", "as": "article"},
+     {"match": "signed", "as": "signatures"}
+   ]}
+  ],
+  "provisions": [
+   {"match": "top", "name": "preamble"},
+   {"match": "chapter", "kind": "chp", "id": "chapterhead/no", "re": "([IVX]+)"},
+   {"match": "article", "kind": "art", "id": "point/@data-num", "re": "(\\d+)"},
+   {"match": "signatures", "name": "signatures"}
+  ],
+  "roles": [
+   {"match": "head", "role": "out", "why": "head of the web page: window title and scripts"},
+   {"match": "script", "role": "out", "why": "scripts of the web page"},
+   {"match": "style", "role": "out", "why": "style sheet of the web page"},
+   {"match": "a[@title=Teksta versija]", "role": "out", "why": "link to the text version of the web site"},
+   {"match": "div[@id=vecs-browseris]", "role": "out", "why": "notice of the web site about an old browser"},
+   {"match": "div[@id=aptauja]", "role": "out", "why": "invitation of the web site to a user survey"},
+   {"match": "div[@class^=globalFooter]", "role": "out", "why": "footer of the web site"},
+   {"match": "div[@class^=static-notify-wrapper]", "role": "out", "why": "notice of the web site about planned maintenance"},
+   {"match": "div[@class~=^(pageHead|pageRow1)$]", "role": "out", "why": "header, menu and search form of the web site"},
+   {"match": "div[@class^=globalContainerCenter]/div[@style=display:none;]", "role": "out", "why": "hidden data of the web page for its choice of versions"},
+   {"match": "div[@class^=globalContainerCenter]/ul", "role": "out", "why": "printing menu of the web page"},
+   {"match": "div[@class~=^tool-5-extended]", "role": "out", "why": "sharing menu of the web page"},
+   {"match": "td[@class=doc-right]", "role": "out", "why": "side column of the web page: the data card of the act and links"},
+   {"match": "div[@class~=^tools-container]", "role": "out", "why": "toolbar of the web page above the text"},
+   {"match": "div[@class=panta-doc-npk]", "role": "out", "why": "number of the next article, hidden by the web page for its own use"},
+   {"match": "div[@class~=^info-icon-wrapper]", "role": "out", "why": "buttons and video captions that the web page puts beside the text"},
+   {"match": "p[@class=labojumu_pamats]", "role": "out", "why": "note of the publisher on the law that changed the text", "keep": true},
+   {"match": "point[.~=^81\\. \\(Izslēgts]", "role": "gone", "why": "repealed, and the publisher prints that it is"},
+   {"match": "no", "role": "num"},
+   {"match": "article/point/p/b", "role": "num"},
+   {"match": "chapterhead", "role": "heading"},
+   {"match": "top", "role": "text"},
+   {"match": "article", "role": "text"},
+   {"match": "signatures", "role": "text"}
+  ],
+  "blocks": ["p", "br", "center", "chapterhead", "point", "signed", "titleline"],
+  "spaced": ["p"]
+ }
+}

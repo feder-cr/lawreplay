@@ -1,0 +1,11 @@
+{
+ "state": "Gabon",
+ "language": "fr",
+ "publisher": "Journal Officiel de la République gabonaise",
+ "site": "https://journal-officiel.ga",
+ "gazette": {
+  "name": "Journal officiel de la République gabonaise",
+  "site": "https://journal-officiel.ga"
+ },
+ "note": "journal-officiel.ga does not answer: requests time out. The 2024 constitution is in Journal officiel 47 bis of 19 December 2024."
+}

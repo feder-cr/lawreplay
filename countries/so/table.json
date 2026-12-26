@@ -1,0 +1,274 @@
+{
+ "country": "so",
+ "name": "Somalia",
+ "language": "en",
+ "publisher": "Federal Parliament of Somalia",
+ "site": "https://parliament.gov.so",
+ "official": "The Parliament's English file of the Provisional Constitution as adopted on 1 August 2012. It is not the text in force, and the file does not say that the English text is authentic.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://parliament.gov.so/wp-content/uploads/2024/12/Provisional-Constitution-2012.pdf",
+   "url": "https://parliament.gov.so/wp-content/uploads/2024/12/Provisional-Constitution-2012.pdf",
+   "title": "The Federal Republic of Somalia, Provisional Constitution (adopted 1 August 2012)",
+   "enacted": "2012-08-01",
+   "has": "The Transitional Federal Charter ceases to exist upon the dissolution of the National Constituent Assembly.",
+   "outdated": "The President's official site says that the Constitution of the Federal Republic of Somalia, approved by the Federal Parliament on 4 March 2026 and signed on 8 March 2026, supersedes all prior provisional frameworks (https://villasomalia.gov.so/constitution-2/). This file is the Provisional Constitution of 2012, without the amendments of 2024 and later. No text of the 2026 Constitution was found on the official sites asked.",
+   "gaps": [
+    {
+     "why": "The drawings of the flag and of the emblem in Schedule One (A) and (B) are pictures: the record has their headings only."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "line[@size=10]",
+    "re": "^(\\d+|[ivx]+)$",
+    "as": "pagenumber"
+   },
+   {
+    "name": "line[@size=10]",
+    "as": "header"
+   },
+   {
+    "name": "page[@n=1]/line",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n~=^(3|4|5|6|7|8)$]/line",
+    "as": "contents"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@size=16]",
+    "re": "^CHAPTER \\d+:",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line[@size=16]",
+    "re": "^Title (One|Two|Three|Four|3):",
+    "as": "titlehead"
+   },
+   {
+    "name": "line[@size=16]",
+    "re": "^SCHEDULES$",
+    "as": "schedhead"
+   },
+   {
+    "name": "line[@size=16]",
+    "re": "(?i)^schedule one \\([a-d]\\)",
+    "as": "schedule"
+   },
+   {
+    "name": "line[@size=16]",
+    "as": "headmore"
+   },
+   {
+    "name": "line[@size=13]",
+    "re": "^Article \\d+[A-Z]?\\.",
+    "as": "articlehead"
+   },
+   {
+    "name": "line[@size=13]",
+    "as": "headmore"
+   },
+   {
+    "name": "line",
+    "re": "^\\((\\d+|[a-z]{1,4})\\) ",
+    "as": "first"
+   },
+   {
+    "name": "line[@y~=^(50|51|52|53|54|55|56)$]",
+    "as": "pagetop"
+   },
+   {
+    "name": "line[@gap~=^(19|2\\d|3\\d|4\\d|5\\d|6\\d|7\\d|\\d\\d\\d)$]",
+    "as": "first"
+   },
+   {
+    "mark": "chapterhead",
+    "re": "CHAPTER \\d+:",
+    "as": "no"
+   },
+   {
+    "mark": "titlehead",
+    "re": "Title (One|Two|Three|Four|3):",
+    "as": "no"
+   },
+   {
+    "mark": "articlehead",
+    "re": "Article \\d+[A-Z]?\\.",
+    "as": "no"
+   },
+   {
+    "mark": "schedule",
+    "re": "(?i:schedule one \\([a-d]\\))( –)?",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "front",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chap"
+     },
+     {
+      "match": "schedhead",
+      "as": "scheds"
+     }
+    ]
+   },
+   {
+    "group": "chap",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "title"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chap",
+     "title"
+    ],
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "art"
+     },
+     {
+      "match": "title",
+      "as": "part"
+     }
+    ]
+   },
+   {
+    "group": "scheds",
+    "starts": [
+     {
+      "match": "schedule",
+      "as": "sched"
+     }
+    ]
+   },
+   {
+    "group": [
+     "art",
+     "sched"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chapterhead/no",
+    "re": "CHAPTER (\\d+)"
+   },
+   {
+    "match": "title",
+    "kind": "title",
+    "nest": true,
+    "id": "titlehead/no",
+    "re": "Title (\\w+)"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "articlehead/no",
+    "re": "Article (\\d+[A-Z]?)"
+   },
+   {
+    "match": "scheds",
+    "name": "schedules"
+   },
+   {
+    "match": "sched",
+    "kind": "schedule_1",
+    "id": "schedule/no",
+    "re": "\\(([A-D])\\)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "running header or page number"
+   },
+   {
+    "match": "pagenumber",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "running header"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "title page of the edition"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "chapterhead",
+    "role": "heading"
+   },
+   {
+    "match": "titlehead",
+    "role": "heading"
+   },
+   {
+    "match": "schedhead",
+    "role": "heading"
+   },
+   {
+    "match": "schedule",
+    "role": "heading"
+   },
+   {
+    "match": "articlehead",
+    "role": "heading"
+   },
+   {
+    "match": "headmore",
+    "role": "heading"
+   },
+   {
+    "match": "document",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "headmore",
+   "pagetop"
+  ]
+ }
+}

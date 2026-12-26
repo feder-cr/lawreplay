@@ -1,0 +1,14 @@
+{
+ "state": "Uganda",
+ "language": "en",
+ "publisher": "Ministry of Lands, Housing and Urban Development, Uganda",
+ "site": "https://mlhud.go.ug",
+ "laws": "https://publications.ulrc.go.ug",
+ "act": "Constitution of the Republic of Uganda, 1995",
+ "sample": "https://mlhud.go.ug/wp-content/uploads/2024/09/REVISED_CONSTITUTION_OF_THE_REPUBLIC_OF_UGANDA1995.pdf",
+ "official": "A scan of a revised edition (its history ends with Act 1 of 2018), with a hidden OCR layer and a third party's watermark.",
+ "gazette": {
+  "name": "The Uganda Gazette"
+ },
+ "note": "The OCR layer glues words (\"ofthe\", \"ofUganda\"). The Law Reform Commission's portal (publications.ulrc.go.ug/constitution) is a JavaScript app."
+}

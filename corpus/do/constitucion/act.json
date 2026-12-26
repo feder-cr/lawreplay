@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://cdn.bancentral.gov.do/documents/normativa/documents/ConstitucionDominicana2024.pdf",
+ "title": "Constitución de la República Dominicana",
+ "country": "do",
+ "language": "es",
+ "publisher": "Banco Central de la República Dominicana",
+ "site": "https://www.bancentral.gov.do",
+ "official": "Gaceta Oficial No. 11170 of 31 October 2024, which certifies itself as the official publication; this is the copy served by the central bank.",
+ "enacted": "2024-10-27",
+ "published": "2024-10-31",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "c4311fed5dcb57a9",
+ "print": {
+  "day": "2026-12-26",
+  "words": "559e8ed78abcc6be95335c1c2983074319cb595b02fca692faa113d788ba7824",
+  "exact": "a7bc62adafad1b5a399ce0e3040d56de6736391340acf62e55ee2d07b021300f",
+  "provisions": 392
+ }
+}

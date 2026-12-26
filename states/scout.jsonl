@@ -1,0 +1,211 @@
+{"state": "ad", "since": "2026-12-26", "verdict": "built"}
+{"state": "ae", "since": "2026-12-26", "verdict": "refused", "why": "HTTP 403"}
+{"state": "af", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
+{"state": "ag", "since": "2026-12-26", "verdict": "pdf", "form": "pdf", "bytes": 1105663, "letters": 193871}
+{"state": "al", "since": "2026-12-26", "verdict": "built"}
+{"state": "am", "since": "2026-12-26", "verdict": "built"}
+{"state": "ao", "since": "2026-12-26", "verdict": "built"}
+{"state": "ar", "since": "2026-12-26", "verdict": "built"}
+{"state": "at", "since": "2026-12-26", "verdict": "built"}
+{"state": "au", "since": "2026-12-26", "verdict": "built"}
+{"state": "ax", "since": "2026-12-26", "verdict": "built"}
+{"state": "az", "since": "2026-12-26", "verdict": "built"}
+{"state": "ba", "since": "2026-12-26", "verdict": "built"}
+{"state": "bb", "since": "2026-12-26", "verdict": "pdf", "form": "pdf", "bytes": 4386763, "letters": 180206}
+{"state": "bd", "since": "2026-12-26", "verdict": "built"}
+{"state": "be", "since": "2026-12-26", "verdict": "built"}
+{"state": "bf", "since": "2026-12-26", "verdict": "built"}
+{"state": "bg", "since": "2026-12-26", "verdict": "built"}
+{"state": "bh", "since": "2026-12-26", "verdict": "built"}
+{"state": "bi", "since": "2026-12-26", "verdict": "scan", "form": "scan", "bytes": 4686702}
+{"state": "bj", "since": "2026-12-26", "verdict": "built"}
+{"state": "bm", "since": "2026-12-26", "verdict": "built"}
+{"state": "bn", "since": "2026-12-26", "verdict": "built"}
+{"state": "bo", "since": "2026-12-26", "verdict": "built"}
+{"state": "br", "since": "2026-12-26", "verdict": "built"}
+{"state": "bs", "since": "2026-12-26", "verdict": "built"}
+{"state": "bt", "since": "2026-12-26", "verdict": "built"}
+{"state": "bw", "since": "2026-12-26", "verdict": "down", "why": "its certificate cannot be verified"}
+{"state": "by", "since": "2026-12-26", "verdict": "built"}
+{"state": "bz", "since": "2026-12-26", "verdict": "built"}
+{"state": "ca", "since": "2026-12-26", "verdict": "built"}
+{"state": "cd", "since": "2026-12-26", "verdict": "built"}
+{"state": "cf", "since": "2026-12-26", "verdict": "none"}
+{"state": "cg", "since": "2026-12-26", "verdict": "built"}
+{"state": "ch", "since": "2026-12-26", "verdict": "by hand", "why": "robots.txt closes /filestore/ to robots, although the publisher's guide for reuse gives those addresses for download"}
+{"state": "ci", "since": "2026-12-26", "verdict": "forbids", "form": "pdf", "bytes": 8724968, "letters": 63279, "why": "\"REPRODUCTION INTERDITE\""}
+{"state": "ck", "since": "2026-12-26", "verdict": "built"}
+{"state": "cl", "since": "2026-12-26", "verdict": "by hand", "why": "its service answers HTTP 401 to the machines of GitHub; from a home connection it works"}
+{"state": "cm", "since": "2026-12-26", "verdict": "built"}
+{"state": "cn", "since": "2026-12-26", "verdict": "built"}
+{"state": "co", "since": "2026-12-26", "verdict": "built"}
+{"state": "cr", "since": "2026-12-26", "verdict": "built"}
+{"state": "cu", "since": "2026-12-26", "verdict": "built"}
+{"state": "cv", "since": "2026-12-26", "verdict": "built"}
+{"state": "cy", "since": "2026-12-26", "verdict": "closed"}
+{"state": "cz", "since": "2026-12-26", "verdict": "built"}
+{"state": "de", "since": "2026-12-26", "verdict": "built"}
+{"state": "dj", "since": "2026-12-26", "verdict": "built"}
+{"state": "dk", "since": "2026-12-26", "verdict": "built"}
+{"state": "dm", "since": "2026-12-26", "verdict": "scan", "form": "scan", "bytes": 3813599}
+{"state": "do", "since": "2026-12-26", "verdict": "built"}
+{"state": "dz", "since": "2026-12-26", "verdict": "built"}
+{"state": "ec", "since": "2026-12-26", "verdict": "built"}
+{"state": "ee", "since": "2026-12-26", "verdict": "refused", "why": "HTTP 403"}
+{"state": "eg", "since": "2026-12-26", "verdict": "built"}
+{"state": "er", "since": "2026-12-26", "verdict": "none"}
+{"state": "es", "since": "2026-12-26", "verdict": "built"}
+{"state": "et", "since": "2026-12-26", "verdict": "none"}
+{"state": "eu", "since": "2026-12-26", "verdict": "built"}
+{"state": "fi", "since": "2026-12-26", "verdict": "built"}
+{"state": "fj", "since": "2026-12-26", "verdict": "built"}
+{"state": "fm", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 13541, "letters": 3538, "why": "nobody has found an act there yet"}
+{"state": "fo", "since": "2026-12-26", "verdict": "built"}
+{"state": "fr", "since": "2026-12-26", "verdict": "built"}
+{"state": "ga", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
+{"state": "gb", "since": "2026-12-26", "verdict": "built"}
+{"state": "gd", "since": "2026-12-26", "verdict": "built"}
+{"state": "ge", "since": "2026-12-26", "verdict": "built"}
+{"state": "gg", "since": "2026-12-26", "verdict": "refused", "why": "HTTP 403"}
+{"state": "gh", "since": "2026-12-26", "verdict": "built"}
+{"state": "gi", "since": "2026-12-26", "verdict": "built"}
+{"state": "gl", "since": "2026-12-26", "verdict": "built"}
+{"state": "gm", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 200908, "letters": 7470, "why": "nobody has found an act there yet"}
+{"state": "gn", "since": "2026-12-26", "verdict": "built"}
+{"state": "gq", "since": "2026-12-26", "verdict": "built"}
+{"state": "gr", "since": "2026-12-26", "verdict": "built"}
+{"state": "gt", "since": "2026-12-26", "verdict": "built"}
+{"state": "gw", "since": "2026-12-26", "verdict": "built"}
+{"state": "gy", "since": "2026-12-26", "verdict": "built"}
+{"state": "hk", "since": "2026-12-26", "verdict": "built"}
+{"state": "hn", "since": "2026-12-26", "verdict": "built"}
+{"state": "hr", "since": "2026-12-26", "verdict": "built"}
+{"state": "ht", "since": "2026-12-26", "verdict": "pdf", "form": "pdf", "bytes": 26893544, "letters": 92436}
+{"state": "hu", "since": "2026-12-26", "verdict": "built"}
+{"state": "id", "since": "2026-12-26", "verdict": "built"}
+{"state": "ie", "since": "2026-12-26", "verdict": "built"}
+{"state": "il", "since": "2026-12-26", "verdict": "built"}
+{"state": "im", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 168, "letters": 0, "why": "nobody has found an act there yet"}
+{"state": "in", "since": "2026-12-26", "verdict": "built"}
+{"state": "iq", "since": "2026-12-26", "verdict": "closed"}
+{"state": "ir", "since": "2026-12-26", "verdict": "built"}
+{"state": "is", "since": "2026-12-26", "verdict": "refused", "why": "HTTP 403"}
+{"state": "it", "since": "2026-12-26", "verdict": "built"}
+{"state": "je", "since": "2026-12-26", "verdict": "built"}
+{"state": "jm", "since": "2026-12-26", "verdict": "built"}
+{"state": "jo", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
+{"state": "jp", "since": "2026-12-26", "verdict": "built"}
+{"state": "ke", "since": "2026-12-26", "verdict": "built"}
+{"state": "kg", "since": "2026-12-26", "verdict": "built"}
+{"state": "kh", "since": "2026-12-26", "verdict": "built"}
+{"state": "ki", "since": "2026-12-26", "verdict": "closed"}
+{"state": "km", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 43008, "letters": 1639, "why": "nobody has found an act there yet"}
+{"state": "kn", "since": "2026-12-26", "verdict": "forbids", "form": "pdf", "bytes": 725271, "letters": 233706, "why": "\"You agree not to: (a) reproduce, copy, distribute, modify, publish, transmit … for any public or commercial purpose, any portion of the Site\""}
+{"state": "kp", "since": "2026-12-26", "verdict": "none"}
+{"state": "kr", "since": "2026-12-26", "verdict": "built"}
+{"state": "kw", "since": "2026-12-26", "verdict": "pdf", "form": "pdf", "bytes": 6251257, "letters": 189234}
+{"state": "ky", "since": "2026-12-26", "verdict": "built"}
+{"state": "kz", "since": "2026-12-26", "verdict": "built"}
+{"state": "la", "since": "2026-12-26", "verdict": "scan", "form": "scan", "bytes": 3279749}
+{"state": "lb", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 61418, "letters": 2479, "why": "nobody has found an act there yet"}
+{"state": "lc", "since": "2026-12-26", "verdict": "built"}
+{"state": "li", "since": "2026-12-26", "verdict": "built"}
+{"state": "lk", "since": "2026-12-26", "verdict": "built"}
+{"state": "lr", "since": "2026-12-26", "verdict": "built"}
+{"state": "ls", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
+{"state": "lt", "since": "2026-12-26", "verdict": "by hand", "why": "its service answers HTTP 500 to the machines of GitHub; from a home connection it works"}
+{"state": "lu", "since": "2026-12-26", "verdict": "built"}
+{"state": "lv", "since": "2026-12-26", "verdict": "built"}
+{"state": "ly", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 147497, "letters": 4782, "why": "nobody has found an act there yet"}
+{"state": "ma", "since": "2026-12-26", "verdict": "scan", "form": "scan", "bytes": 11304675}
+{"state": "mc", "since": "2026-12-26", "verdict": "built"}
+{"state": "md", "since": "2026-12-26", "verdict": "by hand", "why": "its site closes the connection to the machines of GitHub; from a home connection it works"}
+{"state": "me", "since": "2026-12-26", "verdict": "closed"}
+{"state": "mg", "since": "2026-12-26", "verdict": "closed"}
+{"state": "mh", "since": "2026-12-26", "verdict": "built"}
+{"state": "mk", "since": "2026-12-26", "verdict": "built"}
+{"state": "ml", "since": "2026-12-26", "verdict": "built"}
+{"state": "mm", "since": "2026-12-26", "verdict": "built"}
+{"state": "mn", "since": "2026-12-26", "verdict": "built"}
+{"state": "mo", "since": "2026-12-26", "verdict": "built"}
+{"state": "mr", "since": "2026-12-26", "verdict": "built"}
+{"state": "mt", "since": "2026-12-26", "verdict": "built"}
+{"state": "mu", "since": "2026-12-26", "verdict": "built"}
+{"state": "mv", "since": "2026-12-26", "verdict": "built"}
+{"state": "mw", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 42181, "letters": 3482, "why": "nobody has found an act there yet"}
+{"state": "mx", "since": "2026-12-26", "verdict": "built"}
+{"state": "my", "since": "2026-12-26", "verdict": "down", "why": "HTTP 500", "then": "down"}
+{"state": "mz", "since": "2026-12-26", "verdict": "built"}
+{"state": "na", "since": "2026-12-26", "verdict": "forbids", "form": "pdf", "bytes": 3452975, "letters": 284003, "why": "\"All rights reserved. No part of this publication may be reproduced, stored in a retrieval system or transmitted in any form\""}
+{"state": "ne", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 205381, "letters": 507, "why": "nobody has found an act there yet"}
+{"state": "ng", "since": "2026-12-26", "verdict": "built"}
+{"state": "ni", "since": "2026-12-26", "verdict": "built"}
+{"state": "nl", "since": "2026-12-26", "verdict": "built"}
+{"state": "no", "since": "2026-12-26", "verdict": "built"}
+{"state": "np", "since": "2026-12-26", "verdict": "built"}
+{"state": "nr", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 6440, "letters": 32, "why": "nobody has found an act there yet"}
+{"state": "nz", "since": "2026-12-26", "verdict": "other", "form": "text", "bytes": 0, "letters": 0, "why": "nobody has found an act there yet"}
+{"state": "om", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 114639, "letters": 5301, "why": "nobody has found an act there yet"}
+{"state": "pa", "since": "2026-12-26", "verdict": "built"}
+{"state": "pe", "since": "2026-12-26", "verdict": "built"}
+{"state": "pg", "since": "2026-12-26", "verdict": "built"}
+{"state": "ph", "since": "2026-12-26", "verdict": "refused", "why": "HTTP 403"}
+{"state": "pk", "since": "2026-12-26", "verdict": "built"}
+{"state": "pl", "since": "2026-12-26", "verdict": "built"}
+{"state": "ps", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
+{"state": "pt", "since": "2026-12-26", "verdict": "built"}
+{"state": "pw", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 196020, "letters": 3702, "why": "nobody has found an act there yet"}
+{"state": "py", "since": "2026-12-26", "verdict": "built"}
+{"state": "qa", "since": "2026-12-26", "verdict": "built"}
+{"state": "ro", "since": "2026-12-26", "verdict": "built"}
+{"state": "rs", "since": "2026-12-26", "verdict": "built"}
+{"state": "ru", "since": "2026-12-26", "verdict": "built"}
+{"state": "rw", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 94918, "letters": 3068, "why": "nobody has found an act there yet"}
+{"state": "sa", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
+{"state": "sb", "since": "2026-12-26", "verdict": "other", "why": "nobody has found an act there yet"}
+{"state": "sc", "since": "2026-12-26", "verdict": "built"}
+{"state": "sd", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 87058, "letters": 6216, "why": "nobody has found an act there yet"}
+{"state": "se", "since": "2026-12-26", "verdict": "built"}
+{"state": "sg", "since": "2026-12-26", "verdict": "text", "form": "html", "bytes": 582943, "letters": 33072, "then": "text"}
+{"state": "si", "since": "2026-12-26", "verdict": "built"}
+{"state": "sk", "since": "2026-12-26", "verdict": "built"}
+{"state": "sl", "since": "2026-12-26", "verdict": "down", "why": "its certificate cannot be verified"}
+{"state": "sm", "since": "2026-12-26", "verdict": "built"}
+{"state": "sn", "since": "2026-12-26", "verdict": "built"}
+{"state": "so", "since": "2026-12-26", "verdict": "built"}
+{"state": "sr", "since": "2026-12-26", "verdict": "built"}
+{"state": "ss", "since": "2026-12-26", "verdict": "down", "why": "its certificate cannot be verified"}
+{"state": "st", "since": "2026-12-26", "verdict": "none"}
+{"state": "sv", "since": "2026-12-26", "verdict": "built"}
+{"state": "sy", "since": "2026-12-26", "verdict": "down", "why": "gaierror"}
+{"state": "sz", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
+{"state": "td", "since": "2026-12-26", "verdict": "by hand", "why": "its site answers HTTP 403 to the machines of GitHub; from a home connection it works"}
+{"state": "tg", "since": "2026-12-26", "verdict": "closed"}
+{"state": "th", "since": "2026-12-26", "verdict": "down", "why": "its certificate cannot be verified"}
+{"state": "tj", "since": "2026-12-26", "verdict": "built"}
+{"state": "tl", "since": "2026-12-26", "verdict": "built"}
+{"state": "tm", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 259485, "letters": 91833, "why": "nobody has found an act there yet"}
+{"state": "tn", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 159, "letters": 0, "why": "nobody has found an act there yet"}
+{"state": "to", "since": "2026-12-26", "verdict": "built"}
+{"state": "tr", "since": "2026-12-26", "verdict": "built"}
+{"state": "tt", "since": "2026-12-26", "verdict": "built"}
+{"state": "tv", "since": "2026-12-26", "verdict": "built"}
+{"state": "tw", "since": "2026-12-26", "verdict": "built"}
+{"state": "tz", "since": "2026-12-26", "verdict": "forbids", "form": "pdf", "bytes": 1088053, "letters": 192566, "why": "\"No part of this book may be reproduced or distributed without permission of OAG.\""}
+{"state": "ua", "since": "2026-12-26", "verdict": "built"}
+{"state": "ug", "since": "2026-12-26", "verdict": "other", "form": "pdf", "bytes": 4674848, "letters": 273776, "why": "nobody has found an act there yet"}
+{"state": "us", "since": "2026-12-26", "verdict": "built"}
+{"state": "uy", "since": "2026-12-26", "verdict": "built"}
+{"state": "uz", "since": "2026-12-26", "verdict": "built"}
+{"state": "va", "since": "2026-12-26", "verdict": "built"}
+{"state": "vc", "since": "2026-12-26", "verdict": "built"}
+{"state": "ve", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
+{"state": "vg", "since": "2026-12-26", "verdict": "built"}
+{"state": "vn", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 82467, "letters": 205, "why": "nobody has found an act there yet"}
+{"state": "vu", "since": "2026-12-26", "verdict": "built"}
+{"state": "ws", "since": "2026-12-26", "verdict": "built"}
+{"state": "xk", "since": "2026-12-26", "verdict": "built"}
+{"state": "ye", "since": "2026-12-26", "verdict": "none"}
+{"state": "za", "since": "2026-12-26", "verdict": "built"}
+{"state": "zm", "since": "2026-12-26", "verdict": "built"}
+{"state": "zw", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}

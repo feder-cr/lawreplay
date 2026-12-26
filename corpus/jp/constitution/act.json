@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://laws.e-gov.go.jp/law/321CONSTITUTION",
+ "title": "日本国憲法",
+ "country": "jp",
+ "language": "ja",
+ "publisher": "Digital Agency, e-Gov",
+ "site": "https://laws.e-gov.go.jp/",
+ "official": "The gazette (Kanpō) is authentic; this text is not.",
+ "enacted": "1946-11-03",
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1947-05-03",
+  "to": "1947-05-03",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "8c39729ba3719266",
+ "print": {
+  "day": "1947-05-03",
+  "words": "61aa5686da17559c995e6f294f422a9d036fc8d6ad21324b40a618c0eef774d6",
+  "exact": "d7a8d2ceb74ccc50c81911496407a3e5911fb40d69b2c9f9029b222580f70df2",
+  "provisions": 115
+ }
+}

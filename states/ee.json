@@ -1,0 +1,14 @@
+{
+ "state": "Estonia",
+ "language": "et",
+ "publisher": "Riigi Teataja (State Gazette), Riigikantselei",
+ "site": "https://www.riigiteataja.ee",
+ "laws": "https://www.riigiteataja.ee",
+ "act": "Eesti Vabariigi põhiseadus (Constitution of the Republic of Estonia), RT 1992, 26, 349",
+ "official": "The official State Gazette, with consolidated versions and their validity dates.",
+ "gazette": {
+  "name": "Riigi Teataja",
+  "site": "https://www.riigiteataja.ee"
+ },
+ "note": "riigiteataja.ee answers HTTP 403 to programs, on its pages and on its public API path."
+}

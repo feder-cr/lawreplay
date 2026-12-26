@@ -1,0 +1,51 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10000006",
+ "title": "Staatsgrundgesetz über die allgemeinen Rechte der Staatsbürger",
+ "country": "at",
+ "language": "de",
+ "publisher": "Bundeskanzleramt (Rechtsinformationssystem des Bundes, RIS)",
+ "site": "https://www.ris.bka.gv.at",
+ "licence": "CC BY 4.0",
+ "official": "The consolidated text (Bundesrecht konsolidiert) is not legally binding; the authentic text is in the Bundesgesetzblatt.",
+ "same_as": [
+  "RGBl. Nr. 142/1867"
+ ],
+ "enacted": "1867-12-21",
+ "gaps": [
+  {
+   "from": "1867-12-23",
+   "to": "1920-11-10",
+   "why": "the publisher holds no text of Art. 1, 4 and 20 as they stood before 10 November 1920, or of Art. 16 before 16 July 1920"
+  },
+  {
+   "from": "1867-12-23",
+   "to": "1987-01-01",
+   "why": "the publisher documents this act from 1 January 1987 (Erfassungsstichtag): earlier changes are there only as far as it entered them. It names BGBl. II Nr. 75/1934 and StGBl. Nr. 4/1945 among the amendments and holds no version for them"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1867-12-23",
+  "to": "1991-01-01",
+  "days": 6
+ },
+ "causes": {
+  "changes": 7,
+  "words": 7,
+  "named": 6
+ },
+ "index": {
+  "listed": 23,
+  "in_force": 20,
+  "gone": 3
+ },
+ "notes": 3,
+ "method": "08cc40b78a45c925",
+ "print": {
+  "day": "1991-01-01",
+  "words": "7805a88040ed4a41c47714bb51f41ba5175832fbd9c92b726d67dd66a49aea86",
+  "exact": "b4c3298f1f9aec28abf865f5b8f1dcee0022fd7f77932500d906b3774f0a8b52",
+  "provisions": 20
+ }
+}

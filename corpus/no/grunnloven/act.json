@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.stortinget.no/globalassets/pdf/forretningsorden/fo-bokmal-2026.pdf",
+ "title": "Kongeriket Norges Grunnlov",
+ "country": "no",
+ "language": "no",
+ "publisher": "Stortinget",
+ "site": "https://www.stortinget.no",
+ "official": "The Storting's own print of the Grunnlov in Bokmål, inside its booklet of rules of procedure (2026). The Nynorsk text beside it is equally official and is not in this record.",
+ "enacted": "1814-05-17",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "f4afa6b84bcf3142",
+ "print": {
+  "day": "2026-12-26",
+  "words": "6f8995c47e779d5ca4260e8e10a608663e3a32c6cdc1b4ea8c6d72759b465727",
+  "exact": "40ea0b854e88b5d0c1aa59082730eeef7aa6ee1469c877123112453aca7fca70",
+  "provisions": 119
+ }
+}

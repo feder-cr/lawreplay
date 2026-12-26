@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.consellgeneral.ad/fitxers/documents/constitucio/copy_of_constitucio-dandorra-catala.pdf",
+ "title": "Constitució del Principat d'Andorra",
+ "country": "ad",
+ "language": "ca",
+ "publisher": "Consell General (Parlament d'Andorra)",
+ "site": "https://www.consellgeneral.ad",
+ "official": "The Butlletí Oficial del Principat d'Andorra is the gazette; this is the parliament's copy of the Constitution.",
+ "enacted": "1993-04-28",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "ae2a3b13965ee327",
+ "print": {
+  "day": "2026-12-26",
+  "words": "3855e67ae9d530ba022167650051b83fd140d75503becbf19b56d2d226653957",
+  "exact": "1b704edfa4af4ec73bc967c56f50383feb2dd5d5c69d4758dbe0fe24b1fc7950",
+  "provisions": 136
+ }
+}

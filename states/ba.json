@@ -1,0 +1,17 @@
+{
+ "state": "Bosnia and Herzegovina",
+ "language": "bs",
+ "publisher": "Constitutional Court of Bosnia and Herzegovina (ustavnisud.ba)",
+ "site": "https://www.ustavnisud.ba",
+ "laws": "https://www.sluzbenilist.ba",
+ "act": "Ustav Bosne i Hercegovine (Annex IV of the General Framework Agreement)",
+ "sample": "https://www.ustavnisud.ba/uploads/documents/ustav-bih-bs_1611076095.pdf",
+ "has": "da bi se osigurala saglasnost sa ovim Ustavom",
+ "past": "none",
+ "official": "Bosnian text of the constitution with Amendment I. The file calls itself a translation (Prijevod na bosanski jezik) and names the Office of the High Representative as its source.",
+ "gazette": {
+  "name": "Službeni glasnik BiH",
+  "site": "http://www.sluzbenilist.ba"
+ },
+ "note": "In about 25 places the PDF shows a space that its text does not hold, so two words come out as one. The copy on parlament.ba is the Croatian version and writes š, č, ž, ć as ASCII stand-ins."
+}

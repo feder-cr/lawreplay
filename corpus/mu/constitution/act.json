@@ -1,0 +1,37 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://attorneygeneral.govmu.org/Documents/Laws%20of%20Mauritius/Constitutions/THE%20CONSTITUTION,%20GN%2054%20of%201968.pdf",
+ "title": "Constitution of Mauritius",
+ "country": "mu",
+ "language": "en",
+ "publisher": "Attorney General's Office, Government of Mauritius (Laws of Mauritius)",
+ "site": "https://attorneygeneral.govmu.org",
+ "licence": "Copies allowed in compliance with the Copyright Act of Mauritius; \"you should not publish, disseminate or incorporate, in written or electronic form, the legislations for commercial use without the prior approval of the Solicitor General\"",
+ "official": "Revised Laws of Mauritius published by the Attorney General's Office; the Constitution is the Revised Laws text as one PDF with a text layer.",
+ "enacted": "1968-03-12",
+ "gaps": [
+  {
+   "why": "This is the publisher's Revised Laws text (the site says updated to 30 June 2017); the latest amendment it notes is Act 35 of 2011. Whether later amendments exist was not established."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 87,
+ "method": "44ecc5442dd35186",
+ "print": {
+  "day": "2026-12-26",
+  "words": "56c0915476d58abfaa1edfd82af3e14f042a8c7c2c942fe399c71d3c3969ef8a",
+  "exact": "980fdfa00ead770edac642c12e8a0a04ec0a1dcaf725ffe1ff3e550a92830421",
+  "provisions": 155
+ }
+}

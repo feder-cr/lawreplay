@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://mmk.tj/content/конститутсияи-ҷумҳурии-тоҷикистон",
+ "title": "Конститутсияи Ҷумҳурии Тоҷикистон",
+ "country": "tj",
+ "language": "tg",
+ "publisher": "Маркази миллии қонунгузории назди Президенти Ҷумҳурии Тоҷикистон",
+ "site": "https://mmk.tj",
+ "official": "The National Centre of Legislation under the President publishes the Constitution in Tajik, the state language, and marks it in force; the page does not say that this copy is the authentic text.",
+ "enacted": "1994-11-06",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "31cbac44c326a82a",
+ "print": {
+  "day": "2026-12-26",
+  "words": "870df2bc5282653652a64b1c502bcdaa6ab71906d23fd5d6681cdedb33dd4607",
+  "exact": "4513974f44c767b3f97560f09e8255ac37069edb67234474d105ef74547891b0",
+  "provisions": 112
+ }
+}

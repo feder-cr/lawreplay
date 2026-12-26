@@ -1,0 +1,30 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.presidence.dj/page/constitution",
+ "title": "Constitution de la République de Djibouti",
+ "country": "dj",
+ "language": "fr",
+ "publisher": "Présidence de la République de Djibouti",
+ "site": "https://www.presidence.dj",
+ "official": "Text on the site of the Presidency. Article 93 says the Constitution is published in French and Arabic in the Journal Officiel, the French text being authoritative.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "57dec0dc19407f70",
+ "print": {
+  "day": "2026-12-26",
+  "words": "1c132d0bc83d45a2b11c76d973b3c959b4907ec8ac771177c4bf3165809b2a84",
+  "exact": "b60bae15616380a190e2b6022f1430d3108f04ff3171a59a9664deeb848635e7",
+  "provisions": 111
+ }
+}

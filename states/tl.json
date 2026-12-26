@@ -1,0 +1,17 @@
+{
+ "state": "Timor-Leste",
+ "language": "pt",
+ "publisher": "Jornal da República (Ministry of Justice)",
+ "site": "https://mj.gov.tl/jornal/",
+ "laws": "https://mj.gov.tl/jornal/?q=node/12",
+ "act": "Constituição da República Democrática de Timor-Leste",
+ "sample": "https://mj.gov.tl/jornal/public/docs/ConstituicaoRDTL_Portugues.pdf",
+ "has": "No exercício das suas funções, os juízes são independentes",
+ "past": "none",
+ "official": "The Jornal da República, the official gazette, with its series I and II; the constitution is published there as a PDF.",
+ "gazette": {
+  "name": "Jornal da República",
+  "site": "https://www.mj.gov.tl/jornal"
+ },
+ "note": "The PDF has a text layer. Tetum version: /jornal/public/docs/ConstituicaoRDTL_tetum.pdf. The old mj.gov.tl/public/docs/... addresses answer 404. The site asks for a crawl delay of 10 s."
+}

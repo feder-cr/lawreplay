@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://sgg.cg/fr/droit-congolais/constitution.html",
+ "title": "Constitution de la République du Congo",
+ "country": "cg",
+ "language": "fr",
+ "publisher": "Secrétariat Général du Gouvernement (Journal officiel)",
+ "site": "https://sgg.cg",
+ "official": "The Secrétariat Général du Gouvernement, publisher of the Journal officiel, gives the Constitution in force on this page, as amended by Loi constitutionnelle n°2-2022. The authentic text is that of the Journal officiel.",
+ "enacted": "2015-10-25",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 2,
+ "method": "7fb309dbc53b7e18",
+ "print": {
+  "day": "2026-12-26",
+  "words": "29e46b76739481c2dcca1ba5320c6b0b3146b473773710586ed4de054a3ce7ce",
+  "exact": "b8d227244b9f48048a80f3c06b86e3b77470dfcd7589726e894b10d4bbd0a166",
+  "provisions": 281
+ }
+}

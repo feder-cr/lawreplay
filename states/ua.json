@@ -1,0 +1,16 @@
+{
+ "state": "Ukraine",
+ "language": "uk",
+ "publisher": "Конституційний Суд України (Constitutional Court of Ukraine), commemorative edition of the Constitution, 2021",
+ "site": "https://ccu.gov.ua",
+ "act": "Конституція України (Constitution of Ukraine)",
+ "sample": "https://ccu.gov.ua/sites/default/files/commemorative_constitution_2021.pdf",
+ "has": "Законопроект про внесення змін до Конституції України розглядається Верховною Радою України за наявності висновку",
+ "past": "none",
+ "official": "The Constitutional Court's 2021 commemorative edition gives the Constitution as amended to the edition date, with the Court's interpretations printed between the articles.",
+ "gazette": {
+  "name": "Офіційний вісник України",
+  "site": "https://ovu.com.ua"
+ },
+ "note": "A program has to cut the Court's commentary and decisions out of the PDF. zakon.rada.gov.ua answers a 202 challenge page, robots.txt closes data.rada.gov.ua, and president.gov.ua answers 403."
+}

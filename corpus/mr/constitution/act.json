@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.primature.gov.mr/sites/default/files/2021-05/Constitution_consolidefr.pdf",
+ "title": "Constitution de la République Islamique de Mauritanie",
+ "country": "mr",
+ "language": "fr",
+ "publisher": "Premier Ministère de la Mauritanie, Secrétariat Général du Gouvernement",
+ "site": "https://www.primature.gov.mr",
+ "official": "Consolidation by the Secrétariat Général du Gouvernement (Direction of the Journal Officiel), with the revisions of 2006, 2012 and 2017. It does not say that it is the authentic text.",
+ "enacted": "1991-07-20",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "b39cf2a7937f4d82",
+ "print": {
+  "day": "2026-12-26",
+  "words": "54af5e85ec028540b7032b6e73648b7c686be04ccb3cd4482bb2e03a72bcc9c1",
+  "exact": "55061c4d1f043a00a0757a2d678178404d08e5d2eee93878e3ec58d5d2d6bbda",
+  "provisions": 114
+ }
+}

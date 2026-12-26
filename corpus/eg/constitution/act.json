@@ -1,0 +1,30 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://sis.gov.eg/media/67726/dustor-eng.pdf",
+ "title": "Constitution of the Arab Republic of Egypt",
+ "country": "eg",
+ "language": "en",
+ "publisher": "State Information Service",
+ "site": "https://sis.gov.eg",
+ "official": "A translation: the authentic text is the Arabic one. This is the English text published by the State Information Service.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "5ad5ca24a3070345",
+ "print": {
+  "day": "2026-12-26",
+  "words": "14dd5e9ad32c6f81ded697ddea88a19b3dc896389e3fc9241d49409af396a768",
+  "exact": "5470fecefaec27914e8e8ba7a46dd3bc41aaeeb6b2c6e6201b1a8c928b7a64c8",
+  "provisions": 292
+ }
+}

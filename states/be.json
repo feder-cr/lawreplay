@@ -1,0 +1,17 @@
+{
+ "state": "Belgium",
+ "language": "fr",
+ "publisher": "Service juridique de la Chambre des représentants (Legal Service of the Belgian House of Representatives)",
+ "site": "https://www.lachambre.be",
+ "laws": "https://www.ejustice.just.fgov.be",
+ "act": "Constitution belge (Constitution coordonnée du 17 février 1994)",
+ "sample": "https://www.lachambre.be/pdf_sections/publications/constitution/2026-0485_-_sjd_constitution_fr_202607_webversie_drukversie.pdf",
+ "has": "Les collectivités supracommunales sont réglées par la règle visée à l'article 134.",
+ "past": "none",
+ "official": "The Chamber's Legal Service publishes the coordinated Constitution of 17 February 1994 with its revisions, as a PDF with text (version July 2026). The Dutch version is at the same site.",
+ "gazette": {
+  "name": "Moniteur belge / Belgisch Staatsblad",
+  "site": "https://www.ejustice.just.fgov.be/cgi/welcome.pl"
+ },
+ "note": "Justel (ejustice.just.fgov.be) lists the laws, keeps archived versions of each act and shows amendment notes in the text. Its robots.txt closes /cgi_loi/change_lg.pl to programs."
+}

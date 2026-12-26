@@ -1,0 +1,91 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.gesetze.li/konso/1921.015",
+ "title": "Verfassung des Fürstentums Liechtenstein vom 5. Oktober 1921",
+ "country": "li",
+ "language": "de",
+ "publisher": "Landesverwaltung des Fürstentums Liechtenstein (Lilex, konsolidiertes Recht)",
+ "site": "https://www.gesetze.li/konso",
+ "official": "Lilex says its consolidated texts are for information only and have no legal effect; the Landesgesetzblatt is the gazette.",
+ "same_as": [
+  "LR 101",
+  "LGBl. 1921 Nr. 15"
+ ],
+ "enacted": "1921-10-05",
+ "published": "1921-10-24",
+ "gaps": [
+  {
+   "from": "2009-08-21",
+   "why": "from this version the publisher no longer prints under the act the interpretations of 1929 and 1971 and the transitional provision of 2003: the record marks them gone, though no act repealed them; from then on the publisher quotes the interpretations in footnotes, which are kept as notes, not as law"
+  },
+  {
+   "why": "the publisher prints some changes from the day of the version although its footnote says they take effect later, with an appointment or an election it does not date (arts. 80, 81, 83, 84, 88, 90, 91 and 94 by LGBl. 1965 Nr. 22; arts. 78, 85 and 95 by LGBl. 1972 Nr. 8), or apply only from the next Landtag election (art. 46 by LGBl. 1973 Nr. 49 and 1988 Nr. 11): the record keeps the day of the version. The footnote that says so is in the notes, except for art. 95, which the record marks gone on 1 February 1972: the footnote of a provision that is gone is not kept ('Art. 95 aufgehoben durch LGBl. 1972 Nr. 8. Tritt mit der Neuwahl des Bildungsrates und des Schulrates gemäss dem neuen Schulgesetz in Kraft.')"
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "art_8",
+   "why": "the publisher's pages for 1 January 2011 to 28 February 2019 print no space where a footnote mark stands, so two words run together (LandesangehörigenEintrag); the pages of the versions before and after have the space"
+  },
+  {
+   "at": "art_28",
+   "why": "the publisher's pages for 1 January 2011 to 28 February 2019 print no space where a footnote mark stands, so two words run together (Landesangehörigehat); the pages of the versions before and after have the space"
+  },
+  {
+   "at": "art_29",
+   "why": "the publisher's pages for 1 January 2011 to 28 February 2019 print no space where a footnote mark stands, so two words run together (Landesangehörigennach); the pages of the versions before and after have the space"
+  },
+  {
+   "at": "art_31",
+   "why": "the publisher's pages for 1 January 2011 to 28 February 2019 print no space where a footnote mark stands, so two words run together (Landesangehörigensind); the pages of the versions before and after have the space"
+  },
+  {
+   "at": "art_43",
+   "why": "the publisher's pages for 1 January 2011 to 28 February 2019 print no space where a footnote mark stands, so two words run together (Landesangehörigeist); the pages of the versions before and after have the space"
+  },
+  {
+   "at": "art_45",
+   "why": "the publisher's pages for 1 January 2011 to 28 February 2019 print no space where a footnote mark stands, so two words run together (Landesangehörigenund); the pages of the versions before and after have the space"
+  },
+  {
+   "at": "art_110",
+   "why": "the publisher's pages for 1 January 2011 to 28 February 2019 print no space where a footnote mark stands, so two words run together (Landesangehörigenin); the pages of the versions before and after have the space"
+  },
+  {
+   "at": "art_50",
+   "why": "the publisher's pages of some versions write binnen14 Tagen without a space, those of others binnen 14 Tagen"
+  },
+  {
+   "at": "conclusions",
+   "why": "the publisher's pages for 1 January 2011 to 28 February 2019 print gez.Johann without the space that the other versions have"
+  },
+  {
+   "at": "trans_1929-Nr.-5",
+   "why": "the interpretation was published on 8 June 1929, but the publisher prints it under the act only from the version of 22 February 1932"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1921-10-24",
+  "to": "2026-01-01",
+  "days": 41
+ },
+ "causes": {
+  "changes": 189,
+  "words": 148,
+  "named": 129
+ },
+ "index": {
+  "listed": 122,
+  "in_force": 122,
+  "gone": 0
+ },
+ "notes": 182,
+ "method": "c528cfab6a5b37d5",
+ "print": {
+  "day": "2026-01-01",
+  "words": "ada87dfe545338950507121834d81f681b560158760b1356bd913226bec1370d",
+  "exact": "439e852d7c121ab6ec5a448c393c268ec925c643c9072ea1f9bc1da629cccc62",
+  "provisions": 142
+ }
+}

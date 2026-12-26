@@ -1,0 +1,49 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://static.slov-lex.sk/static/SK/ZZ/1992/460/",
+ "title": "Ústava Slovenskej republiky",
+ "country": "sk",
+ "language": "sk",
+ "publisher": "Ministerstvo spravodlivosti Slovenskej republiky, Slov-Lex (Zbierka zákonov Slovenskej republiky)",
+ "site": "https://static.slov-lex.sk/",
+ "official": "The page is for information; the publisher says the PDF version of the act is the legally binding one.",
+ "same_as": [
+  "460/1992 Zb."
+ ],
+ "enacted": "1992-09-01",
+ "published": "1992-10-01",
+ "known_errors": [
+  {
+   "at": "art_156",
+   "why": "Article 156 gives a later day of effect to some provisions (when the constitutional order of the federation changed); the publisher's first version, dated 1 October 1992, prints them as already in force and has no version for the later day"
+  },
+  {
+   "at": "art_127",
+   "why": "the publisher's version of 1 July 2001, web page and PDF alike, has no Article 127, so it reads as not in force until 31 December 2001; Article III of the amending act 90/2001 Z. z. gives the new Article 127 effect from 1 January 2002 only, so the earlier wording still applied in those six months"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1992-10-01",
+  "to": "2025-11-01",
+  "days": 28
+ },
+ "causes": {
+  "changes": 173,
+  "words": 173,
+  "named": 173
+ },
+ "index": {
+  "listed": 177,
+  "in_force": 177,
+  "gone": 0
+ },
+ "notes": 0,
+ "method": "acd9df45827a00e2",
+ "print": {
+  "day": "2025-11-01",
+  "words": "6f310a97f32290ecb0e46c08ec0a226379bfd0f867cddcc372cba4bdf8370fdd",
+  "exact": "3b8f80d297741939d14ef6bc381c6a70275bd101ebfa55ee7f7eb347d1aaf5c9",
+  "provisions": 210
+ }
+}

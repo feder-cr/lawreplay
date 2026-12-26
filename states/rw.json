@@ -1,0 +1,11 @@
+{
+ "state": "Rwanda",
+ "publisher": "Ministry of Justice, Official Gazette",
+ "site": "https://www.minijust.gov.rw",
+ "laws": "https://www.minijust.gov.rw/official-gazette",
+ "gazette": {
+  "name": "Igazeti ya Leta ya Repubulika y'u Rwanda",
+  "site": "https://www.minijust.gov.rw"
+ },
+ "note": "The gazette archive is yearly folders of PDFs, from 2004. Its index does not list the constitution. robots.txt closes RwandaLII to AI agents."
+}

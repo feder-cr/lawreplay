@@ -1,0 +1,12 @@
+{
+ "state": "Zimbabwe",
+ "language": "en",
+ "publisher": "Parliament of Zimbabwe",
+ "site": "https://parlzim.gov.zw",
+ "laws": "https://parlzim.gov.zw",
+ "act": "Constitution of Zimbabwe 2013 (Schedule to Constitution of Zimbabwe Amendment (No. 20) Act, 2013)",
+ "gazette": {
+  "name": "Zimbabwean Government Gazette"
+ },
+ "note": "parlzim.gov.zw times out. robots.txt closes ZimLII (zimlii.org) to AI agents."
+}

@@ -1,0 +1,17 @@
+{
+ "state": "Bermuda",
+ "language": "en",
+ "publisher": "Attorney-General's Chambers, Government of Bermuda (Bermuda Laws Online)",
+ "site": "https://www.bermudalaws.bm",
+ "laws": "https://www.bermudalaws.bm/",
+ "act": "Bermuda Constitution Order 1968",
+ "sample": "https://www.bermudalaws.bm/Laws/Consolidated%20Law/1968/Bermuda%20Constitution%20Order%201968",
+ "has": "CONSTITUENCY 34 – SANDYS SOUTH CENTRAL shall be all that land contained within a line drawn from the junction of Heydon Drive and Somerset Road",
+ "past": "none",
+ "official": "Consolidated laws as amended, updated regularly by the Drafting Section of the Attorney-General's Chambers.",
+ "gazette": {
+  "name": "Official Gazette of Bermuda",
+  "site": "https://www.gov.bm/official-gazette"
+ },
+ "note": "The consolidated text is a PDF. The site also has annual laws from 1993 and RSS feeds."
+}

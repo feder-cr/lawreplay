@@ -1,0 +1,16 @@
+{
+ "state": "Andorra",
+ "language": "ca",
+ "publisher": "Consell General (Parlament d'Andorra)",
+ "site": "https://www.consellgeneral.ad",
+ "laws": "https://www.bopa.ad/Legislacio/ConsultaLegislacio",
+ "act": "Constitució del Principat d'Andorra",
+ "sample": "https://www.consellgeneral.ad/fitxers/documents/constitucio/copy_of_constitucio-dandorra-catala.pdf",
+ "has": "La Constitució entra en vigor el dia de la seva publicació en el Butlletí Oficial del Principat d'Andorra.",
+ "official": "The Consell General (parliament) hosts the Catalan text of the Constitution as a PDF with text. The Butlletí Oficial del Principat d'Andorra (BOPA) is the gazette; its legislation search is a JavaScript app.",
+ "gazette": {
+  "name": "Butlletí Oficial del Principat d'Andorra",
+  "site": "https://www.bopa.ad"
+ },
+ "note": "The PDF is whole: preamble, articles 1-107, the additional, transitory, repealing and final provisions, and the signatures of 28 April 1993."
+}

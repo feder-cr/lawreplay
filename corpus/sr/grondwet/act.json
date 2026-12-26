@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://gov.sr/wp-content/uploads/2023/09/grondwet_suriname.pdf",
+ "title": "Grondwet van de Republiek Suriname",
+ "country": "sr",
+ "language": "nl",
+ "publisher": "Republiek Suriname, gov.sr",
+ "site": "https://gov.sr",
+ "official": "The Staatsblad is the official gazette; this is the government's PDF of the 1987 Constitution as amended by S.B. 1992 no. 38.",
+ "outdated": "For articles 60, 61, 161 and 163: the Act of 25 October 2023 (S.B. 2023 no. 157), in force since 27 October 2023, changes them. This government PDF stops at S.B. 1992 no. 38, and the National Assembly publishes the 2023 act only as a scan: https://www.dna.sr/media/o4jhmh2z/sb_2023___157.pdf",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 70,
+ "method": "f126b7dd30071942",
+ "print": {
+  "day": "2026-12-26",
+  "words": "ec22515394fb7c79efcf5c17f15d9e8c5aee720d941b4e7078ddae3166134323",
+  "exact": "debc1cf5f39443d38738ceb0001811a184d4dd8fcf26b3bed11e6a7cc0df5ed4",
+  "provisions": 275
+ }
+}

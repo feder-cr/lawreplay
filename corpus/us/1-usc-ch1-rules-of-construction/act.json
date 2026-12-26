@@ -1,0 +1,53 @@
+{
+ "lawreplay": "0.1",
+ "id": "/us/usc/t1/ch1",
+ "title": "Title 1, United States Code, Chapter 1 - Rules of Construction",
+ "country": "us",
+ "language": "en",
+ "publisher": "Office of the Law Revision Counsel, U.S. House of Representatives; U.S. Government Publishing Office (govinfo)",
+ "site": "https://www.govinfo.gov/",
+ "licence": "No copyright in works of the United States Government (17 U.S.C. 105)",
+ "official": "The Code is prima facie evidence of the law; the text of a title enacted into positive law, as titles 1 and 5, is legal evidence of it (1 U.S.C. 204(a)).",
+ "same_as": [
+  "1 U.S.C. ch. 1"
+ ],
+ "enacted": "1947-07-30",
+ "dates": "edition",
+ "gaps": [
+  {
+   "from": "1947-07-30",
+   "to": "1995-01-04",
+   "why": "govinfo's yearly editions of the Code start with the 1994 edition: the text current through 4 January 1995 is the first in the record"
+  },
+  {
+   "why": "one edition a year: a day in the record is the day an edition is current through, not the day a change took effect; a provision changed twice between two editions shows only the later text"
+  },
+  {
+   "why": "laws enacted after the day the newest edition is current through are not in the record until the next edition"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1995-01-04",
+  "to": "2023-01-05",
+  "days": 6
+ },
+ "causes": {
+  "changes": 15,
+  "words": 6,
+  "named": 6
+ },
+ "index": {
+  "listed": 9,
+  "in_force": 9,
+  "gone": 0
+ },
+ "notes": 32,
+ "method": "5c36b8b904df3b53",
+ "print": {
+  "day": "2023-01-05",
+  "words": "736ba7ee1c56a805a4d2fc7ddebad1ad95bcf52bd91e05d4539471a74b135194",
+  "exact": "578ead9506177e372e6ce5b04e1e749726c5b30c4952911153bce1d3a4e0d211",
+  "provisions": 9
+ }
+}

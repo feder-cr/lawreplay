@@ -1,0 +1,305 @@
+{
+ "country": "ro",
+ "name": "Romania",
+ "language": "ro",
+ "publisher": "Senatul României",
+ "site": "https://www.senat.ro",
+ "official": "Not Monitorul Oficial, whose text is authentic: this is the Senate's web page of the Constitution as republished in Monitorul Oficial no. 767 of 31 October 2003.",
+ "acts": [
+  {
+   "key": "constitutia",
+   "id": "https://www.senat.ro/pagini/constitutia/constitutia.htm",
+   "url": "https://www.senat.ro/pagini/constitutia/constitutia.htm",
+   "title": "Constituția României",
+   "enacted": "1991-11-21",
+   "has": "cu reactualizarea denumirilor, dându-se textelor o nouă numerotare."
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {
+    "name": "p[@class=ln2actTitlu]",
+    "as": "acttitle"
+   },
+   {
+    "name": "span[@class=ln2titlu]",
+    "as": "titlehead"
+   },
+   {
+    "name": "span[@class=ln2ttitlu]",
+    "as": "titlename"
+   },
+   {
+    "name": "span[@class=ln2capitol]",
+    "as": "chaphead"
+   },
+   {
+    "name": "span[@class=ln2tcapitol]",
+    "as": "chapname"
+   },
+   {
+    "name": "span[@class=ln2sectiune]",
+    "as": "sechead"
+   },
+   {
+    "name": "span[@class=ln2tsectiune]",
+    "as": "secname"
+   },
+   {
+    "name": "span[@class=ln2articol]",
+    "as": "arthead"
+   },
+   {
+    "name": "span[@class=ln2tarticol]",
+    "as": "artname"
+   },
+   {
+    "name": "span[@class=ln2alineat]",
+    "as": "alin"
+   },
+   {
+    "name": "span[@class=ln2talineat]",
+    "as": "talin"
+   },
+   {
+    "name": "span[@class=ln2litera]",
+    "as": "lit"
+   },
+   {
+    "name": "span[@class=ln2tlitera]",
+    "as": "tlit"
+   },
+   {
+    "name": "span[@class=ln2paragraf]",
+    "as": "par"
+   },
+   {
+    "name": "span[@class=ln2tparagraf]",
+    "as": "tpar"
+   },
+   {
+    "name": "span[@class=ln2nota]",
+    "as": "notemark"
+   },
+   {
+    "name": "span[@class=ln2tnota]",
+    "as": "note"
+   },
+   {
+    "unwrap": "font"
+   },
+   {
+    "unwrap": "div"
+   },
+   {
+    "group": "blockquote",
+    "before": "top",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "tit"
+     }
+    ]
+   },
+   {
+    "group": "tit",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": [
+     "tit",
+     "chap"
+    ],
+    "starts": [
+     {
+      "match": "sechead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": [
+     "tit",
+     "chap",
+     "sec"
+    ],
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "chap",
+      "as": "stop"
+     },
+     {
+      "match": "sec",
+      "as": "stop"
+     }
+    ]
+   },
+   {
+    "unwrap": "stop"
+   },
+   {
+    "group": "art",
+    "starts": [
+     {
+      "match": "alin",
+      "as": "p"
+     },
+     {
+      "match": "lit",
+      "as": "p"
+     },
+     {
+      "match": "par",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "tit",
+    "kind": "tit",
+    "id": "titlehead",
+    "re": "TITLUL ([IVX]+)"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chaphead",
+    "re": "CAPITOLUL ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "sechead",
+    "re": "(\\d+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead",
+    "re": "ARTICOLUL (\\d+)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "head/title",
+    "role": "out",
+    "why": "title of the web page"
+   },
+   {
+    "match": "style",
+    "role": "out",
+    "why": "style sheet of the web page"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script of the web page"
+   },
+   {
+    "match": "notemark",
+    "role": "out",
+    "why": "publisher's footnote on the amendment and republication",
+    "keep": true
+   },
+   {
+    "match": "note",
+    "role": "out",
+    "why": "publisher's footnote on the amendment and republication",
+    "keep": true
+   },
+   {
+    "match": "acttitle",
+    "role": "heading"
+   },
+   {
+    "match": "titlehead",
+    "role": "num"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "sechead",
+    "role": "num"
+   },
+   {
+    "match": "arthead",
+    "role": "num"
+   },
+   {
+    "match": "titlename",
+    "role": "heading"
+   },
+   {
+    "match": "chapname",
+    "role": "heading"
+   },
+   {
+    "match": "secname",
+    "role": "heading"
+   },
+   {
+    "match": "artname",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "tit",
+    "role": "text"
+   },
+   {
+    "match": "chap",
+    "role": "text"
+   },
+   {
+    "match": "sec",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "alin",
+   "lit",
+   "par",
+   "talin",
+   "tlit",
+   "tpar",
+   "titlehead",
+   "titlename",
+   "chaphead",
+   "chapname",
+   "sechead",
+   "secname",
+   "arthead",
+   "artname"
+  ]
+ }
+}

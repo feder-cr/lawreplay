@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "http://www.npc.gov.cn/zgrdw/npc///xinwen/2018-03/22/content_2052489.htm",
+ "title": "中华人民共和国宪法",
+ "country": "cn",
+ "language": "zh",
+ "publisher": "全国人民代表大会 (中国人大网)",
+ "site": "http://www.npc.gov.cn",
+ "official": "The website of the National People's Congress carries the constitution as amended to 11 March 2018, in a report of the Xinhua News Agency.",
+ "enacted": "1982-12-04",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "66f4ef8e510750b7",
+ "print": {
+  "day": "2026-12-26",
+  "words": "b65afcc096b7bd1756a8af14c41c41bfa72415f28db06f3517c1ef78ea54ca7b",
+  "exact": "9198c7ebd9d9ddcefc90e01ce60c0a8f74cc647a85168feef32b00c48fc74e86",
+  "provisions": 156
+ }
+}

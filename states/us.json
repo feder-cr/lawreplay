@@ -1,0 +1,16 @@
+{
+ "state": "United States",
+ "language": "en",
+ "publisher": "Office of the Law Revision Counsel and U.S. Government Publishing Office, govinfo",
+ "site": "https://www.govinfo.gov/",
+ "laws": "https://uscode.house.gov/",
+ "act": "1 U.S.C. Chapter 1, Rules of Construction",
+ "sample": "https://www.govinfo.gov/content/pkg/USCODE-2025-title1/html/USCODE-2025-title1-chap1.htm",
+ "past": "some",
+ "official": "The Code is prima facie evidence of the law; the text of a title enacted into positive law is legal evidence of it (1 U.S.C. 204(a)).",
+ "gazette": {
+  "name": "United States Statutes at Large",
+  "site": "https://www.govinfo.gov/app/collection/statute"
+ },
+ "note": "govinfo keeps one edition of the Code a year since 1994. uscode.house.gov has the current text as XML, with past release points from July 2026 on. ecfr.gov (federal regulations) closes its full text to robots."
+}

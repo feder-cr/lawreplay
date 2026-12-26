@@ -1,0 +1,30 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/804/norma.htm",
+ "title": "Constitución de la Nación Argentina",
+ "country": "ar",
+ "language": "es",
+ "publisher": "Infoleg, Información Legislativa",
+ "site": "https://www.argentina.gob.ar/normativa",
+ "official": "The authentic text is the one of the Boletín Oficial de la República Argentina; this is Infoleg's text, of the Ministry of Justice.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "d0d7e92af7f53782",
+ "print": {
+  "day": "2026-12-26",
+  "words": "a55a9a03cef3acf65fe35711ca95b6fbf2e6cadb2f10f0796151ae8d5e402419",
+  "exact": "2daf1ee1aed41c510294ba5505171aad1d374cebc2ef471b932fd253f5d3684d",
+  "provisions": 175
+ }
+}

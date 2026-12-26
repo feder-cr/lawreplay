@@ -1,0 +1,50 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://laws-lois.justice.gc.ca/eng/acts/A-1/",
+ "title": "Access to Information Act",
+ "country": "ca",
+ "language": "en",
+ "publisher": "Department of Justice Canada",
+ "site": "https://github.com/justicecanada/laws-lois-xml",
+ "licence": "Open Government Licence - Canada (LICENSE.md of the publisher's repository)",
+ "official": "A consolidated act published by the Minister of Justice is evidence of the act and of its contents; where it differs from the original act or an amendment, the original prevails (Legislation Revision and Consolidation Act, s. 31).",
+ "same_as": [
+  "R.S.C., 1985, c. A-1"
+ ],
+ "dates": "A change made after the first version read starts, for a section or a schedule, on the day the publisher says it was last amended (the day the amendment came into force) and, for a heading, on the day its present form came into force. Everything else starts on the day to which the version that first says it is current, not on its day of effect.",
+ "gaps": [
+  {
+   "to": "2020-06-28",
+   "why": "the publisher's repository starts with the text current to 28 June 2020: earlier changes appear there"
+  },
+  {
+   "from": "2020-06-28",
+   "to": "2026-11-29",
+   "why": "of the 34 past versions in the repository 25 are read; those committed on 25 August and 14 December 2021, 29 June and 29 August 2022, 1 August 2023, 25 September, 16 October and 13 November 2024 and 12 June 2025 are left out, each close before one that is read: a text changed twice in one such interval shows the second change only"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2020-06-28",
+  "to": "2026-11-19",
+  "days": 23
+ },
+ "causes": {
+  "changes": 25,
+  "words": 25,
+  "named": 24
+ },
+ "index": {
+  "listed": 172,
+  "in_force": 169,
+  "gone": 3
+ },
+ "notes": 196,
+ "method": "1085a947ceada78c",
+ "print": {
+  "day": "2026-11-19",
+  "words": "4ff49b0a64aa52213b7890a937e79b2d7c47aeb1a59482c420997721ef153ed7",
+  "exact": "4d52eca2ee1e674b135579102c0d11d7931cdd4d1d1f64538e94a3880ecf4216",
+  "provisions": 222
+ }
+}

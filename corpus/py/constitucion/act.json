@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.diputados.gov.py/pdf/ConstitucionNacional_2024.pdf",
+ "title": "Constitución Nacional de la República del Paraguay",
+ "country": "py",
+ "language": "es",
+ "publisher": "Honorable Cámara de Diputados del Paraguay",
+ "site": "https://www.diputados.gov.py",
+ "official": "Edition of the Chamber of Deputies (2024).",
+ "enacted": "1992-06-20",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "a744149ad3d495e9",
+ "print": {
+  "day": "2026-12-26",
+  "words": "88318d86bee02c49722ef6535428f88469b9bf00c2208397d7c45bc1332baacf",
+  "exact": "ffee62bc5fe4703104e91df1acb2353507c95645a99ccad4024d660bfbb9f52a",
+  "provisions": 372
+ }
+}

@@ -1,0 +1,346 @@
+{
+ "country": "do",
+ "name": "Dominican Republic",
+ "language": "es",
+ "publisher": "Banco Central de la República Dominicana",
+ "site": "https://www.bancentral.gov.do",
+ "official": "Gaceta Oficial No. 11170 of 31 October 2024, which certifies itself as the official publication; this is the copy served by the central bank.",
+ "acts": [
+  {
+   "key": "constitucion",
+   "id": "https://cdn.bancentral.gov.do/documents/normativa/documents/ConstitucionDominicana2024.pdf",
+   "url": "https://cdn.bancentral.gov.do/documents/normativa/documents/ConstitucionDominicana2024.pdf",
+   "title": "Constitución de la República Dominicana",
+   "enacted": "2024-10-27",
+   "published": "2024-10-31",
+   "has": "Esta Constitución entrará en vigencia a partir de su proclamación por la Asamblea Nacional y se dispone su publicación íntegra e inmediata"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "word_gap": 0.1,
+  "arrange": [
+   {
+    "name": "page/line[@running]",
+    "as": "running"
+   },
+   {
+    "name": "page[@n=1]/line[@y~=^(39|40|64|65|206|237|267|283|326|342)$]",
+    "as": "masthead"
+   },
+   {
+    "name": "page[@n=99]/line[@y~=^(156|157|170|186|200|359|360)$]",
+    "as": "certificate"
+   },
+   {
+    "name": "page[@n=99]/line[@y=580]",
+    "as": "imprint"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line",
+    "re": "^(CONSTITUCIÓN|DE LA REPÚBLICA DOMINICANA|Votada y Proclamada por la Asamblea Nacional|En fecha veintisiete \\(27\\) de octubre de 2024|PREÁMBULO)$",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "re": "^TÍTULO [IVXL]+$",
+    "as": "titlehead"
+   },
+   {
+    "name": "line",
+    "re": "^CAPÍTULO [IVXL]+$",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line",
+    "re": "^SECCIÓN [IVXL]+$",
+    "as": "sectionhead"
+   },
+   {
+    "name": "line",
+    "re": "^DISPOSICIÓN FINAL$",
+    "as": "finalhead"
+   },
+   {
+    "name": "line",
+    "re": "^(PRESIDENTE DE LA$|Nosotros, representantes del pueblo dominicano)",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^(1(1|2|3|4|5|6|7|8|9)\\d|(2|3)\\d\\d)$]",
+    "re": "^[A-ZÁÉÍÓÚÑ ,]+$",
+    "as": "headline"
+   },
+   {
+    "name": "line",
+    "re": "^Artículo \\d+\\.-",
+    "as": "articlehead"
+   },
+   {
+    "name": "line",
+    "re": "^(Primera|Segunda|Tercera|Cuarta|Quinta|Sexta|Séptima|Octava|Novena|Décima):",
+    "as": "itemhead"
+   },
+   {
+    "name": "line",
+    "re": "^DADA Y PROCLAMADA",
+    "as": "signhead"
+   },
+   {
+    "name": "line",
+    "re": "^(Párrafo|\\d+\\)|[a-zñ]\\))",
+    "as": "first"
+   },
+   {
+    "name": "line[@gap~=^(25|26|27|28|29|3\\d)$][@y~=^\\d\\d\\d$]",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^(1(7|8|9)\\d|2\\d\\d)$]",
+    "as": "first"
+   },
+   {
+    "mark": "titlehead",
+    "re": "TÍTULO [IVXL]+",
+    "as": "no"
+   },
+   {
+    "mark": "chapterhead",
+    "re": "CAPÍTULO [IVXL]+",
+    "as": "no"
+   },
+   {
+    "mark": "sectionhead",
+    "re": "SECCIÓN [IVXL]+",
+    "as": "no"
+   },
+   {
+    "mark": "articlehead",
+    "re": "Artículo \\d+\\.-",
+    "as": "no"
+   },
+   {
+    "mark": "articlehead",
+    "re": "Artículo \\d+\\.-\\s*[^.]+\\.",
+    "as": "headpart"
+   },
+   {
+    "mark": "itemhead",
+    "re": "[^\\s:]+:",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "title"
+     },
+     {
+      "match": "finalhead",
+      "as": "final"
+     },
+     {
+      "match": "signhead",
+      "as": "signatures"
+     }
+    ]
+   },
+   {
+    "group": "title",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "sectionhead",
+      "as": "section"
+     }
+    ]
+   },
+   {
+    "group": [
+     "title",
+     "chapter",
+     "section"
+    ],
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "article"
+     },
+     {
+      "match": "itemhead",
+      "as": "item"
+     },
+     {
+      "match": "chapter",
+      "as": "stop"
+     },
+     {
+      "match": "section",
+      "as": "stop"
+     }
+    ]
+   },
+   {
+    "unwrap": "stop"
+   },
+   {
+    "group": [
+     "top",
+     "article",
+     "item",
+     "final",
+     "signatures"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "title",
+    "kind": "tit",
+    "id": "titlehead/no",
+    "re": "([IVXL]+)$"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead/no",
+    "re": "([IVXL]+)$",
+    "nest": true
+   },
+   {
+    "match": "section",
+    "kind": "sec",
+    "id": "sectionhead/no",
+    "re": "([IVXL]+)$",
+    "nest": true
+   },
+   {
+    "match": "article",
+    "kind": "art",
+    "id": "articlehead/headpart/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "item",
+    "kind": "dsp",
+    "id": "itemhead/no",
+    "re": "([^:]+)",
+    "nest": true
+   },
+   {
+    "match": "final",
+    "name": "final"
+   },
+   {
+    "match": "signatures",
+    "name": "signatures"
+   }
+  ],
+  "roles": [
+   {
+    "match": "running",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "masthead",
+    "role": "out",
+    "why": "masthead of the Gaceta Oficial"
+   },
+   {
+    "match": "certificate",
+    "role": "out",
+    "why": "certificate of the publication by the legal adviser of the Executive, added by the gazette",
+    "keep": true
+   },
+   {
+    "match": "imprint",
+    "role": "out",
+    "why": "place of printing of the gazette"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "headpart",
+    "role": "heading"
+   },
+   {
+    "match": "titlehead",
+    "role": "heading"
+   },
+   {
+    "match": "chapterhead",
+    "role": "heading"
+   },
+   {
+    "match": "sectionhead",
+    "role": "heading"
+   },
+   {
+    "match": "finalhead",
+    "role": "heading"
+   },
+   {
+    "match": "title/headline",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/headline",
+    "role": "heading"
+   },
+   {
+    "match": "section/headline",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "article",
+    "role": "text"
+   },
+   {
+    "match": "item",
+    "role": "text"
+   },
+   {
+    "match": "final",
+    "role": "text"
+   },
+   {
+    "match": "signatures",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "certificate"
+  ]
+ }
+}

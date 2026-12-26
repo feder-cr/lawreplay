@@ -1,0 +1,30 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.gov.kg/ru/p/constitution",
+ "title": "Конституция Кыргызской Республики",
+ "country": "kg",
+ "language": "ru",
+ "publisher": "Кабинет Министров Кыргызской Республики",
+ "site": "https://www.gov.kg",
+ "official": "The Russian text as the site of the Cabinet of Ministers prints it; the page does not say that it is the authentic text, nor up to which amendment it goes. The Kyrgyz language is the state language.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "ee09fbf47a326da5",
+ "print": {
+  "day": "2026-12-26",
+  "words": "b8bfd8e571e76367135c6f1217018f37c0459523439d50904a40e7f926cd5b36",
+  "exact": "d473599c978dfdcf87c660e4c188211ade01ac4d15bc54528a6acfa4e1987107",
+  "provisions": 137
+ }
+}

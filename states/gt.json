@@ -1,0 +1,15 @@
+{
+ "state": "Guatemala",
+ "language": "es",
+ "publisher": "Secretaría Técnica del Consejo Nacional de Seguridad (STCNS)",
+ "site": "https://stcns.gob.gt",
+ "act": "Constitución Política de la República de Guatemala",
+ "sample": "https://stcns.gob.gt/wp-content/uploads/2025/10/Constitucion-Politica-Guatemala.pdf",
+ "has": "Publicado en el Diario Oficial de fecha 3 de junio de 1985, en Tomo 226, Diario 41, página 897.",
+ "official": "State agency's edition of the 1985 Constitution with the reforms approved on 17 November 1993 in the text; it ends with the 1985 publication line of the Diario Oficial. It is not the gazette.",
+ "gazette": {
+  "name": "Diario de Centro América",
+  "site": "https://dca.gob.gt"
+ },
+ "note": "Congreso de la República (congreso.gob.gt) answers 403 to programs. Other state copies closed to AI agents by robots.txt (contraloria, dgt, mem)."
+}

@@ -1,0 +1,12 @@
+{
+ "state": "Lesotho",
+ "language": "en",
+ "publisher": "Government of Lesotho (official government portal)",
+ "site": "https://www.lesotho.gov.ls",
+ "laws": "https://www.lesotho.gov.ls",
+ "act": "Constitution of Lesotho",
+ "gazette": {
+  "name": "Lesotho Government Gazette"
+ },
+ "note": "lesotho.gov.ls and its constitution PDF time out. robots.txt closes LesLII (lesotholii.org) to AI agents."
+}

@@ -1,0 +1,528 @@
+{
+ "country": "mx",
+ "name": "Mexico",
+ "language": "es",
+ "publisher": "Secretaría de Gobernación, Orden Jurídico Nacional; the Diario Oficial de la Federación holds the authentic acts",
+ "site": "https://www.ordenjuridico.gob.mx",
+ "official": "Consolidated PDF of the constitution with notes on each reform and, after it, the transitory provisions of the reform decrees. The Diario Oficial is authentic.",
+ "acts": [
+  {
+   "key": "constitucion",
+   "id": "https://www.ordenjuridico.gob.mx/Constitucion/cn16.pdf",
+   "url": "https://www.ordenjuridico.gob.mx/Constitucion/cn16.pdf",
+   "title": "Constitución Política de los Estados Unidos Mexicanos",
+   "enacted": "1917-02-05",
+   "has": "Secretaria de Gobernación.- Rúbrica.",
+   "outdated": "The file is consolidated up to the reform published on 15 November 2024. Later reforms (the publisher's list shows a text of 15 April 2025, in Word only) are not in it."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@running]",
+    "as": "runner"
+   },
+   {
+    "name": "line",
+    "re": "^ARTÍCULOS TRANSITORIOS DE DECRETOS DE REFORMA$",
+    "as": "appendixhead"
+   },
+   {
+    "group": "document",
+    "before": "main",
+    "starts": [
+     {
+      "match": "appendixhead",
+      "as": "appendix"
+     }
+    ]
+   },
+   {
+    "name": "main/line[@size=11]",
+    "re": "^(Constitución Publicada en el Diario|el 05 de febrero de 1917$|TEXTO VIGENTE$|Última reforma en el DOF$|15 de noviembre de 2024$)",
+    "as": "cover"
+   },
+   {
+    "name": "main/line[@size=8]",
+    "as": "note"
+   },
+   {
+    "name": "appendix/line[@size=8]",
+    "as": "note"
+   },
+   {
+    "name": "appendix/note",
+    "re": "^Publicad[oa] en el Diario Oficial",
+    "as": "pubdate"
+   },
+   {
+    "name": "main/line",
+    "re": "^(CONSTITUCION POLITICA DE LOS ESTADOS|LA DE 5 DE FEBRERO DE 1857)",
+    "as": "promulgated"
+   },
+   {
+    "name": "main/line",
+    "re": "^VENUSTIANO CARRANZA,",
+    "as": "first"
+   },
+   {
+    "name": "main/line[@size=12]",
+    "re": "^CONSTITUCIÓN POLÍTICA DE LOS ESTADOS UNIDOS MEXICANOS$",
+    "as": "dochead"
+   },
+   {
+    "name": "main/line[@size=11]",
+    "re": "^Título (Primero|Segundo|Tercero|Cuarto|Quinto|Sexto|Séptimo|Octavo|Noveno)$",
+    "as": "titlehead"
+   },
+   {
+    "name": "main/line[@size=11]",
+    "re": "^Capítulo [IVX]+$",
+    "as": "chaphead"
+   },
+   {
+    "name": "main/line[@size=11]",
+    "re": "^Sección [IVX]+$",
+    "as": "sechead"
+   },
+   {
+    "name": "main/line[@size=11]",
+    "re": "^Artículos Transitorios$",
+    "as": "transhead"
+   },
+   {
+    "name": "main/line[@x=100]",
+    "re": "^Artículo \\d+o?\\.",
+    "as": "arthead"
+   },
+   {
+    "name": "main/line[@x=100]",
+    "re": "^Artículo [A-ZÁÉÍÓÚ][a-záéíóú]+\\.",
+    "as": "trart"
+   },
+   {
+    "name": "main/line",
+    "re": "^Dada en el Salón de Sesiones del Congreso Constituyente",
+    "as": "closing"
+   },
+   {
+    "name": "main/line[@size=11][@bold]",
+    "as": "subhead"
+   },
+   {
+    "name": "appendix/line[@size=11]",
+    "re": "^(DECRETO|FE de erratas?|Fe de erratas?)\\b",
+    "as": "decreehead"
+   },
+   {
+    "name": "appendix/line[@size=11]",
+    "re": "(?i)^(art[íi]culos? )?transitorios?:?$",
+    "as": "transline"
+   },
+   {
+    "name": "appendix/line[@size=11]",
+    "as": "decreetitle"
+   },
+   {
+    "name": "line[@gap~=^(16|17|18|19|2\\d|3\\d|4\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "line[@gap~=^-][@x~=^(99|100|101)$]",
+    "as": "first"
+   },
+   {
+    "name": "line[@gap~=^-]",
+    "re": "^([IVXL]+\\.|[IVXL]+\\.-|[a-z]\\)|[A-Z]\\.|\\d{1,2}\\.) ",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^(99|100|101)$]",
+    "re": "^(A|B)\\. ",
+    "as": "first"
+   },
+   {
+    "mark": "arthead",
+    "re": "Artículo \\d+o?\\.",
+    "as": "artno"
+   },
+   {
+    "mark": "trart",
+    "re": "Artículo [A-ZÁÉÍÓÚ][a-záéíóú]+\\.",
+    "as": "trlabel"
+   },
+   {
+    "group": "main",
+    "before": "preamble",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "tit"
+     },
+     {
+      "match": "transhead",
+      "as": "trans"
+     },
+     {
+      "match": "closing",
+      "as": "final"
+     }
+    ]
+   },
+   {
+    "group": "tit",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": "chap",
+    "starts": [
+     {
+      "match": "sechead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": [
+     "tit",
+     "chap",
+     "sec"
+    ],
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "chap",
+      "as": "chapwrap"
+     },
+     {
+      "match": "sec",
+      "as": "secwrap"
+     }
+    ]
+   },
+   {
+    "group": "trans",
+    "starts": [
+     {
+      "match": "trart",
+      "as": "entry"
+     }
+    ]
+   },
+   {
+    "group": "appendix",
+    "starts": [
+     {
+      "match": "decreehead",
+      "as": "decree"
+     }
+    ]
+   },
+   {
+    "group": [
+     "preamble",
+     "art",
+     "entry",
+     "final",
+     "decree"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "tit",
+    "kind": "tit",
+    "id": "titlehead",
+    "re": "Título (\\S+)"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chaphead",
+    "re": "Capítulo ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "sechead",
+    "re": "Sección ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead/artno",
+    "re": "Artículo (\\d+)"
+   },
+   {
+    "match": "trans",
+    "name": "transitory"
+   },
+   {
+    "match": "entry",
+    "kind": "art",
+    "id": "trart/trlabel",
+    "re": "Artículo (\\w+)",
+    "nest": true
+   },
+   {
+    "match": "final",
+    "name": "closing"
+   },
+   {
+    "match": "appendix",
+    "name": "reform-decrees"
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se reforman los artículos 41, 5]",
+    "name": "decree_3-de-septiembre-de-1993-2",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se reforman los artículos 16, 1]",
+    "name": "decree_3-de-septiembre-de-1993-3",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^FE de erratas al Decreto por el que se reforman los artículos 41,]",
+    "name": "decree_6-de-septiembre-de-1993-2",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^FE de erratas al Decreto por el que se reforman los artículos 16,]",
+    "name": "decree_6-de-septiembre-de-1993-3",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se declara reformada la fracción XXI]",
+    "name": "decree_28-de-junio-de-1999-2",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se declara la adición de una fr]",
+    "name": "decree_28-de-junio-de-1999-3",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se declara reformada la fracción XXV]",
+    "name": "decree_21-de-septiembre-de-2000-2",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se reforma el Artículo 1o\\.]",
+    "name": "decree_4-de-diciembre-de-2006-2",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se reforma la fracción V d]",
+    "name": "decree_19-de-junio-de-2007-2",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se adiciona un segundo párrafo con s]",
+    "name": "decree_20-de-julio-de-2007-2",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se adiciona la fracción XXIX\\-O ]",
+    "name": "decree_30-de-abril-de-2009-2",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se reforman los párrafos s]",
+    "name": "decree_12-de-octubre-de-2011-2",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se reforma el inciso e\\) y ]",
+    "name": "decree_27-de-diciembre-de-2013-2",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se reforma el tercer ]",
+    "name": "decree_17-de-junio-de-2014-2",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se reforma la fracción III del ]",
+    "name": "decree_17-de-junio-de-2014-3",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se reforma el artículo 43 de la Constitución Política de los Estados Unidos Mexicanos \\(Mich]",
+    "name": "decree_17-de-mayo-de-2021-2",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se reforma el artículo 43 de la Constitución Política de los Estados Unidos Mexicanos \\(Vera]",
+    "name": "decree_17-de-mayo-de-2021-3",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se reforma el artículo 74 ]",
+    "name": "decree_17-de-mayo-de-2021-4",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se reforman, adicionan y derogan diversas disposiciones del a]",
+    "name": "decree_30-de-septiembre-de-2024-2",
+    "nest": true
+   },
+   {
+    "match": "decree[.~=^DECRETO por el que se reforma el primer ]",
+    "name": "decree_31-de-octubre-de-2024-2",
+    "nest": true
+   },
+   {
+    "match": "decree",
+    "kind": "decree",
+    "id": "pubdate",
+    "re": "Federación (?:el )?(.+?)\\.?$",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "runner",
+    "role": "out",
+    "why": "page header and footer of the publisher"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "publisher's title page: publication date and date of the latest reform"
+   },
+   {
+    "match": "note",
+    "role": "out",
+    "why": "publisher's note on the decree that added, changed or repealed the text",
+    "keep": true
+   },
+   {
+    "match": "pubdate",
+    "role": "out",
+    "why": "publisher's line with the date the decree was published",
+    "keep": true
+   },
+   {
+    "match": "entry[.~=^Artículo (Decimoctavo|Decimonoveno)\\. Derogado]",
+    "role": "gone",
+    "why": "repealed, and the number still printed"
+   },
+   {
+    "match": "artno",
+    "role": "num"
+   },
+   {
+    "match": "trlabel",
+    "role": "num"
+   },
+   {
+    "match": "dochead",
+    "role": "heading"
+   },
+   {
+    "match": "titlehead",
+    "role": "heading"
+   },
+   {
+    "match": "chaphead",
+    "role": "heading"
+   },
+   {
+    "match": "sechead",
+    "role": "heading"
+   },
+   {
+    "match": "subhead",
+    "role": "heading"
+   },
+   {
+    "match": "transhead",
+    "role": "heading"
+   },
+   {
+    "match": "appendixhead",
+    "role": "heading"
+   },
+   {
+    "match": "appendix/line",
+    "role": "heading"
+   },
+   {
+    "match": "decreehead",
+    "role": "heading"
+   },
+   {
+    "match": "decreetitle",
+    "role": "heading"
+   },
+   {
+    "match": "preamble",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "entry",
+    "role": "text"
+   },
+   {
+    "match": "final",
+    "role": "text"
+   },
+   {
+    "match": "decree",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "dochead",
+   "titlehead",
+   "chaphead",
+   "sechead",
+   "subhead",
+   "transhead",
+   "appendixhead",
+   "transline",
+   "promulgated"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "artno",
+   "trlabel",
+   "arthead",
+   "trart",
+   "closing",
+   "decreehead",
+   "decreetitle"
+  ]
+ }
+}

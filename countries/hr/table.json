@@ -1,0 +1,173 @@
+{
+ "country": "hr",
+ "name": "Croatia",
+ "language": "hr",
+ "publisher": "Narodne novine d.d.",
+ "site": "https://narodne-novine.nn.hr",
+ "official": "Narodne novine is the official gazette of the Republic of Croatia; this is the consolidated text (pročišćeni tekst) of 6 July 2010 as published in it.",
+ "acts": [
+  {
+   "key": "ustav",
+   "id": "https://narodne-novine.nn.hr/eli/sluzbeni/2010/85/2422",
+   "same_as": [
+    "NN 85/2010-2422"
+   ],
+   "url": "https://narodne-novine.nn.hr/eli/sluzbeni/2010/85/2422",
+   "title": "Ustav Republike Hrvatske (pročišćeni tekst)",
+   "published": "2010-07-09",
+   "has": "Promjena Ustava stupa na snagu danom proglašenja, 16. lipnja 2010. godine",
+   "outdated": "Consolidated text of July 2010 (NN 85/2010): it does not have the amendment adopted by referendum on 1 December 2013 (NN 5/2014), which added to article 62 the paragraph \"Brak je životna zajednica žene i muškarca.\""
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {
+    "name": "div[@class=story]",
+    "as": "law"
+   },
+   {
+    "unwrap": "div"
+   },
+   {
+    "group": "body",
+    "before": "rest",
+    "starts": [
+     {
+      "match": "law",
+      "as": "lawbox"
+     },
+     {
+      "match": "*",
+      "as": "rest"
+     }
+    ]
+   },
+   {
+    "group": "law",
+    "starts": [
+     {
+      "match": "p[@class=tb-na18]",
+      "as": "decision"
+     },
+     {
+      "match": "p[@class=t-9-8-sredina]",
+      "as": "top"
+     },
+     {
+      "match": "p[@class=t-12-9-sred]",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": "chap",
+    "starts": [
+     {
+      "match": "p[@class=t-10-9-sred]",
+      "as": "subchap"
+     },
+     {
+      "match": "p[@class^=clanak]",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": "subchap",
+    "starts": [
+     {
+      "match": "p[@class^=clanak]",
+      "as": "art"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preface"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "p",
+    "re": "^([IVX]+)\\. "
+   },
+   {
+    "match": "subchap",
+    "kind": "sub",
+    "id": "p",
+    "re": "^(\\d+)\\. ",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "p",
+    "re": "^Članak (\\d+)\\.$"
+   }
+  ],
+  "roles": [
+   {
+    "match": "title",
+    "role": "out",
+    "why": "title of the web page"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script"
+   },
+   {
+    "match": "style",
+    "role": "out",
+    "why": "style sheet of the page"
+   },
+   {
+    "match": "rest",
+    "role": "out",
+    "why": "menus, document data, related books and terms of use of the web page"
+   },
+   {
+    "match": "decision",
+    "role": "out",
+    "why": "decision of the parliament's committee that established the consolidated text, with its signature: it is not part of the constitution"
+   },
+   {
+    "match": "top",
+    "role": "heading"
+   },
+   {
+    "match": "chap/p[@class=t-12-9-sred]",
+    "role": "head",
+    "split": "^([IVX]+\\.)\\s*(.*)$"
+   },
+   {
+    "match": "subchap/p[@class=t-10-9-sred]",
+    "role": "head",
+    "split": "^(\\d+\\.)\\s*(.*)$"
+   },
+   {
+    "match": "art/p[@class^=clanak]",
+    "role": "num"
+   },
+   {
+    "match": "chap",
+    "role": "text"
+   },
+   {
+    "match": "subchap",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "br"
+  ]
+ }
+}

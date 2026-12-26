@@ -1,0 +1,19 @@
+{
+ "state": "Greece",
+ "language": "el",
+ "publisher": "Εθνικό Τυπογραφείο (National Printing House), Government Gazette (ΦΕΚ)",
+ "site": "https://search.et.gr",
+ "laws": "https://search.et.gr/el/search-legislation/",
+ "act": "Σύνταγμα της Ελλάδας (Constitution of Greece, as revised in 2019, FEK A 211/24.12.2019)",
+ "sample": "https://api.et.gr/apiFEK/1/2019/211/pdf",
+ "has": "σφετερισμός, με οποιονδήποτε τρόπο, της λαϊκής κυριαρχίας και των εξουσιών που απορρέουν από αυτή διώκεται",
+ "past": "some",
+ "then": "https://api.et.gr/apiFEK/1/2008/120/pdf",
+ "then_has": "Eις τo όνoμα της Aγίας",
+ "official": "The National Printing House publishes the Government Gazette (ΦΕΚ) and the issue PDFs carry its embedded digital signature. The 2019 issue is the Constitution as revised, text in full.",
+ "gazette": {
+  "name": "Εφημερίδα της Κυβερνήσεως",
+  "site": "https://search.et.gr"
+ },
+ "note": "API, no login: https://api.et.gr/apiFEK/{issue}/{year}/{number}/pdf (issue 1 = Τεύχος Α). The Constitution is printed whole after each revision: FEK A 85/2001, 120/2008, 211/2019. Ordinary laws are given as enacted, not consolidated."
+}

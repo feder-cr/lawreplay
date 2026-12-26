@@ -1,0 +1,39 @@
+{
+ "lawreplay": "0.1",
+ "id": "urn:nir:stato:costituzione:1947-12-27",
+ "title": "Costituzione della Repubblica Italiana",
+ "country": "it",
+ "language": "it",
+ "publisher": "Normattiva, Istituto Poligrafico e Zecca dello Stato",
+ "site": "https://dati.normattiva.it/",
+ "licence": "CC BY 4.0",
+ "official": "The gazette (Gazzetta Ufficiale) is authentic; this text is not.",
+ "same_as": [
+  "047U0001"
+ ],
+ "enacted": "1947-12-27",
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1948-01-01",
+  "to": "2023-10-22",
+  "days": 22
+ },
+ "causes": {
+  "changes": 51,
+  "words": 51,
+  "named": 50
+ },
+ "index": {
+  "listed": 157,
+  "in_force": 152,
+  "gone": 5
+ },
+ "notes": 14,
+ "method": "5786c3a04dd7c07b",
+ "print": {
+  "day": "2023-10-22",
+  "words": "231258e8f73dd4c0ba9c344d0b38bb5f1aa80d2d8af51ca3e8d7d80a3e80b62d",
+  "exact": "cb06787fcb4583a62709c5589fafe8f8edad49321c830f6742f54b10b6ded2bd",
+  "provisions": 170
+ }
+}

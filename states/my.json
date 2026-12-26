@@ -1,0 +1,16 @@
+{
+ "state": "Malaysia",
+ "language": "en",
+ "publisher": "Attorney General's Chambers, Laws of Malaysia (ILMS)",
+ "site": "https://lom.agc.gov.my",
+ "laws": "https://lom.agc.gov.my/principal.php?type=reprint",
+ "act": "Federal Constitution",
+ "past": "some",
+ "then": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Federal%20Constitution%20(Reprint%202020).pdf",
+ "official": "Laws of Malaysia online, published by the Attorney General's Chambers. The AGC states that the online text is not the official reprint; the printed reprint is.",
+ "gazette": {
+  "name": "Warta Kerajaan Persekutuan",
+  "site": "https://lom.agc.gov.my"
+ },
+ "note": "The site answers HTTP 500 to every page. A reprint as at 30 November 2025 is listed."
+}

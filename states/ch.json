@@ -1,0 +1,17 @@
+{
+ "state": "Switzerland",
+ "language": "de",
+ "publisher": "Federal Chancellery, Fedlex",
+ "site": "https://www.fedlex.admin.ch/",
+ "laws": "https://www.fedlex.admin.ch/de/cc",
+ "act": "Bundesverfassung der Schweizerischen Eidgenossenschaft",
+ "sample": "https://www.fedlex.admin.ch/eli/cc/1999/404/de",
+ "past": "every version",
+ "official": "This is not an official publication. Only the publication by the Federal Chancellery is authoritative.",
+ "licence": "No copyright (art. 5 Copyright Act); reuse is free under the conditions of art. 49 Publications Ordinance (SR 170.512.1)",
+ "gazette": {
+  "name": "Amtliche Sammlung des Bundesrechts",
+  "site": "https://www.fedlex.admin.ch/de/oc"
+ },
+ "note": "robots.txt closes /filestore/ to robots, although the publisher's guide for reuse gives those addresses for download"
+}

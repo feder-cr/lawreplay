@@ -1,0 +1,50 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://agm.gov.bz/uploads/laws/6aa0784753c95_CAP_04_Belize_Constitution_Act.pdf",
+ "title": "Belize Constitution Act, Chapter 4",
+ "country": "bz",
+ "language": "en",
+ "publisher": "Attorney General's Ministry of Belize",
+ "site": "https://agm.gov.bz",
+ "official": "Revised Edition 2020 of the Substantive Laws of Belize, showing the law as at 31 December 2020, printed by authority of the Government of Belize.",
+ "enacted": "1981-09-21",
+ "outdated": "It is the Revised Edition 2020, showing the law as at 31 December 2020. Later amendments, among them Act No. 6 of 2021 (Ninth Amendment) and Act No. 25 of 2022 (Tenth Amendment, Senior Courts), are not in it.",
+ "known_errors": [
+  {
+   "at": "sec_1",
+   "why": "the margin title of section 2, \"Constitution is supreme law.\", is printed on the page before, beside section 1(2), and reads here as part of its heading"
+  },
+  {
+   "at": "sec_2",
+   "why": "its margin title is printed on the page before, beside section 1(2)"
+  },
+  {
+   "at": "sec_86",
+   "why": "the copy prints no margin title"
+  },
+  {
+   "at": "sec_144",
+   "why": "the copy prints \"effecttual\""
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 67,
+ "method": "61acb110e07ec31e",
+ "print": {
+  "day": "2026-12-26",
+  "words": "b47af43dcb8ae893c04a3316b5ccc2333c0ce365271b34a17a34ad0349e739b3",
+  "exact": "b82792a0aeb6bf3389976ff129a0f32d7e02c61e2dca8e439bb5ae5f7754a35c",
+  "provisions": 176
+ }
+}

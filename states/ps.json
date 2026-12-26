@@ -1,0 +1,10 @@
+{
+ "state": "Palestine",
+ "publisher": "Official Gazette (Al-Waqa'i al-Filastiniyya) and Diwan al-Fatwa wa-al-Tashri, per the register",
+ "site": "https://muqtafi.birzeit.edu",
+ "laws": "https://muqtafi.birzeit.edu",
+ "gazette": {
+  "name": "الوقائع الفلسطينية"
+ },
+ "note": "Al-Muqtafi is a university site, not an official one, and it times out. pcm.gov.ps does not resolve."
+}

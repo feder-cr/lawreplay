@@ -1,0 +1,17 @@
+{
+ "state": "Qatar",
+ "language": "en",
+ "publisher": "Government Communications Office, Qatar",
+ "site": "https://www.gco.gov.qa",
+ "laws": "https://www.almeezan.qa",
+ "act": "The Permanent Constitution of the State of Qatar (2004), English edition of 2024",
+ "sample": "https://www.gco.gov.qa/wp-content/uploads/2025/09/permanent_constitution_state_qatar_en.pdf",
+ "has": "continue to exercise its functions until the members of the new",
+ "past": "none",
+ "official": "The Government Communications Office's English edition (second edition, 2024, with the 2024 amendments); the authentic text is the Arabic one.",
+ "gazette": {
+  "name": "الجريدة الرسمية",
+  "site": "https://www.almeezan.qa"
+ },
+ "note": "The office's Arabic PDF gives no readable letters: its fonts yield control characters. The law portal almeezan.qa is a script shell."
+}

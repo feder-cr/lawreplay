@@ -1,0 +1,17 @@
+{
+ "state": "South Korea",
+ "language": "en",
+ "publisher": "Korea Legislation Research Institute (한국법제연구원)",
+ "site": "https://elaw.klri.re.kr",
+ "laws": "https://www.law.go.kr",
+ "act": "Constitution of the Republic of Korea (1948, wholly amended 29 October 1987)",
+ "sample": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=1&lang=ENG",
+ "has": "until such time as the new organizations are created under this Constitution",
+ "past": "none",
+ "official": "A government research institute's English translation; only the Korean text is the law.",
+ "gazette": {
+  "name": "대한민국 전자관보",
+  "site": "https://gwanbo.go.kr"
+ },
+ "note": "The Korean text at law.go.kr (lsiSeq=61603) is drawn by script; its open API needs a key."
+}

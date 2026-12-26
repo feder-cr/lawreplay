@@ -1,0 +1,19 @@
+{
+ "state": "Austria",
+ "language": "de",
+ "publisher": "Bundeskanzleramt (Rechtsinformationssystem des Bundes, RIS)",
+ "site": "https://www.ris.bka.gv.at",
+ "laws": "https://www.ris.bka.gv.at/Bundesrecht/",
+ "act": "Bundes-Verfassungsgesetz (B-VG)",
+ "sample": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10000138",
+ "has": "Die für die Aufnahme der Tätigkeit der Kommissionen und des Menschenrechtsbeirats erforderlichen organisatorischen und personellen Maßnahmen",
+ "past": "any day",
+ "then": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10000138&FassungVom=01.01.2020",
+ "then_has": "Österreich ist eine demokratische Republik. Ihr Recht geht vom Volk aus.",
+ "official": "Federal consolidated law (Bundesrecht konsolidiert). Each paragraph has dated versions and cites its BGBl. amendment. The consolidated text is not legally binding; the authentic text is in the Bundesgesetzblatt (authentisch).",
+ "gazette": {
+  "name": "Bundesgesetzblatt",
+  "site": "https://www.ris.bka.gv.at/Bgbl-Auth/"
+ },
+ "note": "Whole act on one page (GeltendeFassung.wxe; FassungVom=YYYY-MM-DD for an earlier day; with no language sent, DD.MM.YYYY is read month first). Open data API: data.bka.gv.at/ris/api/v2.6/ (CC BY 4.0), one document per paragraph and version. Limits: one request per 2 s, no parallel connections, queries only 20:00-05:00 Austrian time, weekends and holidays; more than small use: tell ris.it@bka.gv.at."
+}

@@ -1,0 +1,30 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://pravo.by/pravovaya-informatsiya/pomniki-gistoryi-prava-belarusi/kanstytutsyynae-prava-belarusi/kanstytutsyi-belarusi/kanstytutsyya-1994-goda-sa-zmyanennyami-i-dapa-nennyami2022/",
+ "title": "Канстытуцыя Рэспублікі Беларусь",
+ "country": "by",
+ "language": "be",
+ "publisher": "Нацыянальны прававы Інтэрнэт-партал Рэспублікі Беларусь (pravo.by)",
+ "site": "https://pravo.by",
+ "official": "The state legal information portal; the page gives the Constitution in Belarusian as amended to the referendum of 27 February 2022.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "221a847615864227",
+ "print": {
+  "day": "2026-12-26",
+  "words": "8e107aa1ad4c3c562af207e5690b131affb826847d9d71f67c45d07a9fb677ac",
+  "exact": "305017e5d30a11b82ba017a12aa27cc29d1da6d2ce1daf4a0984c8a628f6ae60",
+  "provisions": 178
+ }
+}

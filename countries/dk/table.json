@@ -1,0 +1,305 @@
+{
+ "country": "dk",
+ "name": "Denmark",
+ "language": "da",
+ "publisher": "Retsinformation (Civilstyrelsen)",
+ "site": "https://www.retsinformation.dk",
+ "official": "Retsinformation is the Danish state's legal information system; acts and consolidated acts are announced in Lovtidende.",
+ "acts": [
+  {
+   "key": "databeskyttelsesloven",
+   "id": "https://www.retsinformation.dk/eli/lta/2018/502",
+   "same_as": [
+    "https://www.retsinformation.dk/eli/lta/2024/289"
+   ],
+   "title": "Lov om supplerende bestemmelser til forordning om beskyttelse af fysiske personer i forbindelse med behandling af personoplysninger og om fri udveksling af sådanne oplysninger (databeskyttelsesloven)",
+   "enacted": "2018-05-23",
+   "published": "2018-05-24",
+   "has": "Europa-Parlamentets, Rådets og Kommissionens dokumenter (EFT L 145 af 31.5.2001, s. 43).",
+   "versions": [
+    {
+     "lta": "2018/502",
+     "day": "2018-05-25",
+     "why": "§ 46 of the act: it enters into force on 25 May 2018"
+    },
+    {
+     "lta": "2024/289",
+     "day": "2024-01-01",
+     "why": "the consolidation names lov nr. 1783 and lov nr. 1784 of 28 December 2023; both commencement provisions that it prints say 1 January 2024"
+    }
+   ],
+   "gaps": [
+    {
+     "why": "The record has two whole texts of the publisher: the act as announced in 2018 and the consolidation LBK nr 289 of 2024, which takes in every amendment that the publisher names between them. The consolidation does not reprint the royal enacting formula, the seal or the signatures of 2018, so from 2024 the record shows the signatures and the seal as gone and the preamble without the formula: the consolidation omits them, no amending act removed them."
+    },
+    {
+     "why": "The annex reprints the EU General Data Protection Regulation. The act says in its footnote that the reprint is for practical reasons and does not affect the Regulation's direct effect in Denmark."
+    }
+   ]
+  },
+  {
+   "key": "forskelsbehandlingsloven",
+   "id": "https://www.retsinformation.dk/eli/lta/1996/459",
+   "same_as": [
+    "https://www.retsinformation.dk/eli/lta/2008/1349",
+    "https://www.retsinformation.dk/eli/lta/2017/1001",
+    "https://www.retsinformation.dk/eli/lta/2024/399"
+   ],
+   "title": "Lov om forbud mod forskelsbehandling på arbejdsmarkedet m.v.",
+   "enacted": "1996-06-12",
+   "has": "Dette direktiv er rettet til medlemsstaterne. Udfærdiget i Bruxelles, den 27. november 2000.",
+   "dates": "edition",
+   "versions": [
+    {
+     "lta": "2008/1349",
+     "day": "2009-01-01",
+     "why": "the consolidation of 16 December 2008 already holds § 14 of lov nr. 387 of 2008, which enters into force on 1 January 2009: from that day all of it is in force"
+    },
+    {
+     "lta": "2017/1001",
+     "day": "2017-08-24",
+     "why": "the day the consolidation was signed"
+    },
+    {
+     "lta": "2024/399",
+     "day": "2024-04-05",
+     "why": "the day the consolidation was signed"
+    }
+   ],
+   "gaps": [
+    {
+     "why": "The record begins with the consolidation LBK nr 1349 of 2008. The act of 1996 and the consolidation of 2005 have no text in the publisher's XML."
+    },
+    {
+     "why": "A change between two consolidations appears with the later one, dated by the day it was signed. The days of effect are in the commencement provisions that the act prints at its end: for LBK nr 1001 of 2017 lov nr. 1489 of 2014 (1 January 2015, one item 1 January 2016), for LBK nr 399 of 2024 lov nr. 2591 of 2021 (1 January 2022) and lov nr. 372 of 2022 (1 July 2022)."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "xml",
+  "arrange": [
+   {
+    "unwrap": "DokumentIndhold"
+   },
+   {
+    "name": "Hymne/Exitus",
+    "as": "p"
+   },
+   {
+    "name": "TekstGruppe/Exitus",
+    "as": "p"
+   },
+   {
+    "name": "Titel/Nota",
+    "as": "p"
+   },
+   {
+    "name": "Ikraft/Exitus",
+    "as": "intro"
+   },
+   {
+    "group": "Dokument",
+    "before": "head",
+    "starts": [
+     {
+      "match": "TitelGruppe",
+      "as": "top"
+     },
+     {
+      "match": "Bog",
+      "as": "main"
+     },
+     {
+      "match": "UnderskriftGruppe",
+      "as": "final"
+     },
+     {
+      "match": "Bilag",
+      "as": "schedules"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "Meta[.^=LOV]",
+    "name": "signatures"
+   },
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "Afsnit[.^=Afsnit]",
+    "kind": "part",
+    "id": "Explicatus",
+    "re": "^Afsnit\\s+([IVX]+)$"
+   },
+   {
+    "match": "Kapitel",
+    "kind": "chp",
+    "id": "Explicatus",
+    "re": "^Kapitel\\s+(\\d+(?:\\s[a-z])?)$"
+   },
+   {
+    "match": "Bog//Paragraf",
+    "kind": "sec",
+    "id": "Explicatus",
+    "re": "^§\\s*(\\d+(?:\\s[a-z])?)\\.$"
+   },
+   {
+    "match": "Ikraft",
+    "kind": "ikraft",
+    "id": "intro",
+    "re": "^Lov\\s+nr\\.\\s+(\\d+\\s+af\\s+\\d+\\.\\s+\\w+\\s+\\d{4})"
+   },
+   {
+    "match": "final",
+    "name": "final"
+   },
+   {
+    "match": "Bilag",
+    "kind": "annex",
+    "id": "Explicatus",
+    "re": "^Bilag\\s+(\\d+)$"
+   }
+  ],
+  "roles": [
+   {
+    "match": "Meta[.^=LOV]/Signature",
+    "role": "text"
+   },
+   {
+    "match": "Meta[.^=LOV]/PlaceOfSignature",
+    "role": "text"
+   },
+   {
+    "match": "Meta/*",
+    "role": "out",
+    "why": "the document's metadata (numbers, dates, status, ministry, links to later acts); in a consolidation also the minister's signature of the announcement, which is not the act's"
+   },
+   {
+    "match": "Titel/p/Explicatus",
+    "role": "out",
+    "why": "the number of a footnote"
+   },
+   {
+    "match": "Ikraft//Nota/Explicatus",
+    "role": "out",
+    "why": "the number of a footnote"
+   },
+   {
+    "match": "Ikraft//Nota/Exitus",
+    "role": "out",
+    "why": "the ministry's footnote in the consolidated text: which provisions an amending act changed, or when it was announced",
+    "keep": true
+   },
+   {
+    "match": "Bilag//Nota/Explicatus",
+    "role": "out",
+    "why": "the number of a footnote"
+   },
+   {
+    "match": "Bilag//Nota/Exitus",
+    "role": "out",
+    "why": "a footnote of the annexed EU directive (a reference to the Official Journal), printed inside the sentence it hangs from",
+    "keep": true
+   },
+   {
+    "match": "Bilag//p[.^=Links til EF direktiver]",
+    "role": "out",
+    "why": "the publisher's list of links to the EU directives (their CELEX numbers) at the end of the annex: not part of the directive",
+    "keep": true
+   },
+   {
+    "match": "Bilag//p[.~=^Direktiv \\d+/\\d+/EF Celex no\\.]",
+    "role": "out",
+    "why": "the publisher's list of links to the EU directives (their CELEX numbers) at the end of the annex: not part of the directive",
+    "keep": true
+   },
+   {
+    "match": "Indledning",
+    "role": "out",
+    "why": "the ministry's introduction to a consolidated text: it says which amending acts are taken in, and is not part of the act",
+    "keep": true
+   },
+   {
+    "match": "Ikraft//Paragraf/Explicatus",
+    "role": "text"
+   },
+   {
+    "match": "IkraftCentreretParagraf/Explicatus",
+    "role": "text"
+   },
+   {
+    "match": "Ikraft/intro",
+    "role": "heading"
+   },
+   {
+    "match": "Afsnit/Explicatus",
+    "role": "num"
+   },
+   {
+    "match": "Kapitel/Explicatus",
+    "role": "num"
+   },
+   {
+    "match": "Paragraf/Explicatus",
+    "role": "num"
+   },
+   {
+    "match": "Bilag/Explicatus",
+    "role": "num"
+   },
+   {
+    "match": "Afsnit/Rubrica",
+    "role": "heading"
+   },
+   {
+    "match": "Kapitel/Rubrica",
+    "role": "heading"
+   },
+   {
+    "match": "Bilag/Rubrica",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "main",
+    "role": "text"
+   },
+   {
+    "match": "final",
+    "role": "text"
+   },
+   {
+    "match": "schedules",
+    "role": "text"
+   }
+  ],
+  "clean": [
+   {
+    "re": "^Bekendtgørelse af (?=lov om )",
+    "why": "the words with which the ministry announces a consolidated text (lovbekendtgørelse): not part of the act's title"
+   }
+  ],
+  "blocks": [
+   "p",
+   "Stk",
+   "Indentatio",
+   "Paragraf",
+   "IkraftCentreretParagraf",
+   "Segl",
+   "Signature",
+   "PlaceOfSignature"
+  ],
+  "spaced": [
+   "Linea",
+   "Explicatus"
+  ]
+ }
+}

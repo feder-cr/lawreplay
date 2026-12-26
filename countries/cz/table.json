@@ -1,0 +1,245 @@
+{
+ "country": "cz",
+ "name": "Czechia",
+ "language": "cs",
+ "publisher": "Poslanecká sněmovna Parlamentu České republiky",
+ "site": "https://www.psp.cz",
+ "official": "Web page of the Chamber of Deputies. The authentic text is the one of the Collection of Laws (e-Sbírka).",
+ "acts": [
+  {
+   "key": "ustava",
+   "id": "https://www.psp.cz/docs/laws/constitution.html",
+   "url": "https://www.psp.cz/docs/laws/constitution.html",
+   "title": "Ústava České republiky",
+   "enacted": "1992-12-16",
+   "has": "Tato Ústava nabývá účinnosti dnem 1. ledna 1993",
+   "outdated": "The Chamber's page stops at constitutional act 98/2013 Sb. It lacks constitutional act 87/2024 Sb., in force since 1 January 2026, which changed Article 16(2), Article 17(1) and 17(3), and Article 102(2) and 102(3)."
+  },
+  {
+   "key": "listina",
+   "id": "https://www.psp.cz/docs/laws/listina.html",
+   "url": "https://www.psp.cz/docs/laws/listina.html",
+   "title": "Listina základních práv a svobod",
+   "enacted": "1992-12-16",
+   "has": "Osobám v povoláních, která jsou bezprostředně nezbytná pro ochranu života a zdraví, může zákon omezit právo na stávku"
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {
+    "name": "div[@id=main-content]",
+    "as": "main"
+   },
+   {
+    "unwrap": "div[@class=page-title]"
+   },
+   {
+    "unwrap": "dl"
+   },
+   {
+    "unwrap": "dt"
+   },
+   {
+    "unwrap": "a"
+   },
+   {
+    "unwrap": "main/center[.~=^Článek \\d+\\w?$]"
+   },
+   {
+    "lines": "main/center"
+   },
+   {
+    "name": "main/b",
+    "re": "^Článek \\d+\\w?$",
+    "as": "arthead"
+   },
+   {
+    "name": "main/h2",
+    "re": "^Hlava ",
+    "as": "chaphead"
+   },
+   {
+    "name": "main/h2",
+    "re": "^Oddíl ",
+    "as": "odshead"
+   },
+   {
+    "group": "main",
+    "before": "top",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chap"
+     },
+     {
+      "match": "odshead",
+      "as": "ods"
+     },
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "h4[.~=^Uhde]",
+      "as": "end"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "chap[.~=^Hlava první]",
+    "name": "chp_I"
+   },
+   {
+    "match": "chap[.~=^Hlava druhá]",
+    "name": "chp_II"
+   },
+   {
+    "match": "chap[.~=^Hlava třetí]",
+    "name": "chp_III"
+   },
+   {
+    "match": "chap[.~=^Hlava čtvrtá]",
+    "name": "chp_IV"
+   },
+   {
+    "match": "chap[.~=^Hlava pátá]",
+    "name": "chp_V"
+   },
+   {
+    "match": "chap[.~=^Hlava šestá]",
+    "name": "chp_VI"
+   },
+   {
+    "match": "chap[.~=^Hlava sedmá]",
+    "name": "chp_VII"
+   },
+   {
+    "match": "chap[.~=^Hlava osmá]",
+    "name": "chp_VIII"
+   },
+   {
+    "match": "ods[.~=^Oddíl první]",
+    "name": "dvs_1"
+   },
+   {
+    "match": "ods[.~=^Oddíl druhý]",
+    "name": "dvs_2"
+   },
+   {
+    "match": "ods[.~=^Oddíl třetí]",
+    "name": "dvs_3"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead",
+    "re": "Článek (\\w+)"
+   },
+   {
+    "match": "end",
+    "name": "signatures"
+   }
+  ],
+  "roles": [
+   {
+    "match": "head/title",
+    "role": "out",
+    "why": "title of the web page"
+   },
+   {
+    "match": "div[@id=header]",
+    "role": "out",
+    "why": "header of the website"
+   },
+   {
+    "match": "div[@id=menu]",
+    "role": "out",
+    "why": "menu of the website"
+   },
+   {
+    "match": "div[@id=tools]",
+    "role": "out",
+    "why": "search and login tools of the website"
+   },
+   {
+    "match": "div[@id=footer]",
+    "role": "out",
+    "why": "footer of the website"
+   },
+   {
+    "match": "h3[.~=^ústavní zákon č\\. 1/1993]",
+    "role": "out",
+    "why": "publisher's line with the act's number and the amending acts the text includes",
+    "keep": true
+   },
+   {
+    "match": "line[.~=^Ústavní zákon č\\. 2/1993 Sb\\. ve znění]",
+    "role": "out",
+    "why": "publisher's line with the act's number and the amending acts the text includes",
+    "keep": true
+   },
+   {
+    "match": "line[.~=^a ústavního zákona č\\. 295/2021]",
+    "role": "out",
+    "why": "publisher's line with the act's number and the amending acts the text includes",
+    "keep": true
+   },
+   {
+    "match": "art[.~=^Článek \\d+\\w? Zrušen$]",
+    "role": "gone"
+   },
+   {
+    "match": "arthead",
+    "role": "num"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "odshead",
+    "role": "num"
+   },
+   {
+    "match": "chap/h2",
+    "role": "heading"
+   },
+   {
+    "match": "chap/h3",
+    "role": "heading"
+   },
+   {
+    "match": "ods/h3",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "end",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "br",
+   "p",
+   "h1",
+   "h2",
+   "h4",
+   "center",
+   "line"
+  ]
+ }
+}

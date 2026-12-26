@@ -1,0 +1,15 @@
+{
+ "state": "Belize",
+ "language": "en",
+ "publisher": "Attorney General's Ministry of Belize",
+ "site": "https://agm.gov.bz",
+ "laws": "https://agm.gov.bz/laws",
+ "act": "Belize Constitution Act, Chapter 4 (Revised Edition 2020)",
+ "sample": "https://agm.gov.bz/uploads/laws/6aa0784753c95_CAP_04_Belize_Constitution_Act.pdf",
+ "has": "to receive reasonable compensation within a reasonable time in accordance with the law authorising the acquisition of such property",
+ "official": "Revised Edition 2020 of the Substantive Laws, showing the law as at 31 December 2020, printed by authority of the Government of Belize.",
+ "gazette": {
+  "name": "Belize Government Gazette"
+ },
+ "note": "Laws list page is drawn by script and its API answers 403 to a program. CAP_004s is the subsidiary laws, not the Constitution; CAP_04 is the Constitution."
+}

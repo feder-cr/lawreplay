@@ -1,0 +1,386 @@
+{
+ "country": "ky",
+ "name": "Cayman Islands",
+ "language": "en",
+ "publisher": "Constitutional Commission of the Cayman Islands",
+ "site": "https://www.constitutionalcommission.ky",
+ "official": "An unofficial consolidation for information of the Constitution (Schedule 2 to the Order of 2009) with the amendments of 2016 and 2020, published by the Constitutional Commission; the authentic texts are the statutory instruments. It writes Parliament where they said Legislative Assembly.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.constitutionalcommission.ky/upimages/educationdoc/FINALCaymanIslandsConstitutionOrder2009ConsolidatedwithAmendments_1717439877_1717439877.pdf",
+   "url": "https://www.constitutionalcommission.ky/upimages/educationdoc/FINALCaymanIslandsConstitutionOrder2009ConsolidatedwithAmendments_1717439877_1717439877.pdf",
+   "title": "The Constitution of the Cayman Islands",
+   "has": "there shall be substituted the words",
+   "known_errors": [
+    {
+     "at": "sec_37",
+     "why": "the copy prints \"ofState\" as one word"
+    },
+    {
+     "at": "sec_93",
+     "why": "the copy prints \"ofelections\" as one word"
+    },
+    {
+     "at": "sec_122",
+     "why": "the copy prints \"ofindividuals\" as one word"
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "word_gap": 0.03,
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2|3|4)$]/line",
+    "as": "contents"
+   },
+   {
+    "name": "page[@n=5]/line[@y~=^(\\d\\d|1(0|1|2|3|4)\\d)$]",
+    "as": "contents"
+   },
+   {
+    "name": "page[@n=60]/line[@size=14]",
+    "as": "schedhead"
+   },
+   {
+    "name": "page[@n=60]/line[@size=12]",
+    "as": "schedtitle"
+   },
+   {
+    "name": "page[@n=60]/line[@bold]",
+    "as": "parahead",
+    "re": "^\\d{3}\\. "
+   },
+   {
+    "name": "page/line[@x~=^(83|84)$][@y~=^7\\d\\d$]",
+    "as": "footnote",
+    "re": "^(\\d{1,2} |revocation of them)"
+   },
+   {
+    "name": "page/line[@x~=^(83|84)$][@y~=^7\\d\\d$]",
+    "as": "actref",
+    "re": "^\\([a-z]\\) \\d{4} "
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "document/line[@running]",
+    "as": "running"
+   },
+   {
+    "name": "footnote/sup",
+    "as": "fnum"
+   },
+   {
+    "name": "document/line[@size=7]",
+    "as": "footmark"
+   },
+   {
+    "name": "document/line",
+    "as": "parthead",
+    "re": "^PART [IVX]+$"
+   },
+   {
+    "name": "document/line[@size=12]",
+    "as": "parttitle"
+   },
+   {
+    "name": "document/line",
+    "as": "divhead",
+    "re": "^(The Grand Court|The Court of Appeal|Other matters)$"
+   },
+   {
+    "name": "document/line[@size=14]",
+    "as": "title"
+   },
+   {
+    "name": "document/line[@bold]",
+    "as": "secstart",
+    "re": "^\\d{1,3}[A-Z]?\\."
+   },
+   {
+    "name": "document/line[@bold][@gap~=^(9|1(0|1|2|3|4))$]",
+    "as": "headmore"
+   },
+   {
+    "name": "document/line[@bold]",
+    "as": "sechead"
+   },
+   {
+    "name": "document/line[@x~=^(9(6|7|8|9)|1(0|1|2|3)\\d)$]",
+    "as": "first",
+    "re": "^(\\([a-z]{1,4}\\)|\\(\\d{1,2}[A-Z]?\\))|^“|^•"
+   },
+   {
+    "name": "document/line[@y~=^(6|7)\\d$]",
+    "as": "cont",
+    "re": "^(?![(“•])"
+   },
+   {
+    "name": "document/line[@gap~=^(1(6|7|8|9)|(2|3|4|5|6|7|8|9)\\d)$]",
+    "as": "first",
+    "re": "^(?![a-z–—])"
+   },
+   {
+    "name": "document/line[@x~=^(90|91|92)$][@gap~=^(1(7|8|9)|(2|3)\\d)$]",
+    "as": "first"
+   },
+   {
+    "mark": "secstart",
+    "re": "\\d{1,3}[A-Z]?\\. ?—?",
+    "as": "no"
+   },
+   {
+    "mark": "parahead",
+    "re": "\\d{3}\\.",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "schedhead",
+      "as": "schedule"
+     }
+    ],
+    "before": "top"
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "divhead",
+      "as": "div"
+     }
+    ]
+   },
+   {
+    "group": [
+     "part",
+     "part/div"
+    ],
+    "starts": [
+     {
+      "match": "sechead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": "schedule",
+    "starts": [
+     {
+      "match": "parahead",
+      "as": "para"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "para"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   },
+   {
+    "group": "sec",
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     },
+     {
+      "match": "secstart",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead",
+    "re": "PART ([IVX]+)"
+   },
+   {
+    "match": "div",
+    "kind": "div",
+    "id": "divhead",
+    "re": "(.+)",
+    "nest": true
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "p/secstart/no",
+    "re": "(\\d+[A-Z]?)"
+   },
+   {
+    "match": "schedule",
+    "name": "sched"
+   },
+   {
+    "match": "para",
+    "kind": "para",
+    "id": "parahead/no",
+    "re": "(\\d+)",
+    "nest": true
+   }
+  ],
+  "footnotes": [
+   {
+    "mark": "sup",
+    "to": ".",
+    "note": "footnote",
+    "id": "fnum",
+    "drop": "fnum"
+   }
+  ],
+  "roles": [
+   {
+    "match": "*[@running]",
+    "role": "out",
+    "why": "running head of the consolidation and page number"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "cover, contents and the publisher's notes before the Constitution"
+   },
+   {
+    "match": "footnote",
+    "role": "out",
+    "why": "footnote of the consolidation on an amendment"
+   },
+   {
+    "match": "actref",
+    "role": "out",
+    "why": "footnote of the statutory instrument giving the chapter of an Act of Parliament"
+   },
+   {
+    "match": "footmark",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "sup",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "parthead",
+    "role": "num"
+   },
+   {
+    "match": "parttitle",
+    "role": "heading"
+   },
+   {
+    "match": "schedhead",
+    "role": "heading"
+   },
+   {
+    "match": "schedtitle",
+    "role": "heading"
+   },
+   {
+    "match": "sechead",
+    "role": "heading"
+   },
+   {
+    "match": "divhead",
+    "role": "heading"
+   },
+   {
+    "match": "headmore",
+    "role": "heading"
+   },
+   {
+    "match": "parahead",
+    "role": "heading"
+   },
+   {
+    "match": "secstart",
+    "role": "text"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "sec",
+    "role": "text"
+   },
+   {
+    "match": "schedule",
+    "role": "text"
+   },
+   {
+    "match": "para",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "cont",
+   "title",
+   "parttitle",
+   "parthead",
+   "divhead",
+   "secstart",
+   "sechead",
+   "headmore",
+   "parahead",
+   "schedhead",
+   "schedtitle",
+   "footnote"
+  ],
+  "clean": [
+   {
+    "re": "(?<=\\.) (?=—)",
+    "why": "gap the copy leaves between a section number and its dash"
+   },
+   {
+    "re": "(?<=2002|1833)\\(a\\)",
+    "why": "mark of a footnote of the statutory instrument"
+   },
+   {
+    "re": "(?<=Opposition) (?=;|$)",
+    "why": "gap before a raised footnote mark"
+   },
+   {
+    "re": "(?<=Commissioner) (?=;|$)",
+    "why": "gap before a raised footnote mark"
+   }
+  ]
+ }
+}

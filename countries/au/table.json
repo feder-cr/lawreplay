@@ -1,0 +1,101 @@
+{
+ "country": "au", "name": "Australia", "language": "en",
+ "publisher": "Office of Parliamentary Counsel (Federal Register of Legislation)", "site": "https://www.legislation.gov.au",
+ "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+ "official": "Acts and their compilations as registered on the government's Federal Register of Legislation. A compilation shows the law as amended; the amending Acts themselves are what was enacted.",
+ "acts": [
+  {"key": "constitution", "title_id": "C2004Q00685", "id": "https://www.legislation.gov.au/C2004Q00685", "same_as": ["C2004Q00685"],
+   "title": "Commonwealth of Australia Constitution Act (The Constitution)", "enacted": "1900-07-09"},
+  {"key": "inslm-act-2010", "title_id": "C2010A00032", "id": "https://www.legislation.gov.au/C2010A00032", "same_as": ["C2010A00032"],
+   "title": "Independent National Security Legislation Monitor Act 2010", "enacted": "2010-04-13",
+   "known_errors": [
+    {"at": "enacting", "why": "the publisher's compilations do not print the enacting words, which are part of the Act (Acts Interpretation Act 1901, s 13(2)(c)): they show as gone from the first compilation, but were never repealed"}
+   ]}
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {"unwrap": "body/div"},
+   {"group": "body", "before": "front", "starts": [
+    {"match": "p[@class=ENotesHeading1]", "as": "endnotes"},
+    {"match": "p[@class=NotesSection]", "as": "endnotes"},
+    {"match": "p[@class=TableA0]", "as": "transitional"},
+    {"match": "p[@class=2ndRd]", "as": "speech"},
+    {"match": "p[@class=LongT]", "as": "main"}
+   ]},
+   {"group": "main", "starts": [
+    {"match": "p[@class=ActHead1][.=SCHEDULE.]", "as": "schedule"},
+    {"match": "p[@class=ActHead1]", "as": "chapter"}
+   ]},
+   {"group": ["main", "chapter"], "starts": [{"match": "p[@class=ActHead2]", "as": "part"}]},
+   {"group": "part", "starts": [{"match": "p[@class=ActHead3]", "as": "division"}]},
+   {"group": ["chapter", "part", "division"], "starts": [
+    {"match": "p[@class=ActHead5]", "as": "section"},
+    {"match": "part", "as": "after"},
+    {"match": "division", "as": "after"}
+   ]},
+   {"group": "main", "starts": [
+    {"match": "p[@class=LongT]", "as": "preface"},
+    {"match": "p[.^=WHEREAS]", "as": "preamble"},
+    {"match": "p[.=The Parliament of Australia enacts:]", "as": "enacting"},
+    {"match": "p[.=The Constitution.]", "as": "constitution"},
+    {"match": "p[@class=ActHead5]", "as": "clause"},
+    {"match": "chapter", "as": "after"},
+    {"match": "part", "as": "after"},
+    {"match": "schedule", "as": "after"}
+   ]}
+  ],
+  "blocks": ["p", "tr", "table"],
+  "spaced": ["td"],
+  "provisions": [
+   {"match": "preface", "name": "preface"},
+   {"match": "preamble", "name": "preamble"},
+   {"match": "enacting", "name": "enacting"},
+   {"match": "clause", "kind": "cl", "id": "p", "re": "^(\\d+)\\."},
+   {"match": "constitution", "name": "constitution"},
+   {"match": "chapter", "kind": "chp", "id": "p", "re": "^Chapter\\s+([IVXL]+)\\."},
+   {"match": "part", "kind": "part", "id": "p", "re": "^Part\\s+([0-9IVXL]+[A-Z]*)\\W", "nest": true},
+   {"match": "division", "kind": "dvs", "id": "p", "re": "^Division\\s+(\\d+[A-Z]*)\\W", "nest": true},
+   {"match": "section", "kind": "sec", "id": "p", "re": "^(\\d+[A-Z]*)\\.?(?:\\s|$)"},
+   {"match": "schedule", "name": "schedule"}
+  ],
+  "roles": [
+   {"match": "head", "role": "out", "why": "title of the web page that carries the text, not part of the printed Act"},
+   {"match": "front", "role": "out", "why": "cover page, the publisher's statement about the compilation and its table of contents, printed before the long title"},
+   {"match": "endnotes", "role": "out", "why": "publisher's endnotes: how to read the compilation, the list of amending Acts and the amendment history"},
+   {"match": "transitional", "role": "out", "why": "application, saving and transitional provisions of an amending Act, reprinted by the publisher in its notes; not part of this Act", "keep": true},
+   {"match": "speech", "role": "out", "why": "publisher's note after the Act: the days of the Minister's second reading speeches and the number of the Bill"},
+   {"match": "preface/p[@class=TOC2]", "role": "out", "why": "table of contents"},
+   {"match": "preface/p[@class=TOC3]", "role": "out", "why": "table of contents"},
+   {"match": "preface/p[@class=TOC5]", "role": "out", "why": "table of contents"},
+   {"match": "preface/p[.=Contents]", "role": "out", "why": "table of contents"},
+   {"match": "preface/p[@class=ShortTP1]", "role": "out", "why": "title of the Act, printed again at the head of its text"},
+   {"match": "preface/p[@class=ActNoP1]", "role": "out", "why": "number of the Act, printed under its title"},
+   {"match": "preface/p[@class=Page1]", "role": "out", "why": "the long title, printed a second time at the head of the Act as made; it is kept once, from the cover"},
+   {"match": "preface/p[@class=AssentDt]", "role": "out", "why": "date of Royal Assent, added in square brackets; not words of the Act", "keep": true},
+   {"match": "preface/table", "role": "out", "why": "date of Royal Assent, printed in square brackets above the preamble; not words of the Act", "keep": true},
+   {"match": "constitution/p[@class=ActHead5]", "role": "heading"},
+   {"match": "schedule/p[@class=ActHead1]", "role": "heading"},
+   {"match": "p[@class=ActHead5]//span[@class=CharSectno]", "role": "num"},
+   {"match": "p[@class=ActHead5]/a/span[.~=^\\d+\\.$]", "role": "num"},
+   {"match": "p[@class=ActHead5]//span[@class=superscriptstyle]", "role": "out", "why": "the publisher's pointer from a heading to its own endnote ([see Note 1])"},
+   {"match": "p[@class=ActHead5]", "role": "heading"},
+   {"match": "chapter/p[@class=ActHead1]//span[@class=CharChapNo]", "role": "num"},
+   {"match": "chapter/p[@class=ActHead1]//span[.=—]", "role": "num"},
+   {"match": "chapter/p[@class=ActHead1]", "role": "heading"},
+   {"match": "part/p[@class=ActHead2]//span[@class=CharPartNo]", "role": "num"},
+   {"match": "part/p[@class=ActHead2]//span[.=—]", "role": "num"},
+   {"match": "part/p[@class=ActHead2]", "role": "heading"},
+   {"match": "division/p[@class=ActHead3]//span[@class=CharDivNo]", "role": "num"},
+   {"match": "division/p[@class=ActHead3]//span[.=—]", "role": "num"},
+   {"match": "division/p[@class=ActHead3]", "role": "heading"},
+   {"match": "preface", "role": "text"},
+   {"match": "preamble", "role": "text"},
+   {"match": "enacting", "role": "text"},
+   {"match": "clause", "role": "text"},
+   {"match": "constitution", "role": "text"},
+   {"match": "section", "role": "text"},
+   {"match": "schedule", "role": "text"}
+  ]
+ }
+}

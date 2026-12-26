@@ -1,0 +1,45 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.arlis.am/hy/acts/102510",
+ "title": "Հայաստանի Հանրապետության Սահմանադրություն",
+ "country": "am",
+ "language": "hy",
+ "publisher": "Հայաստանի իրավական տեղեկատվական համակարգ (ARLIS)",
+ "site": "https://www.arlis.am/",
+ "official": "The state's single site for publishing normative acts. It says an edition marked Պաշտոնական ինկորպորացիա (official incorporation) has the status of the official source.",
+ "enacted": "2015-12-06",
+ "published": "2015-12-21",
+ "gaps": [
+  {
+   "to": "2015-12-22",
+   "why": "this is the wording adopted on 6 December 2015, which ARLIS keeps as an act of its own: the 1995 Constitution and its 2005 amendments are other records there (https://www.arlis.am/hy/acts/75780), with the articles numbered anew"
+  },
+  {
+   "why": "the publisher dates the whole edition 22 December 2015, but article 209 brings much of it (among it chapters 4 to 8 and 11 to 15) into force later, between 2016 and the day the new President takes office: the record does not date those apart"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2015-12-22",
+  "to": "2020-06-26",
+  "days": 2
+ },
+ "causes": {
+  "changes": 1,
+  "words": 1,
+  "named": 1
+ },
+ "index": {
+  "listed": 18,
+  "in_force": 18,
+  "gone": 0
+ },
+ "notes": 1,
+ "method": "5475bad6ebcdded9",
+ "print": {
+  "day": "2020-06-26",
+  "words": "d4d7f3c75155e0c3fec23f6204af02ac854ff36b69e7e9006a1b4d6b39f14da8",
+  "exact": "76d7330aee78d5bd93d9b98b29898a2add6df7fca15f038b332ae4f5325063d2",
+  "provisions": 239
+ }
+}

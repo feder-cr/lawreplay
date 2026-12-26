@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://ustavensud.mk/wp-content/uploads/2024/09/%D0%A3%D1%81%D1%82%D0%B0%D0%B2-%D0%BD%D0%B0-%D0%A0%D0%B5%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0-%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D0%B0-%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0.pdf",
+ "title": "Устав на Република Северна Македонија",
+ "country": "mk",
+ "language": "mk",
+ "publisher": "Уставен суд на Република Северна Македонија",
+ "site": "https://ustavensud.mk",
+ "official": "Edition of the Constitutional Court (Скопје, март 2022), with amendments I-XXXVI placed after the provisions they change. The Службен весник is authentic.",
+ "published": "1991-11-22",
+ "gaps": [
+  {
+   "why": "Not a consolidated text: the publisher prints each article with the wording of 1991 and, after it, the amendments that change it, and the amendments are not applied to the articles: they are provisions of their own. What an amendment replaces as a whole (articles 7, 15, 17, 48, 49, 69, 78, 98, 104 and 105, the preamble, Amendment II) and article 107, which Amendment XXX deletes, are marked gone. Articles changed only in part keep the wording of 1991, and Amendment XXXIII renames the Republic throughout."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 36,
+ "method": "bb9995c1ae9d88f5",
+ "print": {
+  "day": "2026-12-26",
+  "words": "508764b42d611524ece7b55e840f2ab4bac60b12cf023cfe994cc837c382e689",
+  "exact": "3fd2d876e35c60ae2b0c0e497c26e8d4ee420f9639960714d64a8703d0c8bc9c",
+  "provisions": 178
+ }
+}

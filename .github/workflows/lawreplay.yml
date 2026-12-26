@@ -1,0 +1,144 @@
+# Every day, each country on its own: fetch the official documents, read, build, check. Only a country that passes is
+# published. Every week, every state: is its law still where states/ says, and can a program still read it there.
+name: lawreplay
+on:
+  schedule: [{cron: "17 1 * * *"}, {cron: "43 2 * * 1"}]          # at night in Europe: some publishers ask for it
+  push: {branches: [main]}                                         # .github/plan.py says what the change touches
+  pull_request:
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: "lawreplay-${{ github.ref }}", cancel-in-progress: false}
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs: {countries: "${{ steps.plan.outputs.countries }}", states: "${{ steps.plan.outputs.states }}"}
+    steps:
+      - uses: actions/checkout@v7
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - run: python -m unittest discover -s tests
+      - run: python -m lawreplay check
+      - run: perl verify/verify.pl          # the second implementation must agree, on the vectors and on every act
+      - id: plan
+        run: python .github/plan.py
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          WEEKLY: "43 2 * * 1"
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || '0' }}
+
+  country:
+    needs: tests
+    if: needs.tests.outputs.countries != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false          # one country that fails does not stop the others
+      max-parallel: 20
+      matrix: {country: "${{ fromJSON(needs.tests.outputs.countries) }}"}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v6
+        with:
+          path: .sources
+          key: sources-${{ matrix.country }}-${{ github.run_id }}
+          restore-keys: sources-${{ matrix.country }}-
+      - run: cp -r corpus again
+      - run: pip install -q -r requirements.txt
+      - name: Fetch, read, build and check
+        id: run
+        env: {CC: "${{ matrix.country }}", EVENT: "${{ github.event_name }}"}
+        run: |
+          set -o pipefail
+          code=1
+          # a change to the program or to a table is tried on the documents already here; the sites are asked once a day
+          if [ "$EVENT" != schedule ] && [ "$EVENT" != workflow_dispatch ] && [ -d ".sources/$CC" ]; then
+            python -m lawreplay run "$CC" --jobs 4 --offline 2>&1 | tee report.txt && code=0
+          fi
+          if [ "$code" != 0 ]; then
+            python -m lawreplay run "$CC" --jobs 4 2>&1 | tee report.txt && code=0 || code=$?
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = 75 ]; then echo "::warning::$CC: its source does not answer, the record stays as it was"; exit 0; fi
+          if [ "$code" = 76 ]; then echo "::notice::$CC: its publisher wants programs at another hour"; exit 0; fi
+          exit "$code"
+      - name: Show the report
+        if: always()
+        run: (echo '```'; cat report.txt; echo '```') >> "$GITHUB_STEP_SUMMARY"
+      - name: Build it a second time from the same documents, and compare every byte
+        if: steps.run.outputs.code == '0'
+        env: {CC: "${{ matrix.country }}"}
+        run: |
+          python -m lawreplay --corpus again run "$CC" --offline --jobs 4 > /dev/null
+          diff -r "again/$CC" "corpus/$CC"
+      - uses: actions/upload-artifact@v7
+        if: steps.run.outputs.code == '0'
+        with: {name: "corpus-${{ matrix.country }}", path: "corpus/${{ matrix.country }}"}
+      - uses: actions/upload-artifact@v7
+        if: steps.run.outputs.code == '75'
+        with: {name: "silent-${{ matrix.country }}", path: report.txt}
+
+  scout:
+    needs: tests
+    if: needs.tests.outputs.states != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt      # to see whether a PDF holds text
+      - name: Ask the official source of each state for one act
+        env: {STATES: "${{ needs.tests.outputs.states }}"}
+        run: |
+          set -o pipefail
+          python -m lawreplay scout $STATES --jobs 24 --write | tee report.txt
+          (echo '```'; cat report.txt; echo '```') >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with: {name: states, path: states/scout.jsonl}
+
+  publish:
+    needs: [tests, country, scout]
+    if: ${{ !cancelled() && needs.tests.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v7
+        with: {ref: main}
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v8       # only the countries that passed uploaded one
+        with: {path: new}
+      - name: Replace the countries that passed, check everything once more, commit what changed
+        run: |
+          shopt -s nullglob
+          if [ -f new/states/scout.jsonl ]; then cp new/states/scout.jsonl states/; fi
+          for d in new/corpus-*; do cc="${d#new/corpus-}"; answered="$answered $cc"; rm -rf "corpus/$cc"; mkdir -p "corpus/$cc"; cp -r "$d"/. "corpus/$cc/"; done
+          for d in new/silent-*; do silent="$silent ${d#new/silent-}"; done
+          python -m lawreplay asked --answered "$answered" --silent "$silent" || late=1
+          python -m lawreplay check
+          perl verify/verify.pl
+          python -m lawreplay lists
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add corpus states README.md STATES.md
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Law as of $(date -u +%F)"
+            git push || { git pull --rebase && git push; }
+          fi
+          exit "${late:-0}"     # a source silent for a week is not an accident any more
+
+  gate:                         # the one verdict
+    needs: [tests, country, scout, publish]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "tests ${{ needs.tests.result }}, countries ${{ needs.country.result }}, scout ${{ needs.scout.result }}, publish ${{ needs.publish.result }}"
+          test "${{ needs.tests.result }}" = success
+          for r in "${{ needs.country.result }}" "${{ needs.scout.result }}" "${{ needs.publish.result }}"; do test "$r" = success -o "$r" = skipped; done

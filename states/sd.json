@@ -1,0 +1,10 @@
+{
+ "state": "Sudan",
+ "publisher": "Ministry of Justice",
+ "site": "https://www.moj.gov.sd",
+ "laws": "https://www.moj.gov.sd/sudanlaws",
+ "gazette": {
+  "name": "الجريدة الرسمية"
+ },
+ "note": "The laws page is a Kotobee e-book reader. files/download/166 is a short PDF, not the constitution."
+}

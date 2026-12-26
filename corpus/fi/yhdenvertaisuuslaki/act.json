@@ -1,0 +1,46 @@
+{
+ "lawreplay": "0.1",
+ "id": "http://data.finlex.fi/eli/sd/2014/1325/ajantasa",
+ "title": "Yhdenvertaisuuslaki",
+ "country": "fi",
+ "language": "fi",
+ "publisher": "Oikeusministeriö (Ministry of Justice), Finlex",
+ "site": "https://www.finlex.fi/",
+ "licence": "No copyright in laws and decrees (tekijänoikeuslaki 404/1961, 9 §)",
+ "official": "The Statute Book of Finland (Suomen säädöskokoelma) is the official publication; the consolidated text (ajantasainen lainsäädäntö) is not authoritative.",
+ "same_as": [
+  "1325/2014"
+ ],
+ "enacted": "2014-12-30",
+ "published": "2014-12-31",
+ "known_errors": [
+  {
+   "at": "sec_19",
+   "why": "the consolidated texts print the dash in the range of sections of 19 § as an en dash, the act as first published as an em dash; no amending act changed 19 § on 1 July 2021, so that change is of typography only"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2015-01-01",
+  "to": "2026-10-01",
+  "days": 6
+ },
+ "causes": {
+  "changes": 24,
+  "words": 23,
+  "named": 23
+ },
+ "index": {
+  "listed": 41,
+  "in_force": 41,
+  "gone": 0
+ },
+ "notes": 6,
+ "method": "34fb01c46bc59787",
+ "print": {
+  "day": "2026-10-01",
+  "words": "5ef6fcfde931a6d1e5294ada523b4382ffdb386a26d3f9be075474994d13fa65",
+  "exact": "2e47a06d7274bfd5dce17682a6ac278e7b073bc91dcb80f080350b4ed240edee",
+  "provisions": 43
+ }
+}

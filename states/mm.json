@@ -1,0 +1,14 @@
+{
+ "state": "Myanmar",
+ "language": "en",
+ "publisher": "Ministry of Foreign Affairs of Myanmar",
+ "site": "https://www.mofa.gov.mm",
+ "act": "Constitution of the Republic of the Union of Myanmar (2008)",
+ "sample": "https://www.mofa.gov.mm/wp-content/uploads/2018/02/myanmarconstitution2008mm.pdf",
+ "has": "The Republic of the Union of Myanmar may sue and be sued in the name of the Republic of the Union of Myanmar.",
+ "official": "The English translation printed by the state in 2008, in one book with the Burmese text, which alone is conclusive (art. 454).",
+ "gazette": {
+  "name": "ပြည်ထောင်စုသမ္မတမြန်မာနိုင်ငံတော် ပြန်တမ်း"
+ },
+ "note": "Odd PDF pages are English; even pages are Burmese in an old font without Unicode. A copy is at moi.gov.mm (general-pdf/2020-06)."
+}

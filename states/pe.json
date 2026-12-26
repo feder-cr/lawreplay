@@ -1,0 +1,17 @@
+{
+ "state": "Peru",
+ "language": "es",
+ "publisher": "Ministerio de Justicia y Derechos Humanos del Perú",
+ "site": "https://www.gob.pe/minjus",
+ "act": "Constitución Política del Perú de 1993",
+ "sample": "https://cdn.www.gob.pe/uploads/document/file/9139522/7498785-constitucion-politica_2025-final-dic-2025.pdf?v=1765572191",
+ "has": "conservación del ecosistema de dicho Continente",
+ "past": "none",
+ "official": "Vigésima Primera Edición Oficial (December 2025) of the Ministry of Justice; the text published in El Peruano is authentic.",
+ "licence": "Derechos reservados (Decreto Legislativo N° 822), distribución gratuita",
+ "gazette": {
+  "name": "El Peruano, Normas Legales",
+  "site": "https://diariooficial.elperuano.pe/normas"
+ },
+ "note": "Law 31988 (two chambers) is only in footnotes. The Congress PDF of 2026 has fonts without Unicode (a quarter is nonsense)."
+}

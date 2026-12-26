@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.bcb.gob.bo/webdocs/NUEVA_CONSTITUCION_POLITICA_DEL_ESTADO.pdf",
+ "title": "Constitución Política del Estado",
+ "country": "bo",
+ "language": "es",
+ "publisher": "Gaceta Oficial de Bolivia",
+ "site": "https://www.bcb.gob.bo",
+ "official": "Edition of February 2009 of the Gaceta Oficial de Bolivia (the promulgated text); the copy read is the one the Banco Central de Bolivia publishes.",
+ "enacted": "2009-02-07",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "d08a4f93c73c988f",
+ "print": {
+  "day": "2026-12-26",
+  "words": "ba8077a0c29b7352a0417cc8e2826ca41788bafd00a7b445ca1ce839ee13d9f9",
+  "exact": "44eddebe08410a1b0bec6398b5c673312385d0c5834117334457a2b4b2d3aaec",
+  "provisions": 546
+ }
+}

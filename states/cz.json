@@ -1,0 +1,17 @@
+{
+ "state": "Czechia",
+ "language": "cs",
+ "publisher": "Chamber of Deputies of the Parliament of the Czech Republic",
+ "site": "https://www.psp.cz",
+ "laws": "https://opendata.eselpoint.cz/datove-sady-esbirka",
+ "act": "Ústava České republiky (1/1993 Sb.)",
+ "sample": "https://www.psp.cz/docs/laws/constitution.html",
+ "has": "Tato Ústava nabývá účinnosti dnem 1. ledna 1993",
+ "past": "none",
+ "official": "Web pages of the Chamber with the Constitution and the Charter; the authentic text is in the Collection of Laws (e-Sbírka, Ministry of the Interior), whose open data hold every version.",
+ "gazette": {
+  "name": "Sbírka zákonů a mezinárodních smluv",
+  "site": "https://www.e-sbirka.cz"
+ },
+ "note": "The Chamber's Constitution lacks act 87/2024 Sb. Current text: e-Sbírka bulk opendata.eselpoint.cz/001PravniAktZneni.json.gz (172 MB, all acts). senat.cz and hrad.cz refuse programs."
+}

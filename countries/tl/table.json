@@ -1,0 +1,244 @@
+{
+ "country": "tl",
+ "name": "Timor-Leste",
+ "language": "pt",
+ "publisher": "Jornal da República",
+ "site": "https://mj.gov.tl/jornal/",
+ "official": "The PDF of the Constitution on the site of the Jornal da República, the official gazette.",
+ "acts": [
+  {
+   "key": "constituicao",
+   "id": "https://mj.gov.tl/jornal/public/docs/ConstituicaoRDTL_Portugues.pdf",
+   "url": "https://mj.gov.tl/jornal/public/docs/ConstituicaoRDTL_Portugues.pdf",
+   "title": "Constituição da República Democrática de Timor-Leste",
+   "enacted": "2002-03-22",
+   "has": "A Constituição da República Democrática de Timor-Leste entra em vigor no dia 20 de Maio de 2002",
+   "known_errors": [
+    {
+     "at": "part_II__tit_II__art_34",
+     "why": "the publisher's PDF spreads the letters of one line of paragraph 4 apart, and those words read here with a space between the letters"
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2|3|4|5|6)$]/line",
+    "as": "contents"
+   },
+   {
+    "name": "page[@n~=^(7|8)$]/line[@x=121]",
+    "as": "first"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^PARTE [IVX]+$",
+    "as": "parthead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^TÍTULO [IVX]+$",
+    "as": "titlehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^CAPÍTULO [IVX]+$",
+    "as": "chaphead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Artigo \\d+\\.(º|˚)$",
+    "as": "arthead"
+   },
+   {
+    "name": "line",
+    "re": "^(\\d+\\.|[a-z]\\)) ",
+    "as": "first"
+   },
+   {
+    "name": "line[@gap~=^(2|3|4|5)\\d$]",
+    "as": "first"
+   },
+   {
+    "mark": "parthead",
+    "re": "PARTE [IVX]+",
+    "as": "no"
+   },
+   {
+    "mark": "titlehead",
+    "re": "TÍTULO [IVX]+",
+    "as": "no"
+   },
+   {
+    "mark": "chaphead",
+    "re": "CAPÍTULO [IVX]+",
+    "as": "no"
+   },
+   {
+    "mark": "arthead",
+    "re": "Artigo \\d+\\.(º|˚)",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "title"
+     }
+    ]
+   },
+   {
+    "group": [
+     "part",
+     "title"
+    ],
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": [
+     "part",
+     "title",
+     "chapter"
+    ],
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "art"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead/no",
+    "re": "PARTE ([IVX]+)"
+   },
+   {
+    "match": "title",
+    "kind": "tit",
+    "id": "titlehead/no",
+    "re": "TÍTULO ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chaphead/no",
+    "re": "CAPÍTULO ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead/no",
+    "re": "(\\d+)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "*[@running]",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "parthead",
+    "role": "heading"
+   },
+   {
+    "match": "titlehead",
+    "role": "heading"
+   },
+   {
+    "match": "chaphead",
+    "role": "heading"
+   },
+   {
+    "match": "arthead",
+    "role": "heading"
+   },
+   {
+    "match": "part/line",
+    "role": "heading"
+   },
+   {
+    "match": "title/line",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/line",
+    "role": "heading"
+   },
+   {
+    "match": "art/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "parthead",
+   "titlehead",
+   "chaphead",
+   "arthead"
+  ]
+ }
+}

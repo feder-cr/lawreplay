@@ -1,0 +1,17 @@
+{
+ "state": "Hong Kong",
+ "language": "en",
+ "publisher": "Constitutional and Mainland Affairs Bureau (Basic Law); Department of Justice (e-Legislation and its past-versions bulk data)",
+ "site": "https://www.basiclaw.gov.hk",
+ "laws": "https://data.gov.hk/en-data/dataset/hk-doj-hkel-legislation-past",
+ "act": "The Basic Law of the Hong Kong Special Administrative Region of the People's Republic of China",
+ "sample": "https://www.basiclaw.gov.hk/filemanager/content/en/files/basiclawtext/basiclaw_full_text.pdf",
+ "has": "The power of amendment of this Law shall be vested in the National People's Congress.",
+ "past": "some",
+ "official": "The Government's Basic Law site has the full text; the Department of Justice publishes the ordinances.",
+ "gazette": {
+  "name": "The Government of the Hong Kong Special Administrative Region Gazette",
+  "site": "https://www.gld.gov.hk/egazette/"
+ },
+ "note": "e-Legislation (https://www.elegislation.gov.hk) is closed to programs. Its bulk files on data.gov.hk, with past versions since 1997, hold the ordinances, not the Basic Law, which the page of the booklet gives as one PDF."
+}

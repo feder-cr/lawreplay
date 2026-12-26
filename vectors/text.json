@@ -1,0 +1,86 @@
+[
+ {
+  "case": "spaces and breaks",
+  "in": "  Art. 1. \t The \n law  ",
+  "line": "Art. 1. The law",
+  "words": "art1thelaw"
+ },
+ {
+  "case": "invisible characters",
+  "in": "co­ope​ra﻿tion",
+  "line": "cooperation",
+  "words": "cooperation"
+ },
+ {
+  "case": "accents composed and not",
+  "in": "biodiversità = biodiversità",
+  "line": "biodiversità = biodiversità",
+  "words": "biodiversitabiodiversita"
+ },
+ {
+  "case": "an accent written as an apostrophe",
+  "in": "biodiversita'",
+  "line": "biodiversita'",
+  "words": "biodiversita"
+ },
+ {
+  "case": "ordinals and superscripts",
+  "in": "1º, 2ª, m²",
+  "line": "1º, 2ª, m²",
+  "words": "1o2am2"
+ },
+ {
+  "case": "ligature and full width",
+  "in": "ﬁne ＡＢ１２",
+  "line": "ﬁne ＡＢ１２",
+  "words": "fineab12"
+ },
+ {
+  "case": "sharp s stays",
+  "in": "Straße STRASSE",
+  "line": "Straße STRASSE",
+  "words": "straßestrasse"
+ },
+ {
+  "case": "Greek sigma, final or not",
+  "in": "ΝΟΜΟΣ νόμος",
+  "line": "ΝΟΜΟΣ νόμος",
+  "words": "νομοσνομοσ"
+ },
+ {
+  "case": "Japanese voiced marks are kept",
+  "in": "が か ガ",
+  "line": "が か ガ",
+  "words": "がかガ"
+ },
+ {
+  "case": "quotes and dashes are not words",
+  "in": "“A” – «B»—'C'",
+  "line": "“A” – «B»—'C'",
+  "words": "abc"
+ },
+ {
+  "case": "dotted capital I",
+  "in": "İstanbul",
+  "line": "İstanbul",
+  "words": "istanbul"
+ },
+ {
+  "case": "Hindi vowel signs are kept",
+  "in": "विधि",
+  "line": "विधि",
+  "words": "विधि"
+ },
+ {
+  "case": "ideographic space",
+  "in": "第一条　この法律",
+  "line": "第一条 この法律",
+  "words": "第一条この法律"
+ },
+ {
+  "case": "nothing left",
+  "in": "—  …  ",
+  "line": "— …",
+  "words": ""
+ }
+]

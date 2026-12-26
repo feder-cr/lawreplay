@@ -1,0 +1,15 @@
+{
+ "state": "Spain",
+ "language": "es",
+ "publisher": "Agencia Estatal Boletín Oficial del Estado",
+ "site": "https://www.boe.es/datosabiertos/",
+ "laws": "https://www.boe.es/legislacion/legislacion.php",
+ "act": "Constitución Española",
+ "sample": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229",
+ "past": "every version",
+ "official": "The gazette (BOE) is authentic; the consolidated text is for information.",
+ "gazette": {
+  "name": "Boletín Oficial del Estado",
+  "site": "https://www.boe.es"
+ }
+}

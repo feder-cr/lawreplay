@@ -1,0 +1,212 @@
+{
+ "country": "si",
+ "name": "Slovenia",
+ "language": "sl",
+ "publisher": "PISRS, Pravno-informacijski sistem Republike Slovenije",
+ "site": "https://pisrs.si",
+ "official": "Unofficial consolidated text (neuradno prečiščeno besedilo št. 12) of PISRS; the publisher gives it for information and no guarantee. The Uradni list RS is authentic.",
+ "acts": [
+  {
+   "key": "ustava",
+   "id": "https://pisrs.si/api/datoteke/integracije/590962073",
+   "url": "https://pisrs.si/api/datoteke/integracije/590962073",
+   "title": "Ustava Republike Slovenije",
+   "published": "1991-12-28",
+   "has": "Ustavni zakon se sprejme z dvotretjinsko večino glasov vseh poslancev v vseh zborih Skupščine Republike Slovenije.",
+   "gaps": [
+    {
+     "why": "The preamble of the constitution (Izhajajoč iz Temeljne ustavne listine o samostojnosti in neodvisnosti Republike Slovenije ...) is not printed in the consolidated text of PISRS, which begins at chapter I."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n=1]/line",
+    "re": "^\\(neuradno prečiščeno besedilo št\\.|^Datum začetka uporabe",
+    "as": "edition"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line",
+    "re": "^[IVX]+\\. [A-ZČŠŽ ]+$",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line",
+    "re": "^(A|B|C|Č|D|E|F|G|H)\\) [A-ZČŠŽ ]+$",
+    "as": "sectionhead"
+   },
+   {
+    "name": "line",
+    "re": "^\\d+(\\.[a-z])?\\.? člen$",
+    "as": "articlehead"
+   },
+   {
+    "name": "line",
+    "re": "^\\(",
+    "as": "arthead"
+   },
+   {
+    "name": "line[@x~=^2\\d\\d(\\.\\d+)?$]",
+    "re": "^[^()]*\\)$",
+    "as": "arthead"
+   },
+   {
+    "name": "line[@x~=^(12\\d)(\\.\\d+)?$]",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "re": "^(- |\")",
+    "as": "first"
+   },
+   {
+    "mark": "chapterhead",
+    "re": "[IVX]+\\.",
+    "as": "no"
+   },
+   {
+    "mark": "sectionhead",
+    "re": "(A|B|C|Č|D|E|F|G|H)\\)",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "line[.^=Opozorilo:]",
+      "as": "notice"
+     },
+     {
+      "match": "line[.~=^USTAVA$]",
+      "as": "title"
+     },
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "sectionhead",
+      "as": "section"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chapter",
+     "section"
+    ],
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "article"
+     }
+    ]
+   },
+   {
+    "group": "article",
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "title",
+    "name": "preface"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead/no",
+    "re": "([IVX]+)"
+   },
+   {
+    "match": "section",
+    "kind": "subchp",
+    "id": "sectionhead/no",
+    "re": "([A-ZČ])",
+    "nest": true
+   },
+   {
+    "match": "article",
+    "kind": "art",
+    "id": "articlehead",
+    "re": "^(\\d+(?:\\.[a-z])?)\\.? člen"
+   }
+  ],
+  "roles": [
+   {
+    "match": "notice",
+    "role": "out",
+    "why": "publisher's warning that the consolidation is informational only, and its list of the acts it incorporates",
+    "keep": true
+   },
+   {
+    "match": "edition",
+    "role": "out",
+    "why": "publisher's number of the consolidated edition and the day it applies from"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "articlehead",
+    "role": "num"
+   },
+   {
+    "match": "chapterhead",
+    "role": "heading"
+   },
+   {
+    "match": "sectionhead",
+    "role": "heading"
+   },
+   {
+    "match": "arthead",
+    "role": "heading"
+   },
+   {
+    "match": "title",
+    "role": "text"
+   },
+   {
+    "match": "chapter",
+    "role": "text"
+   },
+   {
+    "match": "section",
+    "role": "text"
+   },
+   {
+    "match": "article",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "articlehead",
+   "chapterhead",
+   "sectionhead",
+   "arthead"
+  ]
+ }
+}

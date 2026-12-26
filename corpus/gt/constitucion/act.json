@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://stcns.gob.gt/wp-content/uploads/2025/10/Constitucion-Politica-Guatemala.pdf",
+ "title": "Constitución Política de la República de Guatemala",
+ "country": "gt",
+ "language": "es",
+ "publisher": "Secretaría Técnica del Consejo Nacional de Seguridad",
+ "site": "https://stcns.gob.gt",
+ "official": "Not the Diario de Centro América: a state body's edition of the Constitution of 1985 with the reforms approved on 17 November 1993 in the text.",
+ "enacted": "1985-05-31",
+ "published": "1985-06-03",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "33035fb1dc089231",
+ "print": {
+  "day": "2026-12-26",
+  "words": "973c253437d81fada51db87e7c52a5972f9d846f06d6e9ee761b9afb6f8fe2ae",
+  "exact": "c63713c4d4262fc19395b1ea971ad4aa902983c3fba9907ff6eb287cb18975dc",
+  "provisions": 363
+ }
+}

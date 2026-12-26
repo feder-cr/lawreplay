@@ -1,0 +1,38 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001597",
+ "title": "Bundesgesetz zum Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten (Datenschutzgesetz – DSG)",
+ "country": "at",
+ "language": "de",
+ "publisher": "Bundeskanzleramt (Rechtsinformationssystem des Bundes, RIS)",
+ "site": "https://www.ris.bka.gv.at",
+ "licence": "CC BY 4.0",
+ "official": "The consolidated text (Bundesrecht konsolidiert) is not legally binding; the authentic text is in the Bundesgesetzblatt.",
+ "same_as": [
+  "BGBl. I Nr. 165/1999"
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2000-01-01",
+  "to": "2025-09-01",
+  "days": 25
+ },
+ "causes": {
+  "changes": 230,
+  "words": 229,
+  "named": 210
+ },
+ "index": {
+  "listed": 90,
+  "in_force": 77,
+  "gone": 13
+ },
+ "notes": 45,
+ "method": "08cc40b78a45c925",
+ "print": {
+  "day": "2025-09-01",
+  "words": "53cf08df05dfe8843f6704b9a44517ca20dfdbc7bfe3bb326456163088d2a2fa",
+  "exact": "5d7d7ca32f830df1dc52b3678707c88f7846c2574f6145a41e7880cd812948c5",
+  "provisions": 78
+ }
+}

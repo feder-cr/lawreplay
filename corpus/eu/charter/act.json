@@ -1,0 +1,30 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://publications.europa.eu/resource/cellar/c483a582-2c70-11e6-b497-01aa75ed71a1.0006.03/DOC_1",
+ "title": "Charter of Fundamental Rights of the European Union",
+ "country": "eu",
+ "language": "en",
+ "publisher": "Publications Office of the European Union",
+ "site": "https://publications.europa.eu",
+ "official": "The authentic texts are those of the Official Journal of the European Union. The versions of the Treaty on European Union are the Publications Office's consolidations 02016M/TXT, each of which says of itself that it is a documentation tool with no legal effect; the Charter is the text printed in OJ C 202 of 7 June 2016.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "c32efb14f93dfc14",
+ "print": {
+  "day": "2026-12-26",
+  "words": "287d5f0969ce716f0ddfe95079524952bfd840aa6b8839f2ffcc4c0ed62ae1c2",
+  "exact": "57d438f500f486f2dd30f6a117e228dcef09841cc4085e88e10530c1509d6d83",
+  "provisions": 64
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "state": "Haiti",
+ "language": "fr",
+ "publisher": "Le Moniteur (Journal officiel), scan hosted by budget.gouv.ht",
+ "site": "https://budget.gouv.ht",
+ "act": "Constitution de la République d'Haïti (1987, original text)",
+ "sample": "https://budget.gouv.ht/storage/app/uploads/public/5f4/5d6/08d/5f45d608db0a3669745147.pdf",
+ "has": "Le Conseil National de Gouvernement est autorisé à prendre en Conseil des Ministres",
+ "past": "none",
+ "official": "Scan of Le Moniteur No. 36 of 28 April 1987 with the text of the Constitution, PDF with text layer (OCR, some errors).",
+ "gazette": {
+  "name": "Le Moniteur, Journal officiel de la République d'Haïti"
+ },
+ "note": "Original 1987 text only. Amendments of 2011 and 2012 are not in this file."
+}

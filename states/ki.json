@@ -1,0 +1,9 @@
+{
+ "state": "Kiribati",
+ "publisher": "PacLII (no government portal found)",
+ "site": "http://www.paclii.org",
+ "gazette": {
+  "name": "Kiribati Gazette"
+ },
+ "note": "robots.txt of paclii.org closes /ki/ to AI agents. No official Kiribati legislation site is known."
+}

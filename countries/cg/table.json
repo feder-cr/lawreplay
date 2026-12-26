@@ -1,0 +1,181 @@
+{
+ "country": "cg",
+ "name": "Republic of the Congo",
+ "language": "fr",
+ "publisher": "Secrétariat Général du Gouvernement (Journal officiel)",
+ "site": "https://sgg.cg",
+ "official": "The Secrétariat Général du Gouvernement, publisher of the Journal officiel, gives the Constitution in force on this page, as amended by Loi constitutionnelle n°2-2022. The authentic text is that of the Journal officiel.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://sgg.cg/fr/droit-congolais/constitution.html",
+   "url": "https://sgg.cg/fr/droit-congolais/constitution.html",
+   "title": "Constitution de la République du Congo",
+   "enacted": "2015-10-25",
+   "has": "La présente loi, qui entre en vigueur dès sa promulgation, sera exécutée comme Constitution de la République du Congo."
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {
+    "name": "div[@class=wysiwyg]/p",
+    "re": "^(Constitution de la République du Congo, adoptée|Modifiée par la Loi constitutionnelle)",
+    "as": "note"
+   },
+   {
+    "group": "div[@class=wysiwyg]",
+    "before": "preambule",
+    "starts": [
+     {
+      "match": "h3[.~=^Titre \\d+]",
+      "as": "titre"
+     }
+    ]
+   },
+   {
+    "group": "titre",
+    "starts": [
+     {
+      "match": "h4[.~=^Sous-titre \\d+]",
+      "as": "soustitre"
+     },
+     {
+      "match": "p[.~=^Art\\. ?\\d+]",
+      "as": "artcl"
+     }
+    ]
+   },
+   {
+    "group": "soustitre",
+    "starts": [
+     {
+      "match": "p[.~=^Art\\. ?\\d+]",
+      "as": "artcl"
+     }
+    ]
+   },
+   {
+    "mark": "h3",
+    "re": "Titre\\s+\\d+\\s*-",
+    "as": "no"
+   },
+   {
+    "mark": "h4",
+    "re": "Sous-titre\\s+\\d+\\s*-",
+    "as": "no"
+   },
+   {
+    "mark": "artcl/p",
+    "re": "Art\\. ?\\d+\\s*\\.\\s*-",
+    "as": "no"
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preambule",
+    "name": "preamble"
+   },
+   {
+    "match": "titre",
+    "kind": "title",
+    "id": "h3/no",
+    "re": "Titre\\s+(\\d+)"
+   },
+   {
+    "match": "soustitre",
+    "kind": "subtitle",
+    "id": "h4/no",
+    "re": "Sous-titre\\s+(\\d+)",
+    "nest": true
+   },
+   {
+    "match": "artcl",
+    "kind": "art",
+    "id": "p/no",
+    "re": "(\\d+)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "head",
+    "role": "out",
+    "why": "head of the web page"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script of the web page"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "menu and banner of the web page"
+   },
+   {
+    "match": "footer",
+    "role": "out",
+    "why": "footer of the web page"
+   },
+   {
+    "match": "h1",
+    "role": "out",
+    "why": "heading of the web page"
+   },
+   {
+    "match": "div[@class^=jumbotron]",
+    "role": "out",
+    "why": "newsletter box of the web page"
+   },
+   {
+    "match": "note",
+    "role": "out",
+    "why": "note of the publisher on the adoption and the amendment of the text",
+    "keep": true
+   },
+   {
+    "match": "artcl//em[.~=^\\(Loi n]",
+    "role": "out",
+    "why": "mark of the publisher naming the law that amended the article",
+    "keep": true
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "h3",
+    "role": "heading"
+   },
+   {
+    "match": "h4",
+    "role": "heading"
+   },
+   {
+    "match": "preambule/h2",
+    "role": "heading"
+   },
+   {
+    "match": "preambule",
+    "role": "text"
+   },
+   {
+    "match": "artcl",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "note",
+   "p",
+   "li",
+   "ul",
+   "h2",
+   "h3",
+   "h4",
+   "br"
+  ],
+  "spaced": [
+   "no"
+  ]
+ }
+}

@@ -1,0 +1,501 @@
+{
+ "country": "ke",
+ "name": "Kenya",
+ "language": "en",
+ "publisher": "Parliament of Kenya",
+ "site": "http://www.parliament.go.ke",
+ "official": "Edition of the National Council for Law Reporting, published with the authority of the Attorney-General, as given by Parliament's site. The Kenya Gazette holds the act.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "http://www.parliament.go.ke/sites/default/files/2023-03/The_Constitution_of_Kenya_2010.pdf",
+   "url": "http://www.parliament.go.ke/sites/default/files/2023-03/The_Constitution_of_Kenya_2010.pdf",
+   "title": "The Constitution of Kenya, 2010",
+   "enacted": "2010-08-27",
+   "has": "the Constitution in force immediately before the effective date shall stand repealed on the effective date"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n~=^(\\d|10)$]",
+    "as": "front"
+   },
+   {
+    "name": "page[@n~=^(191|192|193)$]",
+    "as": "notices"
+   },
+   {
+    "name": "page/line[@running]",
+    "as": "head"
+   },
+   {
+    "name": "page[@n~=^(177|178)$]/line[@size=9]",
+    "as": "tablehead"
+   },
+   {
+    "name": "page[@n~=^(165|166|167|168|169|170|171|172|173|174|175|176|177)$]",
+    "as": "schpage"
+   },
+   {
+    "name": "page[@n~=^(178|179|18\\d|190)$]",
+    "as": "s6page"
+   },
+   {
+    "name": "schpage[@n=167]/line",
+    "as": "first"
+   },
+   {
+    "name": "page/line[@bold][@size=10]",
+    "re": "^CHAPTER [A-Z]+\\s*—",
+    "as": "chaphead"
+   },
+   {
+    "name": "*/line[@bold]",
+    "re": "^(FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH) SCHEDULE\\b",
+    "as": "schedhead"
+   },
+   {
+    "name": "page/line[@bold]",
+    "re": "^SCHEDULES$",
+    "as": "divider"
+   },
+   {
+    "name": "page/line[@size=8]",
+    "re": "^PART (\\d+|I)\\s*—",
+    "as": "parthead"
+   },
+   {
+    "name": "schpage/line[@size=8]",
+    "re": "^PART \\d+\\s*—",
+    "as": "spart"
+   },
+   {
+    "name": "s6page/line[@size=8]",
+    "re": "^PART \\d+\\s*—",
+    "as": "spart"
+   },
+   {
+    "name": "page/line[@bold][@size=10][@x~=^(8|9)\\d$][@gap~=^(\\d|10|11|12|13|14)$]",
+    "as": "title2"
+   },
+   {
+    "name": "page/line[@bold][@size=10][@x~=^(8|9)\\d$]",
+    "as": "title"
+   },
+   {
+    "name": "s6page/line[@bold][@size=10][@x~=^(8|9)\\d$][@gap~=^(\\d|10|11|12|13|14)$]",
+    "as": "title2"
+   },
+   {
+    "name": "s6page/line[@bold][@size=10][@x~=^(8|9)\\d$]",
+    "as": "stitle"
+   },
+   {
+    "name": "page/line[@bold][@x~=^1(0|1)\\d$]",
+    "re": "^\\d+\\. ",
+    "as": "artline"
+   },
+   {
+    "name": "s6page/line[@x~=^11\\d$]",
+    "re": "^\\d+\\. ",
+    "as": "secline"
+   },
+   {
+    "name": "*/line[@x~=^11\\d$]",
+    "as": "first"
+   },
+   {
+    "name": "*/line[@x~=^1(2|3|4|5)\\d$]",
+    "re": "^\\(([ivxl]+|[a-z])\\) ",
+    "as": "first"
+   },
+   {
+    "name": "schpage/line",
+    "re": "^\\d+\\. |^OATHS? |^Note—|^Description—",
+    "as": "first"
+   },
+   {
+    "name": "schpage/line[@size=8]",
+    "as": "first"
+   },
+   {
+    "name": "s6page/line[@size=8]",
+    "as": "first"
+   },
+   {
+    "name": "schpage/line[@x~=^8(1|2)$]",
+    "as": "first"
+   },
+   {
+    "name": "s6page/line[@x~=^8(1|2)$]",
+    "as": "first"
+   },
+   {
+    "name": "page/line",
+    "re": "^(GOD BLESS KENYA|THE CONSTITUTION OF KENYA)$",
+    "as": "first"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "unwrap": "schpage"
+   },
+   {
+    "unwrap": "s6page"
+   },
+   {
+    "mark": "artline",
+    "re": "\\d+\\.",
+    "as": "no"
+   },
+   {
+    "mark": "secline",
+    "re": "\\d+\\.",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chap"
+     },
+     {
+      "match": "divider",
+      "as": "div"
+     },
+     {
+      "match": "schedhead",
+      "as": "sch"
+     },
+     {
+      "match": "notices",
+      "as": "back"
+     }
+    ]
+   },
+   {
+    "group": "chap",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "title",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": "sch",
+    "starts": [
+     {
+      "match": "spart",
+      "as": "part"
+     },
+     {
+      "match": "stitle",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chap/art",
+     "sch/sec",
+     "sch/part",
+     "top"
+    ],
+    "starts": [
+     {
+      "match": "artline",
+      "as": "p"
+     },
+     {
+      "match": "secline",
+      "as": "p"
+     },
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   },
+   {
+    "group": "sch",
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     },
+     {
+      "match": "part",
+      "as": "w"
+     },
+     {
+      "match": "sec",
+      "as": "w"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "chap[.~=^CHAPTER ONE\\s*—]",
+    "name": "chp_1"
+   },
+   {
+    "match": "chap[.~=^CHAPTER TWO\\s*—]",
+    "name": "chp_2"
+   },
+   {
+    "match": "chap[.~=^CHAPTER THREE\\s*—]",
+    "name": "chp_3"
+   },
+   {
+    "match": "chap[.~=^CHAPTER FOUR\\s*—]",
+    "name": "chp_4"
+   },
+   {
+    "match": "chap[.~=^CHAPTER FIVE\\s*—]",
+    "name": "chp_5"
+   },
+   {
+    "match": "chap[.~=^CHAPTER SIX\\s*—]",
+    "name": "chp_6"
+   },
+   {
+    "match": "chap[.~=^CHAPTER SEVEN\\s*—]",
+    "name": "chp_7"
+   },
+   {
+    "match": "chap[.~=^CHAPTER EIGHT\\s*—]",
+    "name": "chp_8"
+   },
+   {
+    "match": "chap[.~=^CHAPTER NINE\\s*—]",
+    "name": "chp_9"
+   },
+   {
+    "match": "chap[.~=^CHAPTER TEN\\s*—]",
+    "name": "chp_10"
+   },
+   {
+    "match": "chap[.~=^CHAPTER ELEVEN\\s*—]",
+    "name": "chp_11"
+   },
+   {
+    "match": "chap[.~=^CHAPTER TWELVE\\s*—]",
+    "name": "chp_12"
+   },
+   {
+    "match": "chap[.~=^CHAPTER THIRTEEN\\s*—]",
+    "name": "chp_13"
+   },
+   {
+    "match": "chap[.~=^CHAPTER FOURTEEN\\s*—]",
+    "name": "chp_14"
+   },
+   {
+    "match": "chap[.~=^CHAPTER FIFTEEN\\s*—]",
+    "name": "chp_15"
+   },
+   {
+    "match": "chap[.~=^CHAPTER SIXTEEN\\s*—]",
+    "name": "chp_16"
+   },
+   {
+    "match": "chap[.~=^CHAPTER SEVENTEEN\\s*—]",
+    "name": "chp_17"
+   },
+   {
+    "match": "chap[.~=^CHAPTER EIGHTEEN\\s*—]",
+    "name": "chp_18"
+   },
+   {
+    "match": "div",
+    "name": "schedules"
+   },
+   {
+    "match": "sch[.~=^FIRST SCHEDULE]",
+    "name": "sch_1"
+   },
+   {
+    "match": "sch[.~=^SECOND SCHEDULE]",
+    "name": "sch_2"
+   },
+   {
+    "match": "sch[.~=^THIRD SCHEDULE]",
+    "name": "sch_3"
+   },
+   {
+    "match": "sch[.~=^FOURTH SCHEDULE]",
+    "name": "sch_4"
+   },
+   {
+    "match": "sch[.~=^FIFTH SCHEDULE]",
+    "name": "sch_5"
+   },
+   {
+    "match": "sch[.~=^SIXTH SCHEDULE]",
+    "name": "sch_6"
+   },
+   {
+    "match": "part[.~=^PART I—]",
+    "name": "part_1",
+    "nest": true
+   },
+   {
+    "match": "part[.~=^PART 6—FINANCIAL OFFICERS]",
+    "name": "part_6bis",
+    "nest": true
+   },
+   {
+    "match": "part[.~=^PART 6—MISCELLANEOUS MATTERS]",
+    "name": "part_6bis",
+    "nest": true
+   },
+   {
+    "match": "chap/part",
+    "kind": "part",
+    "id": "parthead",
+    "re": "PART (\\d+)",
+    "nest": true
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "spart",
+    "re": "PART (\\d+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "p/artline/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "p/secline/no",
+    "re": "(\\d+)",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "front",
+    "role": "out",
+    "why": "cover and the publisher's arrangement of articles"
+   },
+   {
+    "match": "notices",
+    "role": "out",
+    "why": "subsidiary legislation printed by the publisher after the Constitution: the President's promulgation notice and a delegation of prosecution powers",
+    "keep": true
+   },
+   {
+    "match": "head",
+    "role": "out",
+    "why": "running header and page number"
+   },
+   {
+    "match": "tablehead",
+    "role": "out",
+    "why": "column headings of the Fifth Schedule's table, repeated on the next page"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "chaphead",
+    "role": "head",
+    "split": "^(CHAPTER [A-Z]+)\\s*—\\s*(.*)$"
+   },
+   {
+    "match": "parthead",
+    "role": "head",
+    "split": "^(PART (?:\\d+|I))\\s*—\\s*(.*)$"
+   },
+   {
+    "match": "spart",
+    "role": "head",
+    "split": "^(PART \\d+)\\s*—\\s*(.*)$"
+   },
+   {
+    "match": "schedhead",
+    "role": "num"
+   },
+   {
+    "match": "divider",
+    "role": "heading"
+   },
+   {
+    "match": "title",
+    "role": "heading"
+   },
+   {
+    "match": "title2",
+    "role": "heading"
+   },
+   {
+    "match": "stitle",
+    "role": "heading"
+   },
+   {
+    "match": "chap/line",
+    "role": "heading"
+   },
+   {
+    "match": "chap/part/line",
+    "role": "heading"
+   },
+   {
+    "match": "sch/line[@size=9]",
+    "role": "text"
+   },
+   {
+    "match": "sch/line[@bold][.~=^Description]",
+    "role": "text"
+   },
+   {
+    "match": "sch/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "top/line[@bold][.~=^PREAMBLE$]",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "sch",
+    "role": "text"
+   },
+   {
+    "match": "sec",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ]
+ }
+}

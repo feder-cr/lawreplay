@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://presidence.td/wp-content/uploads/2024/06/Constitution.pdf",
+ "title": "Constitution de la République du Tchad",
+ "country": "td",
+ "language": "fr",
+ "publisher": "Présidence de la République du Tchad",
+ "site": "https://presidence.td",
+ "official": "The Presidency's PDF of the constitution approved by referendum on 17 December 2023, before the revision of 3 October 2025. The file does not say that it is the authentic text.",
+ "enacted": "2023-12-17",
+ "outdated": "A constitutional law of 3 October 2025, promulgated on 8 October 2025, revised the Constitution of 29 December 2023 (the Presidency's news page https://presidence.td/constitution-le-chef-de-letat-promulgue-la-loi-fondamentale/24691/). This file does not have that revision, and no consolidated text of it was found on the Presidency's site.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "83831387653a3692",
+ "print": {
+  "day": "2026-12-26",
+  "words": "f319414b168a6ab5d054eef468988647f30a640e9a7a59a41bd6745bf761cf62",
+  "exact": "804db2e2464add1b6df290e48581bfa2c0a909ed2313fb900bef41d70f3816ea",
+  "provisions": 323
+ }
+}

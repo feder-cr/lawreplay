@@ -1,0 +1,15 @@
+{
+ "state": "India",
+ "language": "en",
+ "publisher": "Legislative Department, Ministry of Law and Justice (Government of India)",
+ "site": "https://www.legislative.gov.in",
+ "act": "The Constitution of India",
+ "sample": "https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf",
+ "has": "but not including the Abolition of Privy Council Jurisdiction Act, 1949, are hereby repealed",
+ "official": "The Constitution as on 1 May 2026, Hindi and English in one PDF. It does not have the 107th Amendment (assented 12 December 2026).",
+ "gazette": {
+  "name": "The Gazette of India",
+  "site": "https://egazette.gov.in"
+ },
+ "note": "India Code (indiacode.nic.in) answers HTTP 500. legislative.gov.in also has a 2024 pocket edition, up to the 106th Amendment; older editions are on other government sites."
+}

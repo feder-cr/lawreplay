@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://lex.uz/docs/-3088008",
+ "title": "Korrupsiyaga qarshi kurashish toʻgʻrisida",
+ "country": "uz",
+ "language": "uz",
+ "publisher": "Oʻzbekiston Respublikasi Qonunchilik maʼlumotlari milliy bazasi (LexUz)",
+ "site": "https://lex.uz",
+ "official": "The state's national database of legislation, which publishes the acts and their editions; the Uzbek text is the official one.",
+ "enacted": "2017-01-03",
+ "published": "2017-01-04",
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2017-01-04",
+  "to": "2026-06-23",
+  "days": 10
+ },
+ "causes": {
+  "changes": 52,
+  "words": 52,
+  "named": 52
+ },
+ "index": {
+  "listed": 41,
+  "in_force": 41,
+  "gone": 0
+ },
+ "notes": 60,
+ "method": "38e79d458b1aec8c",
+ "print": {
+  "day": "2026-06-23",
+  "words": "546690664d9d60c0613afc62412ce82359ccc493fb8a545a10cb20d09f48906d",
+  "exact": "4338936b5cf4dfc53a4a15f0e1856733f70b06421faf96b60f25197a76aceb22",
+  "provisions": 49
+ }
+}

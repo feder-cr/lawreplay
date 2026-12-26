@@ -1,0 +1,15 @@
+{
+ "state": "Nepal",
+ "language": "en",
+ "publisher": "Nepal Law Commission",
+ "site": "https://lawcommission.gov.np",
+ "act": "The Constitution of Nepal",
+ "sample": "https://giwmscdnone.gov.np/media/files/Constitution%20of%20Nepal%20(2nd%20amd.%20English)_xf33zb3.pdf",
+ "has": "Squatters management 14. Royalty from natural resources 15. Motor vehicle permits",
+ "official": "The Law Commission's English PDF of the constitution with the First (2016) and Second (2020) Amendments. The authentic text is the Nepali one in the Nepal Gazette.",
+ "gazette": {
+  "name": "नेपाल राजपत्र",
+  "site": "https://rajpatra.dop.gov.np"
+ },
+ "note": "The constitution texts are listed at https://lawcommission.gov.np/content/13437/the-constitution-of-nepal/. The site sometimes answers 500 or 503. The copy on daosyangja.moha.gov.np has the First Amendment only."
+}

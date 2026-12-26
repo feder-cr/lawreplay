@@ -1,0 +1,228 @@
+{
+ "country": "bs",
+ "name": "Bahamas",
+ "language": "en",
+ "publisher": "Bahamas Laws Online (Law Revision Office)",
+ "site": "https://laws.bahamas.gov.bs",
+ "official": "The Statute Law of The Bahamas, print of L.R.O. 1/2006, on Bahamas Laws Online, the Government's own site.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://laws.bahamas.gov.bs/cms/images/LEGISLATION/PRINCIPAL/1973/1973-1080/1973-1080.pdf",
+   "url": "https://laws.bahamas.gov.bs/cms/images/LEGISLATION/PRINCIPAL/1973/1973-1080/1973-1080.pdf",
+   "title": "The Constitution of the Commonwealth of The Bahamas",
+   "has": "for the purpose of interpreting and in relation to Acts of Parliament of The Bahamas"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "columns": [],
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2|3|4|5|6)$]/line",
+    "as": "contents"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "document/line[@size=8][@x~=^(\\d\\d|4\\d\\d)$]",
+    "as": "margin"
+   },
+   {
+    "name": "margin",
+    "re": "^(S\\.I\\. |1080)",
+    "as": "instrument"
+   },
+   {
+    "name": "document/line[@size~=^(5|8)$]",
+    "as": "footnote"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^CHAPTER [IVX]+$",
+    "as": "chapterhead"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^PART [IVX]+$",
+    "as": "parthead"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^\\d{1,3}\\. ",
+    "as": "articlehead"
+   },
+   {
+    "name": "document/line[@x~=^1(3\\d|4\\d)$]",
+    "re": "^(\\(\\d+\\) |\\([a-z]{1,2}\\) |Provided |“)",
+    "as": "first"
+   },
+   {
+    "name": "document/line[@x~=^1(6\\d|7\\d)$]",
+    "re": "^\\([ivx]+\\) ",
+    "as": "first"
+   },
+   {
+    "mark": "chapterhead",
+    "re": "CHAPTER [IVX]+",
+    "as": "no"
+   },
+   {
+    "mark": "parthead",
+    "re": "PART [IVX]+",
+    "as": "no"
+   },
+   {
+    "mark": "articlehead",
+    "re": "\\d{1,3}\\.",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "articlehead",
+      "as": "article"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "article"
+     }
+    ]
+   },
+   {
+    "group": "article",
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead/no",
+    "re": "([IVX]+)$"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead/no",
+    "re": "([IVX]+)$",
+    "nest": true
+   },
+   {
+    "match": "article",
+    "kind": "art",
+    "id": "articlehead/no",
+    "re": "(\\d+)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "running head, footer and page number"
+   },
+   {
+    "match": "sup",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "list of authorised pages and arrangement of articles"
+   },
+   {
+    "match": "footnote",
+    "role": "out",
+    "why": "footnote of the revised edition",
+    "keep": true
+   },
+   {
+    "match": "instrument",
+    "role": "out",
+    "why": "number of the statutory instrument, noted in the margin by the edition",
+    "keep": true
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "margin",
+    "role": "heading"
+   },
+   {
+    "match": "chapterhead",
+    "role": "heading"
+   },
+   {
+    "match": "parthead",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "part/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "article",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "footnote"
+  ],
+  "spaced": [
+   "line",
+   "margin",
+   "first",
+   "articlehead",
+   "chapterhead",
+   "parthead"
+  ],
+  "clean": [
+   {
+    "re": "(?<=Article 127 of) 4(?=\\s*$)",
+    "why": "footnote mark"
+   }
+  ]
+ }
+}

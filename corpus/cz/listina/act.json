@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.psp.cz/docs/laws/listina.html",
+ "title": "Listina základních práv a svobod",
+ "country": "cz",
+ "language": "cs",
+ "publisher": "Poslanecká sněmovna Parlamentu České republiky",
+ "site": "https://www.psp.cz",
+ "official": "Web page of the Chamber of Deputies. The authentic text is the one of the Collection of Laws (e-Sbírka).",
+ "enacted": "1992-12-16",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "00abc415b8b0faef",
+ "print": {
+  "day": "2026-12-26",
+  "words": "fc2f03d4318e970ed6518411d19dba7eca66522e70f79a44538fb19c27a11fbe",
+  "exact": "21bab381b04fe5ef1bd3d52e61d040218d247bbb7fd0fe2429b986efc2cb2100",
+  "provisions": 53
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "state": "South Africa",
+ "language": "en",
+ "publisher": "Department of Justice and Constitutional Development",
+ "site": "https://www.justice.gov.za",
+ "laws": "https://www.gov.za/documents/acts",
+ "act": "Constitution of the Republic of South Africa, 1996 (Act No. 108 of 1996)",
+ "sample": "https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf",
+ "has": "Constitution of the Republic of South Africa Third Amendment Act, 1996",
+ "past": "none",
+ "official": "The Department's consolidated PDF with the amendments up to the Seventeenth (2012); the Eighteenth (2023) is not in it. The Acts in the Government Gazette are authentic.",
+ "gazette": {
+  "name": "Government Gazette",
+  "site": "https://www.gpwonline.co.za"
+ },
+ "note": "a108-96.pdf on gov.za is a scan with bad OCR. justice.gov.za/legislation/constitution/pdf.html lists the editions."
+}

@@ -1,0 +1,38 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.boe.es/eli/es/c/1978/12/27/(1)",
+ "title": "Constitución Española",
+ "country": "es",
+ "language": "es",
+ "publisher": "Agencia Estatal Boletín Oficial del Estado",
+ "site": "https://www.boe.es/datosabiertos/",
+ "official": "The gazette (BOE) is authentic; the consolidated text is for information.",
+ "same_as": [
+  "BOE-A-1978-31229"
+ ],
+ "enacted": "1978-12-27",
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1978-12-29",
+  "to": "2026-05-20",
+  "days": 5
+ },
+ "causes": {
+  "changes": 4,
+  "words": 4,
+  "named": 4
+ },
+ "index": {
+  "listed": 210,
+  "in_force": 210,
+  "gone": 0
+ },
+ "notes": 4,
+ "method": "2372b42e530898ed",
+ "print": {
+  "day": "2026-05-20",
+  "words": "1f3ed0e0c439bdef3b9919b15966cee299dee7c644ff7e0ff252896afc964014",
+  "exact": "131e260ca09696b519b0c12e72b42dc9838f93a3f90400b3268c5689c60d09db",
+  "provisions": 210
+ }
+}

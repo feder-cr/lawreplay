@@ -1,0 +1,42 @@
+{
+ "lawreplay": "0.1",
+ "id": "http://www.legislation.gov.uk/id/ukpga/Geo5/1-2/13",
+ "title": "Parliament Act 1911",
+ "country": "gb",
+ "language": "en",
+ "publisher": "The National Archives",
+ "site": "https://www.legislation.gov.uk/",
+ "official": "The revised text is the government's own, but the text as enacted prevails.",
+ "enacted": "1911-08-18",
+ "gaps": [
+  {
+   "from": "1911-08-18",
+   "to": "1991-02-01",
+   "why": "the publisher's dated versions start on 1 February 1991: earlier changes appear there"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1911-08-18",
+  "to": "2011-09-15",
+  "days": 3
+ },
+ "causes": {
+  "changes": 9,
+  "words": 7,
+  "named": 4
+ },
+ "index": {
+  "listed": 8,
+  "in_force": 8,
+  "gone": 0
+ },
+ "notes": 0,
+ "method": "778b415ff7c179ad",
+ "print": {
+  "day": "2011-09-15",
+  "words": "eee23acf6d6730b2fba0d0db5732038a0ac535d29dea30e156d28c8bf285c40e",
+  "exact": "23ed46c32798a8913562500ba8288e71771700cec80d6809d03df952314f8396",
+  "provisions": 10
+ }
+}

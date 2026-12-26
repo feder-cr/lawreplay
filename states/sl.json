@@ -1,0 +1,13 @@
+{
+ "state": "Sierra Leone",
+ "language": "en",
+ "publisher": "Parliament of Sierra Leone",
+ "site": "https://parliament.gov.sl",
+ "laws": "https://parliament.gov.sl",
+ "act": "Constitution of Sierra Leone, 1991",
+ "official": "Parliament's site hosts the Constitution of Sierra Leone, 1991, as a web page.",
+ "gazette": {
+  "name": "The Sierra Leone Gazette"
+ },
+ "note": "The site's TLS certificate is self-signed and fails verification."
+}

@@ -1,0 +1,46 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.government.fo/en/foreign-relations/the-home-rule-act",
+ "title": "Act No. 11 of 31st March 1948 on the Home Government of the Faroe Islands",
+ "country": "fo",
+ "language": "en",
+ "publisher": "The Government of the Faroe Islands (Føroya landsstýri)",
+ "site": "https://www.government.fo",
+ "official": "An English translation published by the Faroese government. It is not authentic: the act is in Faroese (Act No. 11 of 31 March 1948) and in Danish (Lov nr. 137 af 23. marts 1948).",
+ "same_as": [
+  "Act No. 11 of 31 March 1948",
+  "Lov nr. 137 af 23. marts 1948"
+ ],
+ "enacted": "1948-03-31",
+ "gaps": [
+  {
+   "why": "English translation published by the Faroese government, not the authentic Faroese or Danish text; no official text of the act in those languages was read by the program (the law database logir.fo answers its search with an empty search page)"
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "sec_8",
+   "why": "the page prints 'with the Cupertino of the foreign service' where the sense asks for 'cooperation': a mistake of the publisher's page, repeated here"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "71b91bfde391a097",
+ "print": {
+  "day": "2026-12-26",
+  "words": "48000e7997b41b375e24ea1c94c020293dd30f56a00a20d61d43b5089f9b9113",
+  "exact": "f89770a5db8cfbd88fc2fcfe23a9002546f8978113e568499b4a64ea8f58ed37",
+  "provisions": 20
+ }
+}

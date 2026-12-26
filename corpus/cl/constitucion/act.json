@@ -1,0 +1,111 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=242302",
+ "title": "Constitución Política de la República de Chile",
+ "country": "cl",
+ "language": "es",
+ "publisher": "Biblioteca del Congreso Nacional de Chile (Ley Chile)",
+ "site": "https://www.bcn.cl/leychile",
+ "official": "The authentic text is the one of the Diario Oficial; this is the text of Ley Chile, the service of the Library of Congress (BCN).",
+ "enacted": "2005-09-17",
+ "published": "2005-09-22",
+ "gaps": [
+  {
+   "why": "Ley Chile dates the version of each part (from 2005-09-22 to 2026-04-16) but serves only today's wording: earlier wordings are not held, and the record begins on the day it was first read"
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "art_10",
+   "why": "the publisher's XML writes words cut in two, as \"extran jeros\""
+  },
+  {
+   "at": "art_14",
+   "why": "the publisher's XML writes words cut in two, as \"est os\""
+  },
+  {
+   "at": "art_16",
+   "why": "the publisher's XML writes words cut in two, as \"afl ictiva\", \"contad o\""
+  },
+  {
+   "at": "art_19",
+   "why": "the publisher's XML writes words cut in two, as \"fís ica\", \"g rupo\", \"d erecho\""
+  },
+  {
+   "at": "art_25",
+   "why": "the publisher's XML writes words cut in two, as \"Preside nte\""
+  },
+  {
+   "at": "art_32",
+   "why": "the publisher's XML writes words cut in two, as \"R epública\""
+  },
+  {
+   "at": "art_38",
+   "why": "the publisher's XML writes words cut in two, as \"perso na\""
+  },
+  {
+   "at": "art_47",
+   "why": "the publisher's XML writes words cut in two, as \"f orma\""
+  },
+  {
+   "at": "art_51",
+   "why": "the publisher's XML writes words cut in two, as \"q ue\""
+  },
+  {
+   "at": "art_53",
+   "why": "the publisher's XML writes words cut in two, as \"t ribunales\", \"design ación\""
+  },
+  {
+   "at": "art_57",
+   "why": "the publisher's XML writes words cut in two, as \"tribunale s\", \"Estad o\""
+  },
+  {
+   "at": "art_60",
+   "why": "the publisher's XML writes words cut in two, as \"Constitu ción\", \"ex cepción\""
+  },
+  {
+   "at": "art_61",
+   "why": "the publisher's XML writes words cut in two, as \"arr estado\", \"momen to\""
+  },
+  {
+   "at": "art_63",
+   "why": "the publisher's XML writes words cut in two, as \"parti culares\""
+  },
+  {
+   "at": "art_64",
+   "why": "the publisher's XML writes words cut in two, as \"conv enientes\", \"a lcance\""
+  },
+  {
+   "at": "art_65",
+   "why": "the publisher's XML writes words cut in two, as \"si guientes\", \"neg ociar\""
+  },
+  {
+   "at": "art_78",
+   "why": "the publisher's XML writes words cut in two, as \"e l\", \"Co rte\", \"llenará n\""
+  },
+  {
+   "at": "art_129",
+   "why": "the publisher's XML writes words cut in two, as \"con vocatoria\", \"comuni cación\""
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 143,
+ "method": "41605d1362f3e248",
+ "print": {
+  "day": "2026-12-26",
+  "words": "4ec2aeea8b3383af5d3d56fef0caaf43ee76a3b3449082a3fbd143e6fd4047f1",
+  "exact": "e94bfa16b236269ec3f456c7665cfb799ace0964c71358ca1c2325c36a20bfef",
+  "provisions": 270
+ }
+}

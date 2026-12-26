@@ -1,0 +1,17 @@
+{
+ "state": "Kenya",
+ "language": "en",
+ "publisher": "Parliament of Kenya (edition of the National Council for Law Reporting)",
+ "site": "http://www.parliament.go.ke",
+ "laws": "https://new.kenyalaw.org",
+ "act": "The Constitution of Kenya, 2010",
+ "sample": "http://www.parliament.go.ke/sites/default/files/2023-03/The_Constitution_of_Kenya_2010.pdf",
+ "has": "the Constitution in force immediately before the effective date shall stand repealed on the effective date",
+ "past": "none",
+ "official": "Parliament's copy of the edition of the National Council for Law Reporting, published with the authority of the Attorney-General; the Kenya Gazette holds the act.",
+ "gazette": {
+  "name": "Kenya Gazette",
+  "site": "https://new.kenyalaw.org/gazettes/"
+ },
+ "note": "new.kenyalaw.org is closed to AI agents."
+}

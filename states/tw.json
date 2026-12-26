@@ -1,0 +1,16 @@
+{
+ "state": "Taiwan",
+ "language": "zh",
+ "publisher": "Office of the President, Republic of China (Taiwan)",
+ "site": "https://www.president.gov.tw",
+ "act": "中華民國憲法 (Constitution of the Republic of China)",
+ "sample": "https://www.president.gov.tw/Page/94",
+ "has": "二、由立法院立法委員四分之一之提議，四分之三之出席，及出席委員四分之三之決議，擬定憲法修正案，提請國民大會複決。此項憲法修正案應於國民大會開會前半年公告之。",
+ "past": "none",
+ "official": "The Presidential Office page gives the text of the constitution as first enacted (本文, 175 articles). The Additional Articles (增修條文) that amend it are on a page of the same office, https://www.president.gov.tw/Page/95.",
+ "gazette": {
+  "name": "總統府公報",
+  "site": "https://www.president.gov.tw"
+ },
+ "note": "law.moj.gov.tw refuses programs (robots.txt). The open data on sendlaw.moj.gov.tw times out. The Judicial Yuan database, with the history of each law, times out: https://legal.judicial.gov.tw/FLAW/dat02.aspx?lsid=FL000001"
+}

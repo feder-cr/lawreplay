@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.jerseylaw.je/laws/current/PDFs/L_8_2005.pdf",
+ "title": "States of Jersey Law 2005",
+ "country": "je",
+ "language": "en",
+ "publisher": "Jersey Legal Information Board",
+ "site": "https://www.jerseylaw.je",
+ "licence": "Open States Assembly Licence (OSAL-J) v.1",
+ "official": "The Official Consolidated Version issued under the Legislation (Jersey) Law 2021, showing the law from 16 July 2026.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 65,
+ "method": "d0ab7a02769e9efb",
+ "print": {
+  "day": "2026-12-26",
+  "words": "55d7f718a3f65855aa975e1b1fba640f245c75872cee99824d829aaed460ee27",
+  "exact": "2721e258ac588885246a1f77e71f1e0aed4279558e9d126565da847eea4f5ffc",
+  "provisions": 95
+ }
+}

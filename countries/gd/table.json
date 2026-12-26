@@ -1,0 +1,303 @@
+{
+ "country": "gd",
+ "name": "Grenada",
+ "language": "en",
+ "publisher": "Parliament of Grenada",
+ "site": "https://grenadaparliament.gd",
+ "official": "Chapter 128A of the Laws of Grenada (Grenada Constitution Act, S.I. 2155 of 1973) as published on the Parliament's website.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://grenadaparliament.gd/wp-content/uploads/2021/08/Cap128A-GRENADA-CONSTITUTION-ACT.pdf",
+   "url": "https://grenadaparliament.gd/wp-content/uploads/2021/08/Cap128A-GRENADA-CONSTITUTION-ACT.pdf",
+   "title": "Grenada Constitution",
+   "has": "In this Appendix, “the Constitution” means the Constitution set out in the Schedule to this Act.",
+   "gaps": [
+    {
+     "why": "The file does not say up to which day it is up to date (it was put on the Parliament's website in August 2021); a later amendment would not show."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^\\d+\\. ",
+    "as": "sechead"
+   },
+   {
+    "name": "line",
+    "re": "^PART [IVX]+$",
+    "as": "partno"
+   },
+   {
+    "name": "line[@x~=^(7|8|9|10|12)\\d$|^11(5|6|7|8)$]",
+    "re": "^\\((\\d+[A-Z]?|[a-z]{1,4})\\) ",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^7\\d$][@gap~=^(1(7|8|9)|(2|3|4|5|6|7|8|9)\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^7(1|2)$][@y~=^(59|60)$]",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^((7|8|9)\\d|1\\d\\d)$]",
+    "re": "^(Provided|“)",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "re": "^(I, \\.|So help me God|Oath of Office$)",
+    "as": "first"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "line[@bold][@y=297][.=CHAPTER 128A]",
+      "as": "subsidiary"
+     }
+    ]
+   },
+   {
+    "group": "document",
+    "before": "cover",
+    "starts": [
+     {
+      "match": "line[.=ARRANGEMENT OF SECTIONS]",
+      "as": "contents"
+     },
+     {
+      "match": "line[@bold][@y=323][.=CHAPTER 128A]",
+      "as": "longtitle"
+     },
+     {
+      "match": "line[@bold][.=Schedule]",
+      "as": "schedule"
+     },
+     {
+      "match": "line[@gap=50][.=GRENADA CONSTITUTION ACT]",
+      "as": "body"
+     },
+     {
+      "match": "line[@bold][.^=Appendix ]",
+      "as": "app"
+     },
+     {
+      "match": "line[.=APPENDIX 2 TO THE SCHEDULE]",
+      "as": "trans"
+     }
+    ]
+   },
+   {
+    "group": [
+     "longtitle",
+     "trans"
+    ],
+    "starts": [
+     {
+      "match": "sechead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": "body",
+    "before": "preface",
+    "starts": [
+     {
+      "match": "partno",
+      "as": "part"
+     },
+     {
+      "match": "sechead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": [
+     "preface",
+     "sec",
+     "app"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     },
+     {
+      "match": "partno",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "longtitle",
+    "name": "long_title"
+   },
+   {
+    "match": "longtitle/sec",
+    "kind": "ord",
+    "id": "sechead",
+    "re": "^(\\d+)\\."
+   },
+   {
+    "match": "schedule",
+    "name": "schedule"
+   },
+   {
+    "match": "preface",
+    "name": "preamble"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "partno",
+    "re": "^PART ([IVX]+)"
+   },
+   {
+    "match": "body/sec",
+    "kind": "sec",
+    "id": "sechead",
+    "re": "^(\\d+)\\."
+   },
+   {
+    "match": "app",
+    "kind": "app",
+    "id": "line",
+    "re": "^Appendix (\\d)"
+   },
+   {
+    "match": "trans",
+    "name": "app_transitional"
+   },
+   {
+    "match": "trans/sec",
+    "kind": "para",
+    "id": "sechead",
+    "re": "^(\\d+)\\.",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "title page of the publisher's edition"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "subsidiary",
+    "role": "out",
+    "why": "subsidiary legislation (orders and regulations made under the Constitution) printed after the Act in the publisher's file: not part of the Constitution"
+   },
+   {
+    "match": "first[.=Omitted as spent]",
+    "role": "gone",
+    "why": "a paragraph that this edition no longer prints, because it is spent"
+   },
+   {
+    "match": "sechead",
+    "role": "head",
+    "split": "^(\\d+\\.)\\s*(.*)$"
+   },
+   {
+    "match": "app/p/partno",
+    "role": "text"
+   },
+   {
+    "match": "partno",
+    "role": "num"
+   },
+   {
+    "match": "part/line",
+    "role": "heading"
+   },
+   {
+    "match": "preface/line[.=GRENADA CONSTITUTION ACT]",
+    "role": "heading"
+   },
+   {
+    "match": "longtitle/line[.=CHAPTER 128A]",
+    "role": "num"
+   },
+   {
+    "match": "schedule/line[.=Schedule]",
+    "role": "num"
+   },
+   {
+    "match": "schedule/line",
+    "role": "heading"
+   },
+   {
+    "match": "app/line[.^=Appendix ]",
+    "role": "num"
+   },
+   {
+    "match": "app/line[@x~=^(1(2|3|4|5|6|7|8|9)|2)\\d\\d?$]",
+    "role": "heading"
+   },
+   {
+    "match": "trans/line[.=APPENDIX 2 TO THE SCHEDULE]",
+    "role": "num"
+   },
+   {
+    "match": "trans/line[.=Transitional Provisions]",
+    "role": "heading"
+   },
+   {
+    "match": "longtitle",
+    "role": "text"
+   },
+   {
+    "match": "preface",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "sec",
+    "role": "text"
+   },
+   {
+    "match": "app",
+    "role": "text"
+   },
+   {
+    "match": "trans",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "sechead",
+   "partno"
+  ]
+ }
+}

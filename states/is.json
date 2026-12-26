@@ -1,0 +1,14 @@
+{
+ "state": "Iceland",
+ "language": "is",
+ "publisher": "Alþingi (Althingi), Lagasafn",
+ "site": "https://www.althingi.is",
+ "laws": "https://www.althingi.is/lagas/",
+ "act": "Stjórnarskrá lýðveldisins Íslands, nr. 33/1944 (Constitution of the Republic of Iceland)",
+ "official": "Althingi's Lagasafn publishes the constitution as consolidated editions (útgáfur) by date, and as PDFs by edition.",
+ "gazette": {
+  "name": "Stjórnartíðindi",
+  "site": "https://island.is/stjornartidindi"
+ },
+ "note": "The site answers HTTP 403 to programs. Edition PDFs: https://althingi.is/lagasafn/pdf/<edition>/1944033.pdf. robots.txt asks for a crawl delay of 5 s. stjornarradid.is has no text of the constitution."
+}

@@ -1,0 +1,19 @@
+{
+ "state": "Georgia",
+ "language": "ka",
+ "publisher": "სსიპ საქართველოს საკანონმდებლო მაცნე",
+ "site": "https://matsne.gov.ge",
+ "laws": "https://matsne.gov.ge/ka/document/search",
+ "act": "Constitution of Georgia",
+ "sample": "https://matsne.gov.ge/ka/document/view/30346",
+ "has": "საქართველოს სრული ინტეგრაციის უზრუნველსაყოფად",
+ "past": "every version",
+ "then": "https://matsne.gov.ge/ka/document/view/30346?publication=0",
+ "then_has": "რომელთა ურყევი ნებაა დაამკვიდრონ",
+ "official": "The Legislative Herald holds the publications of normative acts, and each version of the Constitution is listed by its date of publication.",
+ "gazette": {
+  "name": "საქართველოს საკანონმდებლო მაცნე",
+  "site": "https://matsne.gov.ge"
+ },
+ "note": "?publication=N on the same address: 0 is the act of 1995, the highest is today's; the list under the text names each amending act. PDF: /ka/document/download/30346/36/ge/pdf. Crawl delay 10 s."
+}

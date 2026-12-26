@@ -1,0 +1,16 @@
+{
+ "state": "San Marino",
+ "language": "it",
+ "publisher": "Governo della Repubblica di San Marino (gov.sm)",
+ "site": "https://www.gov.sm",
+ "laws": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti.html",
+ "act": "Dichiarazione dei diritti dei cittadini e dei principi fondamentali dell'ordinamento sammarinese (Legge 8 luglio 1974 n. 59, testo coordinato)",
+ "sample": "https://www.gov.sm/pub1/GovSM/dam/jcr:4c83a7bd-1304-4d7f-b023-5320f04987c3/Principi%20fond%20ordinamento%20samm.pdf",
+ "has": "Il Collegio nomina, tra i suoi membri effettivi, a rotazione e per la durata di due anni il Presidente.",
+ "official": "The government site publishes the coordinated text of the Declaration with its amendments (2000, 2002, 2011), as a PDF with text. The coordinated text has documentary value; the authentic text is in the Bollettino Ufficiale, as the 2002 decree states.",
+ "gazette": {
+  "name": "Bollettino Ufficiale della Repubblica di San Marino",
+  "site": "https://www.bollettinoufficiale.sm"
+ },
+ "note": "This is the basic act on fundamental principles. San Marino has no single written constitution."
+}

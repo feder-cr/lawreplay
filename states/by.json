@@ -1,0 +1,17 @@
+{
+ "state": "Belarus",
+ "language": "be",
+ "publisher": "Национальный правовой Интернет-портал Республики Беларусь (National Legal Internet Portal, pravo.by)",
+ "site": "https://pravo.by",
+ "laws": "https://pravo.by/pravovaya-informatsiya/normativnye-dokumenty/",
+ "act": "Канстытуцыя 1994 года (са змяненнямi i дапаўненнямі, прынятымі на рэспубліканскіх рэферэндумах 24.11.1996, 17.10.2004 і 27.02.2022)",
+ "sample": "https://pravo.by/pravovaya-informatsiya/pomniki-gistoryi-prava-belarusi/kanstytutsyynae-prava-belarusi/kanstytutsyi-belarusi/kanstytutsyya-1994-goda-sa-zmyanennyami-i-dapa-nennyami2022/",
+ "has": "Частка пятая артыкула 1161 Канстытуцыі ўступае ў сілу пасля прывядзення заканадаўства аб канстытуцыйным судаводстве",
+ "past": "some",
+ "official": "The portal is the state legal information portal of Belarus; the page gives the Constitution as amended to the 2022 referendum, in Belarusian.",
+ "gazette": {
+  "name": "Нацыянальны рэестр прававых актаў Рэспублікі Беларусь",
+  "site": "https://pravo.by"
+ },
+ "note": "HTML page with Articles 1 to 148, followed by the site's menu. It links an earlier edition (the 2004 amendments, guid=2012, PDF). A print version is at ?print=1."
+}

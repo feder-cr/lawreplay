@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://lex.uz/docs/-6445145",
+ "title": "Oʻzbekiston Respublikasi Konstitutsiyasi",
+ "country": "uz",
+ "language": "uz",
+ "publisher": "Oʻzbekiston Respublikasi Qonunchilik maʼlumotlari milliy bazasi (LexUz)",
+ "site": "https://lex.uz",
+ "official": "The state's national database of legislation, which publishes the acts and their editions; the Uzbek text is the official one.",
+ "enacted": "2023-04-30",
+ "published": "2023-05-01",
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2023-05-01",
+  "to": "2026-07-25",
+  "days": 2
+ },
+ "causes": {
+  "changes": 5,
+  "words": 5,
+  "named": 5
+ },
+ "index": {
+  "listed": 155,
+  "in_force": 155,
+  "gone": 0
+ },
+ "notes": 98,
+ "method": "38e79d458b1aec8c",
+ "print": {
+  "day": "2026-07-25",
+  "words": "bf728d6e6f857dcc5e7ed45b8138c8014ed4642f815faa959b915cfa785ee8ff",
+  "exact": "0f824e98dbe492b36f23a5af4d762c9e5a2cd7f843778860b749f210da67dd1e",
+  "provisions": 190
+ }
+}

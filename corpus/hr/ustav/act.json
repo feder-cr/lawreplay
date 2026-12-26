@@ -1,0 +1,35 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://narodne-novine.nn.hr/eli/sluzbeni/2010/85/2422",
+ "title": "Ustav Republike Hrvatske (pročišćeni tekst)",
+ "country": "hr",
+ "language": "hr",
+ "publisher": "Narodne novine d.d.",
+ "site": "https://narodne-novine.nn.hr",
+ "official": "Narodne novine is the official gazette of the Republic of Croatia; this is the consolidated text (pročišćeni tekst) of 6 July 2010 as published in it.",
+ "same_as": [
+  "NN 85/2010-2422"
+ ],
+ "published": "2010-07-09",
+ "outdated": "Consolidated text of July 2010 (NN 85/2010): it does not have the amendment adopted by referendum on 1 December 2013 (NN 5/2014), which added to article 62 the paragraph \"Brak je životna zajednica žene i muškarca.\"",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "6a0d5f4a9acf86ac",
+ "print": {
+  "day": "2026-12-26",
+  "words": "8bbf16e43d68a8318510f486dc1292c7424631e7aa0e1c70787b065f09e685a2",
+  "exact": "ca88924fbfa48d027948a770e5b8d3bf274e3e80d3e9b93f8e7f589930c2243d",
+  "provisions": 177
+ }
+}

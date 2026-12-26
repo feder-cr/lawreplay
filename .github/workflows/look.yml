@@ -1,0 +1,25 @@
+# By hand: what does a program see at these addresses from the machines where the workflow runs? Some sites answer a home
+# connection and not a data centre.
+name: look
+on:
+  workflow_dispatch:
+    inputs:
+      addresses: {description: "addresses, separated by spaces", required: true}
+permissions: {contents: read}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt
+      - env: {ADDRESSES: "${{ inputs.addresses }}"}
+        run: |
+          for a in $ADDRESSES; do
+            echo "::group::$a"
+            getent ahosts "$(echo "$a" | cut -d/ -f3)" | awk '{print $1}' | sort -u | tr '\n' ' '; echo
+            python -m lawreplay page "$a" --size 300
+            echo "::endgroup::"
+          done

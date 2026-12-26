@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://gjk-ks.org/wp-content/uploads/2021/11/gjkk_kushtetuta_e_republikes_se_kosoves_shq.pdf",
+ "title": "Kushtetuta e Republikës së Kosovës",
+ "country": "xk",
+ "language": "sq",
+ "publisher": "Gjykata Kushtetuese e Republikës së Kosovës",
+ "site": "https://gjk-ks.org",
+ "official": "The gazette (Gazeta Zyrtare) is authentic; this is the edition of the Constitutional Court.",
+ "enacted": "2008-04-09",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "c9a75b6cac0a8e05",
+ "print": {
+  "day": "2026-12-26",
+  "words": "0021639238a4b56c9108aafbbd62b9e614d158e22b37dd3862309568fae20d1e",
+  "exact": "8a7ef9efe3cd789e43292ce0db621929ade758376d526eb22be8ad49507c6962",
+  "provisions": 164
+ }
+}

@@ -1,0 +1,246 @@
+{
+ "country": "cl",
+ "name": "Chile",
+ "language": "es",
+ "publisher": "Biblioteca del Congreso Nacional de Chile (Ley Chile)",
+ "site": "https://www.bcn.cl/leychile",
+ "official": "The authentic text is the one of the Diario Oficial; this is the text of Ley Chile, the service of the Library of Congress (BCN).",
+ "by_hand": "its service answers HTTP 401 to the machines of GitHub; from a home connection it works",
+ "acts": [
+  {
+   "key": "constitucion",
+   "id": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=242302",
+   "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=242302",
+   "title": "Constitución Política de la República de Chile",
+   "enacted": "2005-09-17",
+   "published": "2005-09-22",
+   "gaps": [
+    {
+     "why": "Ley Chile dates the version of each part (from 2005-09-22 to 2026-04-16) but serves only today's wording: earlier wordings are not held, and the record begins on the day it was first read"
+    }
+   ],
+   "has": "quedarán disueltas, y su liquidación se efectuará",
+   "known_errors": [
+    {
+     "at": "art_10",
+     "why": "the publisher's XML writes words cut in two, as \"extran jeros\""
+    },
+    {
+     "at": "art_14",
+     "why": "the publisher's XML writes words cut in two, as \"est os\""
+    },
+    {
+     "at": "art_16",
+     "why": "the publisher's XML writes words cut in two, as \"afl ictiva\", \"contad o\""
+    },
+    {
+     "at": "art_19",
+     "why": "the publisher's XML writes words cut in two, as \"fís ica\", \"g rupo\", \"d erecho\""
+    },
+    {
+     "at": "art_25",
+     "why": "the publisher's XML writes words cut in two, as \"Preside nte\""
+    },
+    {
+     "at": "art_32",
+     "why": "the publisher's XML writes words cut in two, as \"R epública\""
+    },
+    {
+     "at": "art_38",
+     "why": "the publisher's XML writes words cut in two, as \"perso na\""
+    },
+    {
+     "at": "art_47",
+     "why": "the publisher's XML writes words cut in two, as \"f orma\""
+    },
+    {
+     "at": "art_51",
+     "why": "the publisher's XML writes words cut in two, as \"q ue\""
+    },
+    {
+     "at": "art_53",
+     "why": "the publisher's XML writes words cut in two, as \"t ribunales\", \"design ación\""
+    },
+    {
+     "at": "art_57",
+     "why": "the publisher's XML writes words cut in two, as \"tribunale s\", \"Estad o\""
+    },
+    {
+     "at": "art_60",
+     "why": "the publisher's XML writes words cut in two, as \"Constitu ción\", \"ex cepción\""
+    },
+    {
+     "at": "art_61",
+     "why": "the publisher's XML writes words cut in two, as \"arr estado\", \"momen to\""
+    },
+    {
+     "at": "art_63",
+     "why": "the publisher's XML writes words cut in two, as \"parti culares\""
+    },
+    {
+     "at": "art_64",
+     "why": "the publisher's XML writes words cut in two, as \"conv enientes\", \"a lcance\""
+    },
+    {
+     "at": "art_65",
+     "why": "the publisher's XML writes words cut in two, as \"si guientes\", \"neg ociar\""
+    },
+    {
+     "at": "art_78",
+     "why": "the publisher's XML writes words cut in two, as \"e l\", \"Co rte\", \"llenará n\""
+    },
+    {
+     "at": "art_129",
+     "why": "the publisher's XML writes words cut in two, as \"con vocatoria\", \"comuni cación\""
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "xml",
+  "blocks": [
+   "p"
+  ],
+  "arrange": [
+   {
+    "lines": "Texto",
+    "at": "newline"
+   },
+   {
+    "mark": "line",
+    "re": "(?<=^ {2})\\S+|(?<=^ {3})\\S+|(?<=^ {4})\\S+|(?<=^ {5})\\S+|(?<=^ {6})\\S+|(?<=^ {7})\\S+",
+    "as": "ind"
+   },
+   {
+    "mark": "Encabezado/Texto/line",
+    "re": "(?<=^ {10})\\S+|(?<=^ {11})\\S+",
+    "as": "ind"
+   },
+   {
+    "unwrap": "line"
+   },
+   {
+    "group": "Texto",
+    "before": "p",
+    "starts": [
+     {
+      "match": "ind",
+      "as": "p"
+     }
+    ]
+   },
+   {
+    "mark": "EstructuraFuncional[@tipoParte=Artículo]/Texto/p",
+    "re": "Art[ií]culo\\s+\\d+[°º]?(\\s+(bis|BIS))?\\.-?",
+    "as": "no"
+   },
+   {
+    "mark": "EstructuraFuncional[@tipoParte=Disposición Transitoria]/Texto/p",
+    "re": "[A-ZÁÉÍÓÚ]+( [A-ZÁÉÍÓÚ]+)?\\.-?",
+    "as": "no"
+   }
+  ],
+  "provisions": [
+   {
+    "match": "Norma/Encabezado",
+    "name": "preface"
+   },
+   {
+    "match": "Norma/Promulgacion",
+    "name": "conclusions"
+   },
+   {
+    "match": "EstructuraFuncional[@tipoParte=Disposición Transitoria][.~=^DISPOSICIONES TRANSITORIAS]",
+    "name": "transitional"
+   },
+   {
+    "match": "Norma/EstructurasFuncionales/EstructuraFuncional[@tipoParte=Capítulo]",
+    "kind": "chp",
+    "id": "Texto",
+    "re": "Cap[ií]tulo\\s+([IVXL]+)"
+   },
+   {
+    "match": "EstructuraFuncional[@tipoParte=Capítulo]",
+    "kind": "sec",
+    "id": "@idParte",
+    "nest": true
+   },
+   {
+    "match": "EstructuraFuncional[@tipoParte=Título]",
+    "kind": "tit",
+    "id": "@idParte",
+    "nest": true
+   },
+   {
+    "match": "EstructuraFuncional[@tipoParte=Otros]",
+    "kind": "sec",
+    "id": "@idParte",
+    "nest": true
+   },
+   {
+    "match": "EstructuraFuncional[@tipoParte=Artículo]",
+    "kind": "art",
+    "id": "Texto",
+    "re": "^Art[ií]culo\\s+(\\d+(\\s+(bis|BIS))?)"
+   },
+   {
+    "match": "EstructuraFuncional[@tipoParte=Disposición Transitoria]",
+    "kind": "disp",
+    "id": "Texto/p/no",
+    "re": "^(.+?)\\.?-?$",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "Identificador",
+    "role": "out",
+    "why": "record of the act in Ley Chile: number, body, dates"
+   },
+   {
+    "match": "Metadatos",
+    "role": "out",
+    "why": "record of the part in Ley Chile: its name, its title, its subjects"
+   },
+   {
+    "match": "EstructuraFuncional[@derogado=derogado]/Texto",
+    "role": "gone"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "Norma/EstructurasFuncionales/EstructuraFuncional[@tipoParte=Capítulo]/Texto/p[.~=^Cap.tulo]",
+    "role": "num"
+   },
+   {
+    "match": "EstructuraFuncional[@tipoParte=Capítulo]/Texto",
+    "role": "heading"
+   },
+   {
+    "match": "EstructuraFuncional[@tipoParte=Título]/Texto",
+    "role": "heading"
+   },
+   {
+    "match": "EstructuraFuncional[@tipoParte=Otros]/Texto",
+    "role": "heading"
+   },
+   {
+    "match": "EstructuraFuncional[@tipoParte=Disposición Transitoria][.~=^DISPOSICIONES TRANSITORIAS]/Texto",
+    "role": "heading"
+   },
+   {
+    "match": "Texto",
+    "role": "text"
+   }
+  ],
+  "clean": [
+   {
+    "re": "(?m)(?:(?<=\\S) {3,}|(?<=^.{66}) {2}|^ {30,}|^ {8,29}(?=(?:CPR|LEY|D\\.O\\.|Art\\.)))\\S.*$",
+    "why": "note in the margin: where the words come from (article of the 1980 text, amending law, day in the Diario Oficial)",
+    "keep": true
+   }
+  ]
+ }
+}

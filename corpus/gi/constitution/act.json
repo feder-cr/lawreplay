@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.gibraltarlaws.gov.gi/uploads/constitution/Gibraltar_Constitution_Order_2006.pdf",
+ "title": "The Gibraltar Constitution Order 2006",
+ "country": "gi",
+ "language": "en",
+ "publisher": "Government of Gibraltar (Laws of Gibraltar)",
+ "site": "https://www.gibraltarlaws.gov.gi",
+ "official": "Copy of the Gibraltar Constitution Order 2006 on the Government's legislation site; the site says only the paper editions of the Gazette are authentic.",
+ "enacted": "2006-12-14",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 5,
+ "method": "15ddfffab457fa0f",
+ "print": {
+  "day": "2026-12-26",
+  "words": "f7a16e65f5b98baeab421b9ca9f19d4aaae5eec9a1ce38bef9cb9258e67499ae",
+  "exact": "87e031cf84f709798a575bde8f862321d674c2914669d10d5324f6da47462676",
+  "provisions": 109
+ }
+}

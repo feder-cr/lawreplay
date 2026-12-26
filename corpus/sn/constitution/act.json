@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://primature.sn/publications/lois-et-reglements/loi-ndeg-2001-03-du-22-janvier-2001-portant-constitution-modifiee",
+ "title": "Loi n° 2001-03 du 22 janvier 2001 portant Constitution, modifiée",
+ "country": "sn",
+ "language": "fr",
+ "publisher": "Primature (Gouvernement du Sénégal)",
+ "site": "https://primature.sn",
+ "official": "Consolidation of the Constitution made by the Conseil constitutionnel, published on the site of the Primature. The authentic text is that of the Journal officiel.",
+ "enacted": "2001-01-22",
+ "outdated": "The publisher's consolidation goes up to loi constitutionnelle n° 2018-14 of 11 May 2018 (its page 'Mises à jour de la constitution' lists the laws taken in). Later revisions, among them loi constitutionnelle n° 2021-41 of 20 December 2021, are not in it.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 60,
+ "method": "003f3e1db605b121",
+ "print": {
+  "day": "2026-12-26",
+  "words": "dc4170794a4f57ecb301dd1df6cb58f1ebb425a77563bdf2b94b5edf14f57890",
+  "exact": "4ba5b40680cd3826e5b4442673aebef3c4988b07525fb36530718133d74fc3e2",
+  "provisions": 128
+ }
+}

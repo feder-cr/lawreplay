@@ -1,0 +1,17 @@
+{
+ "state": "Seychelles",
+ "language": "en",
+ "publisher": "Seychelles Law Commission",
+ "site": "https://slc.sc",
+ "laws": "https://slc.sc",
+ "act": "Constitution of the Republic of Seychelles (Cap 42)",
+ "sample": "https://slc.sc/wp-content/uploads/2026/08/Constitution_-Updated.pdf",
+ "has": "notwithstanding anything to the contrary in this Constitution",
+ "past": "none",
+ "official": "50th Anniversary of Independence commemorative edition published by the Seychelles Law Commission: Cap 42, revised edition as at 1 June 2026, with the Twelfth Amendment (Act 6 of 2025). It has a text layer.",
+ "gazette": {
+  "name": "Official Gazette, Republic of Seychelles",
+  "site": "https://www.gazette.sc"
+ },
+ "note": "The revised edition leaves art. 102(3)-(6) to a corrigendum page. robots.txt of seylii.org disallows AI agents and gazette.sc refuses them; not opened."
+}

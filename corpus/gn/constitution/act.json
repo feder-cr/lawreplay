@@ -1,0 +1,58 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://journal-officiel.sgg.gov.gn/JO/2025/guinee-jo-2025-12-sp-3.pdf",
+ "title": "Constitution de la République de Guinée (2025)",
+ "country": "gn",
+ "language": "fr",
+ "publisher": "Secrétariat Général du Gouvernement (Journal officiel de la République de Guinée)",
+ "site": "https://journal-officiel.sgg.gov.gn",
+ "official": "The gazette itself: special issue of the Journal officiel, September 2025.",
+ "enacted": "2025-09-26",
+ "gaps": [
+  {
+   "why": "the PDF marks no paragraphs: one is taken to end where a printed line ends in . ; : ! or ?"
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "preamble",
+   "why": "the gazette prints « la libelle qui a détermine »"
+  },
+  {
+   "at": "art_1",
+   "why": "the gazette prints a full stop in « par la loi. tous les citoyens »"
+  },
+  {
+   "at": "part_2",
+   "why": "the gazette prints « DEUXIÈME PARUE » for « PARTIE »"
+  },
+  {
+   "at": "art_61",
+   "why": "the gazette prints the heading « Article 61. » at the end of the last line of article 60"
+  },
+  {
+   "at": "art_118",
+   "why": "the gazette prints « [‘Administration »"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "8723946794913a8a",
+ "print": {
+  "day": "2026-12-26",
+  "words": "cdcb2cfb879873fc8083bdc0202274e5d0dc2d400ef614d3624d4889c251369a",
+  "exact": "b396bb2d1f37e9dc3b77dd99bda737ce988857c3ce69818215d1de6a1e79d4ab",
+  "provisions": 245
+ }
+}

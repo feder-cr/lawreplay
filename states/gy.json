@@ -1,0 +1,17 @@
+{
+ "state": "Guyana",
+ "language": "en",
+ "publisher": "Ministry of Legal Affairs, Laws of Guyana (revised edition)",
+ "site": "https://www.mola.gov.gy",
+ "laws": "https://www.mola.gov.gy/laws-of-guyana",
+ "act": "Constitution of the Co-operative Republic of Guyana Act, Cap. 1:01",
+ "sample": "https://www.mola.gov.gy/laws/Volume%201%20Cap.%201.01%20-%203.041785162884.pdf",
+ "has": "Covenant on Civil and Political Rights",
+ "past": "none",
+ "official": "Laws of Guyana, revised edition, L.R.O. 1/2022 (Cap. 1:01).",
+ "gazette": {
+  "name": "The Official Gazette of Guyana",
+  "site": "https://officialgazette.gov.gy"
+ },
+ "note": "PDF volume with text. Cap. 1:01 is at the start; other chapters follow (Judicial and Public Service Commission Rules)."
+}

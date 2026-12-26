@@ -1,0 +1,19 @@
+{
+ "state": "Hungary",
+ "language": "hu",
+ "publisher": "Nemzeti Jogszabálytár (National Law Database), run by MKIFK Magyar Közlönykiadó és Igazságügyi Fordítóközpont Zrt.",
+ "site": "https://njt.jog.gov.hu",
+ "laws": "https://njt.jog.gov.hu",
+ "act": "Magyarország Alaptörvénye (2011. április 25.)",
+ "sample": "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00",
+ "has": "Az Alaptörvény 5. cikk (8) bekezdése és 7. cikk (3) bekezdése szerinti sarkalatos törvényt az Országgyűlés 2012. június 30-ig alkotja meg.",
+ "past": "every version",
+ "then": "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00.1",
+ "then_has": "Magyarország első egységes Alaptörvényét a fentiek szerint állapítjuk meg.",
+ "official": "The Nemzeti Jogszabálytár shows each act in its consolidated text, with the date of the version shown on the page. The original text is in the Magyar Közlöny.",
+ "gazette": {
+  "name": "Magyar Közlöny",
+  "site": "https://magyarkozlony.hu"
+ },
+ "note": "Act pages are plain HTML with the whole act and the version's day above the text. A suffix .0, .1, .2 ... on the address gives one version, up to the first that answers 404; numbers do not always follow the days (2011-4301-02-00.24 is older than .23). robots.txt allows /jogszabaly/ and closes /eli/. The site search needs JavaScript."
+}

@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://api.sejm.gov.pl/eli/acts/DU/1997/483",
+ "title": "Konstytucja Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r.",
+ "country": "pl",
+ "language": "pl",
+ "publisher": "Kancelaria Sejmu (tekst ujednolicony), ELI API",
+ "site": "https://api.sejm.gov.pl",
+ "official": "The Dziennik Ustaw is authentic; this is the unified text with the 2006 and 2009 amendments, prepared by the Chancellery of the Sejm.",
+ "enacted": "1997-04-02",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "910e3b70899edb91",
+ "print": {
+  "day": "2026-12-26",
+  "words": "54e2da588f3f679b98c6d956f4e7096cdaee169f43342456b5758b0b7bd206fb",
+  "exact": "4877eeff096603bb6bb4d2ea14258fc9da9116f4a263dc2e1264162b59f94aaf",
+  "provisions": 273
+ }
+}

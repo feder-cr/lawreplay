@@ -1,0 +1,16 @@
+{
+ "state": "Israel",
+ "language": "en",
+ "publisher": "The Knesset (Parliament of Israel)",
+ "site": "https://main.knesset.gov.il",
+ "laws": "https://main.knesset.gov.il",
+ "act": "Basic Laws: The Government; Human Dignity and Liberty (English translations; Israel has no single constitution)",
+ "sample": "https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawTheGovernment.pdf",
+ "has": "article 44 shall go into effect on the day that this Basic Law shall be published",
+ "past": "none",
+ "official": "The Knesset's English translations, which call themselves unofficial; the Hebrew law in the Reshumot gazette is the one in force.",
+ "gazette": {
+  "name": "רשומות"
+ },
+ "note": "Translations reach August 2023 (Government) and May 2022 (Liberty). The Hebrew database answers programs with a script challenge, not text. Only the PDFs under /EN/ answer."
+}

@@ -1,0 +1,39 @@
+{
+ "lawreplay": "0.1",
+ "id": "urn:nir:stato:regio.decreto:1930-10-19;1398",
+ "title": "Codice penale",
+ "country": "it",
+ "language": "it",
+ "publisher": "Normattiva, Istituto Poligrafico e Zecca dello Stato",
+ "site": "https://dati.normattiva.it/",
+ "licence": "CC BY 4.0",
+ "official": "The gazette (Gazzetta Ufficiale) is authentic; this text is not.",
+ "same_as": [
+  "030U1398"
+ ],
+ "enacted": "1930-10-19",
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1931-07-01",
+  "to": "2026-10-31",
+  "days": 247
+ },
+ "causes": {
+  "changes": 1202,
+  "words": 1185,
+  "named": 1089
+ },
+ "index": {
+  "listed": 1004,
+  "in_force": 933,
+  "gone": 71
+ },
+ "notes": 606,
+ "method": "5786c3a04dd7c07b",
+ "print": {
+  "day": "2026-10-31",
+  "words": "2be484fd97a4e0c6732ae9c803fcbce94254be2085be1ffdf2ec6d3079adc145",
+  "exact": "fa7f7203e7ecb3790daa974de3f8b6b130854b1d7523073fe034eae6013d77a4",
+  "provisions": 935
+ }
+}

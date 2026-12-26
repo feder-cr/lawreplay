@@ -1,0 +1,16 @@
+{
+ "state": "Albania",
+ "language": "sq",
+ "publisher": "Parliament of Albania (Kuvendi i Republikës së Shqipërisë), consolidated text in its file store; the Official Gazette (Fletorja Zyrtare, QBZ) holds the act",
+ "site": "https://www.parlament.al",
+ "laws": "https://qbz.gov.al",
+ "act": "Kushtetuta e Republikës së Shqipërisë (1998)",
+ "sample": "https://kuvendiwebfiles.blob.core.windows.net/webfiles/kushtetuta.pdf",
+ "has": "Kjo Kushtetutë hyn në fuqi me shpalljen nga Presidenti i Republikës.",
+ "official": "The Assembly's consolidated PDF, amendments up to law 16/2022 of 10.2.2022; the authentic text is in the Official Gazette.",
+ "gazette": {
+  "name": "Fletorja Zyrtare",
+  "site": "https://qbz.gov.al"
+ },
+ "note": "qbz.gov.al is a JavaScript app with no text for a program. The copy on ekb.gov.al is older than the Assembly's."
+}

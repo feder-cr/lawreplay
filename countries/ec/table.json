@@ -1,0 +1,1289 @@
+{
+ "country": "ec",
+ "name": "Ecuador",
+ "language": "es",
+ "publisher": "Asamblea Nacional del Ecuador",
+ "site": "https://www.asambleanacional.gob.ec",
+ "official": "Not the Registro Oficial: the National Assembly's own edition with the reforms of the referendum of 7 May 2011.",
+ "acts": [
+  {
+   "key": "constitucion",
+   "id": "https://www.asambleanacional.gob.ec/sites/default/files/constituciondelarepublicadelecuador-incluyereformas-consultapopular7demayo.pdf",
+   "url": "https://www.asambleanacional.gob.ec/sites/default/files/constituciondelarepublicadelecuador-incluyereformas-consultapopular7demayo.pdf",
+   "title": "Constitución de la República del Ecuador",
+   "published": "2008-10-20",
+   "outdated": "The National Assembly's edition stops at the referendum of 7 May 2011 and lacks the later amendments (referendum of February 2018, amendment of January 2021, and those of April and May 2024), which changed among others arts. 79, 86, 138, 158 and 272.",
+   "gaps": [
+    {
+     "why": "The publisher's file joins pieces of nine headings to a line of the other column, where they cannot be moved: they are kept as notes, so a title, two chapters and three sections have no number, two sections have no name and the transition regime has no heading."
+    },
+    {
+     "why": "The text layer of the publisher's file reads 'EI' (capital i) where 'El' is meant, about twenty times."
+    }
+   ],
+   "has": "Esta Constitución, aprobada en referéndum por el pueblo ecuatoriano, entrará en vigencia el día de su publicación en el Registro Oficial"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "columns": [
+   300
+  ],
+  "arrange": [
+   {
+    "name": "line",
+    "as": "fused",
+    "re": "medidas que SECCIÓN SEXTA$|y los CAPÍTULO CUARTO$|la CAPÍTULO SÉPTIMO$|SECCIÓN SÉPTIMA Título IV$|podrán: SECCIÓN SEGUNDA$|pública SECCIÓN TERCERA$|DEROGATORIA RÉGIMEN DE TRANSICIÓN$|NOVENA Fiscalía General del Estado$|TERCERA Recursos naturales$|justicia\\. 4Art\\. 179|tabaco\\. Art\\. 365|Electoral\\. 9 Art\\. 20\\.-|Social\\. Esta Constitución, aprobada"
+   },
+   {
+    "mark": "fused",
+    "re": "[\\s\\S]*",
+    "as": "w"
+   },
+   {
+    "mark": "fused",
+    "re": "[\\s\\S]*?(?=(4Art\\. 179|Art\\. 365|9 Art\\. 20\\.-|Esta Constitución, aprobada)|(SECCIÓN SEXTA|CAPÍTULO CUARTO|CAPÍTULO SÉPTIMO|Título IV|SECCIÓN SEGUNDA|SECCIÓN TERCERA|RÉGIMEN DE TRANSICIÓN|Fiscalía General del Estado|Recursos naturales)\\s*$)",
+    "as": "h"
+   },
+   {
+    "name": "fused/h/w",
+    "as": "line"
+   },
+   {
+    "name": "fused/w",
+    "as": "tail"
+   },
+   {
+    "unwrap": "fused/h"
+   },
+   {
+    "unwrap": "fused"
+   },
+   {
+    "name": "tail",
+    "as": "stray",
+    "re": "^(SECCIÓN SEXTA|CAPÍTULO CUARTO|CAPÍTULO SÉPTIMO|Título IV|SECCIÓN SEGUNDA|SECCIÓN TERCERA|RÉGIMEN DE TRANSICIÓN|Fiscalía General del Estado|Recursos naturales)$"
+   },
+   {
+    "name": "stray",
+    "as": "tailbreak",
+    "re": "^SECCIÓN SEGUNDA$"
+   },
+   {
+    "mark": "tailbreak",
+    "re": "[^\\n]+",
+    "as": "stray"
+   },
+   {
+    "name": "tail",
+    "as": "line"
+   },
+   {
+    "name": "page[@n~=^(1|2|3|4|5|6|7|8|9|10)$]/line",
+    "as": "front"
+   },
+   {
+    "name": "page[@n~=^(110|111|112|113)$]/line",
+    "as": "appendix"
+   },
+   {
+    "name": "page[@n=104]/line[@y=65]",
+    "as": "regimestart"
+   },
+   {
+    "name": "page[@n=51]/line[@y=174]",
+    "as": "latehead"
+   },
+   {
+    "name": "page[@n=51]/line[@y=211]",
+    "as": "resume"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line",
+    "as": "dash",
+    "re": "^-$"
+   },
+   {
+    "name": "line",
+    "as": "dot",
+    "re": "^\\.$"
+   },
+   {
+    "name": "line[@size=5]",
+    "as": "folio"
+   },
+   {
+    "name": "line[@size=5.5]",
+    "as": "noteline"
+   },
+   {
+    "name": "line[@size=4]",
+    "as": "markline"
+   },
+   {
+    "name": "line",
+    "as": "name6",
+    "re": "^Personas con discapacidad$"
+   },
+   {
+    "name": "line",
+    "as": "name4c",
+    "re": "^Derechos de las comunidades,$"
+   },
+   {
+    "name": "line",
+    "as": "name7",
+    "re": "^Derechos de la naturaleza$"
+   },
+   {
+    "name": "line",
+    "as": "nameT4",
+    "re": "^Participación y Organización del Poder$"
+   },
+   {
+    "name": "line[@size=8]",
+    "as": "nameB",
+    "re": "^Control de la acción de gobierno$"
+   },
+   {
+    "name": "line[@size=8]",
+    "as": "nameS",
+    "re": "^Servidoras y servidores públicos$"
+   },
+   {
+    "name": "line",
+    "as": "latedisp",
+    "re": "^DISPOSICIÓN FINAL$"
+   },
+   {
+    "name": "line",
+    "as": "signhead",
+    "re": "^FERNANDO CORDERO CUEVA$"
+   },
+   {
+    "name": "line",
+    "as": "finalstart",
+    "re": "^Esta Constitución, aprobada"
+   },
+   {
+    "name": "line",
+    "as": "artline",
+    "re": "^\\d{0,2} ?(Art|Alt)\\.-? ?\\d+ ?\\.-"
+   },
+   {
+    "name": "line",
+    "as": "itemline",
+    "re": "^[A-ZÁÉÍÓÚ]{5,}\\.-"
+   },
+   {
+    "name": "line",
+    "as": "listline",
+    "re": "^(\\d{1,2}\\.|[a-z]\\)) "
+   },
+   {
+    "name": "line",
+    "as": "titlehead",
+    "re": "^Título [IVXL]+$"
+   },
+   {
+    "name": "line",
+    "as": "chapterhead",
+    "re": "^CAPÍTULO \\S+$"
+   },
+   {
+    "name": "line",
+    "as": "sectionhead",
+    "re": "^SECCIÓN \\S+$"
+   },
+   {
+    "name": "line",
+    "as": "disphead",
+    "re": "^(DISPOSICIONES TRANSITORIAS|DISPOSICIÓN DEROGATORIA)$"
+   },
+   {
+    "name": "line",
+    "as": "headline",
+    "re": "^Administración pública$"
+   },
+   {
+    "name": "line[@size~=^(8|9|10)$]",
+    "as": "headline"
+   },
+   {
+    "name": "noteline",
+    "as": "notehead",
+    "re": "^\\d ?\\D"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "notehead",
+      "as": "fnote"
+     },
+     {
+      "match": "line",
+      "as": "stop"
+     },
+     {
+      "match": "artline",
+      "as": "stop"
+     },
+     {
+      "match": "itemline",
+      "as": "stop"
+     },
+     {
+      "match": "listline",
+      "as": "stop"
+     },
+     {
+      "match": "resume",
+      "as": "stop"
+     },
+     {
+      "match": "finalstart",
+      "as": "stop"
+     },
+     {
+      "match": "headline",
+      "as": "stop"
+     },
+     {
+      "match": "folio",
+      "as": "stop"
+     },
+     {
+      "match": "markline",
+      "as": "stop"
+     },
+     {
+      "match": "stray",
+      "as": "stop"
+     },
+     {
+      "match": "tailbreak",
+      "as": "stop"
+     },
+     {
+      "match": "front",
+      "as": "stop"
+     },
+     {
+      "match": "appendix",
+      "as": "stop"
+     },
+     {
+      "match": "titlehead",
+      "as": "stop"
+     },
+     {
+      "match": "chapterhead",
+      "as": "stop"
+     },
+     {
+      "match": "sectionhead",
+      "as": "stop"
+     },
+     {
+      "match": "disphead",
+      "as": "stop"
+     },
+     {
+      "match": "latedisp",
+      "as": "stop"
+     },
+     {
+      "match": "latehead",
+      "as": "stop"
+     },
+     {
+      "match": "signhead",
+      "as": "stop"
+     },
+     {
+      "match": "name6",
+      "as": "stop"
+     },
+     {
+      "match": "name4c",
+      "as": "stop"
+     },
+     {
+      "match": "name7",
+      "as": "stop"
+     },
+     {
+      "match": "nameT4",
+      "as": "stop"
+     },
+     {
+      "match": "nameB",
+      "as": "stop"
+     },
+     {
+      "match": "nameS",
+      "as": "stop"
+     },
+     {
+      "match": "regimestart",
+      "as": "stop"
+     },
+     {
+      "match": "dash",
+      "as": "stop"
+     },
+     {
+      "match": "dot",
+      "as": "stop"
+     }
+    ]
+   },
+   {
+    "unwrap": "stop"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "title"
+     },
+     {
+      "match": "nameT4",
+      "as": "title4"
+     },
+     {
+      "match": "disphead",
+      "as": "disp"
+     },
+     {
+      "match": "regimestart",
+      "as": "regime"
+     },
+     {
+      "match": "finalstart",
+      "as": "final"
+     },
+     {
+      "match": "signhead",
+      "as": "signatures"
+     }
+    ],
+    "before": "top"
+   },
+   {
+    "group": [
+     "title",
+     "title4",
+     "regime"
+    ],
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     },
+     {
+      "match": "regimestart",
+      "as": "chapter"
+     },
+     {
+      "match": "name4c",
+      "as": "chp4"
+     },
+     {
+      "match": "name7",
+      "as": "chp7"
+     }
+    ]
+   },
+   {
+    "name": "regime/chapter/regimestart",
+    "as": "chapterhead"
+   },
+   {
+    "group": [
+     "chapter",
+     "chp4",
+     "chp7"
+    ],
+    "starts": [
+     {
+      "match": "sectionhead",
+      "as": "section"
+     },
+     {
+      "match": "name6",
+      "as": "sec6"
+     },
+     {
+      "match": "nameB",
+      "as": "secB"
+     },
+     {
+      "match": "nameS",
+      "as": "secT"
+     }
+    ]
+   },
+   {
+    "group": [
+     "title",
+     "title4",
+     "chapter",
+     "chp4",
+     "chp7",
+     "section",
+     "sec6",
+     "secB",
+     "secT",
+     "regime"
+    ],
+    "starts": [
+     {
+      "match": "artline",
+      "as": "art"
+     },
+     {
+      "match": "chapter",
+      "as": "stop"
+     },
+     {
+      "match": "chp4",
+      "as": "stop"
+     },
+     {
+      "match": "chp7",
+      "as": "stop"
+     },
+     {
+      "match": "section",
+      "as": "stop"
+     },
+     {
+      "match": "sec6",
+      "as": "stop"
+     },
+     {
+      "match": "secB",
+      "as": "stop"
+     },
+     {
+      "match": "secT",
+      "as": "stop"
+     }
+    ]
+   },
+   {
+    "unwrap": "stop"
+   },
+   {
+    "group": "disp",
+    "starts": [
+     {
+      "match": "itemline",
+      "as": "item"
+     }
+    ]
+   },
+   {
+    "group": "art",
+    "starts": [
+     {
+      "match": "latehead",
+      "as": "latesec"
+     },
+     {
+      "match": "resume",
+      "as": "stop"
+     }
+    ]
+   },
+   {
+    "unwrap": "stop"
+   },
+   {
+    "mark": "artline",
+    "re": "\\d{0,2} ?(Art|Alt)\\.-? ?\\d+ ?\\.-",
+    "as": "no"
+   },
+   {
+    "mark": "itemline",
+    "re": "[A-ZÁÉÍÓÚ]+\\.-",
+    "as": "no"
+   },
+   {
+    "mark": "titlehead",
+    "re": "Título [IVXL]+",
+    "as": "no"
+   },
+   {
+    "mark": "chapterhead",
+    "re": "CAPÍTULO \\S+",
+    "as": "no"
+   },
+   {
+    "mark": "sectionhead",
+    "re": "SECCIÓN \\S+",
+    "as": "no"
+   },
+   {
+    "mark": "latehead",
+    "re": "SECCIÓN \\S+",
+    "as": "no"
+   },
+   {
+    "mark": "line",
+    "re": "(?![^\\n]{0,52}[.:;] ?\\n)[^\\n]*( | (el|la|de|en))(?=\\n)",
+    "as": "runon"
+   },
+   {
+    "mark": "artline",
+    "re": "(?![^\\n]{0,52}[.:;] ?\\n)[^\\n]*( | (el|la|de|en))(?=\\n)",
+    "as": "runon"
+   },
+   {
+    "mark": "itemline",
+    "re": "(?![^\\n]{0,52}[.:;] ?\\n)[^\\n]*( | (el|la|de|en))(?=\\n)",
+    "as": "runon"
+   },
+   {
+    "mark": "listline",
+    "re": "(?![^\\n]{0,52}[.:;] ?\\n)[^\\n]*( | (el|la|de|en))(?=\\n)",
+    "as": "runon"
+   },
+   {
+    "mark": "resume",
+    "re": "(?![^\\n]{0,52}[.:;] ?\\n)[^\\n]*( | (el|la|de|en))(?=\\n)",
+    "as": "runon"
+   },
+   {
+    "mark": "finalstart",
+    "re": "(?![^\\n]{0,52}[.:;] ?\\n)[^\\n]*( | (el|la|de|en))(?=\\n)",
+    "as": "runon"
+   },
+   {
+    "group": [
+     "line",
+     "artline",
+     "itemline",
+     "listline",
+     "resume",
+     "finalstart"
+    ],
+    "starts": [
+     {
+      "match": "runon",
+      "as": "wrapped"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "title",
+     "title4",
+     "chapter",
+     "chp4",
+     "chp7",
+     "section",
+     "sec6",
+     "secB",
+     "secT",
+     "art",
+     "disp",
+     "item",
+     "regime",
+     "final",
+     "signatures",
+     "latesec",
+     "p"
+    ],
+    "starts": [
+     {
+      "match": "listline",
+      "as": "p"
+     },
+     {
+      "match": "headline",
+      "as": "stop"
+     },
+     {
+      "match": "top",
+      "as": "stop"
+     },
+     {
+      "match": "title",
+      "as": "stop"
+     },
+     {
+      "match": "title4",
+      "as": "stop"
+     },
+     {
+      "match": "chapter",
+      "as": "stop"
+     },
+     {
+      "match": "chp4",
+      "as": "stop"
+     },
+     {
+      "match": "chp7",
+      "as": "stop"
+     },
+     {
+      "match": "section",
+      "as": "stop"
+     },
+     {
+      "match": "sec6",
+      "as": "stop"
+     },
+     {
+      "match": "secB",
+      "as": "stop"
+     },
+     {
+      "match": "secT",
+      "as": "stop"
+     },
+     {
+      "match": "art",
+      "as": "stop"
+     },
+     {
+      "match": "disp",
+      "as": "stop"
+     },
+     {
+      "match": "item",
+      "as": "stop"
+     },
+     {
+      "match": "regime",
+      "as": "stop"
+     },
+     {
+      "match": "final",
+      "as": "stop"
+     },
+     {
+      "match": "signatures",
+      "as": "stop"
+     },
+     {
+      "match": "latesec",
+      "as": "stop"
+     }
+    ]
+   },
+   {
+    "unwrap": "stop"
+   },
+   {
+    "group": [
+     "document",
+     "top",
+     "title",
+     "title4",
+     "chapter",
+     "chp4",
+     "chp7",
+     "section",
+     "sec6",
+     "secB",
+     "secT",
+     "art",
+     "disp",
+     "item",
+     "regime",
+     "final",
+     "signatures",
+     "latesec",
+     "p"
+    ],
+    "starts": [
+     {
+      "match": "line",
+      "as": "seg"
+     },
+     {
+      "match": "artline",
+      "as": "seg"
+     },
+     {
+      "match": "itemline",
+      "as": "seg"
+     },
+     {
+      "match": "listline",
+      "as": "seg"
+     },
+     {
+      "match": "resume",
+      "as": "seg"
+     },
+     {
+      "match": "finalstart",
+      "as": "seg"
+     },
+     {
+      "match": "headline",
+      "as": "seg"
+     },
+     {
+      "match": "fnote",
+      "as": "seg"
+     },
+     {
+      "match": "folio",
+      "as": "seg"
+     },
+     {
+      "match": "markline",
+      "as": "seg"
+     },
+     {
+      "match": "stray",
+      "as": "seg"
+     },
+     {
+      "match": "tailbreak",
+      "as": "seg"
+     },
+     {
+      "match": "front",
+      "as": "seg"
+     },
+     {
+      "match": "appendix",
+      "as": "seg"
+     },
+     {
+      "match": "titlehead",
+      "as": "seg"
+     },
+     {
+      "match": "chapterhead",
+      "as": "seg"
+     },
+     {
+      "match": "sectionhead",
+      "as": "seg"
+     },
+     {
+      "match": "disphead",
+      "as": "seg"
+     },
+     {
+      "match": "latedisp",
+      "as": "seg"
+     },
+     {
+      "match": "latehead",
+      "as": "seg"
+     },
+     {
+      "match": "signhead",
+      "as": "seg"
+     },
+     {
+      "match": "name6",
+      "as": "seg"
+     },
+     {
+      "match": "name4c",
+      "as": "seg"
+     },
+     {
+      "match": "name7",
+      "as": "seg"
+     },
+     {
+      "match": "nameT4",
+      "as": "seg"
+     },
+     {
+      "match": "nameB",
+      "as": "seg"
+     },
+     {
+      "match": "nameS",
+      "as": "seg"
+     },
+     {
+      "match": "regimestart",
+      "as": "seg"
+     },
+     {
+      "match": "top",
+      "as": "stop"
+     },
+     {
+      "match": "title",
+      "as": "stop"
+     },
+     {
+      "match": "title4",
+      "as": "stop"
+     },
+     {
+      "match": "chapter",
+      "as": "stop"
+     },
+     {
+      "match": "chp4",
+      "as": "stop"
+     },
+     {
+      "match": "chp7",
+      "as": "stop"
+     },
+     {
+      "match": "section",
+      "as": "stop"
+     },
+     {
+      "match": "sec6",
+      "as": "stop"
+     },
+     {
+      "match": "secB",
+      "as": "stop"
+     },
+     {
+      "match": "secT",
+      "as": "stop"
+     },
+     {
+      "match": "art",
+      "as": "stop"
+     },
+     {
+      "match": "disp",
+      "as": "stop"
+     },
+     {
+      "match": "item",
+      "as": "stop"
+     },
+     {
+      "match": "regime",
+      "as": "stop"
+     },
+     {
+      "match": "final",
+      "as": "stop"
+     },
+     {
+      "match": "signatures",
+      "as": "stop"
+     },
+     {
+      "match": "latesec",
+      "as": "stop"
+     },
+     {
+      "match": "p",
+      "as": "stop"
+     }
+    ]
+   },
+   {
+    "unwrap": "stop"
+   },
+   {
+    "name": "seg",
+    "as": "dotseg",
+    "re": "\\w \\.$"
+   },
+   {
+    "mark": "dotseg",
+    "re": "[\\s\\S]*",
+    "as": "dotall"
+   },
+   {
+    "mark": "dotseg",
+    "re": "[\\s\\S]*\\w(?=\\n\\.\\n$)",
+    "as": "stem"
+   },
+   {
+    "name": "dotseg/stem/dotall",
+    "as": "part"
+   },
+   {
+    "name": "dotseg/dotall/*",
+    "as": "joint",
+    "re": "^$"
+   },
+   {
+    "unwrap": "dotseg/dotall"
+   },
+   {
+    "unwrap": "dotseg"
+   },
+   {
+    "name": "seg",
+    "as": "cutseg",
+    "re": "\\w -$"
+   },
+   {
+    "mark": "cutseg",
+    "re": "[\\s\\S]*",
+    "as": "cutall"
+   },
+   {
+    "mark": "cutseg",
+    "re": "[\\s\\S]*\\w(?=\\n-\\n$)",
+    "as": "stem"
+   },
+   {
+    "name": "cutseg/stem/cutall",
+    "as": "part"
+   },
+   {
+    "unwrap": "part"
+   },
+   {
+    "unwrap": "stem"
+   },
+   {
+    "unwrap": "cutseg"
+   },
+   {
+    "unwrap": "seg"
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "title",
+    "kind": "tit",
+    "id": "titlehead/no",
+    "re": "([IVXL]+)$"
+   },
+   {
+    "match": "title4",
+    "name": "tit_IV"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead/no",
+    "re": "(\\S+)$",
+    "nest": true
+   },
+   {
+    "match": "chp4",
+    "name": "tit_II__chp_CUARTO"
+   },
+   {
+    "match": "chp7",
+    "name": "tit_II__chp_SÉPTIMO"
+   },
+   {
+    "match": "section",
+    "kind": "sec",
+    "id": "sectionhead/no",
+    "re": "(\\S+)$",
+    "nest": true
+   },
+   {
+    "match": "sec6",
+    "name": "tit_II__chp_TERCERO__sec_SEXTA"
+   },
+   {
+    "match": "secB",
+    "name": "tit_IV__chp_SEGUNDO__sec_SEGUNDA"
+   },
+   {
+    "match": "secT",
+    "name": "tit_IV__chp_SÉPTIMO__sec_TERCERA"
+   },
+   {
+    "match": "latesec",
+    "name": "tit_IV__chp_CUARTO__sec_QUINTA"
+   },
+   {
+    "match": "regime//art",
+    "id": "artline/wrapped/runon/no",
+    "re": "(?:Art|Alt)\\.-? ?(\\d+)",
+    "maybe": true,
+    "kind": "regimen_de_transicion__art"
+   },
+   {
+    "match": "regime//art",
+    "id": "artline/no",
+    "re": "(?:Art|Alt)\\.-? ?(\\d+)",
+    "kind": "regimen_de_transicion__art"
+   },
+   {
+    "match": "art",
+    "id": "artline/wrapped/runon/no",
+    "re": "(?:Art|Alt)\\.-? ?(\\d+)",
+    "maybe": true,
+    "kind": "art"
+   },
+   {
+    "match": "art",
+    "id": "artline/no",
+    "re": "(?:Art|Alt)\\.-? ?(\\d+)",
+    "kind": "art"
+   },
+   {
+    "match": "regime",
+    "name": "regimen_de_transicion"
+   },
+   {
+    "match": "disp",
+    "kind": "dis",
+    "id": "disphead",
+    "re": "([A-ZÁÉÍÓÚÑ]+)$"
+   },
+   {
+    "match": "final",
+    "name": "dis_FINAL"
+   },
+   {
+    "match": "item",
+    "id": "itemline/wrapped/runon/no",
+    "re": "^(\\w+)",
+    "maybe": true,
+    "kind": "dsp",
+    "nest": true
+   },
+   {
+    "match": "item",
+    "id": "itemline/no",
+    "re": "^(\\w+)",
+    "kind": "dsp",
+    "nest": true
+   },
+   {
+    "match": "signatures",
+    "name": "signatures"
+   }
+  ],
+  "roles": [
+   {
+    "match": "front",
+    "role": "out",
+    "why": "cover, title pages and table of contents"
+   },
+   {
+    "match": "appendix",
+    "role": "out",
+    "why": "annex of the edition: the texts that the amendments of 2011 replaced"
+   },
+   {
+    "match": "folio",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "fnote",
+    "role": "out",
+    "why": "footnote of the edition on an amendment: kept with the provision that bears its mark"
+   },
+   {
+    "match": "markline",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "sup",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "stray",
+    "role": "out",
+    "why": "a piece of a heading that the file joins to a line of the other column, where it cannot be moved",
+    "keep": true
+   },
+   {
+    "match": "joint",
+    "role": "out",
+    "why": "line break before a period that the file prints on a line of its own"
+   },
+   {
+    "match": "cutall",
+    "role": "out",
+    "why": "hyphen of a word cut at the end of a line, printed as a line of its own"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "wrapped/runon",
+    "role": "text"
+   },
+   {
+    "match": "wrapped",
+    "role": "heading"
+   },
+   {
+    "match": "titlehead",
+    "role": "heading"
+   },
+   {
+    "match": "chapterhead",
+    "role": "heading"
+   },
+   {
+    "match": "sectionhead",
+    "role": "heading"
+   },
+   {
+    "match": "disphead",
+    "role": "heading"
+   },
+   {
+    "match": "latedisp",
+    "role": "heading"
+   },
+   {
+    "match": "latehead",
+    "role": "heading"
+   },
+   {
+    "match": "headline",
+    "role": "heading"
+   },
+   {
+    "match": "name6",
+    "role": "heading"
+   },
+   {
+    "match": "name4c",
+    "role": "heading"
+   },
+   {
+    "match": "name7",
+    "role": "heading"
+   },
+   {
+    "match": "nameT4",
+    "role": "heading"
+   },
+   {
+    "match": "nameB",
+    "role": "heading"
+   },
+   {
+    "match": "nameS",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "title",
+    "role": "text"
+   },
+   {
+    "match": "title4",
+    "role": "text"
+   },
+   {
+    "match": "chapter",
+    "role": "text"
+   },
+   {
+    "match": "chp4",
+    "role": "text"
+   },
+   {
+    "match": "chp7",
+    "role": "text"
+   },
+   {
+    "match": "section",
+    "role": "text"
+   },
+   {
+    "match": "sec6",
+    "role": "text"
+   },
+   {
+    "match": "secB",
+    "role": "text"
+   },
+   {
+    "match": "secT",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "disp",
+    "role": "text"
+   },
+   {
+    "match": "item",
+    "role": "text"
+   },
+   {
+    "match": "regime",
+    "role": "text"
+   },
+   {
+    "match": "final",
+    "role": "text"
+   },
+   {
+    "match": "signatures",
+    "role": "text"
+   },
+   {
+    "match": "latesec",
+    "role": "text"
+   },
+   {
+    "match": "p",
+    "role": "text"
+   }
+  ],
+  "newline_is_break": true,
+  "blocks": [
+   "p"
+  ],
+  "footnotes": [
+   {
+    "mark": "line//sup",
+    "to": ".",
+    "note": "fnote",
+    "id": "notehead/sup"
+   },
+   {
+    "mark": "artline//sup",
+    "to": ".",
+    "note": "fnote",
+    "id": "notehead/sup"
+   },
+   {
+    "mark": "listline//sup",
+    "to": ".",
+    "note": "fnote",
+    "id": "notehead/sup"
+   },
+   {
+    "mark": "markline",
+    "to": ".",
+    "note": "fnote",
+    "id": "notehead/sup"
+   }
+  ]
+ }
+}

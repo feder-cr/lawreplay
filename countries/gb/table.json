@@ -1,0 +1,41 @@
+{
+ "country": "gb", "name": "United Kingdom", "language": "en",
+ "publisher": "The National Archives", "site": "https://www.legislation.gov.uk/",
+ "official": "The revised text is the government's own, but the text as enacted prevails.",
+ "acts": [
+  {"key": "parliament-act-1911", "id": "http://www.legislation.gov.uk/id/ukpga/Geo5/1-2/13", "title": "Parliament Act 1911", "enacted": "1911-08-18",
+   "gaps": [{"from": "1911-08-18", "to": "1991-02-01", "why": "the publisher's dated versions start on 1 February 1991: earlier changes appear there"}]},
+  {"key": "human-rights-act-1998", "id": "http://www.legislation.gov.uk/id/ukpga/1998/42", "title": "Human Rights Act 1998", "enacted": "1998-11-09"}
+ ],
+ "read": {
+  "format": "xml",
+  "blocks": ["P", "P2", "P3", "P4", "P5", "BlockText", "ListItem", "Title", "Subtitle", "tr", "Reference", "TitleBlock"],
+  "spaced": ["Pnumber", "td", "th", "Text", "Number"],
+  "provisions": [
+   {"match": "PrimaryPrelims/PrimaryPreamble", "name": "preamble"},
+   {"match": "PrimaryPrelims", "name": "preface"},
+   {"match": "Body//P1group", "kind": "sec", "id": "P1/@id", "re": "^section-(.+)$", "from": "@RestrictStartDate", "scope": "@RestrictExtent"},
+   {"match": "Body//Part", "kind": "part", "id": "@id", "re": "^part-(.+)$"},
+   {"match": "Pblock", "id": "@id"},
+   {"match": "Schedules", "name": "schedules"},
+   {"match": "Schedule", "kind": "schedule", "id": "@id", "re": "^schedule-(.+)$", "from": "@RestrictStartDate", "scope": "@RestrictExtent"}
+  ],
+  "roles": [
+   {"match": "Legislation/Metadata", "role": "out", "why": "metadata"},
+   {"match": "Commentaries", "role": "out", "why": "editorial note"},
+   {"match": "MarginNotes", "role": "out", "why": "margin note"},
+   {"match": "*[@Match=false]", "role": "out", "why": "not in force on this day"},
+   {"match": "Schedules/Title", "role": "heading"},
+   {"match": "P1group/Title", "role": "heading"},
+   {"match": "P1group/P1/Pnumber", "role": "num"},
+   {"match": "Pblock/Title", "role": "heading"},
+   {"match": "Part/Number", "role": "num"},
+   {"match": "Part/Title", "role": "heading"},
+   {"match": "Schedule/Number", "role": "num"},
+   {"match": "Schedule/TitleBlock", "role": "heading"},
+   {"match": "PrimaryPrelims", "role": "text"},
+   {"match": "P1group", "role": "text"},
+   {"match": "Schedule", "role": "text"}
+  ]
+ }
+}

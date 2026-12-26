@@ -1,0 +1,17 @@
+{
+ "state": "Brunei",
+ "language": "en",
+ "publisher": "Attorney General's Chambers, Brunei Darussalam",
+ "site": "https://www.agc.gov.bn",
+ "laws": "https://www.agc.gov.bn/services-lawlibrary/",
+ "act": "Constitution of Brunei Darussalam (Revised Edition 2022)",
+ "sample": "https://www.agc.gov.bn/wp-content/uploads/2026/07/CONST.-I-2022-ED-CONSTITUTION-OF-BRUNEI-DARUSSALAM.pdf",
+ "has": "no moneys shall be withdrawn from the Consolidated Fund unless they are",
+ "past": "none",
+ "official": "Revised editions of the Laws of Brunei, published by the Attorney General's Chambers; the edition lists the amending orders it includes.",
+ "gazette": {
+  "name": "Brunei Darussalam Government Gazette",
+  "site": "https://www.agc.gov.bn"
+ },
+ "note": "Revised Edition 2022 is a PDF with a text layer. Amending orders are separate gazette PDFs on the same site."
+}

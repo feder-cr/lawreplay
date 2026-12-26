@@ -1,0 +1,17 @@
+{
+ "state": "Algeria",
+ "language": "fr",
+ "publisher": "Constitutional Court of Algeria (Cour constitutionnelle), copy of the constitution; the Journal officiel (JORADP) holds the act",
+ "site": "https://cour-constitutionnelle.dz",
+ "laws": "https://www.joradp.dz",
+ "act": "Constitution de la République algérienne démocratique et populaire (2020, amended by law 26-04 of 2026)",
+ "sample": "https://cour-constitutionnelle.dz/2026/03/28/constitution-revisee-en-2026/",
+ "has": "de préserver le secret des délibérations et de m’interdire de prendre une position publique sur toute question relevant de la compétence de la Cour constitutionnelle",
+ "past": "some",
+ "official": "The Constitutional Court's French web page of the constitution as amended by law 26-04 (Journal officiel n° 22 of 26 March 2026). The authentic text is the one of the Journal officiel.",
+ "gazette": {
+  "name": "Journal officiel de la République algérienne",
+  "site": "https://www.joradp.dz"
+ },
+ "note": "joradp.dz/TRV/FConsti.pdf is the superseded 2020 text. Three pages of the Court's PDF have no text. On the Court's web page, two sentences sit in the wrong article (known_errors)."
+}

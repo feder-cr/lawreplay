@@ -1,0 +1,317 @@
+{
+ "country": "zm",
+ "name": "Zambia",
+ "language": "en",
+ "publisher": "National Assembly of Zambia (Parliament of Zambia)",
+ "site": "https://www.parliament.gov.zm",
+ "official": "The National Assembly's copy of Act No. 2 of 2016, which prints the Parts and Articles that the Act puts into the Constitution. It is not a consolidation.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.parliament.gov.zm/sites/default/files/documents/amendment_act/Constitution%20of%20Zambia%20%20%28Amendment%29%2C%202016-Act%20No.%202_0.pdf",
+   "url": "https://www.parliament.gov.zm/sites/default/files/documents/amendment_act/Constitution%20of%20Zambia%20%20%28Amendment%29%2C%202016-Act%20No.%202_0.pdf",
+   "title": "Constitution of Zambia (as set out in the Constitution of Zambia (Amendment) Act, 2016)",
+   "enacted": "2016-01-05",
+   "has": "means a period of five years commencing",
+   "outdated": "Not the whole Constitution: the Act prints only what it replaced, so Part III, the Bill of Rights (Articles 11 to 32), and Article 79, which it left as they were, are not in it.",
+   "gaps": [
+    {
+     "why": "Not the text in force today: the Constitution of Zambia (Amendment) Act No. 13 of 2025, assented to on 18 December 2025, is not applied. No official consolidation was found."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "columns": [],
+  "arrange": [
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line",
+    "re": "^Constitution of Zambia \\(Amendment\\).*No\\. 2 of 2016",
+    "as": "runhead"
+   },
+   {
+    "name": "line[@size=9]",
+    "re": "^(Single copies|P\\.O\\. Box)",
+    "as": "printer"
+   },
+   {
+    "name": "line[@size=9][@x~=^(131|132|133|134|431|432|433|434|435)$]",
+    "as": "marg"
+   },
+   {
+    "name": "line[@size=11]",
+    "re": "^PART [IVXL]+$",
+    "as": "parthead"
+   },
+   {
+    "name": "line[@size=7.5]",
+    "re": "^LEGISLATURE$",
+    "as": "legislature-head"
+   },
+   {
+    "name": "line[@size=7.5]",
+    "re": "^PREAMBLE$",
+    "as": "prehead"
+   },
+   {
+    "name": "line[@size=11]",
+    "re": "^ANNEX$",
+    "as": "annexhead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^\\d\\. (This Act may be cited|The Constitution is amended)",
+    "as": "clausehead"
+   },
+   {
+    "name": "line[@bold][@size~=^(11|11.5)$]",
+    "re": "^\\d{1,3}\\.( |[A-Z(])",
+    "as": "arthead"
+   },
+   {
+    "name": "line[@bold][@size=11][@running]",
+    "as": "line"
+   },
+   {
+    "name": "line[@bold][@size~=^(11|11.5)$]",
+    "as": "subhead"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "clausehead",
+      "as": "clause"
+     },
+     {
+      "match": "prehead",
+      "as": "tmp"
+     },
+     {
+      "match": "parthead",
+      "as": "tmp"
+     },
+     {
+      "match": "legislature-head",
+      "as": "tmp"
+     },
+     {
+      "match": "arthead",
+      "as": "tmp"
+     },
+     {
+      "match": "subhead",
+      "as": "tmp"
+     },
+     {
+      "match": "annexhead",
+      "as": "tmp"
+     }
+    ]
+   },
+   {
+    "unwrap": "tmp"
+   },
+   {
+    "group": "document",
+    "before": "cover",
+    "starts": [
+     {
+      "match": "prehead",
+      "as": "preamble"
+     },
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "legislature-head",
+      "as": "legislature"
+     },
+     {
+      "match": "annexhead",
+      "as": "annex"
+     }
+    ]
+   },
+   {
+    "group": [
+     "part",
+     "legislature",
+     "annex"
+    ],
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "subhead",
+      "as": "sub"
+     }
+    ]
+   },
+   {
+    "mark": "arthead",
+    "re": "\\d{1,3}\\.",
+    "as": "no"
+   },
+   {
+    "mark": "parthead",
+    "re": "PART [IVXL]+",
+    "as": "no"
+   },
+   {
+    "name": "part/line[@size~=^(7.5|8.5)$]",
+    "as": "parttitle"
+   },
+   {
+    "name": "annex/line[@size=8.5]",
+    "as": "parttitle"
+   },
+   {
+    "name": "art/line[@x~=^(14|15|16|17|18|20|21|22|23|24|25|26)\\d$]",
+    "re": "^(\\(\\d+\\)|\\([a-z]{1,2}\\)|\\([ivxl]+\\)|“) ?",
+    "as": "item"
+   },
+   {
+    "name": "preamble/line",
+    "re": "^(WE,|ACKNOWLEDGE|DECLARE|UPHOLD|COMMIT|RESOLVE|CONFIRM|RECOGNISE|AND DIRECT|DO HEREBY)",
+    "as": "item"
+   },
+   {
+    "name": "sub/line",
+    "re": "^· ",
+    "as": "item"
+   },
+   {
+    "group": [
+     "art",
+     "sub",
+     "preamble"
+    ],
+    "starts": [
+     {
+      "match": "item",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead/no",
+    "re": "PART ([IVXL]+)"
+   },
+   {
+    "match": "legislature",
+    "name": "part_VI"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "annex",
+    "name": "annex"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "running head and page number"
+   },
+   {
+    "match": "runhead",
+    "role": "out",
+    "why": "running head and page number"
+   },
+   {
+    "match": "printer",
+    "role": "out",
+    "why": "printer's notice on where to buy the Act"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "title page of the amending Act No. 2 of 2016 and its enacting words"
+   },
+   {
+    "match": "clause",
+    "role": "out",
+    "why": "clause of the amending Act saying which part of the Constitution is replaced"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "art//marg",
+    "role": "heading"
+   },
+   {
+    "match": "part/parttitle",
+    "role": "heading"
+   },
+   {
+    "match": "legislature/legislature-head",
+    "role": "heading"
+   },
+   {
+    "match": "annex/parttitle",
+    "role": "heading"
+   },
+   {
+    "match": "preamble",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "legislature",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "annex",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "subhead",
+   "prehead"
+  ],
+  "spaced": [
+   "line",
+   "marg",
+   "arthead",
+   "parthead",
+   "parttitle",
+   "subhead",
+   "item",
+   "prehead",
+   "legislature-head",
+   "annexhead",
+   "clausehead"
+  ]
+ }
+}

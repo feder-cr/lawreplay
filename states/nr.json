@@ -1,0 +1,13 @@
+{
+ "state": "Nauru",
+ "language": "en",
+ "publisher": "RONLAW, Republic of Nauru legislation site (ronlaw.gov.nr)",
+ "site": "https://ronlaw.gov.nr",
+ "laws": "https://ronlaw.gov.nr/",
+ "act": "Constitution of Nauru (1968)",
+ "gazette": {
+  "name": "Republic of Nauru Government Gazette",
+  "site": "http://ronlaw.gov.nr"
+ },
+ "note": "Angular app. API at https://ronlaw.gov.nr/api: /pdf/availableyears/any gives the years (1905 to 2026) as JSON; also /pdf/latest/..., /pdf/search, /pdf/related/<id>. The site links the constitution as 'Constitution of Naoero 1968'; its viewer address returns the app page, not the PDF."
+}

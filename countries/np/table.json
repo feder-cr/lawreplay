@@ -1,0 +1,214 @@
+{
+ "country": "np",
+ "name": "Nepal",
+ "language": "en",
+ "publisher": "Nepal Law Commission",
+ "site": "https://lawcommission.gov.np",
+ "official": "The Law Commission's English PDF of the constitution with the First (2016) and Second (2020) Amendments. The authentic text is the Nepali one in the Nepal Gazette.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://giwmscdnone.gov.np/media/files/Constitution%20of%20Nepal%20(2nd%20amd.%20English)_xf33zb3.pdf",
+   "url": "https://giwmscdnone.gov.np/media/files/Constitution%20of%20Nepal%20(2nd%20amd.%20English)_xf33zb3.pdf",
+   "title": "The Constitution of Nepal",
+   "enacted": "2015-09-20",
+   "has": "Squatters management 14. Royalty from natural resources 15. Motor vehicle permits"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n=1]/line[@y~=^(15\\d|16\\d|17\\d|18\\d|19\\d|20\\d|21\\d|22\\d)$]",
+    "as": "amendments"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@size~=^(8|9|10)$]",
+    "re": "^\\W*(Amended|Inserted|Deleted|Repealed) by",
+    "as": "footnote"
+   },
+   {
+    "name": "line",
+    "re": "^\\W*Part-\\d+\\s*$",
+    "as": "parthead"
+   },
+   {
+    "name": "line",
+    "re": "^\\W*Schedule-\\d+\\s*$",
+    "as": "schedhead"
+   },
+   {
+    "name": "line[@x~=^(72|73|74|75|76)$]",
+    "re": "^\\W*\\d{1,3}\\s*\\.\\s*\\D",
+    "as": "articlehead"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "schedhead",
+      "as": "schedule"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "article"
+     }
+    ]
+   },
+   {
+    "mark": "article",
+    "re": "\\d{1,3}\\s*\\.[\\s\\S]*?(?::|(?=\\(1\\)))",
+    "as": "title"
+   },
+   {
+    "mark": "title",
+    "re": "\\d{1,3}\\s*\\.",
+    "as": "no"
+   },
+   {
+    "name": "line[@x~=^(13\\d|14\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^(15\\d|16\\d|17\\d|18\\d|19\\d|2\\d\\d)$]",
+    "re": "^\\W{0,2}\\((\\d{1,2}|[a-z]|[ivx]{1,4})\\)\\s",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "re": "^\\W{0,2}(Explanation:|Provided that|Provided,)",
+    "as": "first"
+   },
+   {
+    "name": "schedule/line",
+    "re": "^\\W{0,2}(\\d{1,3}\\.|\\(\\w{1,3}\\))\\s",
+    "as": "first"
+   },
+   {
+    "name": "top/line",
+    "re": "^[A-Z]{4,}|^WE,|^DO |^Preamble",
+    "as": "first"
+   },
+   {
+    "group": [
+     "top",
+     "article",
+     "schedule"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead",
+    "re": "Part-(\\d+)"
+   },
+   {
+    "match": "article",
+    "kind": "art",
+    "id": "title/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "schedule",
+    "kind": "sched",
+    "id": "schedhead",
+    "re": "Schedule-(\\d+)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "publisher's web address at the top of the page, and page number"
+   },
+   {
+    "match": "amendments",
+    "role": "out",
+    "why": "publisher's list of the amending acts and their dates, above the preamble"
+   },
+   {
+    "match": "footnote",
+    "role": "out",
+    "why": "footnote naming the amendment that changed the text",
+    "keep": true
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "title",
+    "role": "heading"
+   },
+   {
+    "match": "part/parthead",
+    "role": "num"
+   },
+   {
+    "match": "schedule/schedhead",
+    "role": "num"
+   },
+   {
+    "match": "part/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "schedule/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "schedule",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "articlehead",
+   "parthead",
+   "schedhead"
+  ],
+  "clean": [
+   {
+    "re": "[\\uf000-\\uf0ff]",
+    "why": "footnote mark"
+   }
+  ]
+ }
+}

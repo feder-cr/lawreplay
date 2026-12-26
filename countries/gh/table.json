@@ -1,0 +1,538 @@
+{
+ "country": "gh",
+ "name": "Ghana",
+ "language": "en",
+ "publisher": "Office of the Special Prosecutor (Republic of Ghana)",
+ "site": "https://osp.gov.gh",
+ "official": "A compilation (the pages carry the mark of the publisher Oceana) that the Office of the Special Prosecutor puts on its site; not the Official Gazette.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://osp.gov.gh/media/Resources/Ghana_Constitution.pdf",
+   "url": "https://osp.gov.gh/media/Resources/Ghana_Constitution.pdf",
+   "title": "The Constitution of the Republic of Ghana, 1992 (as amended to 1996)",
+   "enacted": "1992-04-28",
+   "has": "The Lands Commission shall have a branch in each region to be known as a Regional Lands Commission"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n~=^1$]/line",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n=2]/line[@y~=^(\\d\\d|1\\d\\d|2\\d\\d|3\\d\\d|4\\d\\d|50\\d|51\\d|52\\d|53\\d|54\\d|55\\d|56\\d)$]",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n=2]/line",
+    "as": "law"
+   },
+   {
+    "name": "page[@n=3]/line[@y~=^(\\d\\d|1\\d\\d|2\\d\\d)$]",
+    "as": "law"
+   },
+   {
+    "name": "page[@n=3]/line",
+    "as": "contents"
+   },
+   {
+    "name": "page[@n~=^(4|5|6|7|8|9|1\\d|20)$]/line",
+    "as": "contents"
+   },
+   {
+    "name": "page[@n=21]/line[@y~=^(\\d\\d|1\\d\\d|2\\d\\d|3\\d\\d|4(0|1|2|3)\\d)$]",
+    "as": "contents"
+   },
+   {
+    "name": "page[@n=160]/line[@y~=^(29\\d|3\\d\\d)$]",
+    "as": "law"
+   },
+   {
+    "name": "page[@n=160]/line[@y~=^(4\\d\\d|5\\d\\d|6\\d\\d|7\\d\\d)$]/sup",
+    "as": "enum"
+   },
+   {
+    "name": "page[@n=161]/line[@y~=^(\\d\\d|1\\d\\d|2\\d\\d)$]/sup",
+    "as": "enum"
+   },
+   {
+    "name": "page[@n=160]/line[@y~=^(4\\d\\d|5\\d\\d|6\\d\\d|7\\d\\d)$][@size=8]",
+    "re": "^\\d+$",
+    "as": "endnum"
+   },
+   {
+    "name": "page[@n=161]/line[@y~=^(\\d\\d|1\\d\\d|2\\d\\d)$][@size=8]",
+    "re": "^\\d+$",
+    "as": "endnum"
+   },
+   {
+    "name": "page[@n=160]/line[@y~=^(542|584|625|709)$]",
+    "as": "noteline"
+   },
+   {
+    "name": "page[@n=161]/line[@y~=^(195|237)$]",
+    "as": "noteline"
+   },
+   {
+    "name": "page[@n=160]/line[@y~=^(4\\d\\d|5\\d\\d|6\\d\\d|7\\d\\d)$]",
+    "as": "endline"
+   },
+   {
+    "name": "page[@n=161]/line[@y~=^(\\d\\d|1\\d\\d|2\\d\\d)$]",
+    "as": "endline"
+   },
+   {
+    "name": "page[@n=161]/line",
+    "as": "oceana"
+   },
+   {
+    "name": "page[@n=26]/line[@y=71]",
+    "as": "headmark"
+   },
+   {
+    "name": "page[@n=79]/line[@y=140]",
+    "as": "headmark"
+   },
+   {
+    "name": "page[@n=26]/line[@y~=^(73|74)$]",
+    "as": "arthead2"
+   },
+   {
+    "name": "page[@n=79]/line[@y=143]",
+    "as": "arthead2"
+   },
+   {
+    "name": "line/sup",
+    "re": "^\\d+$",
+    "as": "notemark"
+   },
+   {
+    "name": "line[@size=8]",
+    "re": "^\\d+$",
+    "as": "notemark"
+   },
+   {
+    "name": "page[@n~=^(21|22|23|24|25|26|27|28|29|(3|4|5|6|7|8|9)\\d|1(0|1|2|3)\\d|14(0|1|2|3|4|5|6))$]/line",
+    "re": "^CHAPTER [A-Z\\-]+$",
+    "as": "chaphead"
+   },
+   {
+    "name": "page[@n~=^(21|22|23|24|25|26|27|28|29|(3|4|5|6|7|8|9)\\d|1(0|1|2|3)\\d|14(0|1|2|3|4|5|6))$]/line",
+    "re": "^\\[?\\d{1,3}\\.\\s",
+    "as": "arthead"
+   },
+   {
+    "name": "page[@n~=^(21|22|23|24|25|26|27|28|29|(3|4|5|6|7|8|9)\\d|1(0|1|2|3)\\d|14(0|1|2|3|4|5|6))$]/line",
+    "re": "^(Emergency Powers|Protection of Rights by the Courts|Right to Vote|Electoral Commission|Political Parties|The President|International Relations|The Cabinet|The National Security Council|National Development Planning Commission|The Attorney-General|Composition of Parliament|Procedure in Parliament|Privileges and Immunities|Contempt of Parliament|The Parliamentary Service|General|The Supreme Court|The Court of Appeal|The High Court|Regional Tribunals|Appointment, retirement and removal of Justices|Appointment, retirement and removal of Judicial Officers|The Judicial Council|Miscellaneous|Statistical Service|The Auditor-General|The Audit Service|Public Lands|Lands Commission|Ownership of land by Non-Citizens|Stool and Skin Lands and Property|Protecting Natural Resources)$",
+    "as": "sub"
+   },
+   {
+    "name": "page[@n~=^(147|148|149|15\\d|160)$]/line",
+    "re": "^FIRST SCHEDULE$",
+    "as": "sch1head"
+   },
+   {
+    "name": "page[@n~=^(147|148|149|15\\d|160)$]/line",
+    "re": "^SECOND SCHEDULE$",
+    "as": "sch2head"
+   },
+   {
+    "name": "page[@n~=^(147|148|149|15\\d|160)$]/line",
+    "re": "^PART (I|II|III|IV)$",
+    "as": "parthead"
+   },
+   {
+    "name": "page[@n~=^(147|148|149|15\\d|160)$]/line",
+    "re": "^\\[?\\d{1,2}\\.\\s",
+    "as": "parline"
+   },
+   {
+    "name": "page[@n~=^(147|148|149|15\\d|160)$]/line",
+    "re": "^FORMS OF OATH$",
+    "as": "shead"
+   },
+   {
+    "name": "line",
+    "re": "^[A-Z][A-Z .,’'()&\\-]*\\.?$",
+    "as": "caps"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "mark": "chaphead",
+    "re": "CHAPTER [A-Z\\-]+",
+    "as": "no"
+   },
+   {
+    "mark": "parthead",
+    "re": "PART [IV]+",
+    "as": "no"
+   },
+   {
+    "mark": "arthead",
+    "re": "\\[?\\d{1,3}\\.",
+    "as": "no"
+   },
+   {
+    "mark": "arthead2",
+    "re": "\\[?\\d{1,3}\\.",
+    "as": "no"
+   },
+   {
+    "mark": "parline",
+    "re": "\\[?\\d{1,2}\\.",
+    "as": "no"
+   },
+   {
+    "mark": "endnum",
+    "re": "\\d+",
+    "as": "enum"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chapter"
+     },
+     {
+      "match": "sch1head",
+      "as": "sch1"
+     },
+     {
+      "match": "sch2head",
+      "as": "sch2"
+     },
+     {
+      "match": "endnum",
+      "as": "endnote"
+     },
+     {
+      "match": "noteline",
+      "as": "endnote"
+     },
+     {
+      "match": "oceana",
+      "as": "tail"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "sub",
+      "as": "div"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chapter",
+     "div"
+    ],
+    "starts": [
+     {
+      "match": "headmark",
+      "as": "art"
+     },
+     {
+      "match": "arthead",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": "sch1",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     }
+    ]
+   },
+   {
+    "group": [
+     "sch1",
+     "part"
+    ],
+    "starts": [
+     {
+      "match": "parline",
+      "as": "par"
+     }
+    ]
+   },
+   {
+    "name": "line",
+    "re": "^\\[?\\((\\d+|\\w{1,4})\\)(?! ?(\\(\\w{1,4}\\) ?)?of (this|that) )",
+    "as": "first"
+   },
+   {
+    "group": [
+     "art",
+     "par",
+     "sch2"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chaphead/no",
+    "re": "CHAPTER (\\S+)"
+   },
+   {
+    "match": "div",
+    "kind": "div",
+    "nest": true,
+    "id": "sub",
+    "re": "(.+)"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "*/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "sch1",
+    "name": "schedule_1"
+   },
+   {
+    "match": "sch2",
+    "name": "schedule_2"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "nest": true,
+    "id": "parthead/no",
+    "re": "PART (\\S+)"
+   },
+   {
+    "match": "par",
+    "kind": "schedule_1__par",
+    "id": "parline/no",
+    "re": "(\\d+)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "cover and contents of the compilation, with its editor's note"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "title pages and table of contents (arrangement of chapters and of articles)"
+   },
+   {
+    "match": "law",
+    "role": "out",
+    "why": "another document of the same file: the Constitution of the Fourth Republic of Ghana (Promulgation) Law, 1992 (P.N.D.C.L. 282), which prints the Constitution as its schedule, with its signature"
+   },
+   {
+    "match": "endnote",
+    "role": "out",
+    "why": "endnote of the compilation naming the section of the 1996 Amendment Act that changed the text",
+    "keep": true
+   },
+   {
+    "match": "endline",
+    "role": "out",
+    "why": "endnotes of the compilation: its remark on the 1996 amendment"
+   },
+   {
+    "match": "oceana",
+    "role": "out",
+    "why": "name and address of the publisher of the compilation"
+   },
+   {
+    "match": "headmark",
+    "role": "out",
+    "why": "number of an endnote of the compilation"
+   },
+   {
+    "match": "notemark",
+    "role": "out",
+    "why": "number of an endnote of the compilation"
+   },
+   {
+    "match": "enum",
+    "role": "out",
+    "why": "number of an endnote of the compilation"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "arthead",
+    "role": "heading"
+   },
+   {
+    "match": "arthead2",
+    "role": "heading"
+   },
+   {
+    "match": "parline",
+    "role": "heading"
+   },
+   {
+    "match": "parthead",
+    "role": "heading"
+   },
+   {
+    "match": "chaphead",
+    "role": "heading"
+   },
+   {
+    "match": "sub",
+    "role": "heading"
+   },
+   {
+    "match": "div/line",
+    "role": "heading"
+   },
+   {
+    "match": "sch1head",
+    "role": "heading"
+   },
+   {
+    "match": "sch2head",
+    "role": "heading"
+   },
+   {
+    "match": "shead",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/caps",
+    "role": "heading"
+   },
+   {
+    "match": "art/caps",
+    "role": "heading"
+   },
+   {
+    "match": "par/caps",
+    "role": "heading"
+   },
+   {
+    "match": "part/caps",
+    "role": "heading"
+   },
+   {
+    "match": "sch1/caps",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "chapter",
+    "role": "text"
+   },
+   {
+    "match": "div",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "sch1",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "par",
+    "role": "text"
+   },
+   {
+    "match": "sch2",
+    "role": "text"
+   }
+  ],
+  "clean": [
+   {
+    "re": "\\[|\\]",
+    "why": "square bracket the compilation put around text changed in 1996"
+   }
+  ],
+  "footnotes": [
+   {
+    "mark": "notemark",
+    "to": ".",
+    "note": "endnote",
+    "id": "*/enum",
+    "drop": "^\\d+ "
+   },
+   {
+    "mark": "headmark",
+    "to": ".",
+    "note": "endnote",
+    "id": "*/enum",
+    "drop": "^\\d+ "
+   }
+  ],
+  "blocks": [
+   "p",
+   "caps",
+   "chaphead",
+   "parthead",
+   "sub",
+   "sch1head",
+   "sch2head",
+   "shead",
+   "arthead",
+   "arthead2",
+   "parline"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "caps",
+   "arthead",
+   "arthead2",
+   "parline",
+   "chaphead",
+   "parthead",
+   "sub",
+   "sch1head",
+   "sch2head",
+   "shead",
+   "noteline",
+   "endline",
+   "endnum"
+  ]
+ }
+}

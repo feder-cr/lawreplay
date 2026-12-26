@@ -1,0 +1,242 @@
+{
+ "country": "gl",
+ "name": "Greenland",
+ "language": "da",
+ "publisher": "Retsinformation (Civilstyrelsen)",
+ "site": "https://www.retsinformation.dk",
+ "official": "Retsinformation is the Danish state's legal information system; the act is the one announced in Lovtidende A.",
+ "acts": [
+  {
+   "key": "selvstyreloven",
+   "id": "https://www.retsinformation.dk/eli/lta/2009/473/xml",
+   "url": "https://www.retsinformation.dk/eli/lta/2009/473/xml",
+   "title": "Lov om Grønlands Selvstyre",
+   "enacted": "2009-06-12",
+   "has": "færdigbehandles af vedkommende grønlandske myndighed",
+   "gaps": [
+    {
+     "why": "This is the act as announced; Retsinformation marks it valid, and no consolidated version or amending act was looked for beyond that mark."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "xml",
+  "arrange": [
+   {
+    "unwrap": "DokumentIndhold"
+   },
+   {
+    "name": "Hymne/Exitus",
+    "as": "p"
+   },
+   {
+    "name": "Praeambel/Exitus",
+    "as": "p"
+   },
+   {
+    "group": "Dokument",
+    "before": "head",
+    "starts": [
+     {
+      "match": "TitelGruppe",
+      "as": "top"
+     },
+     {
+      "match": "Bog",
+      "as": "main"
+     },
+     {
+      "match": "UnderskriftGruppe",
+      "as": "final"
+     },
+     {
+      "match": "Bilag",
+      "as": "annex"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "Meta",
+    "name": "signatures"
+   },
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "Kapitel",
+    "kind": "chp",
+    "id": "Explicatus",
+    "re": "^Kapitel (\\d+)$"
+   },
+   {
+    "match": "Paragraf",
+    "kind": "sec",
+    "id": "Explicatus",
+    "re": "^§ (\\d+)\\.$"
+   },
+   {
+    "match": "final",
+    "name": "final"
+   },
+   {
+    "match": "annex",
+    "name": "annex"
+   }
+  ],
+  "roles": [
+   {
+    "match": "Meta/DocumentType",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/Rank",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/AccessionNumber",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/DocumentId",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/UniqueDocumentId",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/DocumentTitle",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/Year",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/DiesSigni",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/DateOfSubmit",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/StartDate",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/EndDate",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/Status",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/Number",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/PopularTitle",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/AnnouncedIn",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/DiesEdicti",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/Republished",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/JournalNumber",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/Ministry",
+    "role": "out",
+    "why": "the document's metadata: numbers, dates, status, ministry"
+   },
+   {
+    "match": "Meta/Signature",
+    "role": "text"
+   },
+   {
+    "match": "Meta/PlaceOfSignature",
+    "role": "text"
+   },
+   {
+    "match": "Kapitel/Explicatus",
+    "role": "num"
+   },
+   {
+    "match": "Kapitel/Rubrica",
+    "role": "heading"
+   },
+   {
+    "match": "Paragraf/Explicatus",
+    "role": "num"
+   },
+   {
+    "match": "Bilag/Explicatus",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "main",
+    "role": "text"
+   },
+   {
+    "match": "final",
+    "role": "text"
+   },
+   {
+    "match": "annex",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "Stk",
+   "Indentatio",
+   "Tr",
+   "Segl",
+   "Signature",
+   "PlaceOfSignature"
+  ],
+  "spaced": [
+   "Linea",
+   "Explicatus",
+   "Td"
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.basiclaw.gov.hk/filemanager/content/en/files/basiclawtext/basiclaw_full_text.pdf",
+ "title": "The Basic Law of the Hong Kong Special Administrative Region of the People's Republic of China",
+ "country": "hk",
+ "language": "en",
+ "publisher": "Constitutional and Mainland Affairs Bureau",
+ "site": "https://www.basiclaw.gov.hk",
+ "official": "The official English text of the Basic Law, equally authentic with the Chinese text, which prevails in case of discrepancy (decision of 28 June 1990). The booklet marks the English of Annexes I and II as amended in 2021 as a translation for information.",
+ "enacted": "1990-04-04",
+ "gaps": [
+  {
+   "why": "Annex III is printed as adopted in 1990. The booklet gives the national laws added to it or taken from it later as separate instruments, which are not taken in here."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 10,
+ "method": "db5870d0be9bcf0d",
+ "print": {
+  "day": "2026-12-26",
+  "words": "ae41db478208e3329cf20578ebef1a148a193231bcb3c002ea1d5dd6c900a055",
+  "exact": "131de7387f1c40f9c5729ad636cc244a410dc12c52e27567ddfbe555aaf1ab3f",
+  "provisions": 204
+ }
+}

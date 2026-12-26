@@ -1,0 +1,384 @@
+{
+ "country": "gi",
+ "name": "Gibraltar",
+ "language": "en",
+ "publisher": "Government of Gibraltar (Laws of Gibraltar)",
+ "site": "https://www.gibraltarlaws.gov.gi",
+ "official": "Copy of the Gibraltar Constitution Order 2006 on the Government's legislation site; the site says only the paper editions of the Gazette are authentic.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.gibraltarlaws.gov.gi/uploads/constitution/Gibraltar_Constitution_Order_2006.pdf",
+   "url": "https://www.gibraltarlaws.gov.gi/uploads/constitution/Gibraltar_Constitution_Order_2006.pdf",
+   "title": "The Gibraltar Constitution Order 2006",
+   "enacted": "2006-12-14",
+   "has": "There is retained by Her Majesty full power to make laws"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "*//line[@running]",
+    "as": "pageno"
+   },
+   {
+    "name": "page[@n~=^(2|21|47|55)$]/line[@size=9.5]",
+    "as": "footnote"
+   },
+   {
+    "name": "page[@n~=^(4|5|6)$]",
+    "as": "contents"
+   },
+   {
+    "name": "page[@n=3]/line[@y~=^(198|199|2\\d\\d|3\\d\\d|4\\d\\d|5\\d\\d|6\\d\\d|7\\d\\d)$]",
+    "as": "contents"
+   },
+   {
+    "name": "page[@n=61]/line[@y~=^(3\\d\\d|4\\d\\d|5\\d\\d|6\\d\\d|7\\d\\d)$]",
+    "as": "explan"
+   },
+   {
+    "name": "page[@n=1]/line[@y=188]",
+    "as": "ordstart"
+   },
+   {
+    "name": "page[@n=3]/line[@y=133]",
+    "as": "annex1head"
+   },
+   {
+    "name": "page[@n=58]/line[@y~=^(70|71)$]",
+    "as": "schedhead"
+   },
+   {
+    "name": "page[@n=58]/line[@y=318]",
+    "as": "cont"
+   },
+   {
+    "name": "page[@n=58]/line[@y~=^(122|213|304|421)$]",
+    "as": "oathtitle"
+   },
+   {
+    "name": "page[@n=59]/line[@y~=^(70|71)$]",
+    "as": "annex2head"
+   },
+   {
+    "name": "page[@n=20]/line[@y=135]",
+    "as": "cont"
+   },
+   {
+    "name": "page[@n=21]/line[@y=447]",
+    "as": "cont"
+   },
+   {
+    "name": "page[@n=2]/line[@y=71]",
+    "as": "first"
+   },
+   {
+    "name": "page[@n=54]/line[@y~=^(83|84)$]",
+    "as": "first"
+   },
+   {
+    "name": "page[@n~=^(18|19)$]/line[@y=73]",
+    "as": "first"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "document/line[@bold][@x~=^11(0|1|2)$]",
+    "re": "^\\d{1,3}\\.",
+    "as": "start"
+   },
+   {
+    "name": "document/line[@bold][@x~=^11(0|1|2)$]",
+    "as": "sectitle"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^CHAPTER [IVX]+$",
+    "as": "chaphead"
+   },
+   {
+    "name": "document/line",
+    "re": "^Part I{1,2} – ",
+    "as": "parthead"
+   },
+   {
+    "name": "document/line[@bold]",
+    "as": "title"
+   },
+   {
+    "mark": "document/start",
+    "re": "\\d{1,3}\\.-?",
+    "as": "no"
+   },
+   {
+    "mark": "document/parthead",
+    "re": "Part I{1,2} –",
+    "as": "partno"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "ordstart",
+      "as": "order"
+     },
+     {
+      "match": "annex1head",
+      "as": "annex1"
+     },
+     {
+      "match": "chaphead",
+      "as": "chap"
+     },
+     {
+      "match": "schedhead",
+      "as": "sched"
+     },
+     {
+      "match": "annex2head",
+      "as": "annex2"
+     }
+    ]
+   },
+   {
+    "group": [
+     "order",
+     "annex2"
+    ],
+    "starts": [
+     {
+      "match": "sectitle",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": "chap",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "sectitle",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "sectitle",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "name": "*//line[@gap~=^(2\\d|3\\d|4\\d|5\\d|6\\d|7\\d|8\\d|9\\d|1\\d\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "*//line",
+    "re": "^(\\([a-z]{1,4}\\)|\\(\\d+[A-Z]?\\)|\\([A-H]\\)) ",
+    "as": "first"
+   },
+   {
+    "group": [
+     "order",
+     "annex1",
+     "sec",
+     "chap",
+     "part",
+     "sched",
+     "annex2"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     },
+     {
+      "match": "oathtitle",
+      "as": "p"
+     },
+     {
+      "match": "sec",
+      "as": "rest"
+     },
+     {
+      "match": "part",
+      "as": "rest"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "order",
+    "name": "order"
+   },
+   {
+    "match": "annex1",
+    "name": "annex_1"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chaphead",
+    "re": "CHAPTER ([IVX]+)"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "*//partno",
+    "re": "Part (I+)",
+    "nest": true
+   },
+   {
+    "match": "order//sec",
+    "kind": "sec",
+    "id": "*//no",
+    "re": "(\\d+)\\.",
+    "nest": true
+   },
+   {
+    "match": "annex2//sec",
+    "kind": "sec",
+    "id": "*//no",
+    "re": "(\\d+)\\.",
+    "nest": true
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "*//no",
+    "re": "(\\d+)\\."
+   },
+   {
+    "match": "sched",
+    "name": "sched"
+   },
+   {
+    "match": "annex2",
+    "name": "annex_2"
+   }
+  ],
+  "roles": [
+   {
+    "match": "pageno",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "arrangement of sections"
+   },
+   {
+    "match": "footnote",
+    "role": "out",
+    "why": "footnote of the printed Order citing other instruments",
+    "keep": true
+   },
+   {
+    "match": "sup",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "explan",
+    "role": "out",
+    "why": "explanatory note, not part of the Order",
+    "keep": true
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "partno",
+    "role": "num"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "annex1head",
+    "role": "num"
+   },
+   {
+    "match": "annex2head",
+    "role": "num"
+   },
+   {
+    "match": "schedhead",
+    "role": "num"
+   },
+   {
+    "match": "sectitle",
+    "role": "heading"
+   },
+   {
+    "match": "title",
+    "role": "heading"
+   },
+   {
+    "match": "parthead",
+    "role": "heading"
+   },
+   {
+    "match": "order",
+    "role": "text"
+   },
+   {
+    "match": "annex1",
+    "role": "text"
+   },
+   {
+    "match": "chap",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "sec",
+    "role": "text"
+   },
+   {
+    "match": "sched",
+    "role": "text"
+   },
+   {
+    "match": "annex2",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "ordstart",
+   "annex1head",
+   "annex2head",
+   "schedhead",
+   "oathtitle",
+   "cont",
+   "start",
+   "sectitle",
+   "chaphead",
+   "parthead",
+   "title",
+   "first",
+   "no",
+   "partno"
+  ]
+ }
+}

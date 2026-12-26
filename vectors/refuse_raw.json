@@ -1,0 +1,22 @@
+[
+ {
+  "case": "keys in another order",
+  "raw": "{\"from\":\"2000-01-01\",\"at\":\"art_1\",\"num\":\"Art. 1\",\"src\":\"0000000000000000\"}"
+ },
+ {
+  "case": "spaces between tokens",
+  "raw": "{\"at\": \"art_1\", \"from\": \"2000-01-01\", \"num\": \"Art. 1\", \"src\": \"0000000000000000\"}"
+ },
+ {
+  "case": "letters written as escapes",
+  "raw": "{\"at\":\"art_1\",\"from\":\"2000-01-01\",\"num\":\"Art. 1\",\"text\":\"Perch\\u00e9\",\"src\":\"0000000000000000\"}"
+ },
+ {
+  "case": "a slash escaped",
+  "raw": "{\"at\":\"art_1\",\"from\":\"2000-01-01\",\"num\":\"Art. 1\",\"text\":\"and\\/or\",\"src\":\"0000000000000000\"}"
+ },
+ {
+  "case": "null for nothing",
+  "raw": "{\"at\":\"art_1\",\"from\":\"2000-01-01\",\"num\":\"Art. 1\",\"heading\":null,\"src\":\"0000000000000000\"}"
+ }
+]

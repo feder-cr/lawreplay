@@ -1,0 +1,169 @@
+{
+ "country": "va",
+ "name": "Vatican City",
+ "language": "it",
+ "publisher": "Governatorato dello Stato della Città del Vaticano",
+ "site": "https://www.vaticanstate.va",
+ "official": "The law itself orders its publication in L'Osservatore Romano and then in the Supplement of the Acta Apostolicae Sedis; this is the Governorate's PDF.",
+ "acts": [
+  {
+   "key": "legge-fondamentale",
+   "id": "https://www.vaticanstate.va/it/stato-e-governo/legislazione-e-normativa/leggi-fondamentali-dello-stato.html?download=315:legge-fondamentale-dello-stato-della-citta-del-vaticano-del-31-luglio-2026",
+   "url": "https://www.vaticanstate.va/it/stato-e-governo/legislazione-e-normativa/leggi-fondamentali-dello-stato.html?download=315:legge-fondamentale-dello-stato-della-citta-del-vaticano-del-31-luglio-2026",
+   "title": "Legge fondamentale dello Stato della Città del Vaticano",
+   "enacted": "2026-07-31",
+   "has": "La Legge fondamentale entra in vigore immediatamente.",
+   "gaps": [
+    {
+     "why": "Annexes A, B and C (the models of the flag, the coat of arms and the seal), which article 24 makes part of the law, are pictures that this PDF does not hold."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Titolo [IVX]+$",
+    "as": "titlehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Articolo \\d+$",
+    "as": "articlehead"
+   },
+   {
+    "name": "line",
+    "re": "^Comando che l'originale",
+    "as": "sighead"
+   },
+   {
+    "group": "document",
+    "before": "preamble",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "titlesec"
+     },
+     {
+      "match": "sighead",
+      "as": "signatures"
+     }
+    ]
+   },
+   {
+    "group": "titlesec",
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "name": "preamble/line[@gap~=^(2|3|4|5|6|7|8|9)\\d$]",
+    "as": "first"
+   },
+   {
+    "name": "art/line[@gap~=^(2|3|4|5|6|7|8|9)\\d$]",
+    "as": "first"
+   },
+   {
+    "name": "signatures/line[@gap~=^(2|3|4|5|6|7|8|9)\\d$]",
+    "as": "first"
+   },
+   {
+    "name": "sighead",
+    "as": "first"
+   },
+   {
+    "name": "art/line",
+    "re": "^(\\d+\\.|[a-z]\\)) ",
+    "as": "first"
+   },
+   {
+    "group": [
+     "preamble",
+     "art",
+     "signatures"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "titlesec",
+    "kind": "tit",
+    "id": "titlehead",
+    "re": "Titolo ([IVX]+)"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "articlehead",
+    "re": "Articolo (\\d+)"
+   },
+   {
+    "match": "signatures",
+    "name": "signatures"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "titlehead",
+    "role": "num"
+   },
+   {
+    "match": "articlehead",
+    "role": "num"
+   },
+   {
+    "match": "preamble/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "titlesec/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "preamble",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "signatures",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "titlehead",
+   "articlehead"
+  ]
+ }
+}

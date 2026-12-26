@@ -1,0 +1,12 @@
+{
+ "state": "Eswatini",
+ "language": "en",
+ "publisher": "Government of the Kingdom of Eswatini",
+ "site": "https://www.gov.sz",
+ "laws": "https://www.gov.sz",
+ "act": "Constitution of the Kingdom of Eswatini, 2005",
+ "gazette": {
+  "name": "Eswatini Government Gazette"
+ },
+ "note": "gov.sz times out. robots.txt closes EswatiniLII (eswatinilii.org) to AI agents."
+}

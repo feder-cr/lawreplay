@@ -1,0 +1,365 @@
+{
+ "country": "za",
+ "name": "South Africa",
+ "language": "en",
+ "publisher": "Department of Justice and Constitutional Development",
+ "site": "https://www.justice.gov.za",
+ "licence": "Copying and distribution allowed only for non-commercial informational or reference purposes (terms of the Department's site)",
+ "official": "The Department's consolidation; the authentic texts are the Acts printed in the Government Gazette (the English text of the Constitution was signed by the President).",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf",
+   "url": "https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf",
+   "title": "Constitution of the Republic of South Africa, 1996",
+   "enacted": "1996-12-10",
+   "has": "Constitution of the Republic of South Africa Third Amendment Act, 1996",
+   "outdated": "The publisher's edition stops at the Seventeenth Amendment Act (2012): the Constitution Eighteenth Amendment Act 3 of 2023, which made South African Sign Language an official language (section 6), is not in it."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@size=7][@y~=^(31|39)$]",
+    "as": "runhead"
+   },
+   {
+    "name": "line[@size=6]",
+    "as": "note"
+   },
+   {
+    "name": "line[@size=13]",
+    "re": "^CHAPTER \\d+$",
+    "as": "chaphead"
+   },
+   {
+    "name": "line[@size=13]",
+    "re": "^SCHEDULE \\d+[A-Z]?$",
+    "as": "schedhead"
+   },
+   {
+    "name": "line[@size=13]",
+    "re": "^ANNEXURE [A-D]$",
+    "as": "annexhead"
+   },
+   {
+    "name": "line[@size=13]",
+    "re": "^PREAMBLE$",
+    "as": "prehead"
+   },
+   {
+    "name": "line[@size=13]",
+    "re": "^CONTENTS$",
+    "as": "tochead"
+   },
+   {
+    "name": "line[@size=13]",
+    "re": "^INDEX$",
+    "as": "indexhead"
+   },
+   {
+    "name": "line[@bold][@size=7.5]",
+    "re": "^ACT$",
+    "as": "acthead"
+   },
+   {
+    "name": "line[@bold][@size=9]",
+    "as": "title"
+   },
+   {
+    "name": "line[@bold][@size=8.5]",
+    "re": "^Table of Non-Derogable Rights$",
+    "as": "tabletitle"
+   },
+   {
+    "name": "line[@bold][@size=8.5][@gap~=^(10|11|12)$]",
+    "as": "headmore"
+   },
+   {
+    "name": "line[@bold][@size=8.5]",
+    "as": "sechead"
+   },
+   {
+    "name": "line[@bold][@size=8]",
+    "as": "subhead"
+   },
+   {
+    "mark": "chaphead",
+    "re": "CHAPTER \\d+",
+    "as": "no"
+   },
+   {
+    "mark": "schedhead",
+    "re": "SCHEDULE \\d+[A-Z]?",
+    "as": "no"
+   },
+   {
+    "mark": "annexhead",
+    "re": "ANNEXURE [A-D]",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "cover",
+    "starts": [
+     {
+      "match": "acthead",
+      "as": "longtitle"
+     },
+     {
+      "match": "tochead",
+      "as": "contents"
+     },
+     {
+      "match": "prehead",
+      "as": "preamble"
+     },
+     {
+      "match": "chaphead",
+      "as": "chapter"
+     },
+     {
+      "match": "schedhead",
+      "as": "schedule"
+     },
+     {
+      "match": "annexhead",
+      "as": "annexure"
+     },
+     {
+      "match": "indexhead",
+      "as": "index"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "subhead",
+      "as": "part"
+     },
+     {
+      "match": "sechead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "name": "sec/line[@x~=^(2|4)\\d$]",
+    "re": "^\\d{1,3}[A-Z]?\\. ",
+    "as": "first"
+   },
+   {
+    "mark": "sec/first",
+    "re": "\\d{1,3}[A-Z]?\\.",
+    "as": "no"
+   },
+   {
+    "name": "sec/line[@x~=^(\\d\\d|10\\d)$]",
+    "re": "^(\\(\\d+[A-Z]?\\)|\\([a-z]{1,2}\\)|\\([ivx]+\\)|\\([A-Z]\\)|•|“) ?",
+    "as": "item"
+   },
+   {
+    "name": "schedule/line",
+    "re": "^(\\d{1,2}[A-Z]?\\. |\\(\\d+[A-Z]?\\) |\\([a-z]{1,2}\\) |\\([ivx]+\\) |•|“)",
+    "as": "item"
+   },
+   {
+    "name": "annexure/line",
+    "re": "^(\\d{1,2}[A-Z]?\\. |\\(\\d+[A-Z]?\\) |\\([a-z]{1,2}\\) |\\([ivx]+\\) |•|“)",
+    "as": "item"
+   },
+   {
+    "name": "preamble/line[@size=8]",
+    "re": "^[A-Z]",
+    "as": "item"
+   },
+   {
+    "name": "schedule/line[@bold][@size=7.5]",
+    "as": "item"
+   },
+   {
+    "name": "schedule/line",
+    "re": "^(Map No\\.|Act No\\.|NUMBER AND)",
+    "as": "item"
+   },
+   {
+    "name": "sec/line[@x~=^(3|4)\\d$]",
+    "re": "^\\d{1,2} [A-Z]",
+    "as": "item"
+   },
+   {
+    "name": "sec/line",
+    "re": "^– ",
+    "as": "item"
+   },
+   {
+    "group": [
+     "sec",
+     "schedule",
+     "annexure",
+     "preamble"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     },
+     {
+      "match": "item",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "longtitle",
+    "name": "long_title"
+   },
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chaphead/no",
+    "re": "CHAPTER (\\d+)"
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "p/first/no",
+    "re": "(\\d+[A-Z]?)"
+   },
+   {
+    "match": "schedule",
+    "kind": "sch",
+    "id": "schedhead/no",
+    "re": "SCHEDULE (\\d+[A-Z]?)"
+   },
+   {
+    "match": "annexure",
+    "kind": "annex",
+    "id": "annexhead/no",
+    "re": "ANNEXURE ([A-D])"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "runhead",
+    "role": "out",
+    "why": "running head with the name of the chapter or schedule"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "title pages of the edition: title, dates and list of amending Acts"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "index",
+    "role": "out",
+    "why": "subject index made by the publisher"
+   },
+   {
+    "match": "schedule[.~=^SCHEDULE 6(A|B)]/note",
+    "role": "gone",
+    "why": "the schedule is repealed: only the note saying so is printed"
+   },
+   {
+    "match": "note",
+    "role": "out",
+    "why": "publisher's note on amendments and dates of commencement",
+    "keep": true
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "chapter/title",
+    "role": "heading"
+   },
+   {
+    "match": "schedule/title",
+    "role": "heading"
+   },
+   {
+    "match": "annexure/title",
+    "role": "heading"
+   },
+   {
+    "match": "preamble/prehead",
+    "role": "heading"
+   },
+   {
+    "match": "sec/sechead",
+    "role": "heading"
+   },
+   {
+    "match": "sec/headmore",
+    "role": "heading"
+   },
+   {
+    "match": "longtitle",
+    "role": "text"
+   },
+   {
+    "match": "preamble",
+    "role": "text"
+   },
+   {
+    "match": "chapter",
+    "role": "text"
+   },
+   {
+    "match": "schedule",
+    "role": "text"
+   },
+   {
+    "match": "annexure",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "sechead",
+   "subhead",
+   "title",
+   "acthead",
+   "tabletitle"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "item",
+   "sechead",
+   "headmore",
+   "subhead",
+   "title",
+   "chaphead",
+   "schedhead",
+   "annexhead",
+   "prehead",
+   "acthead",
+   "note",
+   "tabletitle"
+  ]
+ }
+}

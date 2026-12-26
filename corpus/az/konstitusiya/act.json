@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://frameworks.e-qanun.az/0/f_897.html",
+ "title": "Azərbaycan Respublikasının Konstitusiyası",
+ "country": "az",
+ "language": "az",
+ "publisher": "e-qanun.az, Azərbaycan Respublikasının Ədliyyə Nazirliyi",
+ "site": "https://e-qanun.az",
+ "official": "The consolidated text of e-qanun, the Ministry of Justice database, with the referendum changes of 2002, 2009 and 2016; the page does not say which text is authentic.",
+ "enacted": "1995-11-12",
+ "gaps": [
+  {
+   "why": "Article 156 V makes constitutional laws part of the Constitution. The page prints Constitutional Law 7-IIIKQD of 13 December 2005, which adds matters to Article 95, only in an endnote: it is a note of art_95, not a provision."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 55,
+ "method": "371b3680b600c896",
+ "print": {
+  "day": "2026-12-26",
+  "words": "7ef5b94031b5c4fa32979a6556bf246f3ed8b1761e2dc438b0e1ee059f791856",
+  "exact": "be69330db2fc8ea99dca699de7028181908bb67ed4dd2e602174c7431ce0e718",
+  "provisions": 184
+ }
+}

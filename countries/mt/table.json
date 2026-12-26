@@ -1,0 +1,561 @@
+{
+ "country": "mt",
+ "name": "Malta",
+ "language": "en",
+ "publisher": "Legislation Unit, Malta (legislation.mt, Laws of Malta)",
+ "site": "https://legislation.mt",
+ "official": "The consolidated Laws of Malta as the Legislation Unit publishes them on legislation.mt, one PDF for each dated version.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://legislation.mt/eli/const",
+   "title": "Constitution of Malta",
+   "dates": "edition",
+   "has": "Vanuatu Western Samoa Zambia Zimbabwe",
+   "text_begins": "The Malta Independence Order, 1964, as amended",
+   "gaps": [
+    {
+     "from": "1964-09-21",
+     "to": "2020-11-16",
+     "why": "the publisher gives no dated version before 17 November 2020"
+    }
+   ],
+   "known_errors": [
+    {
+     "at": "art_4",
+     "why": "The PDFs of the versions from 17 November 2020 to 27 June 2025 print ']elwa' for 'Ħelwa'; it is repeated as printed."
+    },
+    {
+     "at": "art_56",
+     "why": "The publisher's PDF sets the letters of a word apart here ('he ld') and in art_101AA ('m a y'); it is repeated as found."
+    }
+   ]
+  },
+  {
+   "key": "immigration",
+   "id": "https://legislation.mt/eli/cap/217",
+   "title": "Immigration Act (Cap. 217)",
+   "enacted": "1970-09-21",
+   "dates": "edition",
+   "has": "returns to Malta within two years after his departure therefrom",
+   "text_begins": "PART I$",
+   "gaps": [
+    {
+     "from": "1970-09-21",
+     "to": "2016-08-01",
+     "why": "the publisher gives no dated version before 2 August 2016"
+    }
+   ],
+   "known_errors": [
+    {
+     "at": "part_V",
+     "why": "The text heads the part 'GENERAL' with 'PART IV' a second time; the arrangement of the act calls it Part V, and the record names it so. The number is kept as printed."
+    },
+    {
+     "at": "art_2",
+     "why": "The publisher's PDF of 17 October 2023 sets the letters of 'Agreement' apart ('Agre ement'); it is repeated as found."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n=1]/line[@size=12]",
+    "re": " ACT$",
+    "as": "actname"
+   },
+   {
+    "name": "page[@n=1]/line[@size=10]",
+    "re": "^\\d{1,2}(st|nd|rd|th) [A-Z][a-z]+, \\d{4};?$",
+    "as": "dated"
+   },
+   {
+    "name": "page[@n~=(1|3|5|7|9)$]/line[@size=10][@x~=^(?!(102|103|126|127)$)]",
+    "re": "^(\\(\\d{1,2}[A-Z]?\\) |\\([a-z]{1,3}\\) |\\([ivxl]+\\) |Provided )(?!(or|and|of) )",
+    "as": "first"
+   },
+   {
+    "name": "page[@n~=(0|2|4|6|8)$]/line[@size=10][@x~=^(?!(156|157|180|181)$)]",
+    "re": "^(\\(\\d{1,2}[A-Z]?\\) |\\([a-z]{1,3}\\) |\\([ivxl]+\\) |Provided )(?!(or|and|of) )",
+    "as": "first"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line",
+    "re": "^[\"“][^\"”]+[\"”] (means|includes|has) ",
+    "as": "first"
+   },
+   {
+    "name": "line[@size=8]",
+    "re": "^\\*",
+    "as": "footnote"
+   },
+   {
+    "name": "line[@size=8]",
+    "re": "^((Added|Substituted|Amended|Amendeed|Renumbered|Repealed|Inserted|Deleted)( and)?( amended)?( by)?:?|amended by:|[IVXL]+\\. ?\\d{4}(\\.( ?\\d+[A-Z]?)?)?([.;:,]( ?\\d+[A-Z]?)?)*|\\d{4};|Proc\\. No\\. [IVX]+ of( \\d{4};)?|L\\.N\\. ?\\d+ of \\d{4}[.;,]?|L\\.N\\. ?\\d+ of)$",
+    "as": "mnote"
+   },
+   {
+    "name": "line[@size=8][@x~=^(102|103|126|127|156|157|180|181)$]",
+    "as": "footnote"
+   },
+   {
+    "name": "line[@size=8.5]",
+    "re": "^((Added|Substituted|Amended|Amendeed|Renumbered|Repealed|Inserted|Deleted)( and)?( amended)?( by)?:?|amended by:|[IVXL]+\\. ?\\d{4}(\\.( ?\\d+[A-Z]?)?)?([.;:,]( ?\\d+[A-Z]?)?)*|\\d{4};|Proc\\. No\\. [IVX]+ of( \\d{4};)?|L\\.N\\. ?\\d+ of \\d{4}[.;,]?|L\\.N\\. ?\\d+ of)$",
+    "as": "mnote"
+   },
+   {
+    "name": "line[@size=9]",
+    "re": "^((Added|Substituted|Amended|Amendeed|Renumbered|Repealed|Inserted|Deleted)( and)?( amended)?( by)?:?|amended by:|[IVXL]+\\. ?\\d{4}(\\.( ?\\d+[A-Z]?)?)?([.;:,]( ?\\d+[A-Z]?)?)*|\\d{4};|Proc\\. No\\. [IVX]+ of( \\d{4};)?|L\\.N\\. ?\\d+ of \\d{4}[.;,]?|L\\.N\\. ?\\d+ of)$",
+    "as": "mnote"
+   },
+   {
+    "name": "line[@size=8]",
+    "re": "^(Cap\\. \\d+\\.|S\\.L\\. ?\\d+\\.\\d+\\.?)$",
+    "as": "capref"
+   },
+   {
+    "mark": "line[@x~=^(80|81|82|83|104|105|106|107|108)$]",
+    "re": "^Cap\\. \\d+\\.(?= )",
+    "as": "capref"
+   },
+   {
+    "name": "line[@size=8][@gap~=^(6|7|8|9|10)$]",
+    "as": "tcont"
+   },
+   {
+    "name": "line[@size=8]",
+    "as": "mtitle"
+   },
+   {
+    "name": "mtitle",
+    "re": "^(Deputy Auditor|National Audit|Regulations$)",
+    "as": "subtitle"
+   },
+   {
+    "name": "line[@size=9]",
+    "re": "^CHAPTER [IVX]+A?$",
+    "as": "chphead"
+   },
+   {
+    "name": "line",
+    "re": "^PART I$",
+    "as": "partone"
+   },
+   {
+    "name": "line",
+    "re": "^PART (\\d+|[IVXL]+)A?$",
+    "as": "parthead"
+   },
+   {
+    "name": "line",
+    "re": "^SCHEDULES TO THE CONSTITUTION$",
+    "as": "schedtitle"
+   },
+   {
+    "name": "line[@size=9]",
+    "re": "^(FIRST|SECOND|THIRD|FOURTH) SCHEDULE$",
+    "as": "schedhead"
+   },
+   {
+    "name": "line",
+    "re": "^The Malta Independence Order, 1964, as amended",
+    "as": "intro"
+   },
+   {
+    "name": "line",
+    "re": "^\\d+\\. and \\d+\\. were renumbered by Act ",
+    "as": "renumbered"
+   },
+   {
+    "mark": "line",
+    "re": "Cap\\. 276\\.(?= \\(4\\))",
+    "as": "capref"
+   },
+   {
+    "mark": "line",
+    "re": "(Short title|Right to work|Protection of work|Hours of work|Language of Laws|Voting|Inferior Courts|Public debt|Resignations|Local Councils|National Anthem|Language|The Cabinet)\\.(?= ?\\*?\\d{1,3}[A-Z]{0,2}\\.)",
+    "as": "gtitle"
+   },
+   {
+    "mark": "line",
+    "re": "(Short title|Right to work|Protection of work|Hours of work|Language of Laws|Voting|Inferior Courts|Public debt|Resignations|Local Councils|National Anthem|Language|The Cabinet)\\. ?\\*?\\d{1,3}[A-Z]{0,2}\\.",
+    "as": "gstart"
+   },
+   {
+    "name": "line",
+    "re": "^(Short title|Right to work|Protection of work|Hours of work|Language of Laws|Voting|Inferior Courts|Public debt|Resignations|Local Councils|National Anthem|Language|The Cabinet)\\. ?\\*?\\d{1,3}[A-Z]{0,2}\\.",
+    "as": "gluedstart"
+   },
+   {
+    "name": "line",
+    "re": "^\\*?\\d{1,3}[A-Z]{0,2}\\. ?.*(Short title|Right to work|Protection of work|Hours of work|Language of Laws|Voting|Inferior Courts|Public debt|Resignations|Local Councils|National Anthem|Language|The Cabinet)\\.$",
+    "as": "gluedend"
+   },
+   {
+    "mark": "gluedend",
+    "re": ".+?(?=(Short title|Right to work|Protection of work|Hours of work|Language of Laws|Voting|Inferior Courts|Public debt|Resignations|Local Councils|National Anthem|Language|The Cabinet)\\.$)",
+    "as": "lead"
+   },
+   {
+    "mark": "gluedend/lead",
+    "re": "\\*?\\d{1,3}[A-Z]{0,2}\\.",
+    "as": "no"
+   },
+   {
+    "name": "line[@size=10][@bold]",
+    "re": "^\\*?\\d{1,3}[A-Z]{0,2}\\.",
+    "as": "head"
+   },
+   {
+    "name": "line[@size=10]",
+    "re": "^\\*\\d{1,3}[A-Z]{0,2}\\.",
+    "as": "head"
+   },
+   {
+    "mark": "head",
+    "re": "\\*?\\d{1,3}[A-Z]{0,2}\\.",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "front",
+    "starts": [
+     {
+      "match": "intro",
+      "as": "body"
+     },
+     {
+      "match": "actname",
+      "as": "preamble"
+     },
+     {
+      "match": "dated",
+      "as": "dates"
+     },
+     {
+      "match": "partone",
+      "as": "body"
+     }
+    ]
+   },
+   {
+    "group": "body",
+    "starts": [
+     {
+      "match": "chphead",
+      "as": "chp"
+     },
+     {
+      "match": "schedtitle",
+      "as": "schedules"
+     },
+     {
+      "match": "schedhead",
+      "as": "sched"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chp",
+     "body"
+    ],
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "partone",
+      "as": "part"
+     }
+    ]
+   },
+   {
+    "group": [
+     "body",
+     "chp",
+     "part"
+    ],
+    "starts": [
+     {
+      "match": "mtitle",
+      "as": "art"
+     },
+     {
+      "match": "gluedstart",
+      "as": "art"
+     },
+     {
+      "match": "gluedend",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": [
+     "art",
+     "sched"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "chp",
+    "kind": "chp",
+    "id": "chphead",
+    "re": "CHAPTER ([IVX]+A?)"
+   },
+   {
+    "match": "part[.~=^PART IV ?GENERAL]",
+    "kind": "part",
+    "name": "V",
+    "nest": true
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "partone",
+    "re": "PART (I)",
+    "nest": true,
+    "maybe": true
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead",
+    "re": "PART (\\d+|[IVXL]+A?)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "*//no",
+    "re": "(\\d+[A-Z]{0,2})\\.",
+    "maybe": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "*//gstart",
+    "re": "(\\d+[A-Z]{0,2})\\.$"
+   },
+   {
+    "match": "schedules",
+    "name": "schedules"
+   },
+   {
+    "match": "sched[.~=^FIRST]",
+    "kind": "sched",
+    "name": "1"
+   },
+   {
+    "match": "sched[.~=^SECOND]",
+    "kind": "sched",
+    "name": "2"
+   },
+   {
+    "match": "sched[.~=^THIRD]",
+    "kind": "sched",
+    "name": "3"
+   },
+   {
+    "match": "sched[.~=^FOURTH]",
+    "kind": "sched",
+    "name": "4"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "running head with the page number"
+   },
+   {
+    "match": "*[@running]",
+    "role": "out",
+    "why": "running head with the page number"
+   },
+   {
+    "match": "front",
+    "role": "out",
+    "why": "title of the act and arrangement of articles printed in front of the text"
+   },
+   {
+    "match": "footnote",
+    "role": "out",
+    "why": "footnote of the publisher",
+    "keep": true
+   },
+   {
+    "match": "mnote",
+    "role": "out",
+    "why": "margin note of the publisher naming the Act that added, changed or renumbered the provision",
+    "keep": true
+   },
+   {
+    "match": "capref",
+    "role": "out",
+    "why": "margin reference to another chapter of the Laws of Malta",
+    "keep": true
+   },
+   {
+    "match": "renumbered",
+    "role": "out",
+    "why": "notice of the publisher that two articles were renumbered",
+    "keep": true
+   },
+   {
+    "match": "intro",
+    "role": "out",
+    "why": "list of the amending Acts and date printed by the publisher above the text"
+   },
+   {
+    "match": "dates",
+    "role": "out",
+    "why": "date, list of the amending Acts and arrangement of the parts, printed by the publisher above the text"
+   },
+   {
+    "match": "actname",
+    "role": "heading"
+   },
+   {
+    "match": "preamble",
+    "role": "text"
+   },
+   {
+    "match": "body/line",
+    "role": "out",
+    "why": "list of the amending Acts and date printed by the publisher above the text"
+   },
+   {
+    "match": "*[.~=^\\*?\\d+\\w*\\. (Repealed|Revoked) by Act ]",
+    "role": "gone",
+    "why": "notice that the article is repealed, still printed"
+   },
+   {
+    "match": "mtitle",
+    "role": "heading"
+   },
+   {
+    "match": "tcont",
+    "role": "heading"
+   },
+   {
+    "match": "subtitle",
+    "role": "heading"
+   },
+   {
+    "match": "gtitle",
+    "role": "heading"
+   },
+   {
+    "match": "gstart",
+    "role": "num"
+   },
+   {
+    "match": "gluedstart",
+    "role": "text"
+   },
+   {
+    "match": "gluedend",
+    "role": "heading"
+   },
+   {
+    "match": "lead",
+    "role": "text"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "chphead",
+    "role": "num"
+   },
+   {
+    "match": "partone",
+    "role": "num"
+   },
+   {
+    "match": "parthead",
+    "role": "num"
+   },
+   {
+    "match": "schedhead",
+    "role": "num"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "sched",
+    "role": "text"
+   },
+   {
+    "match": "chp/*",
+    "role": "heading"
+   },
+   {
+    "match": "part/*",
+    "role": "heading"
+   },
+   {
+    "match": "schedtitle",
+    "role": "heading"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "head",
+   "lead",
+   "no",
+   "gtitle",
+   "gstart",
+   "gluedstart",
+   "gluedend",
+   "mtitle",
+   "tcont",
+   "subtitle",
+   "mnote",
+   "footnote",
+   "chphead",
+   "parthead",
+   "partone",
+   "schedhead",
+   "schedtitle",
+   "actname",
+   "capref"
+  ],
+  "clean": [
+   {
+    "re": "\\*",
+    "why": "footnote mark"
+   },
+   {
+    "re": "Cap\\. 276\\. (?=\\*?(, as|$))",
+    "why": "margin reference to another chapter of the Laws of Malta, set inside the line"
+   }
+  ]
+ }
+}

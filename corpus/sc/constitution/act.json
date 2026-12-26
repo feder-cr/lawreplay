@@ -1,0 +1,37 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://slc.sc/wp-content/uploads/2026/08/Constitution_-Updated.pdf",
+ "title": "Constitution of the Republic of Seychelles",
+ "country": "sc",
+ "language": "en",
+ "publisher": "Seychelles Law Commission",
+ "site": "https://slc.sc",
+ "official": "50th Anniversary of Independence commemorative edition of the Constitution, published by the Seychelles Law Commission; Cap 42, revised edition as at 1 June 2026.",
+ "enacted": "1993-06-21",
+ "known_errors": [
+  {
+   "at": "art_102",
+   "why": "the edition leaves clauses (3) to (6) of article 102 out of their place and prints them in a corrigendum, kept here as the provision corrigendum"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 71,
+ "method": "f2dd0d6aefddbfee",
+ "print": {
+  "day": "2026-12-26",
+  "words": "db824fc2bd9cf38d45b8387627cb375dd3eec738d2c3cb2c9a66d1a52b0a045d",
+  "exact": "8182e2c47a35d899e89532d4aa539e75b847dbc2c1e5f2492e90e434fda9d76a",
+  "provisions": 267
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://lib.ncdd.gov.kh/storage/app/public/library_backend/CAT_1241_1/2008-Cambodia-Constitution-EN.pdf",
+ "title": "Constitution of the Kingdom of Cambodia",
+ "country": "kh",
+ "language": "en",
+ "publisher": "Secretariat General of the Senate",
+ "site": "https://lib.ncdd.gov.kh",
+ "official": "The English translation of the Secretariat General of the Senate (2008 edition), in the library of the government's committee for sub-national development. Only the Khmer text is authentic.",
+ "enacted": "1993-09-21",
+ "outdated": "This is an English translation that stops at the amendment of February 2008: later amendments, among them that of article 33 of July 2025, are not in it.",
+ "gaps": [
+  {
+   "why": "The annexes that the constitution names (in articles 6 and 82, on the flag, the anthem, the coat of arms and the oaths) are not printed."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 81,
+ "method": "5df2f8f88f28f7a7",
+ "print": {
+  "day": "2026-12-26",
+  "words": "e4c30282de1a6dd6d050a096576f5a461a2b743b529cfba5c93292d4b76f6d18",
+  "exact": "8119886f88de7be54138f1c304a2a7e8f93efea233087e638be1e60cad36c529",
+  "provisions": 183
+ }
+}

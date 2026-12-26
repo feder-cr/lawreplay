@@ -1,0 +1,64 @@
+{
+ "lawreplay": "0.1",
+ "id": "/us/usc/t5/ptI/ch5/schII",
+ "title": "Title 5, United States Code, Chapter 5, Subchapter II - Administrative Procedure",
+ "country": "us",
+ "language": "en",
+ "publisher": "Office of the Law Revision Counsel, U.S. House of Representatives; U.S. Government Publishing Office (govinfo)",
+ "site": "https://www.govinfo.gov/",
+ "licence": "No copyright in works of the United States Government (17 U.S.C. 105)",
+ "official": "The Code is prima facie evidence of the law; the text of a title enacted into positive law, as titles 1 and 5, is legal evidence of it (1 U.S.C. 204(a)).",
+ "same_as": [
+  "5 U.S.C. ch. 5, subch. II"
+ ],
+ "enacted": "1966-09-06",
+ "dates": "edition",
+ "gaps": [
+  {
+   "from": "1966-09-06",
+   "to": "1995-01-04",
+   "why": "govinfo's yearly editions of the Code start with the 1994 edition: the text current through 4 January 1995 is the first in the record"
+  },
+  {
+   "why": "one edition a year: a day in the record is the day an edition is current through, not the day a change took effect; a provision changed twice between two editions shows only the later text; an amendment with a later day of effect can be printed before that day (see the notes)"
+  },
+  {
+   "from": "2001-01-02",
+   "to": "2003-01-06",
+   "why": "govinfo lists no 2001 edition of title 5: what changed in 2001 appears with the 2002 edition"
+  },
+  {
+   "why": "laws enacted after the day the newest edition is current through are not in the record until the next edition"
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "sec_552a",
+   "why": "the editions from 1994 to 1999 print no \"(1)\" before the first paragraph of subsection (l), though paragraphs (2) and (3) follow it; the 2000 edition prints it and names no law for the change"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1995-01-04",
+  "to": "2025-01-06",
+  "days": 16
+ },
+ "causes": {
+  "changes": 20,
+  "words": 17,
+  "named": 16
+ },
+ "index": {
+  "listed": 12,
+  "in_force": 12,
+  "gone": 0
+ },
+ "notes": 83,
+ "method": "5c36b8b904df3b53",
+ "print": {
+  "day": "2025-01-06",
+  "words": "d339bb6548f60b2384d9ce0c6e0e3f831ddefbd33fc81c54b3cdcc227224534c",
+  "exact": "3925eae056975c2993a796d4b424d439ba205cdc101acb154cf9594a42792b87",
+  "provisions": 12
+ }
+}

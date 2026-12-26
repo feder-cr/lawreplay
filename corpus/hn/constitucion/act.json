@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.tsc.gob.hn/web/leyes/Constitucion_de_la_republica.pdf",
+ "title": "Constitución de la República de Honduras",
+ "country": "hn",
+ "language": "es",
+ "publisher": "Tribunal Superior de Cuentas (copy of a compilation); La Gaceta holds the authentic acts",
+ "site": "https://www.tsc.gob.hn",
+ "official": "Compilation of the Constitution with the reforms up to 2004 and footnotes; La Gaceta is authentic.",
+ "enacted": "1982-01-11",
+ "outdated": "The edition is consolidated with the reforms from 1982 to 2004 only. Later reforms (the publisher lists decrees of 2010 to 2016) are not in this text.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 38,
+ "method": "7dd0a5364f15aeb3",
+ "print": {
+  "day": "2026-12-26",
+  "words": "e6315961012b16650b95197367239b7da1122605c9aa1764341bc3dc9dbb63c6",
+  "exact": "f3754b0dda9d9f0d1d94417ce584badaeea8550123f5c2c1639ee368dcd1d2bc",
+  "provisions": 427
+ }
+}

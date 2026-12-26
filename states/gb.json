@@ -1,0 +1,15 @@
+{
+ "state": "United Kingdom",
+ "language": "en",
+ "publisher": "The National Archives",
+ "site": "https://www.legislation.gov.uk/",
+ "laws": "https://www.legislation.gov.uk/ukpga",
+ "act": "Human Rights Act 1998",
+ "sample": "https://www.legislation.gov.uk/ukpga/1998/42",
+ "past": "every version",
+ "official": "The revised text is the government's own, but the text as enacted prevails.",
+ "gazette": {
+  "name": "The London Gazette",
+  "site": "https://www.thegazette.co.uk"
+ }
+}

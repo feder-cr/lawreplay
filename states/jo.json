@@ -1,0 +1,11 @@
+{
+ "state": "Jordan",
+ "publisher": "Legislation & Opinion Bureau (Dairat al-Ifta wa-al-Tashri), per the register",
+ "site": "https://www.lob.gov.jo",
+ "laws": "https://www.lob.gov.jo",
+ "gazette": {
+  "name": "الجريدة الرسمية",
+  "site": "https://www.pm.gov.jo"
+ },
+ "note": "lob.gov.jo and www.moj.gov.jo time out."
+}

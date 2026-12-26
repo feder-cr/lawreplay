@@ -1,0 +1,10 @@
+{
+ "state": "Syria",
+ "publisher": "People's Assembly, legislation database, per the register",
+ "site": "http://www.parliament.gov.sy",
+ "laws": "http://www.parliament.gov.sy",
+ "gazette": {
+  "name": "الجريدة الرسمية"
+ },
+ "note": "The host name www.parliament.gov.sy does not resolve. No current official source is known."
+}

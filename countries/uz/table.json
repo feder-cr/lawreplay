@@ -1,0 +1,292 @@
+{
+ "country": "uz",
+ "name": "Uzbekistan",
+ "language": "uz",
+ "publisher": "Oʻzbekiston Respublikasi Qonunchilik maʼlumotlari milliy bazasi (LexUz)",
+ "site": "https://lex.uz",
+ "pause": 2,
+ "official": "The state's national database of legislation, which publishes the acts and their editions; the Uzbek text is the official one.",
+ "acts": [
+  {
+   "key": "konstitutsiya",
+   "id": "https://lex.uz/docs/-6445145",
+   "russian": "https://lex.uz/docs/6445147",
+   "title": "Oʻzbekiston Respublikasi Konstitutsiyasi",
+   "enacted": "2023-04-30",
+   "published": "2023-05-01"
+  },
+  {
+   "key": "korrupsiyaga-qarshi-kurashish",
+   "id": "https://lex.uz/docs/-3088008",
+   "russian": "https://lex.uz/docs/3088013",
+   "title": "Korrupsiyaga qarshi kurashish toʻgʻrisida",
+   "enacted": "2017-01-03",
+   "published": "2017-01-04"
+  }
+ ],
+ "read": {
+  "format": "html",
+  "blocks": [
+   "div",
+   "p",
+   "br",
+   "li",
+   "tr"
+  ],
+  "spaced": [
+   "td"
+  ],
+  "arrange": [
+   {
+    "name": "div[@id=divCont]/div[@class^=TEXT_BOLD_CENTER]",
+    "re": "MUQADDIMA",
+    "as": "prehead"
+   },
+   {
+    "name": "div[@id=divCont]/div[@class^=TEXT_HEADER_DEFAULT]",
+    "re": "BOʻLIM\\.",
+    "as": "parthead"
+   },
+   {
+    "name": "div[@id=divCont]/div[@class^=TEXT_HEADER_DEFAULT]",
+    "re": "([IVXL]+|[0-9]+-)\\s*bob\\.",
+    "as": "chaphead"
+   },
+   {
+    "name": "div[@id=divCont]/div[@class^=CLAUSE_DEFAULT]",
+    "re": "modda",
+    "as": "arthead"
+   },
+   {
+    "name": "div[@id=divCont]/div[@class^=SIGNATURE]",
+    "as": "signhead"
+   },
+   {
+    "raise": "sup"
+   },
+   {
+    "group": "div[@id=divCont]",
+    "before": "top",
+    "starts": [
+     {
+      "match": "prehead",
+      "as": "preamble"
+     },
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "chaphead",
+      "as": "chap"
+     },
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "signhead",
+      "as": "end"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preface"
+   },
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "part[.~=BIRINCHI BOʻLIM\\.]",
+    "name": "part_1",
+    "maybe": true
+   },
+   {
+    "match": "part[.~=IKKINCHI BOʻLIM\\.]",
+    "name": "part_2",
+    "maybe": true
+   },
+   {
+    "match": "part[.~=UCHINCHI BOʻLIM\\.]",
+    "name": "part_3",
+    "maybe": true
+   },
+   {
+    "match": "part[.~=TOʻRTINCHI BOʻLIM\\.]",
+    "name": "part_4",
+    "maybe": true
+   },
+   {
+    "match": "part[.~=BESHINCHI BOʻLIM\\.]",
+    "name": "part_5",
+    "maybe": true
+   },
+   {
+    "match": "part[.~=OLTINCHI BOʻLIM\\.]",
+    "name": "part_6",
+    "maybe": true
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chaphead/div[@id]",
+    "re": "^\\s*([IVXL]+|[0-9]+)\\s*-?\\s*bob\\."
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead/div[@id]",
+    "re": "^\\s*([0-9]+[⁰¹²³⁴⁵⁶⁷⁸⁹]*)\\s*-\\s*modda"
+   },
+   {
+    "match": "end",
+    "name": "conclusions"
+   }
+  ],
+  "roles": [
+   {
+    "match": "head",
+    "role": "out",
+    "why": "head of the web page: window title, style sheet and scripts"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script of the web page"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "toolbar of the site"
+   },
+   {
+    "match": "div[@id=docBody__sidebar]",
+    "role": "out",
+    "why": "contents list and search box of the site"
+   },
+   {
+    "match": "div[@class=skiptranslate]",
+    "role": "out",
+    "why": "footer of the site"
+   },
+   {
+    "match": "div[@id=lx_md_send_feedback]",
+    "role": "out",
+    "why": "dialog of the web page"
+   },
+   {
+    "match": "div[@id=modalShowCard]",
+    "role": "out",
+    "why": "dialog of the web page"
+   },
+   {
+    "match": "button[@id=lxPlayLang]",
+    "role": "out",
+    "why": "button of the web page"
+   },
+   {
+    "match": "main/div[@class=container]",
+    "role": "out",
+    "why": "data sheet of the database about the act"
+   },
+   {
+    "match": "div[@id=main_container1]/div/table",
+    "role": "out",
+    "why": "banner of a past edition: the day the page shows"
+   },
+   {
+    "match": "div[@class=lx_elem2]",
+    "role": "out",
+    "why": "buttons the site puts before every paragraph"
+   },
+   {
+    "match": "div[@class^=INDEXES_ON_REF]",
+    "role": "out",
+    "why": "classification index of the database"
+   },
+   {
+    "match": "div[@class^=COMMENT][.~=^(Oldingi|Keyingi) tahrirga qarang\\.$]",
+    "role": "out",
+    "why": "link of the site to the previous or the next edition"
+   },
+   {
+    "match": "div[@class^=COMMENT]",
+    "role": "out",
+    "why": "comment of LexUz: cross-references and publication notes",
+    "keep": true
+   },
+   {
+    "match": "div[@class^=CHANGES_ORIGINS]",
+    "role": "out",
+    "why": "publisher's note naming the act that changed the part",
+    "keep": true
+   },
+   {
+    "match": "div[@class=TEXT_CENTER lx_no_select]",
+    "role": "out",
+    "why": "publisher's note on how the act was adopted, hidden on the page",
+    "keep": true
+   },
+   {
+    "match": "div[@class^=PUBLICATION_ORIGIN]",
+    "role": "out",
+    "why": "publisher's note on where the act and its changes were published"
+   },
+   {
+    "match": "prehead",
+    "role": "heading"
+   },
+   {
+    "match": "parthead",
+    "role": "head",
+    "split": "^([A-ZʻO‘]+ BOʻLIM\\.)\\s*(.*)$"
+   },
+   {
+    "match": "chaphead",
+    "role": "head",
+    "split": "^((?:[IVXL]+|[0-9]+-)\\s*bob\\.)\\s*(.*)$"
+   },
+   {
+    "match": "arthead",
+    "role": "head",
+    "split": "^([0-9]+[⁰¹²³⁴⁵⁶⁷⁸⁹]*-modda\\.?)\\s*(.*)$"
+   },
+   {
+    "match": "div[@class^=ACT_FORM]",
+    "role": "heading"
+   },
+   {
+    "match": "div[@class^=ACT_TITLE]",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "preamble",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "chap",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "end",
+    "role": "text"
+   }
+  ]
+ }
+}

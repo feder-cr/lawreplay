@@ -1,0 +1,15 @@
+{
+ "state": "Egypt",
+ "language": "en",
+ "publisher": "State Information Service",
+ "site": "https://sis.gov.eg",
+ "act": "Constitution of the Arab Republic of Egypt (2014, amended 2019)",
+ "sample": "https://sis.gov.eg/media/67726/dustor-eng.pdf",
+ "has": "The Law regulates the rules and procedures for challenging the decisions made by these committees.",
+ "official": "A translation: the State Information Service's English PDF; the authentic text is the Arabic one.",
+ "gazette": {
+  "name": "الجريدة الرسمية",
+  "site": "https://www.alamiria.com"
+ },
+ "note": "English PDF with text, about 113,900 letters. The list of all laws was not found. Certificate error on the Amiri Press gazette site."
+}

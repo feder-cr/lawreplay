@@ -1,0 +1,654 @@
+{
+ "country": "ge",
+ "name": "Georgia",
+ "language": "ka",
+ "publisher": "სსიპ საქართველოს საკანონმდებლო მაცნე",
+ "site": "https://matsne.gov.ge",
+ "official": "The Legislative Herald is the state's publisher of normative acts; these are its consolidated versions, each listed by the day it was published.",
+ "acts": [
+  {
+   "key": "konstitutsia",
+   "id": "https://matsne.gov.ge/ka/document/view/30346",
+   "same_as": [
+    "30346"
+   ],
+   "title": "საქართველოს კონსტიტუცია",
+   "enacted": "1995-08-24",
+   "published": "1995-08-24",
+   "dates": "published",
+   "gaps": [
+    {
+     "why": "A change starts on the day the publisher published the amendment that its version consolidates, not on the day it took effect. Wording whose effect was put off is printed highlighted beside the text in force until the publisher moves it into the law; until then the record keeps it as a note."
+    },
+    {
+     "from": "2012-07-01",
+     "to": "2012-10-19",
+     "why": "The versions the publisher says it brought up to date on 1 July 2012 and on 19 October 2012 start on those days, and give no day of publication."
+    },
+    {
+     "from": "2013-10-16",
+     "why": "The version published on 16 October 2013 prints as the law the wording that the Constitutional Law of 15 October 2010 put off until the president elected in October 2013 took the oath: the record shows it before it took effect."
+    },
+    {
+     "from": "2018-04-02",
+     "why": "The version published on 2 April 2018 prints only the text of the revision of 13 October 2017, which the version of 19 October 2017 says takes effect when the next elected president takes the oath: the record shows it before it took effect."
+    }
+   ]
+  },
+  {
+   "key": "diskriminatsiis-aghmofkhvra",
+   "id": "https://matsne.gov.ge/ka/document/view/2339687",
+   "same_as": [
+    "2339687"
+   ],
+   "title": "საქართველოს კანონი დისკრიმინაციის ყველა ფორმის აღმოფხვრის შესახებ",
+   "enacted": "2014-05-02",
+   "published": "2014-05-07",
+   "dates": "published",
+   "gaps": [
+    {
+     "from": "2020-07-28",
+     "to": "2021-01-01",
+     "why": "The version published on 28 July 2020 prints paragraph 3³ of Article 2 as the law, while the version before it says that it takes effect on 1 January 2021: the record shows it from 28 July 2020."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "html",
+  "spaced": [
+   "td"
+  ],
+  "blocks": [
+   "p",
+   "div",
+   "tr",
+   "table",
+   "current",
+   "future",
+   "bracket",
+   "amnote",
+   "ednote",
+   "chaphead",
+   "chaptitle",
+   "arthead",
+   "gonehead",
+   "art48a",
+   "art104a",
+   "art104b",
+   "art104c",
+   "ttl",
+   "prea",
+   "sign",
+   "amlist",
+   "revstart",
+   "par",
+   "hdr"
+  ],
+  "arrange": [
+   {
+    "name": "div[@class=Section1]/div",
+    "re": "^\\s*მუხლი\\s*\\d",
+    "as": "p"
+   },
+   {
+    "raise": "sup"
+   },
+   {
+    "raise": "span[@style~=top:\\s*-\\d]"
+   },
+   {
+    "name": "div[@id=maindoc]//span[@style~=background(-color)?:(?:(?!;).)*(yellow|#ffff00)]",
+    "as": "later"
+   },
+   {
+    "name": "a[@class=urlWithAnnotation]",
+    "as": "caselink"
+   },
+   {
+    "name": "div[@id=maindoc]/div",
+    "re": "^საქართველოს კანონი ",
+    "as": "law"
+   },
+   {
+    "name": "law/table[@id~=FOOTER]",
+    "as": "sign"
+   },
+   {
+    "name": "law/table[@id~=HEADER:\\d+;_Title]",
+    "as": "hdr"
+   },
+   {
+    "unwrap": "law/table//tbody"
+   },
+   {
+    "unwrap": "law/table//tr"
+   },
+   {
+    "unwrap": "law/table//td"
+   },
+   {
+    "unwrap": "law/table//center"
+   },
+   {
+    "unwrap": "law/table"
+   },
+   {
+    "unwrap": "law//span"
+   },
+   {
+    "unwrap": "law//b"
+   },
+   {
+    "unwrap": "law//i"
+   },
+   {
+    "name": "law/div",
+    "as": "par"
+   },
+   {
+    "name": "law/p",
+    "as": "par"
+   },
+   {
+    "name": "par",
+    "re": "^\\[?\\s*საქართველოს\\s+\\d{4}\\s+წლის\\s.{0,80}№.*(ვებ|სსმ|წ\\.)",
+    "as": "amnote"
+   },
+   {
+    "name": "par",
+    "re": "^მუხლი\\s*\\d+\\s*[⁰¹²³⁴⁵⁶⁷⁸⁹]*\\s*\\.",
+    "as": "arthead"
+   },
+   {
+    "name": "par",
+    "re": "^დისკრიმინაციის ყველა ფორმის აღმოფხვრის შესახებ$",
+    "as": "ttl"
+   },
+   {
+    "group": "law",
+    "before": "top",
+    "starts": [
+     {
+      "match": "hdr",
+      "as": "preface"
+     },
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "sign",
+      "as": "end"
+     }
+    ]
+   },
+   {
+    "unwrap": "div[@class=Section1]/p//span"
+   },
+   {
+    "unwrap": "div[@class=Section1]/p//b"
+   },
+   {
+    "unwrap": "div[@class=Section1]/p//i"
+   },
+   {
+    "unwrap": "div[@class=Section1]/p//a"
+   },
+   {
+    "group": "div[@class=Section1]/p",
+    "before": "current",
+    "starts": [
+     {
+      "match": "later",
+      "as": "future"
+     }
+    ]
+   },
+   {
+    "name": "div[@class=Section1]/p/current",
+    "re": "^[\\s()\\[\\].]*$",
+    "as": "bracket"
+   },
+   {
+    "name": "div[@class=Section1]/p/current",
+    "re": "^\\[?\\s*საქართველოს\\s+\\d{4}\\s+წლის\\s.{0,80}№.*(ვებ|სსმ|წ\\.)",
+    "as": "amnote"
+   },
+   {
+    "name": "div[@class=Section1]/div",
+    "re": "^\\[?\\s*საქართველოს\\s+\\d{4}\\s+წლის\\s.{0,80}№.*(ვებ|სსმ|წ\\.)",
+    "as": "amnote"
+   },
+   {
+    "name": "div[@class=Section1]/p/current",
+    "re": "^\\(\\s*ამოქმედდეს",
+    "as": "ednote"
+   },
+   {
+    "name": "div[@class=Section1]/p/current",
+    "re": "^\\[?\\s*თავი\\s+(პირველი|მეორე|მესამე|მეოთხე|მეხუთე|მეექვსე|მეშვიდე|მერვე|მეცხრე|მეათე|მეთერთმეტე)\\s*[¹²³]?\\s*(\\.|$)",
+    "as": "chaphead"
+   },
+   {
+    "name": "div[@class=Section1]/p[@class=tavisataurixml]/current",
+    "as": "chaptitle"
+   },
+   {
+    "name": "div[@class=Section1]/p/current",
+    "re": "^(საქართველოს პრეზიდენტი|საქართველოს მთავრობა|გარდამავალი დებულებები|ადგილობრივი თვითმმართველობა)$",
+    "as": "chaptitle"
+   },
+   {
+    "name": "div[@class=Section1]/p/current",
+    "re": "^\\[?\\s*მუხლი\\s*48\\s+¹\\s*(\\.|$)",
+    "as": "art48a"
+   },
+   {
+    "name": "div[@class=Section1]/p/current",
+    "re": "^\\[?\\s*მუხლი\\s*104\\s+¹\\s*(\\.|$)",
+    "as": "art104a"
+   },
+   {
+    "name": "div[@class=Section1]/p/current",
+    "re": "^\\[?\\s*მუხლი\\s*104\\s+²\\s*(\\.|$)",
+    "as": "art104b"
+   },
+   {
+    "name": "div[@class=Section1]/p/current",
+    "re": "^\\[?\\s*მუხლი\\s*104\\s+³\\s*(\\.|$)",
+    "as": "art104c"
+   },
+   {
+    "name": "div[@class=Section1]/p/current",
+    "re": "^\\[?\\s*მუხლი\\s*\\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*\\s*\\.?\\s*\\(\\s*ამოღებულია[^()]*\\)\\s*\\.?\\s*$",
+    "as": "gonehead"
+   },
+   {
+    "name": "div[@class=Section1]/p/current",
+    "re": "^\\[?\\s*მუხლი\\s*\\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*\\s*(\\.|$)",
+    "as": "arthead"
+   },
+   {
+    "name": "div[@class=Section1]/p[@class=sataurixml]/current",
+    "re": "^საქართველოს კონსტიტუცია$",
+    "as": "ttl"
+   },
+   {
+    "name": "div[@class=Section1]/p/current",
+    "re": "^(ჩვენ\\s?,\\s*)?საქართველოს მოქალაქენი",
+    "as": "prea"
+   },
+   {
+    "name": "div[@class=Section1]/p/current",
+    "re": "^საქართველოს სახელმწიფოს მეთაური",
+    "as": "sign"
+   },
+   {
+    "name": "div[@class=Section1]/p/current",
+    "re": "^შეტანილი ცვლილებები",
+    "as": "amlist"
+   },
+   {
+    "name": "div[@class=Section1]/p/future",
+    "re": "^\\[?\\s*საქართველოს კონსტიტუცია",
+    "as": "revstart"
+   },
+   {
+    "mark": "arthead",
+    "re": "\\[?\\s*მუხლი\\s*\\d+\\s*[⁰¹²³⁴⁵⁶⁷⁸⁹]*\\s*\\.?",
+    "as": "num"
+   },
+   {
+    "mark": "art48a",
+    "re": "\\[?\\s*მუხლი\\s*48\\s*¹\\s*\\.?",
+    "as": "num"
+   },
+   {
+    "mark": "art104a",
+    "re": "\\[?\\s*მუხლი\\s*104\\s*¹\\s*\\.?",
+    "as": "num"
+   },
+   {
+    "mark": "art104b",
+    "re": "\\[?\\s*მუხლი\\s*104\\s*²\\s*\\.?",
+    "as": "num"
+   },
+   {
+    "mark": "art104c",
+    "re": "\\[?\\s*მუხლი\\s*104\\s*³\\s*\\.?",
+    "as": "num"
+   },
+   {
+    "mark": "chaphead",
+    "re": "\\[?\\s*თავი\\s+[ა-ჰ]+\\s*[⁰¹²³⁴⁵⁶⁷⁸⁹]*\\s*\\.?",
+    "as": "num"
+   },
+   {
+    "unwrap": "div[@class=Section1]/p"
+   },
+   {
+    "group": "div[@class=Section1]",
+    "before": "top",
+    "starts": [
+     {
+      "match": "ttl",
+      "as": "preface"
+     },
+     {
+      "match": "prea",
+      "as": "preamble"
+     },
+     {
+      "match": "chaphead",
+      "as": "chap"
+     },
+     {
+      "match": "sign",
+      "as": "end"
+     },
+     {
+      "match": "amlist",
+      "as": "amendments"
+     },
+     {
+      "match": "revstart",
+      "as": "revision"
+     }
+    ]
+   },
+   {
+    "group": "chap",
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "gonehead",
+      "as": "gart"
+     },
+     {
+      "match": "art104a",
+      "as": "a104a"
+     },
+     {
+      "match": "art48a",
+      "as": "a48a"
+     },
+     {
+      "match": "art104b",
+      "as": "a104b"
+     },
+     {
+      "match": "art104c",
+      "as": "a104c"
+     }
+    ]
+   },
+   {
+    "mark": "gart",
+    "re": "\\s*მუხლი\\s*\\d+\\s*[⁰¹²³⁴⁵⁶⁷⁸⁹]*\\s*\\.?",
+    "as": "num"
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preface",
+    "name": "preface"
+   },
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "chap",
+    "id": "chaphead",
+    "re": "თავი\\s+([ა-ჰ]+\\s*[⁰¹²³⁴⁵⁶⁷⁸⁹]*)",
+    "kind": "chp"
+   },
+   {
+    "match": "art",
+    "id": "arthead",
+    "re": "მუხლი\\s*(\\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*)",
+    "kind": "art"
+   },
+   {
+    "match": "gart",
+    "id": "num",
+    "re": "მუხლი\\s*(\\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*)",
+    "kind": "art"
+   },
+   {
+    "match": "a48a",
+    "name": "art_48¹"
+   },
+   {
+    "match": "a104a",
+    "name": "art_104¹"
+   },
+   {
+    "match": "a104b",
+    "name": "art_104²"
+   },
+   {
+    "match": "a104c",
+    "name": "art_104³"
+   },
+   {
+    "match": "end",
+    "name": "conclusions"
+   }
+  ],
+  "roles": [
+   {
+    "match": "head",
+    "role": "out",
+    "why": "head of the web page"
+   },
+   {
+    "match": "body/script",
+    "role": "out",
+    "why": "script of the web page"
+   },
+   {
+    "match": "div[@id=skip-link]",
+    "role": "out",
+    "why": "link of the site that skips to the text"
+   },
+   {
+    "match": "div[@id=navigation-wrapper]",
+    "role": "out",
+    "why": "menu of the site"
+   },
+   {
+    "match": "h1[@class=page-header]",
+    "role": "out",
+    "why": "title of the act as the heading of the web page"
+   },
+   {
+    "match": "div[@class^=document-text-search-wrapper]",
+    "role": "out",
+    "why": "search box of the site over the text"
+   },
+   {
+    "match": "div[@class^=document-diff-selection]",
+    "role": "out",
+    "why": "tool of the site that compares two versions"
+   },
+   {
+    "match": "div[@class^=document-sidebar]",
+    "role": "out",
+    "why": "sidebar of the site: tools, contents, related documents, comments"
+   },
+   {
+    "match": "div[@class=document-return-back]",
+    "role": "out",
+    "why": "button of the site that goes back"
+   },
+   {
+    "match": "div[@class^=document-header]",
+    "role": "out",
+    "why": "data sheet of the database about the act"
+   },
+   {
+    "match": "div[@class=publicationHint]",
+    "role": "out",
+    "why": "label of the site saying which version the page shows"
+   },
+   {
+    "match": "div[@class~=enclosures-link-div]",
+    "role": "out",
+    "why": "link of the site to translations and annexes"
+   },
+   {
+    "match": "div[@class~=document-changes-bottom]",
+    "role": "out",
+    "why": "list of the amending acts that the site prints under the text"
+   },
+   {
+    "match": "div[@class~=modal]",
+    "role": "out",
+    "why": "dialog of the web page"
+   },
+   {
+    "match": "div[@id=footer-wrapper]",
+    "role": "out",
+    "why": "footer of the site"
+   },
+   {
+    "match": "div[@id=maindoc]/div/a[@class=hide]",
+    "role": "out",
+    "why": "title of the act repeated by the page above the document"
+   },
+   {
+    "match": "div[@class~=alert-info]",
+    "role": "out",
+    "why": "banner of the site saying that the page shows a past version"
+   },
+   {
+    "match": "div[@class~=resolved-issues-link-div]",
+    "role": "out",
+    "why": "button of the site that opens its note on changes that came into force later"
+   },
+   {
+    "match": "style",
+    "role": "out",
+    "why": "style sheet in the page"
+   },
+   {
+    "match": "div[@id=maindoc]/p",
+    "role": "out",
+    "why": "style sheet of the word processor left in the page as a paragraph"
+   },
+   {
+    "match": "caselink",
+    "role": "out",
+    "why": "mark of the database that opens its own links to court decisions and treaties"
+   },
+   {
+    "match": "revision",
+    "role": "out",
+    "why": "text of the whole new constitution of 2017, not yet in force, printed highlighted after the text in force"
+   },
+   {
+    "match": "future",
+    "role": "out",
+    "why": "new wording not yet in force, printed highlighted by the publisher beside the text in force",
+    "keep": true
+   },
+   {
+    "match": "later",
+    "role": "out",
+    "why": "new wording not yet in force, printed highlighted by the publisher beside the text in force",
+    "keep": true
+   },
+   {
+    "match": "ednote",
+    "role": "out",
+    "why": "publisher's note saying when a new wording takes effect",
+    "keep": true
+   },
+   {
+    "match": "amnote",
+    "role": "out",
+    "why": "publisher's note naming the law that changed the part above",
+    "keep": true
+   },
+   {
+    "match": "bracket",
+    "role": "out",
+    "why": "brackets that the publisher prints around new wording not yet in force"
+   },
+   {
+    "match": "amendments",
+    "role": "out",
+    "why": "publisher's list of the amending laws, printed after the signature"
+   },
+   {
+    "match": "num",
+    "role": "num"
+   },
+   {
+    "match": "arthead",
+    "role": "heading"
+   },
+   {
+    "match": "art48a",
+    "role": "heading"
+   },
+   {
+    "match": "art104a",
+    "role": "heading"
+   },
+   {
+    "match": "art104b",
+    "role": "heading"
+   },
+   {
+    "match": "art104c",
+    "role": "heading"
+   },
+   {
+    "match": "num/gonehead",
+    "role": "num"
+   },
+   {
+    "match": "gonehead",
+    "role": "gone"
+   },
+   {
+    "match": "chaphead",
+    "role": "heading"
+   },
+   {
+    "match": "chaptitle",
+    "role": "heading"
+   },
+   {
+    "match": "ttl",
+    "role": "heading"
+   },
+   {
+    "match": "current",
+    "role": "text"
+   },
+   {
+    "match": "par",
+    "role": "text"
+   },
+   {
+    "match": "hdr",
+    "role": "heading"
+   },
+   {
+    "match": "prea",
+    "role": "text"
+   },
+   {
+    "match": "sign",
+    "role": "text"
+   }
+  ]
+ }
+}

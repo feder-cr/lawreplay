@@ -1,0 +1,17 @@
+{
+ "state": "Mauritania",
+ "language": "fr",
+ "publisher": "Premier Ministère, Secrétariat Général du Gouvernement",
+ "site": "https://www.primature.gov.mr",
+ "laws": "https://msgg.gov.mr/fr/journal-officiel/le-journal-officiel.html",
+ "act": "Constitution de la République Islamique de Mauritanie (1991)",
+ "sample": "https://www.primature.gov.mr/sites/default/files/2021-05/Constitution_consolidefr.pdf",
+ "has": "La législation et la réglementation en vigueur en République Islamique de Mauritanie restent applicables tant qu’elles n’ont pas été modifiées",
+ "past": "none",
+ "official": "Consolidated French text by the Secrétariat Général du Gouvernement, with the revisions of 2006, 2012 and 2017. The file does not say that it is authentic.",
+ "gazette": {
+  "name": "Journal officiel de la République islamique de Mauritanie",
+  "site": "https://msgg.gov.mr"
+ },
+ "note": "robots.txt of the Journal officiel portal, msgg.gov.mr, blocks AI agents."
+}

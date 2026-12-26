@@ -1,0 +1,17 @@
+{
+ "state": "Croatia",
+ "language": "hr",
+ "publisher": "Narodne novine d.d. (Official Gazette of the Republic of Croatia)",
+ "site": "https://narodne-novine.nn.hr",
+ "laws": "https://narodne-novine.nn.hr",
+ "act": "Ustav Republike Hrvatske (pročišćeni tekst, NN 85/2010)",
+ "sample": "https://narodne-novine.nn.hr/eli/sluzbeni/2010/85/2422",
+ "has": "Predsjednik Republike ne može biti pritvoren niti se protiv njega može pokrenuti kazneni postupak bez prethodnog odobrenja Ustavnog suda.",
+ "past": "none",
+ "official": "The Official Gazette publishes the acts; the constitution is given as its consolidated text (pročišćeni tekst) of 9 July 2010. The site says it takes reasonable care over the content but does not answer for errors or omissions.",
+ "gazette": {
+  "name": "Narodne novine",
+  "site": "https://narodne-novine.nn.hr"
+ },
+ "note": "One HTML page per act: /eli/sluzbeni/<year>/<number>/<id>, same text at /clanci/sluzbeni/full/<year>_07_<number>_<id>.html. Gazette issues: /eli/oglasni/<year>/<number>/pdf. Each act is kept as published, with no point-in-time versions. A wrong id gives a 404 page."
+}

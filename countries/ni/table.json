@@ -1,0 +1,244 @@
+{
+ "country": "ni",
+ "name": "Nicaragua",
+ "language": "es",
+ "publisher": "Asamblea Nacional de la República de Nicaragua",
+ "site": "http://legislacion.asamblea.gob.ni",
+ "official": "The National Assembly's database of laws prints the full text of the Constitution with the reforms of Ley N°. 1234; the authentic publication is La Gaceta, Diario Oficial.",
+ "acts": [
+  {
+   "key": "constitucion",
+   "id": "http://legislacion.asamblea.gob.ni/Normaweb.nsf/b34f77cd9d23625e06257265005d21fa/76aede617857465d06258c360052b2e4",
+   "url": "http://legislacion.asamblea.gob.ni/Normaweb.nsf/b34f77cd9d23625e06257265005d21fa/76aede617857465d06258c360052b2e4",
+   "title": "Constitución Política de la República de Nicaragua",
+   "enacted": "1986-11-19",
+   "has": "Este texto contiene las modificaciones aprobadas por la Ley N°. 1234",
+   "outdated": "The reform of Articles 23 and 25 on nationality, passed in its second legislature on 14 January 2026 (reported by the press), is not in it. The database links this document as the latest published text."
+  }
+ ],
+ "read": {
+  "format": "html",
+  "encoding": "windows-1252",
+  "arrange": [
+   {
+    "unwrap": "form/div/div"
+   },
+   {
+    "name": "form/div/b",
+    "re": "^TÍTULO [IVXL]+$",
+    "as": "tithead"
+   },
+   {
+    "name": "form/div/b",
+    "re": "^CAPÍTULO ([IVXL]+|ÚNICO)$",
+    "as": "caphead"
+   },
+   {
+    "name": "form/div/b",
+    "re": "^Artículo \\d+$",
+    "as": "arthead"
+   },
+   {
+    "name": "form/div/font",
+    "re": "^Dado en la Sala de Sesiones",
+    "as": "signed"
+   },
+   {
+    "name": "form/div/b",
+    "re": "^Observación:",
+    "as": "obshead"
+   },
+   {
+    "name": "form/div/b",
+    "re": "^El Presidente de la República$",
+    "as": "prehead"
+   },
+   {
+    "name": "form/div/b",
+    "re": "^(Asamblea Nacional de la República de Nicaragua$|Complejo Legislativo|Avenida Peatonal|Edificio Gral|Teléfono Directo|Enviar sus comentarios)",
+    "as": "foot"
+   },
+   {
+    "mark": "tithead",
+    "re": "TÍTULO [IVXL]+",
+    "as": "no"
+   },
+   {
+    "mark": "caphead",
+    "re": "CAPÍTULO ([IVXL]+|ÚNICO)",
+    "as": "no"
+   },
+   {
+    "mark": "arthead",
+    "re": "Artículo \\d+",
+    "as": "no"
+   },
+   {
+    "group": "form/div",
+    "starts": [
+     {
+      "match": "prehead",
+      "as": "preamble"
+     },
+     {
+      "match": "tithead",
+      "as": "titulo"
+     },
+     {
+      "match": "signed",
+      "as": "signatures"
+     },
+     {
+      "match": "obshead",
+      "as": "observacion"
+     }
+    ]
+   },
+   {
+    "group": "titulo",
+    "starts": [
+     {
+      "match": "caphead",
+      "as": "capitulo"
+     }
+    ]
+   },
+   {
+    "group": "capitulo",
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "titulo",
+    "kind": "tit",
+    "id": "tithead/no",
+    "re": "TÍTULO ([IVXL]+)"
+   },
+   {
+    "match": "capitulo",
+    "kind": "chp",
+    "id": "caphead/no",
+    "re": "CAPÍTULO ([IVXL]+|ÚNICO)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead/no",
+    "re": "Artículo (\\d+)"
+   },
+   {
+    "match": "signatures",
+    "name": "signatures"
+   }
+  ],
+  "roles": [
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script of the web page"
+   },
+   {
+    "match": "style",
+    "role": "out",
+    "why": "style sheet of the web page"
+   },
+   {
+    "match": "title",
+    "role": "out",
+    "why": "name of the web page"
+   },
+   {
+    "match": "table",
+    "role": "out",
+    "why": "banner, menus and fields of the database around the text"
+   },
+   {
+    "match": "div/b[.^=TEXTO ÍNTEGRO]",
+    "role": "out",
+    "why": "name of this consolidation and the gazette it was printed in"
+   },
+   {
+    "match": "div/font[.^=Publicado en]",
+    "role": "out",
+    "why": "name of this consolidation and the gazette it was printed in"
+   },
+   {
+    "match": "foot",
+    "role": "out",
+    "why": "address of the Assembly at the foot of the page"
+   },
+   {
+    "match": "observacion",
+    "role": "out",
+    "why": "publisher's observation on the Digesto",
+    "keep": true
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "tithead",
+    "role": "heading"
+   },
+   {
+    "match": "titulo/b",
+    "role": "heading"
+   },
+   {
+    "match": "caphead",
+    "role": "heading"
+   },
+   {
+    "match": "capitulo/b",
+    "role": "heading"
+   },
+   {
+    "match": "arthead",
+    "role": "heading"
+   },
+   {
+    "match": "preamble",
+    "role": "text"
+   },
+   {
+    "match": "signatures",
+    "role": "text"
+   },
+   {
+    "match": "titulo",
+    "role": "text"
+   },
+   {
+    "match": "capitulo",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "br"
+  ],
+  "spaced": [
+   "font",
+   "b",
+   "br",
+   "arthead",
+   "tithead",
+   "caphead"
+  ]
+ }
+}

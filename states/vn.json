@@ -1,0 +1,17 @@
+{
+ "state": "Vietnam",
+ "language": "vi",
+ "publisher": "Government Portal of Vietnam (Cổng Thông tin điện tử Chính phủ)",
+ "site": "https://chinhphu.vn",
+ "act": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam (2013, as amended in 2025)",
+ "sample": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/52-vbhn-vpqh.pdf",
+ "has": "Thời hạn công bố, thời điểm có hiệu lực của Hiến pháp do Quốc hội quyết định.",
+ "past": "some",
+ "official": "The Office of the National Assembly's consolidated text 52/VBHN-VPQH (2025), with the amendments of June 2025, as a PDF on the Government portal's file server.",
+ "licence": "Copies allowed if the source is named (\"Ghi rõ nguồn ... khi phát hành lại thông tin từ các nguồn này\", on chinhphu.vn sites).",
+ "gazette": {
+  "name": "Công báo",
+  "site": "https://congbao.chinhphu.vn"
+ },
+ "note": "The text of 2013, before the amendments, is on xaydungchinhsach.chinhphu.vn. vbpl.vn draws its pages by script."
+}

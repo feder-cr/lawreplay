@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.tribunalconstitucional.pt/tc/crp.html",
+ "title": "Constituição da República Portuguesa",
+ "country": "pt",
+ "language": "pt",
+ "publisher": "Tribunal Constitucional",
+ "site": "https://www.tribunalconstitucional.pt",
+ "licence": "© Tribunal Constitucional. Todos os direitos reservados.",
+ "official": "The Diário da República is authentic; this is the text in force as the Constitutional Court prints it on its site.",
+ "enacted": "1976-04-02",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "e5415ef44910bcca",
+ "print": {
+  "day": "2026-12-26",
+  "words": "294de38f80cca02daa7f0cfc935a3056aee3ed12e201d54dd522e80f482ceb2d",
+  "exact": "c3cfb0ecb790a8c1917168f0b0bddf2cdbe8d7616371048cde4a7c3a86529f6a",
+  "provisions": 346
+ }
+}

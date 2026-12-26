@@ -1,0 +1,325 @@
+{
+ "country": "ar",
+ "name": "Argentina",
+ "language": "es",
+ "publisher": "Infoleg, Información Legislativa",
+ "site": "https://www.argentina.gob.ar/normativa",
+ "official": "The authentic text is the one of the Boletín Oficial de la República Argentina; this is Infoleg's text, of the Ministry of Justice.",
+ "acts": [
+  {
+   "key": "constitucion",
+   "id": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/804/norma.htm",
+   "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/804/norma.htm",
+   "title": "Constitución de la Nación Argentina",
+   "has": "reemplaza al hasta ahora vigente."
+  }
+ ],
+ "read": {
+  "format": "html",
+  "blocks": [
+   "p"
+  ],
+  "arrange": [
+   {
+    "unwrap": "body/b"
+   },
+   {
+    "unwrap": "body/i"
+   },
+   {
+    "unwrap": "body/b"
+   },
+   {
+    "unwrap": "body/font"
+   },
+   {
+    "name": "body/p",
+    "re": "^PREÁMBULO$",
+    "as": "preamblehead"
+   },
+   {
+    "name": "body/p",
+    "re": "^(PRIMERA|SEGUNDA) PARTE$",
+    "as": "parthead"
+   },
+   {
+    "name": "body/p",
+    "re": "^TITULO \\w+$",
+    "as": "tithead"
+   },
+   {
+    "name": "body/p",
+    "re": "^SECCI[OÓ]N \\w+$",
+    "as": "sechead"
+   },
+   {
+    "name": "body/p",
+    "re": "^(Cap[ií]tulo|CAP[IÍ]TULO) \\w+$",
+    "as": "chaphead"
+   },
+   {
+    "name": "body/p",
+    "re": "^DISPOSICIONES TRANSITORIAS$",
+    "as": "transhead"
+   },
+   {
+    "name": "body/p",
+    "re": "^Artículo \\d+",
+    "as": "arthead"
+   },
+   {
+    "name": "body/p",
+    "re": "^(Primera|Segunda|Tercera|Cuarta|Quinta|Sexta|Séptima|Octava|Novena|Décima|Undécim[oa]|Duodécima|Decimo\\w+)\\.",
+    "as": "clausehead"
+   },
+   {
+    "name": "body/p",
+    "re": "^DADA EN LA SALA DE SESIONES DE LA CONVENCIÓN",
+    "as": "dada"
+   },
+   {
+    "name": "body/p",
+    "re": "^ARTICULO 2º",
+    "as": "lawtail"
+   },
+   {
+    "mark": "arthead",
+    "re": "Artículo \\d+º?( bis)?( *\\.-?)?",
+    "as": "no"
+   },
+   {
+    "mark": "clausehead",
+    "re": "\\w+\\.",
+    "as": "no"
+   },
+   {
+    "group": "body",
+    "before": "top",
+    "starts": [
+     {
+      "match": "preamblehead",
+      "as": "preambulo"
+     },
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "transhead",
+      "as": "trans"
+     },
+     {
+      "match": "dada",
+      "as": "closing"
+     },
+     {
+      "match": "lawtail",
+      "as": "lawend"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "tithead",
+      "as": "tit"
+     }
+    ]
+   },
+   {
+    "group": "tit",
+    "before": "lead",
+    "starts": [
+     {
+      "match": "sechead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": [
+     "part",
+     "sec"
+    ],
+    "before": "lead",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": [
+     "part",
+     "tit",
+     "sec",
+     "chap",
+     "lead"
+    ],
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": "trans",
+    "starts": [
+     {
+      "match": "clausehead",
+      "as": "clause"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preface"
+   },
+   {
+    "match": "preambulo",
+    "name": "preamble"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "lead/parthead",
+    "re": "(\\w+) PARTE"
+   },
+   {
+    "match": "tit",
+    "kind": "tit",
+    "id": "lead/tithead",
+    "re": "TITULO (\\w+)",
+    "nest": true
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "lead/sechead",
+    "re": "SECCI.N (\\w+)",
+    "nest": true
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chaphead",
+    "re": "(?i)cap.tulo (\\w+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead/no",
+    "re": "(\\d+( bis)?|\\d+(?=º))"
+   },
+   {
+    "match": "trans",
+    "name": "transitional"
+   },
+   {
+    "match": "clause",
+    "kind": "disp",
+    "id": "clausehead/no",
+    "re": "(\\w+)",
+    "nest": true
+   },
+   {
+    "match": "closing",
+    "name": "conclusions"
+   },
+   {
+    "match": "lawend",
+    "name": "law_24430"
+   }
+  ],
+  "roles": [
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script of the web page"
+   },
+   {
+    "match": "head/title",
+    "role": "out",
+    "why": "title of the web page, the name of the site"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "parthead",
+    "role": "num"
+   },
+   {
+    "match": "tithead",
+    "role": "num"
+   },
+   {
+    "match": "sechead",
+    "role": "num"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "preamblehead",
+    "role": "heading"
+   },
+   {
+    "match": "transhead",
+    "role": "heading"
+   },
+   {
+    "match": "lead/p",
+    "role": "heading"
+   },
+   {
+    "match": "chap/p",
+    "role": "heading"
+   },
+   {
+    "match": "part/p",
+    "role": "heading"
+   },
+   {
+    "match": "tit/p",
+    "role": "heading"
+   },
+   {
+    "match": "sec/p",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "preambulo",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "trans",
+    "role": "text"
+   },
+   {
+    "match": "closing",
+    "role": "text"
+   },
+   {
+    "match": "lawend",
+    "role": "text"
+   }
+  ]
+ }
+}

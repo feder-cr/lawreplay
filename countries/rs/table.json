@@ -1,0 +1,311 @@
+{
+ "country": "rs",
+ "name": "Serbia",
+ "language": "sr",
+ "publisher": "Ustavni sud Republike Srbije",
+ "site": "https://www.ustavni.sud.rs",
+ "official": "The Constitutional Court's copy of the consolidated text (Službeni glasnik RS 98/2006 and 115/2021, amendments I to XXIX); the authentic text is the gazette's.",
+ "acts": [
+  {
+   "key": "ustav",
+   "id": "https://www.ustavni.sud.rs/ustav-rs-i-propisi/ustav-republike-srbije?lang_type=lat",
+   "url": "https://www.ustavni.sud.rs/ustav-rs-i-propisi/ustav-republike-srbije?lang_type=lat",
+   "title": "Ustav Republike Srbije",
+   "has": "Ovaj ustav stupa na snagu danom proglašenja u Narodnoj skupštini.",
+   "gaps": [
+    {
+     "why": "The Court's page has no heading '4. Državna uprava' above Article 136 (the text of 2006 printed by the Electoral Commission has it)."
+    },
+    {
+     "why": "The Court's page prints 'Cudska vlast' in Article 142, where 'Sudska vlast' is meant: kept as printed."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {
+    "name": "div[@class=text-content]",
+    "as": "act"
+   },
+   {
+    "name": "act/div[@class=intro]",
+    "as": "intro"
+   },
+   {
+    "unwrap": "act/div[.~=Član 47\\.]"
+   },
+   {
+    "name": "act/div",
+    "re": "^\\s*\\*Službeni glasnik[^)]*\\)\\s*$",
+    "as": "amnote"
+   },
+   {
+    "mark": "act/div",
+    "re": "\\s*\\*Službeni glasnik[^)]*\\)",
+    "as": "amn"
+   },
+   {
+    "name": "act/div[@class=text-center]",
+    "re": "^Niko nije dužan",
+    "as": "para"
+   },
+   {
+    "name": "act/div",
+    "re": "^Nadležnost Visokog saveta (sudstva|tužilaštva)$",
+    "as": "arttitle2"
+   },
+   {
+    "name": "act/div/em",
+    "re": "^Brisan",
+    "as": "delnote"
+   },
+   {
+    "name": "act/div",
+    "re": "^(PRVI|DRUGI|TREĆI|ČETVRTI|PETI|ŠESTI|SEDMI|OSMI|DEVETI|DESETI) DEO",
+    "as": "parthead"
+   },
+   {
+    "name": "act/div",
+    "re": "^NAČELA USTAVA$",
+    "as": "partname"
+   },
+   {
+    "name": "act/div[@class=text-center]",
+    "re": "^\\d+\\. ",
+    "as": "sechead"
+   },
+   {
+    "name": "act/div",
+    "re": "^Član (138|206)\\.$",
+    "as": "barehead"
+   },
+   {
+    "name": "act/div",
+    "re": "^Član \\d+a?\\.?$",
+    "as": "articlehead"
+   },
+   {
+    "name": "act/div",
+    "re": "^(Položaj stranaca|Uslovi za izbor sudija)$",
+    "as": "arttitle"
+   },
+   {
+    "name": "act/div[@class=text-center]",
+    "as": "arttitle"
+   },
+   {
+    "mark": "articlehead",
+    "re": "Član \\d+a?\\.?",
+    "as": "no"
+   },
+   {
+    "mark": "barehead",
+    "re": "Član \\d+\\.",
+    "as": "no"
+   },
+   {
+    "group": "act",
+    "before": "top",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "sechead",
+      "as": "subpart"
+     }
+    ]
+   },
+   {
+    "group": [
+     "part",
+     "subpart"
+    ],
+    "starts": [
+     {
+      "match": "arttitle",
+      "as": "art"
+     },
+     {
+      "match": "barehead",
+      "as": "art"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead",
+    "re": "^(\\S+) DEO"
+   },
+   {
+    "match": "subpart",
+    "kind": "chp",
+    "id": "sechead",
+    "re": "^(\\d+)\\.",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "articlehead/no",
+    "re": "(\\d+a?)"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "barehead/no",
+    "re": "(\\d+)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "head",
+    "role": "out",
+    "why": "head of the web page: window title and data for search engines"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script of the page"
+   },
+   {
+    "match": "style",
+    "role": "out",
+    "why": "style sheet of the page"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "the site's menus"
+   },
+   {
+    "match": "footer",
+    "role": "out",
+    "why": "the site's footer"
+   },
+   {
+    "match": "aside",
+    "role": "out",
+    "why": "the site's side menu"
+   },
+   {
+    "match": "section[@class=pg-tools]",
+    "role": "out",
+    "why": "the site's page around the act"
+   },
+   {
+    "match": "ul[@class=proper-list]",
+    "role": "out",
+    "why": "the site's link to its PDF download"
+   },
+   {
+    "match": "h1",
+    "role": "out",
+    "why": "the page's own heading above the act"
+   },
+   {
+    "match": "intro",
+    "role": "out",
+    "why": "the Court's note of the gazette numbers that publish the act and its amendments",
+    "keep": true
+   },
+   {
+    "match": "amnote",
+    "role": "out",
+    "why": "the Court's note naming the amendment that changed the article",
+    "keep": true
+   },
+   {
+    "match": "amn",
+    "role": "out",
+    "why": "the Court's note naming the amendment that changed the article",
+    "keep": true
+   },
+   {
+    "match": "para",
+    "role": "text"
+   },
+   {
+    "match": "arttitle2",
+    "role": "heading"
+   },
+   {
+    "match": "delnote",
+    "role": "out",
+    "why": "the Court's note of what an amendment deleted",
+    "keep": true
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "parthead",
+    "role": "head",
+    "split": "^(\\S+ DEO)(?: - )?(.*)$"
+   },
+   {
+    "match": "partname",
+    "role": "heading"
+   },
+   {
+    "match": "sechead",
+    "role": "head",
+    "split": "^(\\d+\\.)\\s*(.*)$"
+   },
+   {
+    "match": "arttitle",
+    "role": "heading"
+   },
+   {
+    "match": "barehead",
+    "role": "text"
+   },
+   {
+    "match": "articlehead",
+    "role": "text"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "subpart",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "div",
+   "br",
+   "h2",
+   "arttitle",
+   "amn",
+   "amnote",
+   "delnote",
+   "intro"
+  ]
+ }
+}

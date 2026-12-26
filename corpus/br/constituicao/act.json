@@ -1,0 +1,52 @@
+{
+ "lawreplay": "0.1",
+ "id": "urn:lex:br:federal:constituicao:1988-10-05;1988",
+ "title": "Constituição da República Federativa do Brasil",
+ "country": "br",
+ "language": "pt",
+ "publisher": "Congresso Nacional",
+ "site": "https://normas.leg.br/",
+ "licence": "CC BY 4.0",
+ "official": "The gazette (Diário Oficial da União) is authentic; the text of this service has no official legal value.",
+ "same_as": [
+  "https://normas.leg.br/?urn=urn:lex:br:federal:constituicao:1988-10-05;1988"
+ ],
+ "enacted": "1988-10-05",
+ "published": "1988-10-05",
+ "dates": "enacted",
+ "gaps": [
+  {
+   "why": "the transitional provisions (ADCT) are a separate document of the publisher, urn:lex:br:federal:ato.disposicoes.constitucionais.transitorias:1988-10-05;1988, and are not in this record"
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "art100_par1",
+   "why": "the publisher's data has no version for Emenda Constitucional 136/2025, so the record still reads `2 de abril` where the amendment, and the publisher's own current text, read `1º de fevereiro`"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1988-10-05",
+  "to": "2026-12-11",
+  "days": 102
+ },
+ "causes": {
+  "changes": 1784,
+  "words": 1742,
+  "named": 1742
+ },
+ "index": {
+  "listed": 286,
+  "in_force": 280,
+  "gone": 6
+ },
+ "notes": 40,
+ "method": "df6baebdb8da166a",
+ "print": {
+  "day": "2026-12-11",
+  "words": "1a33bec031d2d348213eb835412065b52d4aa0ee9118ada1f22149d11b18c248",
+  "exact": "c23ee414031ea15f20d57fe7effefd6e961cfd16381800153f1bc31adcbd31f5",
+  "provisions": 3169
+ }
+}

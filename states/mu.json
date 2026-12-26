@@ -1,0 +1,17 @@
+{
+ "state": "Mauritius",
+ "language": "en",
+ "publisher": "Attorney General's Office, Government of Mauritius (Laws of Mauritius)",
+ "site": "https://attorneygeneral.govmu.org",
+ "laws": "https://attorneygeneral.govmu.org/Pages/Laws%20of%20Mauritius/A-Z%20Acts/ActsAZ.aspx",
+ "act": "Constitution of Mauritius",
+ "sample": "https://attorneygeneral.govmu.org/Documents/Laws%20of%20Mauritius/Constitutions/THE%20CONSTITUTION,%20GN%2054%20of%201968.pdf",
+ "has": "Court and I will do right to all manner of people after the laws and usages of Mauritius without fear or favour",
+ "past": "none",
+ "official": "Revised Laws of Mauritius published by the Attorney General's Office; the Constitution is the Revised Laws text as one PDF with a text layer.",
+ "licence": "Copies allowed in compliance with the Copyright Act of Mauritius; \"you should not publish, disseminate or incorporate, in written or electronic form, the legislations for commercial use without the prior approval of the Solicitor General\"",
+ "gazette": {
+  "name": "The Government Gazette of Mauritius"
+ },
+ "note": "The Revised Laws are updated to 30 June 2017, the site says."
+}

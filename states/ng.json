@@ -1,0 +1,16 @@
+{
+ "state": "Nigeria",
+ "language": "en",
+ "publisher": "Federal Ministry of Justice (Nigeria)",
+ "site": "https://justice.gov.ng",
+ "laws": "https://justice.gov.ng/nigerian-constitution/",
+ "act": "Constitution of the Federal Republic of Nigeria, 1999",
+ "sample": "https://justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf",
+ "has": "the regulation of the right of any person or authority to dam up or otherwise interfere with the flow of water",
+ "past": "none",
+ "official": "Ministry of Justice PDF of the Constitution with the First, Second and Third Alterations. The PDF has a text layer.",
+ "gazette": {
+  "name": "Federal Republic of Nigeria Official Gazette"
+ },
+ "note": "The PDF is dated 2020 and does not include later alterations. The National Assembly site (nass.gov.ng) holds bills and documents."
+}

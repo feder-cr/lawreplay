@@ -1,0 +1,12 @@
+{
+ "state": "United Arab Emirates",
+ "publisher": "Ministry of Justice (UAE Legislation portal)",
+ "site": "https://uaelegislation.gov.ae",
+ "laws": "https://uaelegislation.gov.ae/en/constitution",
+ "act": "Constitution of the United Arab Emirates",
+ "gazette": {
+  "name": "الجريدة الرسمية",
+  "site": "https://uaelegislation.gov.ae"
+ },
+ "note": "The portal answers HTTP 403 to programs. government.ae has an SSL hostname mismatch. The u.ae page is a summary, not the text."
+}

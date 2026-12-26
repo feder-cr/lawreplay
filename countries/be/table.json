@@ -1,0 +1,284 @@
+{
+ "country": "be",
+ "name": "Belgium",
+ "language": "fr",
+ "publisher": "Service juridique de la Chambre des représentants",
+ "site": "https://www.lachambre.be",
+ "official": "The Moniteur belge is where the revisions are published; this is the coordinated text of the Chamber's Legal Service (version July 2026).",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.lachambre.be/pdf_sections/publications/constitution/2026-0485_-_sjd_constitution_fr_202607_webversie_drukversie.pdf",
+   "url": "https://www.lachambre.be/pdf_sections/publications/constitution/2026-0485_-_sjd_constitution_fr_202607_webversie_drukversie.pdf",
+   "title": "La Constitution belge",
+   "enacted": "1994-02-17",
+   "has": "sont gérés conjointement par la province du Brabant wallon"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2)$]/line",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n~=^(3|4)$]/line",
+    "as": "revisions"
+   },
+   {
+    "name": "page[@n~=^(5|6)$]/line",
+    "as": "contents"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@size=12][@bold]",
+    "re": "^TITRE (PREMIER|IERBIS|[IVX]+)$",
+    "as": "titlehead"
+   },
+   {
+    "name": "line[@size=12][@bold]",
+    "re": "^CHAPITRE (PREMIER|[IVX]+)$",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line[@size=12]",
+    "re": "^SECTION (PREMIÈRE|[IVX]+)$",
+    "as": "sectionhead"
+   },
+   {
+    "name": "line[@size=9]",
+    "re": "^SOUS-SECTION (PREMIÈRE|[IVX]+)$",
+    "as": "subsectionhead"
+   },
+   {
+    "name": "line[@size=10][@x~=^1(8|9)\\d$]",
+    "re": "^(Article 1er|Art\\. \\d+(bis|ter|quater|quinquies)?)$",
+    "as": "articlehead"
+   },
+   {
+    "name": "line[@size=10][@x~=^6(2|3)$]",
+    "as": "first"
+   },
+   {
+    "name": "line[@size=10][@x~=^7(6|7)$]",
+    "re": "^(–|-|[a-z]\\)) ",
+    "as": "first"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "title"
+     }
+    ]
+   },
+   {
+    "group": "title",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "sectionhead",
+      "as": "section"
+     }
+    ]
+   },
+   {
+    "group": "section",
+    "starts": [
+     {
+      "match": "subsectionhead",
+      "as": "subsection"
+     }
+    ]
+   },
+   {
+    "group": [
+     "title",
+     "chapter",
+     "section",
+     "subsection"
+    ],
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "article"
+     },
+     {
+      "match": "chapter",
+      "as": "box"
+     },
+     {
+      "match": "section",
+      "as": "box"
+     },
+     {
+      "match": "subsection",
+      "as": "box"
+     }
+    ]
+   },
+   {
+    "group": [
+     "article",
+     "title"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "title",
+    "kind": "ttl",
+    "id": "titlehead",
+    "re": "TITRE (\\w+)"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead",
+    "re": "CHAPITRE (\\w+)"
+   },
+   {
+    "match": "section",
+    "kind": "sec",
+    "id": "sectionhead",
+    "re": "SECTION (\\w+)",
+    "nest": true
+   },
+   {
+    "match": "subsection",
+    "kind": "subsec",
+    "id": "subsectionhead",
+    "re": "SECTION (\\w+)",
+    "nest": true
+   },
+   {
+    "match": "article",
+    "kind": "art",
+    "id": "articlehead",
+    "re": "(\\d+(?:bis|ter|quater|quinquies)?)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "cover and imprint of the publisher's edition"
+   },
+   {
+    "match": "revisions",
+    "role": "out",
+    "why": "publisher's list of the revisions since 1994"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "article[.~=^Art\\. \\d+\\w* .abrogé.( \\d+)?$]",
+    "role": "gone",
+    "why": "repealed article, still printed"
+   },
+   {
+    "match": "titlehead",
+    "role": "num"
+   },
+   {
+    "match": "chapterhead",
+    "role": "num"
+   },
+   {
+    "match": "sectionhead",
+    "role": "num"
+   },
+   {
+    "match": "subsectionhead",
+    "role": "num"
+   },
+   {
+    "match": "articlehead",
+    "role": "num"
+   },
+   {
+    "match": "title/line[@bold][@size~=^(9|11)$]",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/line[@bold][@size~=^(9|11)$]",
+    "role": "heading"
+   },
+   {
+    "match": "section/line[@size=9]",
+    "role": "heading"
+   },
+   {
+    "match": "subsection/line[@size=9]",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "title",
+    "role": "text"
+   },
+   {
+    "match": "chapter",
+    "role": "text"
+   },
+   {
+    "match": "section",
+    "role": "text"
+   },
+   {
+    "match": "subsection",
+    "role": "text"
+   },
+   {
+    "match": "article",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "titlehead",
+   "chapterhead",
+   "sectionhead",
+   "subsectionhead",
+   "articlehead"
+  ]
+ }
+}

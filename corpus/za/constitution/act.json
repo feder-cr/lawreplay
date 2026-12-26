@@ -1,0 +1,33 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf",
+ "title": "Constitution of the Republic of South Africa, 1996",
+ "country": "za",
+ "language": "en",
+ "publisher": "Department of Justice and Constitutional Development",
+ "site": "https://www.justice.gov.za",
+ "licence": "Copying and distribution allowed only for non-commercial informational or reference purposes (terms of the Department's site)",
+ "official": "The Department's consolidation; the authentic texts are the Acts printed in the Government Gazette (the English text of the Constitution was signed by the President).",
+ "enacted": "1996-12-10",
+ "outdated": "The publisher's edition stops at the Seventeenth Amendment Act (2012): the Constitution Eighteenth Amendment Act 3 of 2023, which made South African Sign Language an official language (section 6), is not in it.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 62,
+ "method": "806ac418c5c1ef07",
+ "print": {
+  "day": "2026-12-26",
+  "words": "7362b789f64563e229c3e0912c67a388dccfc1515a37af0a9b5a3bbd1b4b65f6",
+  "exact": "9790a3a8b71e8d83e3e5f77d0386942c66c50e112dbfaccd964a04e2959dc539",
+  "provisions": 272
+ }
+}

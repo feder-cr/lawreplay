@@ -1,0 +1,37 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.mofa.gov.mm/wp-content/uploads/2018/02/myanmarconstitution2008mm.pdf",
+ "title": "Constitution of the Republic of the Union of Myanmar (2008)",
+ "country": "mm",
+ "language": "en",
+ "publisher": "Ministry of Foreign Affairs of Myanmar",
+ "site": "https://www.mofa.gov.mm",
+ "official": "The English translation printed by the state (Printing and Publishing Enterprise, Ministry of Information, September 2008) in the same book as the Burmese text, as the Ministry of Foreign Affairs gives it. By art. 452 and 454 only the Burmese text is conclusive.",
+ "enacted": "2008-05-29",
+ "outdated": "The book printed in September 2008 does not show the later amendment: Pyidaungsu Hluttaw Law No. 45 of 22 July 2015 amended some sections and added matters to the Region and State lists of the schedules.",
+ "gaps": [
+  {
+   "why": "The drawings of the State Flag and of the State Seal (art. 437 and 438) are pictures in the book and are not in the text."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "bf5ce86342b88cff",
+ "print": {
+  "day": "2026-12-26",
+  "words": "67e994c598c2f4a7be11ba363a7c08dd827c69bc1b3944edcc4837465ba36cf9",
+  "exact": "ecdefd828a3485a6faeb03d7da4da98926cd6c528d5b9086448c8b3ee9e296c2",
+  "provisions": 627
+ }
+}

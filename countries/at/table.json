@@ -1,0 +1,53 @@
+{
+ "country": "at", "name": "Austria", "language": "de",
+ "publisher": "Bundeskanzleramt (Rechtsinformationssystem des Bundes, RIS)", "site": "https://www.ris.bka.gv.at",
+ "licence": "CC BY 4.0",
+ "official": "The consolidated text (Bundesrecht konsolidiert) is not legally binding; the authentic text is in the Bundesgesetzblatt.",
+ "pause": 2, "hours": {"utc": ["19:00", "03:00"], "why": "the guide of the open data interface (data.bka.gv.at/ris/api/v2.6/) asks programs to come between 20:00 and 05:00 in Austria"},
+ "acts": [
+  {"key": "staatsgrundgesetz-1867", "id": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10000006", "same_as": ["RGBl. Nr. 142/1867"], "title": "Staatsgrundgesetz über die allgemeinen Rechte der Staatsbürger", "enacted": "1867-12-21",
+   "gaps": [
+    {"from": "1867-12-23", "to": "1920-11-10", "why": "the publisher holds no text of Art. 1, 4 and 20 as they stood before 10 November 1920, or of Art. 16 before 16 July 1920"},
+    {"from": "1867-12-23", "to": "1987-01-01", "why": "the publisher documents this act from 1 January 1987 (Erfassungsstichtag): earlier changes are there only as far as it entered them. It names BGBl. II Nr. 75/1934 and StGBl. Nr. 4/1945 among the amendments and holds no version for them"}
+   ]},
+  {"key": "datenschutzgesetz", "id": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001597", "same_as": ["BGBl. I Nr. 165/1999"], "title": "Bundesgesetz zum Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten (Datenschutzgesetz – DSG)"}
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {"lines": "div[@id~=LangtitelContainer]"},
+   {"name": "span[@class=Absatzzahl]", "as": "paragraphnumber"},
+   {"group": "div[@id~=PraeambelContainer]//div[@class=contentBlock]", "starts": [{"match": "p[.~=^Inhaltsverzeichnis]", "as": "contents"}, {"match": "table[.~=^Inhaltsverzeichnis]", "as": "contents"}]}
+  ],
+  "blocks": ["p", "li", "ol", "tr", "table", "h4", "h5", "br"], "spaced": ["div", "td", "th", "paragraphnumber"],
+  "provisions": [
+   {"match": "contents", "name": "contents"},
+   {"match": "div[@class=documentContent][.~=^§ 0 ]", "name": "preface"},
+   {"match": "div[@class=documentContent]", "kind": "sec", "id": "h2", "re": "^(?:Art\\. \\w+ )?§ (\\w+)$"},
+   {"match": "div[@class=documentContent]", "kind": "art", "id": "h2", "re": "^Art\\. (\\w+)$"}
+  ],
+  "roles": [
+   {"match": "head", "role": "out", "why": "the site's page around the act"},
+   {"match": "script", "role": "out", "why": "script"},
+   {"match": "div[@id=header]", "role": "out", "why": "the site's page around the act"},
+   {"match": "div[@id=TopPageNavigation]", "role": "out", "why": "the site's page around the act"},
+   {"match": "div[@id=footer]", "role": "out", "why": "the site's page around the act"},
+
+   {"match": "span[@class=sr-only]", "role": "out", "why": "screen reader copy of the text, with its abbreviations spelled out"},
+   {"match": "div[@class=documentContent]/h2", "role": "out", "why": "the publisher's label of the part, for screen readers"},
+   {"match": "h3", "role": "out", "why": "the publisher's label of a field"},
+   {"match": "div[@id~=AenderungContainer]", "role": "out", "why": "the publisher's list of the amending gazettes"},
+   {"match": "div[@id~=UmsetzungsHinweisContainer]", "role": "out", "why": "the publisher's reference to the EU law implemented"},
+   {"match": "div[@id~=BeachteContainer]", "role": "out", "why": "the publisher's note on how the provision applies", "keep": true},
+   {"match": "div[@id~=LangtitelContainer]/line[.~=^(StF:|.CELEX-Nr)]", "role": "out", "why": "the publisher's citation of the original publication"},
+   {"match": "div[@class=documentContent][.~=Artikel\\s\\w+\\.\\s?\\(Anm\\.:\\s(nicht Bestandteil des Bundesrechts|aufgehoben durch).*\\)$]//span[@class=Kursiv]", "role": "gone", "why": "repeal notice: the publisher prints only the number and says the article is repealed or not part of federal law"},
+   {"match": "span[@class=Kursiv][.~=^\\(?Anm\\.|(entfällt|aufgehoben durch|jetzt\\s§).*\\)$]", "role": "out", "why": "the publisher's editorial annotation (Anm.)", "keep": true},
+
+   {"match": "div[@id~=LangtitelContainer]", "role": "heading"},
+   {"match": "h4[@class^=UeberschrG]", "role": "heading"},
+   {"match": "h4[@class^=UeberschrPara]", "role": "heading"},
+   {"match": "h5[@class^=GldSymbol]", "role": "num"},
+   {"match": "div[@class=documentContent]", "role": "text"}
+  ]
+ }
+}

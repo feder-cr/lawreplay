@@ -1,0 +1,525 @@
+{
+ "country": "tr",
+ "name": "Turkey",
+ "language": "tr",
+ "publisher": "Mevzuat Bilgi Sistemi",
+ "site": "https://www.mevzuat.gov.tr",
+ "official": "The consolidated text of the official legislation information system (mevzuat.gov.tr); the authentic texts are those published in the Resmî Gazete.",
+ "acts": [
+  {
+   "key": "anayasa",
+   "id": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2709.pdf",
+   "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2709.pdf",
+   "title": "Türkiye Cumhuriyeti Anayasası",
+   "enacted": "1982-10-18",
+   "published": "1982-11-09",
+   "has": "Devlet Başkanınca seçilmiş bulunanlar, seçildikleri dönem için bu görevlerine devam ederler"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page/line[@running]",
+    "as": "folio"
+   },
+   {
+    "name": "page/line[@size=8]",
+    "as": "fnmark"
+   },
+   {
+    "name": "page/line",
+    "re": "^\\d{1,3} (\\d{1,2}/\\d{1,2}/\\d{4} |Bu |Anayasanın Başlangıç|Halkoylamasına sunulan )",
+    "as": "fnstart"
+   },
+   {
+    "name": "fnstart/sup",
+    "as": "fnno"
+   },
+   {
+    "mark": "sup",
+    "re": "\\d+",
+    "as": "k"
+   },
+   {
+    "mark": "fnno",
+    "re": "\\d+",
+    "as": "k"
+   },
+   {
+    "group": "page",
+    "starts": [
+     {
+      "match": "fnstart",
+      "as": "foot"
+     },
+     {
+      "match": "folio",
+      "as": "end"
+     }
+    ]
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "unwrap": "end"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^(Kanun Numarası|Kabul Tarihi|Yayımlandığı)",
+    "as": "idblock"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^2709 SAYILI KANUNA EK",
+    "as": "tablehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^18/10/1982 TARİHLİ",
+    "as": "annexhead"
+   },
+   {
+    "group": "document",
+    "before": "body",
+    "starts": [
+     {
+      "match": "tablehead",
+      "as": "table"
+     },
+     {
+      "match": "annexhead",
+      "as": "annex"
+     }
+    ]
+   },
+   {
+    "name": "body/line[@bold]",
+    "re": "KISIM$",
+    "as": "parthead"
+   },
+   {
+    "name": "body/line[@bold]",
+    "re": "BÖLÜM$",
+    "as": "chaphead"
+   },
+   {
+    "name": "body/line[@bold]",
+    "re": "^TÜRKİYE CUMHURİYETİ ANAYASASI",
+    "as": "acttitle"
+   },
+   {
+    "name": "body/line[@bold]",
+    "re": "^BAŞLANGIÇ$",
+    "as": "prehead"
+   },
+   {
+    "name": "body/line[@bold]",
+    "re": "^Geçici (?:Madde|MADDE) \\d+ ?[–-] ?\\(Mülga: [^()]*\\)\\s*(\\d+)?$",
+    "as": "gonebare"
+   },
+   {
+    "name": "body/line[@bold]",
+    "re": "^(?:Madde|MADDE) \\d+ ?[–-] ?\\(Mülga: [^()]*\\)\\s*(\\d+)?$",
+    "as": "goneart"
+   },
+   {
+    "name": "body/line[@bold]",
+    "re": "^Geçici (?:Madde|MADDE) \\d+ ?[–-]",
+    "as": "barehead"
+   },
+   {
+    "name": "body/line[@bold]",
+    "re": "^(?:Madde|MADDE) \\d+ ?[–-]",
+    "as": "arthead"
+   },
+   {
+    "name": "body/line[@bold][@x~=^(1|2)\\d\\d$]",
+    "as": "bhead"
+   },
+   {
+    "name": "body/line[@size=12]",
+    "re": "^[IVX]+\\. (?!Bölümdeki)",
+    "as": "mroman"
+   },
+   {
+    "name": "body/line[@size=12]",
+    "re": "^[A-HJİ]\\. ",
+    "as": "mletter"
+   },
+   {
+    "name": "body/line[@size=12]",
+    "re": "^[1-9]\\. (?!\\d)",
+    "as": "mnumber"
+   },
+   {
+    "name": "body/line[@x~=^8(6|7|8|9)$]",
+    "as": "first"
+   },
+   {
+    "mark": "arthead",
+    "re": "(?:Madde|MADDE) \\d+ ?[–-]",
+    "as": "no"
+   },
+   {
+    "mark": "goneart",
+    "re": "(?:Madde|MADDE) \\d+ ?[–-]",
+    "as": "no"
+   },
+   {
+    "mark": "barehead",
+    "re": "Geçici (?:Madde|MADDE) \\d+ ?[–-]",
+    "as": "no"
+   },
+   {
+    "mark": "gonebare",
+    "re": "Geçici (?:Madde|MADDE) \\d+ ?[–-]",
+    "as": "no"
+   },
+   {
+    "group": "body",
+    "before": "top",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": [
+     "part",
+     "chapter"
+    ],
+    "before": "sect",
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "sect"
+     },
+     {
+      "match": "goneart",
+      "as": "sect"
+     },
+     {
+      "match": "barehead",
+      "as": "sect"
+     },
+     {
+      "match": "gonebare",
+      "as": "sect"
+     }
+    ]
+   },
+   {
+    "group": "sect",
+    "starts": [
+     {
+      "match": "mroman",
+      "as": "next"
+     }
+    ]
+   },
+   {
+    "group": "sect",
+    "starts": [
+     {
+      "match": "mletter",
+      "as": "next"
+     }
+    ]
+   },
+   {
+    "group": "sect",
+    "starts": [
+     {
+      "match": "mnumber",
+      "as": "next"
+     }
+    ]
+   },
+   {
+    "unwrap": "sect"
+   },
+   {
+    "group": [
+     "part",
+     "chapter"
+    ],
+    "starts": [
+     {
+      "match": "next",
+      "as": "art"
+     },
+     {
+      "match": "barehead",
+      "as": "art"
+     },
+     {
+      "match": "gonebare",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "art"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   },
+   {
+    "name": "annex/line[@bold]",
+    "re": "^\\d[–-] ",
+    "as": "lawhead"
+   },
+   {
+    "name": "annex/line[@bold]",
+    "re": "^(Geçici )?(Madde|MADDE) ",
+    "as": "first"
+   },
+   {
+    "name": "annex/line[@x~=^8(6|7|8|9)$]",
+    "as": "first"
+   },
+   {
+    "group": "annex",
+    "starts": [
+     {
+      "match": "lawhead",
+      "as": "law"
+     }
+    ]
+   },
+   {
+    "group": "law",
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead",
+    "re": "^(\\S+) KISIM$"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chaphead",
+    "re": "^(\\S+) BÖLÜM$",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead/no",
+    "re": "^(?:Madde|MADDE) (\\d+)"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "goneart/no",
+    "re": "^(?:Madde|MADDE) (\\d+)"
+   },
+   {
+    "match": "art",
+    "kind": "temp",
+    "id": "barehead/no",
+    "re": "^Geçici Madde (\\d+)"
+   },
+   {
+    "match": "art",
+    "kind": "temp",
+    "id": "gonebare/no",
+    "re": "^Geçici Madde (\\d+)"
+   },
+   {
+    "match": "annex",
+    "name": "unincorporated"
+   },
+   {
+    "match": "law",
+    "kind": "law",
+    "id": "lawhead",
+    "re": "^(\\d)",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "folio",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "fnmark",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "sup",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "foot",
+    "role": "out",
+    "why": "publisher's footnote on an amendment"
+   },
+   {
+    "match": "idblock",
+    "role": "out",
+    "why": "publisher's identification block (number, date of adoption, gazette)"
+   },
+   {
+    "match": "table",
+    "role": "out",
+    "why": "publisher's table of amending laws and court decisions with their dates of entry into force"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "parthead",
+    "role": "num"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "bhead",
+    "role": "heading"
+   },
+   {
+    "match": "prehead",
+    "role": "heading"
+   },
+   {
+    "match": "annexhead",
+    "role": "heading"
+   },
+   {
+    "match": "lawhead",
+    "role": "heading"
+   },
+   {
+    "match": "next",
+    "role": "heading"
+   },
+   {
+    "match": "goneart",
+    "role": "gone"
+   },
+   {
+    "match": "gonebare",
+    "role": "gone"
+   },
+   {
+    "match": "acttitle",
+    "role": "text"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "chapter",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "annex",
+    "role": "text"
+   },
+   {
+    "match": "law",
+    "role": "text"
+   }
+  ],
+  "clean": [
+   {
+    "re": "\\((?:Değişik|Mülga|Ek|İptal|Yeniden)\\b[^()]*\\)",
+    "why": "publisher's note of the amendment, in the text",
+    "keep": true
+   },
+   {
+    "re": "\\((?:Değişik|Mülga|Ek|İptal|Yeniden)\\b[^()]*$",
+    "why": "publisher's note of the amendment, in the text",
+    "keep": true
+   },
+   {
+    "re": "^[^()]*?(?:md\\.|Kararı ile\\.)\\s*\\)",
+    "why": "publisher's note of the amendment, in the text",
+    "keep": true
+   },
+   {
+    "re": "\\(…\\)",
+    "why": "publisher's mark where words were repealed"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "footnotes": [
+   {
+    "mark": "sup/k",
+    "to": ".",
+    "note": "foot",
+    "id": "fnstart/fnno/k"
+   }
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "arthead",
+   "goneart",
+   "barehead",
+   "gonebare",
+   "bhead",
+   "parthead",
+   "chaphead",
+   "acttitle",
+   "prehead",
+   "mroman",
+   "mletter",
+   "mnumber",
+   "lawhead",
+   "annexhead",
+   "next"
+  ]
+ }
+}

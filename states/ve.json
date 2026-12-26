@@ -1,0 +1,13 @@
+{
+ "state": "Venezuela",
+ "language": "es",
+ "publisher": "Imprenta Nacional y Gaceta Oficial de Venezuela",
+ "site": "http://www.imprentanacional.gob.ve",
+ "act": "Constitución de la República Bolivariana de Venezuela (1999)",
+ "past": "none",
+ "gazette": {
+  "name": "Gaceta Oficial de la República Bolivariana de Venezuela",
+  "site": "http://www.imprentanacional.gob.ve"
+ },
+ "note": "Imprenta Nacional times out, and so does the copy of Gaceta Oficial 5.908 on ine.gob.ve."
+}

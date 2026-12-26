@@ -1,0 +1,18 @@
+{
+ "state": "Gibraltar",
+ "language": "en",
+ "publisher": "Government of Gibraltar (Laws of Gibraltar)",
+ "site": "https://www.gibraltarlaws.gov.gi",
+ "laws": "https://www.gibraltarlaws.gov.gi/legislation-index",
+ "act": "Gibraltar Constitution Order 2006",
+ "sample": "https://www.gibraltarlaws.gov.gi/uploads/constitution/Gibraltar_Constitution_Order_2006.pdf",
+ "has": "No provision of this Constitution that any person or authority shall not be subject to the direction or control",
+ "past": "none",
+ "official": "Government of Gibraltar legislation site; the site says only the paper editions of the Gibraltar Gazette and Supplements are authentic.",
+ "licence": "Site copyright notice: © Government of Gibraltar; see the disclaimer page.",
+ "gazette": {
+  "name": "Gibraltar Gazette",
+  "site": "https://www.gibraltargazette.gi"
+ },
+ "note": "The Constitution Order is one PDF with a text layer, about 128,000 characters. Each act has a page under /papers/ with a PDF in /uploads/. Page content is a script app; the PDF is the text."
+}

@@ -1,0 +1,16 @@
+{
+ "state": "Bolivia",
+ "language": "es",
+ "publisher": "Gaceta Oficial de Bolivia",
+ "site": "https://www.bcb.gob.bo",
+ "act": "Constitución Política del Estado (2009)",
+ "sample": "https://www.bcb.gob.bo/webdocs/NUEVA_CONSTITUCION_POLITICA_DEL_ESTADO.pdf",
+ "has": "entrará en vigencia el día de su publicación en la Gaceta Oficial",
+ "past": "none",
+ "official": "Edition of February 2009 of the Gaceta Oficial de Bolivia, in the copy published by the Banco Central de Bolivia.",
+ "gazette": {
+  "name": "Gaceta Oficial del Estado Plurinacional de Bolivia",
+  "site": "http://www.gacetaoficialdebolivia.gob.bo"
+ },
+ "note": "The Gaceta's own site does not resolve. The PDF of the Tribunal Constitucional (tcpbolivia.bo) writes fi and fl as two Chinese characters."
+}

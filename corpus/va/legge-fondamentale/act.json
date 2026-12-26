@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.vaticanstate.va/it/stato-e-governo/legislazione-e-normativa/leggi-fondamentali-dello-stato.html?download=315:legge-fondamentale-dello-stato-della-citta-del-vaticano-del-31-luglio-2026",
+ "title": "Legge fondamentale dello Stato della Città del Vaticano",
+ "country": "va",
+ "language": "it",
+ "publisher": "Governatorato dello Stato della Città del Vaticano",
+ "site": "https://www.vaticanstate.va",
+ "official": "The law itself orders its publication in L'Osservatore Romano and then in the Supplement of the Acta Apostolicae Sedis; this is the Governorate's PDF.",
+ "enacted": "2026-07-31",
+ "gaps": [
+  {
+   "why": "Annexes A, B and C (the models of the flag, the coat of arms and the seal), which article 24 makes part of the law, are pictures that this PDF does not hold."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "38316ef00ad207f9",
+ "print": {
+  "day": "2026-12-26",
+  "words": "06bec825ae4fb01525796f25e8f4c1b92a0af9da6636509ea937ddb3f4f878eb",
+  "exact": "a43a25883515c8530fc73b31f5aae01c1e0d9cd1d1c9b64efaa9c3f83f57e95e",
+  "provisions": 32
+ }
+}

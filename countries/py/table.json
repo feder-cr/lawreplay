@@ -1,0 +1,89 @@
+{
+ "country": "py",
+ "name": "Paraguay",
+ "language": "es",
+ "publisher": "Honorable Cámara de Diputados del Paraguay",
+ "site": "https://www.diputados.gov.py",
+ "official": "Edition of the Chamber of Deputies (2024).",
+ "acts": [
+  {
+   "key": "constitucion",
+   "id": "https://www.diputados.gov.py/pdf/ConstitucionNacional_2024.pdf",
+   "url": "https://www.diputados.gov.py/pdf/ConstitucionNacional_2024.pdf",
+   "title": "Constitución Nacional de la República del Paraguay",
+   "enacted": "1992-06-20",
+   "has": "cuya custodia será confiada al Poder Legislativo"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {"name": "line[@running]", "as": "runline"},
+   {"name": "page[@n~=^(1|2|3)$]/line", "as": "front"},
+   {"name": "page[@n~=^(55|56)$]/line", "as": "backline"},
+   {"unwrap": "page"},
+   {"name": "line[@size=14]", "re": "^CONSTITUCIÓN DE LA REPÚBLICA DEL PARAGUAY$", "as": "doctitle"},
+   {"name": "line[@bold][@size=12]", "re": "^PREÁMBULO$", "as": "prehead"},
+   {"name": "line[@bold][@size=12]", "re": "^PARTE (I|II|III)$", "as": "parthead"},
+   {"name": "line[@bold][@size=12]", "re": "^T[IÍ]TULO V$", "as": "finalhead"},
+   {"name": "line[@bold][@size=12]", "re": "^T[IÍ]TULO [IV]+$", "as": "titlehead"},
+   {"name": "line[@bold][@size=12]", "re": "^CAP[IÍ]TULO [IVXL]+$", "as": "chaphead"},
+   {"name": "line[@bold][@size=12]", "re": "^SECCI[OÓ]N [IVXL]+$", "as": "sechead"},
+   {"name": "line[@bold][@size=9]", "re": "^Artículo \\d+[°º]?\\s*(\\.-|-|\\.)", "as": "arthead"},
+   {"name": "line[@size=9]", "re": "^Queda sancionada esta Constitución", "as": "closing"},
+   {"name": "line", "re": "^\\d{1,2}\\) ", "as": "first"},
+   {"name": "line[@bold][@size=9]", "re": "^(?!Fdo)", "as": "rubric"},
+   {"mark": "arthead", "re": "Artículo \\d+[°º]?\\s*(\\.-|-|\\.)", "as": "no"},
+   {"group": "document", "starts": [{"match": "doctitle", "as": "preamblebox"}, {"match": "parthead", "as": "part"}, {"match": "closing", "as": "signatures"}, {"match": "backline", "as": "backcover"}]},
+   {"group": "part", "starts": [{"match": "titlehead", "as": "title"}, {"match": "finalhead", "as": "final"}]},
+   {"group": "title", "starts": [{"match": "chaphead", "as": "chapter"}]},
+   {"group": "chapter", "starts": [{"match": "sechead", "as": "section"}]},
+   {"group": ["title", "chapter", "section", "final"], "starts": [{"match": "arthead", "as": "art"}]},
+   {"group": "art", "starts": [{"match": "first", "as": "p"}]}
+  ],
+  "provisions": [
+   {"match": "preamblebox", "name": "preamble"},
+   {"match": "part", "kind": "part", "id": "parthead", "re": "PARTE (\\w+)"},
+   {"match": "title", "kind": "tit", "id": "titlehead", "re": "T[IÍ]TULO (\\w+)", "nest": true},
+   {"match": "final", "kind": "tit", "id": "finalhead", "re": "T[IÍ]TULO (\\w+)", "nest": true},
+   {"match": "chapter", "kind": "chp", "id": "chaphead", "re": "CAP[IÍ]TULO (\\w+)", "nest": true},
+   {"match": "section", "kind": "sec", "id": "sechead", "re": "SECCI[OÓ]N (\\w+)", "nest": true},
+   {"match": "final/art", "kind": "art", "id": "arthead/no", "re": "(\\d+)", "nest": true},
+   {"match": "art", "kind": "art", "id": "arthead/no", "re": "(\\d+)"},
+   {"match": "signatures", "name": "signatures"}
+  ],
+  "roles": [
+   {"match": "runline", "role": "out", "why": "running header and page number of the publisher"},
+   {"match": "front", "role": "out", "why": "cover pages of the edition"},
+   {"match": "backcover", "role": "out", "why": "back cover of the edition: the address of the Chamber"},
+   {"match": "no", "role": "num"},
+   {"match": "parthead", "role": "num"},
+   {"match": "titlehead", "role": "num"},
+   {"match": "finalhead", "role": "num"},
+   {"match": "chaphead", "role": "num"},
+   {"match": "sechead", "role": "num"},
+   {"match": "final/art/arthead", "role": "text"},
+   {"match": "final/art/rubric", "role": "text"},
+   {"match": "arthead", "role": "heading"},
+   {"match": "art/rubric", "role": "heading"},
+   {"match": "prehead", "role": "heading"},
+   {"match": "part/rubric", "role": "heading"},
+   {"match": "title/rubric", "role": "heading"},
+   {"match": "chapter/rubric", "role": "heading"},
+   {"match": "section/rubric", "role": "heading"},
+   {"match": "final/line[@bold]", "role": "heading"},
+   {"match": "part/line[@bold]", "role": "heading"},
+   {"match": "title/line[@bold]", "role": "heading"},
+   {"match": "chapter/line[@bold]", "role": "heading"},
+   {"match": "section/line[@bold]", "role": "heading"},
+   {"match": "preamblebox", "role": "text"},
+   {"match": "art", "role": "text"},
+   {"match": "signatures", "role": "text"}
+  ],
+  "clean": [
+   {"re": "\\(Enmienda de fecha 17/10/2011\\)", "why": "note of the publisher: the day of the amendment that rewrote the article", "keep": true}
+  ],
+  "blocks": ["p"],
+  "spaced": ["line", "first", "arthead", "rubric", "doctitle"]
+ }
+}

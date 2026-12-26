@@ -1,0 +1,403 @@
+{
+ "country": "cv",
+ "name": "Cabo Verde",
+ "language": "pt",
+ "publisher": "Imprensa Nacional de Cabo Verde",
+ "site": "https://boe.incv.cv",
+ "official": "The gazette itself: Boletim Oficial, I Série, no. 17 of 3 May 2010, published by the Imprensa Nacional.",
+ "acts": [
+  {
+   "key": "constituicao",
+   "id": "https://boe.incv.cv/Bulletins/Download/185",
+   "url": "https://boe.incv.cv/Bulletins/Download/185",
+   "title": "Constituição da República de Cabo Verde",
+   "published": "2010-05-03",
+   "has": "Direito e que preencham os demais requisitos estabelecidos por lei.",
+   "gaps": [
+    {
+     "why": "Annex 2, the score of the national anthem, is an image in the gazette: its music and the words written on it are not in the text."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^CONSTITUIÇÃO DA REPÚBLICA$",
+    "as": "consthead"
+   },
+   {
+    "name": "line[@size=12]",
+    "re": "^CONSELHO DE MINISTROS$",
+    "as": "otherhead"
+   },
+   {
+    "group": "document",
+    "before": "front",
+    "starts": [
+     {
+      "match": "consthead",
+      "as": "const"
+     },
+     {
+      "match": "otherhead",
+      "as": "other"
+     }
+    ]
+   },
+   {
+    "name": "const/line[@bold]",
+    "re": "^PARTE [IVX]+$",
+    "as": "parthead"
+   },
+   {
+    "name": "const/line",
+    "re": "^TÍTULO [IVXL]+$",
+    "as": "titlehead"
+   },
+   {
+    "name": "const/line",
+    "re": "^CAPÍTULO [IVXL]+$",
+    "as": "chaphead"
+   },
+   {
+    "name": "const/line[@size=8]",
+    "re": "^Secção [IVXL]+$",
+    "as": "sechead"
+   },
+   {
+    "name": "const/line[@size=8]",
+    "re": "^Artigo \\d+º$",
+    "as": "arthead"
+   },
+   {
+    "name": "const/line[@bold]",
+    "re": "^ANEXOS$",
+    "as": "annexhead"
+   },
+   {
+    "name": "const/line",
+    "re": "^ANEXOS$",
+    "as": "annexhead"
+   },
+   {
+    "name": "const/line[@x=45]",
+    "re": "^O Presidente da Assembleia Nacional Popular",
+    "as": "sighead"
+   },
+   {
+    "name": "const/line[@bold]",
+    "re": "^\\d\\. (Letra|Partitura) do Hino",
+    "as": "annhead"
+   },
+   {
+    "name": "const/line[@bold]",
+    "as": "hd"
+   },
+   {
+    "name": "const/line[@x~=^(44|45|46|56|57|316|317|318|327|328|329)$]",
+    "as": "first"
+   },
+   {
+    "name": "const/line",
+    "re": "^([a-z]\\)|\\d+\\.|[ivx]+\\)) ",
+    "as": "first"
+   },
+   {
+    "mark": "parthead",
+    "re": "PARTE [IVX]+",
+    "as": "no"
+   },
+   {
+    "mark": "titlehead",
+    "re": "TÍTULO [IVXL]+",
+    "as": "no"
+   },
+   {
+    "mark": "chaphead",
+    "re": "CAPÍTULO [IVXL]+",
+    "as": "no"
+   },
+   {
+    "mark": "sechead",
+    "re": "Secção [IVXL]+",
+    "as": "no"
+   },
+   {
+    "mark": "arthead",
+    "re": "Artigo \\d+º",
+    "as": "no"
+   },
+   {
+    "mark": "annhead",
+    "re": "\\d\\.",
+    "as": "no"
+   },
+   {
+    "group": "const",
+    "before": "top",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "parte"
+     },
+     {
+      "match": "titlehead",
+      "as": "titulo"
+     },
+     {
+      "match": "chaphead",
+      "as": "capitulo"
+     },
+     {
+      "match": "sechead",
+      "as": "seccao"
+     },
+     {
+      "match": "arthead",
+      "as": "artigo"
+     },
+     {
+      "match": "sighead",
+      "as": "tail"
+     }
+    ]
+   },
+   {
+    "group": "tail",
+    "starts": [
+     {
+      "match": "annexhead",
+      "as": "annexes"
+     }
+    ]
+   },
+   {
+    "group": "annexes",
+    "starts": [
+     {
+      "match": "annhead",
+      "as": "annex"
+     }
+    ]
+   },
+   {
+    "group": "const",
+    "starts": [
+     {
+      "match": "parte",
+      "as": "part"
+     },
+     {
+      "match": "tail",
+      "as": "end"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "titulo",
+      "as": "title"
+     }
+    ]
+   },
+   {
+    "group": "title",
+    "starts": [
+     {
+      "match": "capitulo",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "seccao",
+      "as": "division"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "artigo",
+     "annex"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parte/parthead/no",
+    "re": "PARTE ([IVX]+)"
+   },
+   {
+    "match": "title",
+    "kind": "tit",
+    "id": "titulo/titlehead/no",
+    "re": "TÍTULO ([IVXL]+)",
+    "nest": true
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "capitulo/chaphead/no",
+    "re": "CAPÍTULO ([IVXL]+)",
+    "nest": true
+   },
+   {
+    "match": "division",
+    "kind": "sec",
+    "id": "seccao/sechead/no",
+    "re": "Secção ([IVXL]+)",
+    "nest": true
+   },
+   {
+    "match": "artigo",
+    "kind": "art",
+    "id": "arthead/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "tail",
+    "name": "signature"
+   },
+   {
+    "match": "annexes",
+    "name": "annexes"
+   },
+   {
+    "match": "annex",
+    "kind": "annex",
+    "id": "annhead/no",
+    "re": "(\\d)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "running header and footer of the gazette"
+   },
+   {
+    "match": "front",
+    "role": "out",
+    "why": "other acts of the same issue of the gazette (cover, summary and the amending Lei Constitucional nº 1/VII/2010, printed before the republished constitution)"
+   },
+   {
+    "match": "other",
+    "role": "out",
+    "why": "other acts of the same issue of the gazette"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "parte/hd",
+    "role": "heading"
+   },
+   {
+    "match": "parte/parthead",
+    "role": "heading"
+   },
+   {
+    "match": "titulo/hd",
+    "role": "heading"
+   },
+   {
+    "match": "titulo/titlehead",
+    "role": "heading"
+   },
+   {
+    "match": "capitulo/hd",
+    "role": "heading"
+   },
+   {
+    "match": "capitulo/chaphead",
+    "role": "heading"
+   },
+   {
+    "match": "seccao/hd",
+    "role": "heading"
+   },
+   {
+    "match": "seccao/sechead",
+    "role": "heading"
+   },
+   {
+    "match": "artigo/hd",
+    "role": "heading"
+   },
+   {
+    "match": "arthead",
+    "role": "heading"
+   },
+   {
+    "match": "annex/hd",
+    "role": "heading"
+   },
+   {
+    "match": "annhead",
+    "role": "heading"
+   },
+   {
+    "match": "annexhead",
+    "role": "heading"
+   },
+   {
+    "match": "top/hd",
+    "role": "heading"
+   },
+   {
+    "match": "consthead",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "artigo",
+    "role": "text"
+   },
+   {
+    "match": "tail",
+    "role": "text"
+   },
+   {
+    "match": "annex",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "clean": [
+   {
+    "re": "(?<=[Ff][il]) (?=[a-zà-ÿ-])",
+    "why": "space that the PDF's text layer puts after the ligatures fi and fl, inside a word"
+   }
+  ]
+ }
+}

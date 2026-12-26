@@ -1,0 +1,20 @@
+{
+ "state": "Finland",
+ "language": "fi",
+ "publisher": "Oikeusministeriö (Ministry of Justice), Finlex, maintained by the Legal Register Centre",
+ "site": "https://www.finlex.fi",
+ "laws": "https://www.finlex.fi/fi/lainsaadanto",
+ "act": "Suomen perustuslaki 731/1999 (Constitution of Finland)",
+ "sample": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/1999/731/fin@latest",
+ "has": "Tämä perustuslaki tulee voimaan 1 päivänä maaliskuuta 2000.",
+ "past": "some",
+ "then": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute/1999/731/fin@",
+ "then_has": "Tämä perustuslaki tulee voimaan 1 päivänä maaliskuuta 2000.",
+ "official": "The Statute Book of Finland (Suomen säädöskokoelma) is the official publication; the consolidated text (ajantasainen lainsäädäntö) is not authoritative.",
+ "licence": "No copyright in laws and decrees (tekijänoikeuslaki 404/1961, 9 §)",
+ "gazette": {
+  "name": "Suomen säädöskokoelma",
+  "site": "https://www.finlex.fi"
+ },
+ "note": "XML API, no key, User-Agent required: finlex.fi/en/open-data/integration-quick-guide. statute/<year>/<number>/fin@ is the act as first published; statute-consolidated/<year>/<number>/fin@<year and number of last amendment> is a consolidated version; list: statute-consolidated/list?documentNumber=<number>&startYear=<year>&endYear=<year>. Only some acts keep old versions; the Constitution does not."
+}

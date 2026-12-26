@@ -1,0 +1,231 @@
+{
+ "country": "mr",
+ "name": "Mauritania",
+ "language": "fr",
+ "publisher": "Premier Ministère de la Mauritanie, Secrétariat Général du Gouvernement",
+ "site": "https://www.primature.gov.mr",
+ "official": "Consolidation by the Secrétariat Général du Gouvernement (Direction of the Journal Officiel), with the revisions of 2006, 2012 and 2017. It does not say that it is the authentic text.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.primature.gov.mr/sites/default/files/2021-05/Constitution_consolidefr.pdf",
+   "url": "https://www.primature.gov.mr/sites/default/files/2021-05/Constitution_consolidefr.pdf",
+   "title": "Constitution de la République Islamique de Mauritanie",
+   "enacted": "1991-07-20",
+   "has": "La législation et la réglementation en vigueur en République Islamique de Mauritanie restent applicables tant qu’elles n’ont pas été modifiées"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "line",
+    "re": "^_+$",
+    "as": "ruler"
+   },
+   {
+    "name": "page[@n=1]/line",
+    "re": "^(République Islamique de Mauritanie|Honneur\\. Fraternité\\. Justice|Premier Ministère|Secrétariat Général du Gouvernement|Direction Générale|du Journal Officiel)",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n=1]/line[@size=13]",
+    "as": "revisions"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@size=16]",
+    "re": "^PREAMBULE",
+    "as": "preamblehead"
+   },
+   {
+    "name": "line[@size=16]",
+    "re": "^TITRE ",
+    "as": "titlehead"
+   },
+   {
+    "name": "line[@size=16]",
+    "as": "titlemore"
+   },
+   {
+    "name": "line[@size=14]",
+    "re": "^Article (premier|\\d+)",
+    "as": "articlehead"
+   },
+   {
+    "name": "line",
+    "re": "^La présente loi sera exécutée comme constitution",
+    "as": "closing"
+   },
+   {
+    "name": "line",
+    "re": "^[]",
+    "as": "item"
+   },
+   {
+    "name": "line[@gap~=^(18|19|2\\d|3\\d|4\\d|5\\d|6\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "line[@gap^=-]",
+    "re": "^[A-ZÀÂÉÈ\"«]",
+    "as": "first"
+   },
+   {
+    "mark": "titlehead",
+    "re": "TITRE (PREMIER|[IVX]+) :",
+    "as": "no"
+   },
+   {
+    "mark": "articlehead",
+    "re": "Article (premier|\\d+) ?(\\(nouveau\\))? ?:",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "title"
+     }
+    ]
+   },
+   {
+    "group": "title",
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "art"
+     },
+     {
+      "match": "closing",
+      "as": "end"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "art"
+    ],
+    "starts": [
+     {
+      "match": "item",
+      "as": "li"
+     },
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   },
+   {
+    "group": "li",
+    "starts": [
+     {
+      "match": "line[@x~=^7\\d$]",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "title[.~=^TITRE PREMIER ]",
+    "name": "title_I"
+   },
+   {
+    "match": "title",
+    "kind": "title",
+    "id": "titlehead/no",
+    "re": "TITRE ([IVX]+)"
+   },
+   {
+    "match": "art[.~=^Article premier ]",
+    "name": "art_1"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "articlehead/no",
+    "re": "Article (\\d+)"
+   },
+   {
+    "match": "end",
+    "name": "conclusions"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "heading of the edition: the state and the service that published it"
+   },
+   {
+    "match": "revisions",
+    "role": "out",
+    "why": "the publisher's list of the ordinance of 1991 and the laws that revised the constitution",
+    "keep": true
+   },
+   {
+    "match": "ruler",
+    "role": "out",
+    "why": "printed rule, a line of underscores"
+   },
+   {
+    "match": "art[.~=^Article \\d+ ?: ?\\(abrogé\\)$]",
+    "role": "gone",
+    "why": "repealed article, still printed as such"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "preamblehead",
+    "role": "heading"
+   },
+   {
+    "match": "titlehead",
+    "role": "heading"
+   },
+   {
+    "match": "titlemore",
+    "role": "heading"
+   },
+   {
+    "match": "document",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "li"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "item",
+   "titlemore",
+   "closing"
+  ],
+  "clean": [
+   {
+    "re": "[]",
+    "why": "list bullet: a private-use character of the Symbol and Wingdings fonts"
+   }
+  ]
+ }
+}

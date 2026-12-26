@@ -1,0 +1,102 @@
+{
+ "country": "de",
+ "name": "Germany",
+ "language": "de",
+ "publisher": "Deutscher Bundestag",
+ "site": "https://www.bundestag.de",
+ "official": "The gazette (Bundesgesetzblatt) is authentic; this is the Bundestag's copy of the Basic Law on its website.",
+ "acts": [
+  {
+   "key": "grundgesetz",
+   "id": "https://www.bundestag.de/parlament/aufgaben/rechtsgrundlagen/grundgesetz",
+   "url": "https://www.bundestag.de/parlament/aufgaben/rechtsgrundlagen/grundgesetz",
+   "same_as": ["BJNR000010949"],
+   "title": "Grundgesetz für die Bundesrepublik Deutschland",
+   "enacted": "1949-05-23",
+   "has": "verliert seine Gültigkeit an dem Tage, an dem eine Verfassung in Kraft tritt",
+   "gaps": [
+    {"to": "first reading", "why": "the publisher keeps only today's text: the record starts on the day it is first read"}
+   ]
+  }
+ ],
+ "read": {
+  "format": "html",
+  "list_numbers": true,
+  "arrange": [
+   {"name": "div[@class=bt-standard-content]/p", "re": "^Das Grundgesetz \\(GG\\) ist die Verfassung", "as": "intro"},
+   {"name": "div[@class=bt-standard-content]/p", "re": "^Präambel\\(Interner Link\\)I\\. Die Grundrechte", "as": "contents"},
+   {"name": "div[@class=bt-standard-content]/p", "re": "^Grundgesetz für die Bundesrepublik Deutschland vom 23\\. Mai 1949 \\(BGBl", "as": "citation"},
+   {"name": "div[@class=bt-standard-content]/p", "re": "^Der Parlamentarische Rat hat am 23\\. Mai 1949 in Bonn", "as": "enactfirst"},
+   {"name": "div[@class=bt-standard-content]/h2", "re": "^Grundgesetz für die Bundesrepublik Deutschland$", "as": "titlehead"},
+   {"name": "div[@class=bt-standard-content]/h2", "re": "^Präambel$", "as": "preambhead"},
+   {"name": "div[@class=bt-standard-content]/h2", "re": "^[IVX]+( ?a)?\\. ", "as": "chaphead"},
+   {"name": "div[@class=bt-standard-content]/h3", "re": "^Artikel \\d+ \\(Weimarer Verfassung\\)$", "as": "wrvhead"},
+   {"name": "div[@class=bt-standard-content]/h3", "re": "^Art(ikel)? \\d", "as": "arthead"},
+   {"mark": "chaphead", "re": "[IVX]+(\\s?a)?\\.", "as": "no"},
+   {"mark": "arthead", "re": "Art(ikel)?\\s\\d+[a-z]?(\\sund\\s\\d+)?", "as": "no"},
+   {"mark": "wrvhead", "re": "Artikel\\s\\d+", "as": "no"},
+   {
+    "group": "div[@class=bt-standard-content]",
+    "starts": [
+     {"match": "titlehead", "as": "front"},
+     {"match": "enactfirst", "as": "enacting"},
+     {"match": "preambhead", "as": "preamb"},
+     {"match": "chaphead", "as": "chap"},
+     {"match": "arthead", "as": "art"}
+    ]
+   },
+   {"group": "art", "starts": [{"match": "wrvhead", "as": "wrv"}]}
+  ],
+  "provisions": [
+   {"match": "front", "name": "preface"},
+   {"match": "enacting", "name": "Eingangsformel"},
+   {"match": "preamb", "name": "Präambel"},
+   {"match": "chap[.~=^I\\. ]", "name": "chp_010"},
+   {"match": "chap[.~=^II\\. ]", "name": "chp_020"},
+   {"match": "chap[.~=^III\\. ]", "name": "chp_030"},
+   {"match": "chap[.~=^IV\\. ]", "name": "chp_040"},
+   {"match": "chap[.~=^IV ?a\\. ]", "name": "chp_041"},
+   {"match": "chap[.~=^V\\. ]", "name": "chp_050"},
+   {"match": "chap[.~=^VI\\. ]", "name": "chp_060"},
+   {"match": "chap[.~=^VII\\. ]", "name": "chp_070"},
+   {"match": "chap[.~=^VIII\\. ]", "name": "chp_080"},
+   {"match": "chap[.~=^VIII ?a\\. ]", "name": "chp_081"},
+   {"match": "chap[.~=^IX\\. ]", "name": "chp_090"},
+   {"match": "chap[.~=^X\\. ]", "name": "chp_100"},
+   {"match": "chap[.~=^X ?a\\. ]", "name": "chp_101"},
+   {"match": "chap[.~=^XI\\. ]", "name": "chp_110"},
+   {"match": "art[.~=^Artikel 74a und 75]", "name": "XXXX-Art-74a-und-75"},
+   {"match": "art", "kind": "art", "id": "arthead/no", "re": "(\\d+[a-z]?)$"},
+   {"match": "wrv", "kind": "art", "id": "wrvhead/no", "re": "(\\d+)$", "nest": true}
+  ],
+  "roles": [
+   {"match": "head", "role": "out", "why": "head of the web page: window title and scripts"},
+   {"match": "script", "role": "out", "why": "scripts of the web page"},
+   {"match": "nav", "role": "out", "why": "menu and path links of the web site"},
+   {"match": "header", "role": "out", "why": "header and menu of the web site"},
+   {"match": "footer", "role": "out", "why": "footer of the web site"},
+   {"match": "noscript", "role": "out", "why": "notice of the web page to a browser without scripts"},
+   {"match": "div[@class^=bt-artikel__intro-wrapper]", "role": "out", "why": "heading of the web page, above the text"},
+   {"match": "aside", "role": "out", "why": "side column of the web page with links"},
+   {"match": "intro", "role": "out", "why": "the Bundestag's own introduction to the Basic Law, not part of it"},
+   {"match": "contents", "role": "out", "why": "table of contents of the web page"},
+   {"match": "citation", "role": "out", "why": "the publisher's line citing the gazette of 1949 and the last amending law", "keep": true},
+   {"match": "art/p[.~=^\\((aufgehoben|weggefallen)\\)$]", "role": "gone", "why": "repeal notice printed in place of the article"},
+   {"match": "no", "role": "num"},
+   {"match": "preambhead", "role": "num"},
+   {"match": "titlehead", "role": "heading"},
+   {"match": "chaphead", "role": "heading"},
+   {"match": "arthead", "role": "heading"},
+   {"match": "wrvhead", "role": "heading"},
+   {"match": "front", "role": "text"},
+   {"match": "enacting", "role": "text"},
+   {"match": "preamb", "role": "text"},
+   {"match": "art", "role": "text"},
+   {"match": "wrv", "role": "text"}
+  ],
+  "clean": [
+   {"re": "\\(Weimarer Verfassung\\)", "why": "the publisher's label saying that these articles are of the Weimar Constitution"}
+  ],
+  "blocks": ["p", "li", "ol", "enactfirst", "titlehead", "preambhead", "chaphead", "arthead", "wrvhead"]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "state": "Benin",
+ "language": "fr",
+ "publisher": "Cour constitutionnelle du Bénin",
+ "site": "https://courconstitutionnelle.bj",
+ "laws": "https://courconstitutionnelle.bj/fr/docs/textes-fondamentaux",
+ "act": "Constitution de la République du Bénin (loi n° 90-32 du 11 décembre 1990, révisée par la loi n° 2019-40 du 07 novembre 2019)",
+ "sample": "https://courconstitutionnelle.bj/files/documents/1677952525_constitution_de_.pdf",
+ "has": "La présente Loi sera exécutée comme Constitution de la République du Bénin",
+ "past": "none",
+ "official": "The Constitutional Court's copy of the Constitution of 11 December 1990 as revised by Law 2019-40 of 7 November 2019.",
+ "gazette": {
+  "name": "Journal officiel de la République du Bénin",
+  "site": "https://sgg.gouv.bj"
+ },
+ "note": "PDF with a text layer. It lacks the revision of 17 December 2025 (loi n° 2025-20), published only as scans (sgg.gouv.bj/doc/loi-2025-20/download and the Court's list of fundamental texts)."
+}

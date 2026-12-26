@@ -1,0 +1,10 @@
+{
+ "state": "Niger",
+ "language": "fr",
+ "publisher": "Gouvernement du Niger (gouv.ne)",
+ "site": "https://www.gouv.ne",
+ "gazette": {
+  "name": "Journal officiel de la République du Niger"
+ },
+ "note": "The constitution PDF, gouv.ne/images/textes-fondamentaux/constitution.pdf, answers HTTP 404."
+}

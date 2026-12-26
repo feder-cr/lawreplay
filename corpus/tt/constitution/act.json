@@ -1,0 +1,38 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://laws.gov.tt/pdf/Constitution.pdf",
+ "title": "Constitution of the Republic of Trinidad and Tobago Act, Chapter 1:01",
+ "country": "tt",
+ "language": "en",
+ "publisher": "Law Revision Commission (laws.gov.tt)",
+ "site": "https://laws.gov.tt",
+ "official": "Online versions are unofficial; the printed revised edition is the official text.",
+ "enacted": "1976-03-29",
+ "outdated": "The publisher's consolidated copy (pages of L.R.O. 1/2009 to 1/2013) does not show the later amending acts that its site lists for this chapter, No. 14 of 2024 and No. 6 of 2025, the second of which amends section 17(3) of the Constitution from a day to be fixed by Proclamation.",
+ "known_errors": [
+  {
+   "at": "sched__sec_54",
+   "why": "the copy prints \"l37\", with the letter l, for section 137"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 58,
+ "method": "78d18ab9d142b292",
+ "print": {
+  "day": "2026-12-26",
+  "words": "297564bad50030769253f8f0ab43b654d011858818df5611957d17d677bc72fc",
+  "exact": "4fb435f9a3ff71b8efabc7a39111bd1863962b0215ba5b5ab4266c26e174a3fc",
+  "provisions": 225
+ }
+}

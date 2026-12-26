@@ -1,0 +1,20 @@
+{
+ "state": "Australia",
+ "language": "en",
+ "publisher": "Office of Parliamentary Counsel (Federal Register of Legislation)",
+ "site": "https://www.legislation.gov.au",
+ "laws": "https://www.legislation.gov.au/",
+ "act": "Commonwealth of Australia Constitution Act (the Constitution)",
+ "sample": "https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/1/epub/OEBPS/document_1/document_1.html",
+ "has": "such other House rejects or fails to pass it or passes it with any amendment",
+ "past": "every version",
+ "then": "https://www.legislation.gov.au/C2004Q00685/1967-08-10/1967-08-10/text/1/epub/OEBPS/document_1/document_1.html",
+ "then_has": "Constitution shall not be altered except in the following manner",
+ "official": "Commonwealth Acts and their compilations, as made and as in force.",
+ "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0), per the site's terms of use",
+ "gazette": {
+  "name": "Commonwealth of Australia Gazette",
+  "site": "https://www.legislation.gov.au"
+ },
+ "note": "API, no key: https://api.prod.legislation.gov.au/swagger/index.html. /v1/Versions: a title's compilations, days, amending Acts. /v1/Documents: files. Full text: …/<start>/<retrospectiveStart>/text/<original or rectification number>/epub/OEBPS/document_1/document_1.html. …/latest/text has only contents in plain HTML. Version lists date an Act as made by assent; endnotes give commencement."
+}

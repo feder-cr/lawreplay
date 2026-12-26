@@ -1,0 +1,12 @@
+{
+ "state": "Cyprus",
+ "language": "el",
+ "publisher": "Printing Office of the Republic of Cyprus (Τυπογραφείο της Δημοκρατίας), Official Gazette (Επίσημη Εφημερίδα της Δημοκρατίας)",
+ "site": "https://www.mof.gov.cy/mof/gpo/gazette.nsf/",
+ "laws": "https://www.mof.gov.cy/mof/gpo/gazette.nsf/",
+ "gazette": {
+  "name": "Επίσημη Εφημερίδα της Κυπριακής Δημοκρατίας",
+  "site": "http://www.mof.gov.cy/gpo"
+ },
+ "note": "robots.txt closes /mof/gpo/gazette.nsf/, the Official Gazette, to programs. CyLaw (cylaw.org) is run by the Cyprus Bar Association, not the state, and is closed to AI agents."
+}

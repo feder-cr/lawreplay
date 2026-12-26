@@ -1,0 +1,17 @@
+{
+ "state": "Ecuador",
+ "language": "es",
+ "publisher": "Asamblea Nacional del Ecuador",
+ "site": "https://www.asambleanacional.gob.ec",
+ "laws": "https://www.asambleanacional.gob.ec/sites/default/files/constituciondelarepublicadelecuador-incluyereformas-consultapopular7demayo.pdf",
+ "act": "Constitución de la República del Ecuador",
+ "sample": "https://www.asambleanacional.gob.ec/sites/default/files/constituciondelarepublicadelecuador-incluyereformas-consultapopular7demayo.pdf",
+ "has": "Esta Constitución, aprobada en referéndum por el pueblo ecuatoriano, entrará en vigencia el día de su publicación en el Registro Oficial",
+ "past": "none",
+ "official": "Registro Oficial No. 449 of 20 Oct 2008. The National Assembly's own edition has the reforms of the referendum of 7 May 2011 only; it is not the gazette.",
+ "gazette": {
+  "name": "Registro Oficial",
+  "site": "https://www.registroficial.gob.ec"
+ },
+ "note": "It lacks the amendments of 2018, 2021 and 2024. Newer copies are private publishers' editions."
+}

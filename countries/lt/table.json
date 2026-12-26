@@ -1,0 +1,275 @@
+{
+ "country": "lt",
+ "name": "Lithuania",
+ "language": "lt",
+ "publisher": "Lietuvos Respublikos Seimo kanceliarija (Teisės aktų registras)",
+ "site": "https://data.gov.lt/datasets/2613/",
+ "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+ "official": "Open data of the Register of Legal Acts, given by the Chancellery of the Seimas. These are its consolidated versions; this record has not checked them against the acts as officially published.",
+ "by_hand": "its service answers HTTP 500 to the machines of GitHub; from a home connection it works",
+ "acts": [
+  {
+   "key": "konstitucija",
+   "id": "https://e-tar.lt/portal/lt/legalAct/TAR.47BB952431DA",
+   "same_as": [
+    "TAR.47BB952431DA"
+   ],
+   "title": "Lietuvos Respublikos Konstitucija",
+   "enacted": "1992-10-25",
+   "has": "skelbia Lietuvos Respublikos Aukščiausiosios Tarybos Pirmininkas",
+   "gaps": [
+    {
+     "why": "Article 150 names constitutional acts and a law that are constituent parts of the Constitution. The register holds them as separate acts, and they are not in this record."
+    }
+   ],
+   "known_errors": [
+    {
+     "at": "preamble",
+     "why": "The versions in force from 2003-04-21 to 2013-11-15 print the last word of the preamble as \"KONSTITUCIJA\"; the version as adopted and every other version print \"KONSTITUCIJĄ\"."
+    }
+   ]
+  },
+  {
+   "key": "lygiu-galimybiu-istatymas",
+   "id": "https://e-tar.lt/portal/lt/legalAct/TAR.0CC6CB2A9E42",
+   "same_as": [
+    "TAR.0CC6CB2A9E42"
+   ],
+   "title": "Lietuvos Respublikos lygių galimybių įstatymas",
+   "enacted": "2003-11-18",
+   "has": "kuria iš dalies keičiamos direktyvos 2006/54/EB ir 2010/41/ES",
+   "known_errors": [
+    {
+     "at": "art_15-1",
+     "why": "The open data text prints the number of article 15-1 as \"151\": the raised figure is lost. The register's list of amending acts, at the end of the same text, says that act XIII-1760 added article 15-1."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "json",
+  "arrange": [
+   {
+    "lines": "tekstas_lt",
+    "at": "newline"
+   },
+   {
+    "name": "line",
+    "re": "^Suvestinė redakcija nuo \\d",
+    "as": "edition"
+   },
+   {
+    "name": "line",
+    "re": "^(Įstatymas|Konstitucija) paskelbtas: ",
+    "as": "gazette"
+   },
+   {
+    "name": "line",
+    "re": "^(Nauja redakcija nuo \\d{4}-\\d\\d-\\d\\d|(Straipsnio|Priedo)( [a-ząčęėįšųūž]+)* pakeitima(i|s)|Papildyta( straipsnio)? (straipsniu|dalimi|punktu)):$",
+    "as": "notehead"
+   },
+   {
+    "name": "line",
+    "re": "^(Nr\\. [A-Z0-9/-]+, \\d{4}-\\d\\d-\\d\\d, |\\d{4}-\\d\\d-\\d\\d, Žin\\.)",
+    "as": "noteref"
+   },
+   {
+    "name": "line",
+    "re": "^TAR pastaba\\.",
+    "as": "tarnote"
+   },
+   {
+    "name": "line",
+    "re": "^_+$",
+    "as": "rule"
+   },
+   {
+    "name": "line",
+    "re": "^([IVXL]+|PIRMASIS|ANTRASIS|TREČIASIS|KETVIRTASIS|PENKTASIS) (SKYRIUS|SKIRSNIS)$",
+    "as": "chapno"
+   },
+   {
+    "name": "line",
+    "re": "^\\d+ straipsnis(\\. |$)",
+    "as": "arthead"
+   },
+   {
+    "group": "tekstas_lt",
+    "before": "preface",
+    "starts": [
+     {
+      "match": "line[.=LIETUVIŲ TAUTA]",
+      "as": "preamble"
+     },
+     {
+      "match": "chapno",
+      "as": "chapter"
+     },
+     {
+      "match": "line[.=BAIGIAMIEJI NUOSTATAI]",
+      "as": "final"
+     },
+     {
+      "match": "arthead",
+      "as": "article"
+     },
+     {
+      "match": "line[.=Pakeitimai:]",
+      "as": "history"
+     }
+    ]
+   },
+   {
+    "group": "article",
+    "starts": [
+     {
+      "match": "line[.~=^(LIETUVOS RESPUBLIKOS$|Skelbiu šį )]",
+      "as": "signature"
+     },
+     {
+      "match": "line[.=Lietuvos Respublikos]",
+      "as": "annex"
+     }
+    ]
+   }
+  ],
+  "blocks": [
+   "line",
+   "arthead",
+   "chapno",
+   "notehead",
+   "noteref",
+   "tarnote"
+  ],
+  "provisions": [
+   {
+    "match": "preface",
+    "name": "preface"
+   },
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapno",
+    "re": "^(\\S+) "
+   },
+   {
+    "match": "final",
+    "name": "chp_final"
+   },
+   {
+    "match": "article[.~=^151 straipsnis\\. ]",
+    "name": "art_15-1"
+   },
+   {
+    "match": "article",
+    "kind": "art",
+    "id": "arthead",
+    "re": "^(\\d+) straipsnis"
+   },
+   {
+    "match": "signature",
+    "name": "signatures"
+   },
+   {
+    "match": "annex",
+    "name": "annex"
+   }
+  ],
+  "roles": [
+   {
+    "match": "item/dokumento_id",
+    "role": "out",
+    "why": "identifier of the record in the open data service"
+   },
+   {
+    "match": "item/suvestines_id",
+    "role": "out",
+    "why": "identifier of the record in the open data service"
+   },
+   {
+    "match": "item/nuoroda",
+    "role": "out",
+    "why": "web address of the record, given by the open data service"
+   },
+   {
+    "match": "edition",
+    "role": "out",
+    "why": "the register's line giving the days on which this consolidated version is in force"
+   },
+   {
+    "match": "gazette",
+    "role": "out",
+    "why": "the register's line saying where the act was first published"
+   },
+   {
+    "match": "notehead",
+    "role": "out",
+    "why": "the register's note naming the act that changed the text",
+    "keep": true
+   },
+   {
+    "match": "noteref",
+    "role": "out",
+    "why": "the register's note naming the act that changed the text",
+    "keep": true
+   },
+   {
+    "match": "tarnote",
+    "role": "out",
+    "why": "the register's own remark (TAR pastaba)",
+    "keep": true
+   },
+   {
+    "match": "history",
+    "role": "out",
+    "why": "the register's list of the amending acts, printed after the end of the act"
+   },
+   {
+    "match": "rule",
+    "role": "out",
+    "why": "a ruled line, which has no words"
+   },
+   {
+    "match": "chapter/chapno",
+    "role": "num"
+   },
+   {
+    "match": "chapter",
+    "role": "heading"
+   },
+   {
+    "match": "final",
+    "role": "heading"
+   },
+   {
+    "match": "arthead",
+    "role": "head",
+    "split": "^(\\d+ straipsnis\\.?)\\s*(.*)$"
+   },
+   {
+    "match": "preface",
+    "role": "text"
+   },
+   {
+    "match": "preamble",
+    "role": "text"
+   },
+   {
+    "match": "article",
+    "role": "text"
+   },
+   {
+    "match": "signature",
+    "role": "text"
+   },
+   {
+    "match": "annex",
+    "role": "text"
+   }
+  ]
+ }
+}

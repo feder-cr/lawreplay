@@ -1,0 +1,497 @@
+{
+ "country": "sc",
+ "name": "Seychelles",
+ "language": "en",
+ "publisher": "Seychelles Law Commission",
+ "site": "https://slc.sc",
+ "official": "50th Anniversary of Independence commemorative edition of the Constitution, published by the Seychelles Law Commission; Cap 42, revised edition as at 1 June 2026.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://slc.sc/wp-content/uploads/2026/08/Constitution_-Updated.pdf",
+   "url": "https://slc.sc/wp-content/uploads/2026/08/Constitution_-Updated.pdf",
+   "title": "Constitution of the Republic of Seychelles",
+   "enacted": "1993-06-21",
+   "has": "notwithstanding anything to the contrary in this Constitution",
+   "known_errors": [
+    {
+     "at": "art_102",
+     "why": "the edition leaves clauses (3) to (6) of article 102 out of their place and prints them in a corrigendum, kept here as the provision corrigendum"
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "*//line[@running]",
+    "as": "header"
+   },
+   {
+    "name": "page[@n~=^(1|2|3|4|5|6|7|8|9|10|12)$]",
+    "as": "front"
+   },
+   {
+    "name": "page[@n~=^(13|14|15|16|17|18|19|20|21|22)$]",
+    "as": "contents"
+   },
+   {
+    "name": "page[@n=11]",
+    "as": "corrigendum"
+   },
+   {
+    "name": "page[@n=149]/line",
+    "as": "editnote"
+   },
+   {
+    "name": "page[@n=23]/line[@y~=^(21|33|44|45|53|61|76|88)$]",
+    "as": "edhead"
+   },
+   {
+    "name": "page[@n=23]/line[@y~=^(295|302|309|316|323|330|337|344|351|358|367|374)$]",
+    "as": "footnote"
+   },
+   {
+    "name": "page[@n=62]/line[@y~=^(372|379|386)$]",
+    "as": "footnote"
+   },
+   {
+    "name": "page[@n=60]/line[@y~=^(258|268)$]",
+    "as": "rnote"
+   },
+   {
+    "name": "page[@n=134]/line[@y~=^(168|178)$]",
+    "as": "rnote"
+   },
+   {
+    "name": "page[@n=131]/line[@y=205]",
+    "as": "arthead"
+   },
+   {
+    "name": "page[@n=132]/line[@y=240]",
+    "as": "parastart"
+   },
+   {
+    "name": "page[@n=23]/line[@y=114]",
+    "as": "prestart"
+   },
+   {
+    "name": "page[@n=96]/line[@y=46]",
+    "as": "cont"
+   },
+   {
+    "name": "page[@n=101]/line[@y~=^(27|328)$]",
+    "as": "cont"
+   },
+   {
+    "name": "page[@n=147]/line[@y=295]",
+    "as": "cont"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "*//line",
+    "re": "^[_—-]{3,}$",
+    "as": "rule"
+   },
+   {
+    "name": "document/line",
+    "re": "^\\((Amended|Inserted|Substituted|Renumbered)(?:[^()]|\\(\\w+\\))*\\)\\.?$",
+    "as": "anote"
+   },
+   {
+    "name": "document/line[@size=7.5][@gap~=^\\d\\d$]",
+    "as": "arthead"
+   },
+   {
+    "name": "document/line[@size=7.5]",
+    "as": "arthead2"
+   },
+   {
+    "name": "document/line[@size=6.5]",
+    "re": "^CHAPTER [IVXL]+$",
+    "as": "chaphead"
+   },
+   {
+    "name": "document/line[@size=6.5]",
+    "re": "^PART [IVX]+$",
+    "as": "parthead"
+   },
+   {
+    "name": "document/line[@size=6.5]",
+    "re": "^PART 1$",
+    "as": "part1head"
+   },
+   {
+    "name": "document/line[@size=5.5]",
+    "as": "title"
+   },
+   {
+    "name": "document/line[@size=7]",
+    "re": "^\\(Article \\d+\\)$",
+    "as": "title"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^SCHEDULE \\d$",
+    "as": "schedhead"
+   },
+   {
+    "name": "document/line[@size=7][@bold]",
+    "re": "^\\d{1,3}[A-Z]?\\.\\s?(\\(|[A-Z“‘])",
+    "as": "start"
+   },
+   {
+    "mark": "document/start",
+    "re": "\\d{1,3}[A-Z]?\\.",
+    "as": "no"
+   },
+   {
+    "mark": "document/parastart",
+    "re": "\\d{1,3}[A-Z]?\\.",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "prestart",
+      "as": "pre"
+     },
+     {
+      "match": "chaphead",
+      "as": "chap"
+     },
+     {
+      "match": "schedhead",
+      "as": "sched"
+     }
+    ]
+   },
+   {
+    "group": "chap",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "part1head",
+      "as": "part1"
+     },
+     {
+      "match": "arthead",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": [
+     "part",
+     "part1"
+    ],
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": "sched",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "spart"
+     },
+     {
+      "match": "arthead",
+      "as": "para"
+     },
+     {
+      "match": "parastart",
+      "as": "para"
+     }
+    ]
+   },
+   {
+    "group": "spart",
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "para"
+     },
+     {
+      "match": "parastart",
+      "as": "para"
+     }
+    ]
+   },
+   {
+    "name": "spart/line[@size=6]",
+    "as": "first"
+   },
+   {
+    "name": "*//line[@size=6][@gap~=^\\d\\d$]",
+    "as": "first"
+   },
+   {
+    "name": "*//line[@size=7][@gap~=^(11|12|13|14|15|16|17|18|19|2\\d|3\\d)$][@y~=^(36|37|38|39|4\\d|5\\d|6\\d|7\\d|8\\d|9\\d|1\\d\\d|2\\d\\d|3\\d\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "*//line[@size=7][@x~=^(49|50|51|62|63|64)$]",
+    "re": "^\\((?!\\d+[A-Z]\\))",
+    "as": "cont"
+   },
+   {
+    "name": "*//line",
+    "re": "^(\\(\\d+[A-Z]?\\)|\\([a-z]{1,3}\\) |\\([ivx]+\\) |“\\(|\\*|Provided |NOW |WHEREAS |SO HELP|OATH OF|PRESIDENTIAL OATH|VICE-PRESIDENTIAL OATH|INNER ISLANDS|OUTER ISLANDS)",
+    "as": "first"
+   },
+   {
+    "name": "*//line[@bold]",
+    "re": "^“",
+    "as": "first"
+   },
+   {
+    "name": "pre/line",
+    "re": "^[A-Z]{3,}[ ,]",
+    "as": "first"
+   },
+   {
+    "group": [
+     "corrigendum",
+     "pre",
+     "art",
+     "para",
+     "sched",
+     "spart"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "corrigendum",
+    "name": "corrigendum"
+   },
+   {
+    "match": "pre",
+    "name": "preamble"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chaphead",
+    "re": "CHAPTER ([IVXL]+)"
+   },
+   {
+    "match": "part1",
+    "kind": "part",
+    "name": "I",
+    "nest": true
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead",
+    "re": "PART ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "*//no",
+    "re": "(\\d+[A-Z]?)\\."
+   },
+   {
+    "match": "sched",
+    "kind": "sched",
+    "id": "schedhead",
+    "re": "SCHEDULE (\\d)"
+   },
+   {
+    "match": "spart",
+    "kind": "part",
+    "id": "parthead",
+    "re": "PART ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "para",
+    "kind": "para",
+    "id": "*//no",
+    "re": "(\\d+[A-Z]?)\\.",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "front",
+    "role": "out",
+    "why": "cover, forewords and title page added by the publisher"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "arrangement of articles"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "running head and page number"
+   },
+   {
+    "match": "edhead",
+    "role": "out",
+    "why": "heading of the revised edition: chapter number, list of the amending laws and date of commencement",
+    "keep": true
+   },
+   {
+    "match": "footnote",
+    "role": "out",
+    "why": "footnote added by the revised edition",
+    "keep": true
+   },
+   {
+    "match": "rnote",
+    "role": "out",
+    "why": "note of the amending Act, added by the revised edition",
+    "keep": true
+   },
+   {
+    "match": "anote",
+    "role": "out",
+    "why": "note of the amending Act, added by the revised edition",
+    "keep": true
+   },
+   {
+    "match": "editnote",
+    "role": "out",
+    "why": "note of the revised edition on when the Fourth Amendment came into operation",
+    "keep": true
+   },
+   {
+    "match": "rule",
+    "role": "out",
+    "why": "printed rule, no words"
+   },
+   {
+    "match": "sup",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "art[.~=\\d+\\w?\\. \\(Repealed by Act]",
+    "role": "gone",
+    "why": "repealed article, still printed"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "parthead",
+    "role": "num"
+   },
+   {
+    "match": "part1head",
+    "role": "num"
+   },
+   {
+    "match": "schedhead",
+    "role": "num"
+   },
+   {
+    "match": "title",
+    "role": "heading"
+   },
+   {
+    "match": "arthead",
+    "role": "heading"
+   },
+   {
+    "match": "arthead2",
+    "role": "heading"
+   },
+   {
+    "match": "corrigendum",
+    "role": "text"
+   },
+   {
+    "match": "pre",
+    "role": "text"
+   },
+   {
+    "match": "chap",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "part1",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "sched",
+    "role": "text"
+   },
+   {
+    "match": "spart",
+    "role": "text"
+   },
+   {
+    "match": "para",
+    "role": "text"
+   }
+  ],
+  "clean": [
+   {
+    "re": "\\s*\\((Amended|Inserted|Substituted) by Acts? (?![^()]*repealed)[^()]*\\)",
+    "why": "note of the amending Act, added by the revised edition",
+    "keep": true
+   },
+   {
+    "re": "\\s*_{5,}",
+    "why": "printed rule, no words"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "cont",
+   "prestart",
+   "arthead",
+   "arthead2",
+   "start",
+   "parastart",
+   "first",
+   "chaphead",
+   "parthead",
+   "part1head",
+   "schedhead",
+   "title",
+   "no"
+  ]
+ }
+}

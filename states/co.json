@@ -1,0 +1,17 @@
+{
+ "state": "Colombia",
+ "language": "es",
+ "publisher": "Departamento Administrativo de la Función Pública (Gestor Normativo); the Diario Oficial and the Gaceta Constitucional hold the authentic acts",
+ "site": "https://www.funcionpublica.gov.co",
+ "laws": "https://www.funcionpublica.gov.co/eva/gestornormativo/index.php",
+ "act": "Constitución Política de Colombia (1991)",
+ "sample": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+ "has": "Esta Constitución rige a partir del día de su promulgación.",
+ "past": "some",
+ "official": "Compilation of Función Pública, one HTML page with the text in force, the publisher's notes, the earlier wordings of amended articles and cross-references. It is information, not the authentic text.",
+ "gazette": {
+  "name": "Diario Oficial",
+  "site": "https://www.imprenta.gov.co"
+ },
+ "note": "The page declares ISO-8859-1 and is UTF-8. Headings of Titles I-XI are not printed as \"TÍTULO n\"; transitory articles 61-65 are not on the page."
+}

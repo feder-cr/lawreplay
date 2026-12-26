@@ -1,0 +1,53 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://senate.gov.lr/wp-content/uploads/2024/11/The-Constitution-of-Liberian-And-The-Senate-Standing-Rules-55th-Adoption.pdf",
+ "title": "Constitution of the Republic of Liberia (1986)",
+ "country": "lr",
+ "language": "en",
+ "publisher": "Senate of the Republic of Liberia",
+ "site": "https://senate.gov.lr",
+ "official": "The Senate's printing of the Constitution, in one file with its Standing Rules; not the official gazette.",
+ "outdated": "Art. 83(b) is printed as of 1986 (an absolute majority for all elections): the amendment approved in the referendum of 2011, which the Supreme Court declared passed on 20 September 2011 (simple majority for all but presidential elections), is not in this text.",
+ "known_errors": [
+  {
+   "at": "chp_VI",
+   "why": "printed as CHAPTER IV: it is chapter VI (the Executive), after chapter V"
+  },
+  {
+   "at": "art_20",
+   "why": "the printed page itself lacks the letters fi: it says ling for filing"
+  },
+  {
+   "at": "art_79",
+   "why": "the printed page itself lacks the letters fi: it says ling for filing"
+  },
+  {
+   "at": "art_82",
+   "why": "the printed page itself lacks the letters fi: it says led for filed"
+  },
+  {
+   "at": "art_83",
+   "why": "the printed page itself lacks the letters fi: it says le, led, ling for file, filed, filing"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "8d57d3f2feba179a",
+ "print": {
+  "day": "2026-12-26",
+  "words": "65eea06a09f8fb44fbac2afd872b71b3bac04702c66bd2cb85bbb72f5ffde2ab",
+  "exact": "83fd34c3ab223f841c6072880ac30b801bf0fbb9c5f3a6c5aedec9b0158ec2da",
+  "provisions": 116
+ }
+}

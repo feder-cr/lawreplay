@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://bo.dsaj.gov.mo/bo/i/1999/leibasicapt/",
+ "title": "Lei Básica da Região Administrativa Especial de Macau da República Popular da China",
+ "country": "mo",
+ "language": "pt",
+ "publisher": "Imprensa Oficial da RAEM (Boletim Oficial)",
+ "site": "https://bo.dsaj.gov.mo",
+ "official": "The Official Gazette publishes the Basic Law in Chinese and Portuguese, both official. This is the Portuguese text of the gazette's site, with the revisions of Annexes I and II of 2012 printed after each annex.",
+ "enacted": "1993-03-31",
+ "gaps": [
+  {
+   "why": "The designs of the regional flag and emblem are pictures: the record has their titles only."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 4,
+ "method": "90168699e191a810",
+ "print": {
+  "day": "2026-12-26",
+  "words": "1bb4847338959e8c82b885e89fe06018fd1a33dbd7fb2e53ada9945134528bb8",
+  "exact": "a2f23757f890c1457e228de2d2b8230721ec4f1cc5007b62529f5b813bf86026",
+  "provisions": 168
+ }
+}

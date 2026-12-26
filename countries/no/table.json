@@ -1,0 +1,228 @@
+{
+ "country": "no",
+ "name": "Norway",
+ "language": "no",
+ "publisher": "Stortinget",
+ "site": "https://www.stortinget.no",
+ "official": "The Storting's own print of the Grunnlov in Bokmål, inside its booklet of rules of procedure (2026). The Nynorsk text beside it is equally official and is not in this record.",
+ "acts": [
+  {
+   "key": "grunnloven",
+   "id": "https://www.stortinget.no/globalassets/pdf/forretningsorden/fo-bokmal-2026.pdf",
+   "url": "https://www.stortinget.no/globalassets/pdf/forretningsorden/fo-bokmal-2026.pdf",
+   "title": "Kongeriket Norges Grunnlov",
+   "enacted": "1814-05-17",
+   "has": "Viser erfaring at noen del av denne kongeriket Norges Grunnlov bør forandres"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "word_gap": 0.1,
+  "arrange": [
+   {
+    "name": "page[@n~=^(\\d|1\\d|2\\d|3\\d|4\\d|5\\d|6\\d|70|71|72)$]",
+    "as": "frontpage"
+   },
+   {
+    "name": "page[@n~=^(117|118|119|12\\d|13\\d)$]",
+    "as": "backpage"
+   },
+   {
+    "name": "page/line[@running]",
+    "as": "head"
+   },
+   {
+    "name": "page/line[@x~=^(19\\d|2\\d\\d|3\\d\\d)$]",
+    "as": "nynorsk"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line",
+    "re": "^§ \\d+( a)?$",
+    "as": "sechead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^[A-F]\\.$",
+    "as": "chaphead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Kongeriket Norges Grunnlov$",
+    "as": "title"
+   },
+   {
+    "name": "line",
+    "re": "^\\(Opphevet ved|^(18|19|20)\\d\\d\\.?\\)$",
+    "as": "repealed"
+   },
+   {
+    "name": "line",
+    "re": "^[a-m]\\) ",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^5\\d$]",
+    "re": "^[«(]?[A-ZÆØÅ]",
+    "as": "first"
+   },
+   {
+    "mark": "document/line",
+    "re": "(?s:(?:skal hans eller hennes navn og fød(?=.?er hos dronninga)|lydighets- og troskapsplikt til konstitusjonen og kongen\\. De kongeli(?=.?har gjeve)|være nærværende i statsrådet\\. In(?=.?riket er med)|Utjevningsmandatene fordeles på grunnlag av partienes samle(?=.?Nærare føresegner)|Stortinget forblir samlet så lenge det finner det nødvendig, og inn(?=.?vedtaket til kongen med oppmoding)|trykken som gjeldende bestemmel(?=.?- de føresegn)|se i kongeriket Norges Grunnlov\\.(?= grunnlov\\.)).*)",
+    "as": "glued"
+   },
+   {
+    "mark": "document/line",
+    "re": "(?:skal hans eller hennes navn og fød|lydighets- og troskapsplikt til konstitusjonen og kongen\\. De kongeli|være nærværende i statsrådet\\. In|Utjevningsmandatene fordeles på grunnlag av partienes samle|Stortinget forblir samlet så lenge det finner det nødvendig, og inn|trykken som gjeldende bestemmel|se i kongeriket Norges Grunnlov\\.)",
+    "as": "kept"
+   },
+   {
+    "mark": "document/line",
+    "re": "(?s:.*-\\s*$)",
+    "as": "hy"
+   },
+   {
+    "mark": "document/line",
+    "re": "(?s:.*(?=-\\s*$))",
+    "as": "kept"
+   },
+   {
+    "mark": "document/first",
+    "re": "(?s:(?:skal hans eller hennes navn og fød(?=.?er hos dronninga)|lydighets- og troskapsplikt til konstitusjonen og kongen\\. De kongeli(?=.?har gjeve)|være nærværende i statsrådet\\. In(?=.?riket er med)|Utjevningsmandatene fordeles på grunnlag av partienes samle(?=.?Nærare føresegner)|Stortinget forblir samlet så lenge det finner det nødvendig, og inn(?=.?vedtaket til kongen med oppmoding)|trykken som gjeldende bestemmel(?=.?- de føresegn)|se i kongeriket Norges Grunnlov\\.(?= grunnlov\\.)).*)",
+    "as": "glued"
+   },
+   {
+    "mark": "document/first",
+    "re": "(?:skal hans eller hennes navn og fød|lydighets- og troskapsplikt til konstitusjonen og kongen\\. De kongeli|være nærværende i statsrådet\\. In|Utjevningsmandatene fordeles på grunnlag av partienes samle|Stortinget forblir samlet så lenge det finner det nødvendig, og inn|trykken som gjeldende bestemmel|se i kongeriket Norges Grunnlov\\.)",
+    "as": "kept"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "title",
+      "as": "pre"
+     },
+     {
+      "match": "chaphead",
+      "as": "chap"
+     },
+     {
+      "match": "sechead",
+      "as": "sec"
+     },
+     {
+      "match": "backpage",
+      "as": "back"
+     }
+    ]
+   },
+   {
+    "name": "sec[.~=a\\) å gi og oppheve lover]/first",
+    "re": "^(?!Det tilkommer|[a-m]\\) )",
+    "as": "line"
+   },
+   {
+    "group": "sec",
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "pre",
+    "name": "preamble"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chaphead",
+    "re": "([A-F])"
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "sechead",
+    "re": "§ (.+)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "frontpage",
+    "role": "out",
+    "why": "the Storting's rules of procedure and the booklet's contents lists, printed before the constitution"
+   },
+   {
+    "match": "backpage",
+    "role": "out",
+    "why": "the booklet's index to the constitution and the other acts and rules printed after it"
+   },
+   {
+    "match": "head",
+    "role": "out",
+    "why": "running header with page number"
+   },
+   {
+    "match": "nynorsk",
+    "role": "out",
+    "why": "Nynorsk column: the same constitution in the other official language form"
+   },
+   {
+    "match": "line/glued",
+    "role": "out",
+    "why": "Nynorsk column, which the PDF gives glued to a Bokmål line: the other official language form"
+   },
+   {
+    "match": "first/glued",
+    "role": "out",
+    "why": "Nynorsk column, which the PDF gives glued to a Bokmål line: the other official language form"
+   },
+   {
+    "match": "line/hy",
+    "role": "out",
+    "why": "hyphen of a word divided at the end of a page"
+   },
+   {
+    "match": "repealed",
+    "role": "gone"
+   },
+   {
+    "match": "sechead",
+    "role": "num"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "title",
+    "role": "heading"
+   },
+   {
+    "match": "chap/line",
+    "role": "heading"
+   },
+   {
+    "match": "chap/first",
+    "role": "heading"
+   },
+   {
+    "match": "pre",
+    "role": "text"
+   },
+   {
+    "match": "sec",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ]
+ }
+}

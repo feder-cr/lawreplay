@@ -1,0 +1,457 @@
+{
+ "country": "bd",
+ "name": "Bangladesh",
+ "language": "bn",
+ "publisher": "আইন, বিচার ও সংসদ বিষয়ক মন্ত্রণালয় (Laws of Bangladesh)",
+ "site": "http://bdlaws.minlaw.gov.bd",
+ "official": "The ministry's website of the laws, in Bengali; article 153 says the Bengali text prevails over the English one. The publisher's web copy, not the Gazette.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "http://bdlaws.minlaw.gov.bd/act-print-957.html",
+   "url": "http://bdlaws.minlaw.gov.bd/act-print-957.html",
+   "title": "গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান",
+   "enacted": "1972-11-04",
+   "has": "তবে শর্ত থাকে যে, বাংলা ও ইংরাজী পাঠের মধ্যে বিরোধের ক্ষেত্রে বাংলা পাঠ প্রাধান্য পাইবে",
+   "gaps": [
+    {
+     "why": "The publisher's page of the act ends at article 153: the seven schedules of the constitution are not printed."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {
+    "name": "div[@class^=row lineremoves]",
+    "re": "^(?!.*[০-৯]\\s*[ক-হ]?\\s*[৷।]).*ধারাবলে (পরিচ্ছেদটি )?বিলুপ্ত",
+    "as": "gonerow"
+   },
+   {
+    "name": "gonerow/div[@class~=txt-head]",
+    "as": "gonehead"
+   },
+   {
+    "name": "div[@class~=txt-head]",
+    "as": "head"
+   },
+   {
+    "name": "div[@class~=txt-details]",
+    "as": "details"
+   },
+   {
+    "unwrap": "gonerow"
+   },
+   {
+    "unwrap": "div[@class^=row lineremoves]"
+   },
+   {
+    "name": "details/p",
+    "re": "^(?:[0-9]+\\s*)*(?:\\[\\s*)*[০-৯]+\\s*[ক-হ]?\\s*[৷।]",
+    "as": "first"
+   },
+   {
+    "unwrap": "first"
+   },
+   {
+    "mark": "details",
+    "re": "(?:[0-9]+\\s*)*(?:\\[\\s*)*[০-৯]+\\s*[ক-হ]?\\s*[৷।]",
+    "as": "no"
+   },
+   {
+    "mark": "no",
+    "re": "(?:[0-9]+\\s*)*(?:\\[\\s*)+",
+    "as": "pre"
+   },
+   {
+    "mark": "p[@class=act-chapter-no]",
+    "re": "30(?=[১-৯])",
+    "as": "fnm"
+   },
+   {
+    "mark": "p[@class=act-part-no]/a",
+    "re": "88(?=ন)",
+    "as": "fnm"
+   },
+   {
+    "group": "div[@id=hide]",
+    "starts": [
+     {
+      "match": "section[@class^=bg-act-section]",
+      "as": "top"
+     },
+     {
+      "match": "section[@class~=bg-striped]",
+      "as": "body"
+     },
+     {
+      "match": "section[@class^=copy-right]",
+      "as": "copyright"
+     }
+    ]
+   },
+   {
+    "group": "body/section",
+    "starts": [
+     {
+      "match": "div[@class^=act-part-group]",
+      "as": "part"
+     },
+     {
+      "match": "hr",
+      "as": "tail"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "div[@class^=act-chapter-group]",
+      "as": "chap"
+     },
+     {
+      "match": "head",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "name": "part",
+    "re": "^(88)?প্রথম ভাগ",
+    "as": "part১"
+   },
+   {
+    "name": "part",
+    "re": "^(88)?দ্বিতী(?:য়|য়) ভাগ",
+    "as": "part২"
+   },
+   {
+    "name": "part",
+    "re": "^(88)?তৃতী(?:য়|য়) ভাগ",
+    "as": "part৩"
+   },
+   {
+    "name": "part",
+    "re": "^(88)?চতুর্থ ভাগ",
+    "as": "part৪"
+   },
+   {
+    "name": "part",
+    "re": "^(88)?পঞ্চম ভাগ",
+    "as": "part৫"
+   },
+   {
+    "name": "part",
+    "re": "^(88)?ষষ্ঠ ভাগ",
+    "as": "part৬"
+   },
+   {
+    "name": "part",
+    "re": "^(88)?ষষ্ঠ ক ভাগ",
+    "as": "part৬ক"
+   },
+   {
+    "name": "part",
+    "re": "^(88)?সপ্তম ভাগ",
+    "as": "part৭"
+   },
+   {
+    "name": "part",
+    "re": "^(88)?অষ্টম ভাগ",
+    "as": "part৮"
+   },
+   {
+    "name": "part",
+    "re": "^(88)?নবম ভাগ",
+    "as": "part৯"
+   },
+   {
+    "name": "part",
+    "re": "^(88)?নবম-ক ভাগ",
+    "as": "part৯ক"
+   },
+   {
+    "name": "part",
+    "re": "^(88)?দশম ভাগ",
+    "as": "part১০"
+   },
+   {
+    "name": "part",
+    "re": "^(88)?একাদশ ভাগ",
+    "as": "part১১"
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "part১",
+    "name": "part_১"
+   },
+   {
+    "match": "part২",
+    "name": "part_২"
+   },
+   {
+    "match": "part৩",
+    "name": "part_৩"
+   },
+   {
+    "match": "part৪",
+    "name": "part_৪"
+   },
+   {
+    "match": "part৫",
+    "name": "part_৫"
+   },
+   {
+    "match": "part৬",
+    "name": "part_৬"
+   },
+   {
+    "match": "part৬ক",
+    "name": "part_৬ক"
+   },
+   {
+    "match": "part৭",
+    "name": "part_৭"
+   },
+   {
+    "match": "part৮",
+    "name": "part_৮"
+   },
+   {
+    "match": "part৯",
+    "name": "part_৯"
+   },
+   {
+    "match": "part৯ক",
+    "name": "part_৯ক"
+   },
+   {
+    "match": "part১০",
+    "name": "part_১০"
+   },
+   {
+    "match": "part১১",
+    "name": "part_১১"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "nest": true,
+    "id": "div/p",
+    "re": "([০-৯]+ক?)(?:ম|(?:য়|য়)|র্থ)? পরিচ্ছেদ"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "details//no",
+    "re": "([০-৯]+\\s*[ক-হ]?)\\s*[৷।]"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "head",
+    "re": "^([০-৯]+[ক-হ]?) "
+   }
+  ],
+  "roles": [
+   {
+    "match": "style",
+    "role": "out",
+    "why": "style sheet of the web page"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script"
+   },
+   {
+    "match": "title",
+    "role": "out",
+    "why": "title of the web page"
+   },
+   {
+    "match": "div[@class^=no-print]",
+    "role": "out",
+    "why": "print button"
+   },
+   {
+    "match": "div[@id=printh]",
+    "role": "out",
+    "why": "header of the print view: the day of the request and the title again"
+   },
+   {
+    "match": "section[@class^=bt-act-section-search]",
+    "role": "out",
+    "why": "links of the web page"
+   },
+   {
+    "match": "copyright",
+    "role": "out",
+    "why": "copyright line of the publisher"
+   },
+   {
+    "match": "span[@class=footnote]",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "fnm",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "tail",
+    "role": "out",
+    "why": "footnotes of the publisher on the amendments, kept as notes of the provisions that have their mark"
+   },
+   {
+    "match": "art[.~=^৫৮ক ]",
+    "role": "gone",
+    "why": "repealed article, still printed"
+   },
+   {
+    "match": "art[.~=৯২ক। ]",
+    "role": "gone",
+    "why": "repealed article, still printed"
+   },
+   {
+    "match": "chap[.~=পরিচ্ছেদটি বিলুপ্ত]",
+    "role": "gone",
+    "why": "repealed chapter, still printed"
+   },
+   {
+    "match": "part৬ক",
+    "role": "gone",
+    "why": "repealed part, still printed"
+   },
+   {
+    "match": "pre",
+    "role": "text"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "p[@class=act-part-no]",
+    "role": "num"
+   },
+   {
+    "match": "p[@class=act-chapter-no]",
+    "role": "num"
+   },
+   {
+    "match": "p[@class=act-part-name]",
+    "role": "heading"
+   },
+   {
+    "match": "p[@class=act-chapter-name]",
+    "role": "heading"
+   },
+   {
+    "match": "head",
+    "role": "heading"
+   },
+   {
+    "match": "h3",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "body",
+    "role": "text"
+   },
+   {
+    "match": "part১",
+    "role": "text"
+   },
+   {
+    "match": "part২",
+    "role": "text"
+   },
+   {
+    "match": "part৩",
+    "role": "text"
+   },
+   {
+    "match": "part৪",
+    "role": "text"
+   },
+   {
+    "match": "part৫",
+    "role": "text"
+   },
+   {
+    "match": "part৬",
+    "role": "text"
+   },
+   {
+    "match": "part৬ক",
+    "role": "text"
+   },
+   {
+    "match": "part৭",
+    "role": "text"
+   },
+   {
+    "match": "part৮",
+    "role": "text"
+   },
+   {
+    "match": "part৯",
+    "role": "text"
+   },
+   {
+    "match": "part৯ক",
+    "role": "text"
+   },
+   {
+    "match": "part১০",
+    "role": "text"
+   },
+   {
+    "match": "part১১",
+    "role": "text"
+   }
+  ],
+  "footnotes": [
+   {
+    "mark": "sup/a",
+    "to": ".",
+    "note": "li[@class=footnoteList]",
+    "id": "h6/sup",
+    "drop": "^\\d+\\s*"
+   },
+   {
+    "mark": "fnm",
+    "to": ".",
+    "note": "li[@class=footnoteList]",
+    "id": "h6/sup",
+    "drop": "^\\d+\\s*"
+   }
+  ],
+  "blocks": [
+   "p",
+   "div",
+   "details",
+   "head",
+   "li",
+   "h3",
+   "br"
+  ]
+ }
+}

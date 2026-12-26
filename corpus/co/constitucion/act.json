@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+ "title": "Constitución Política de Colombia",
+ "country": "co",
+ "language": "es",
+ "publisher": "Departamento Administrativo de la Función Pública (Gestor Normativo)",
+ "site": "https://www.funcionpublica.gov.co",
+ "official": "A compilation by the publisher, which says it is for information only; the Gaceta Constitucional and the Diario Oficial are authentic.",
+ "enacted": "1991-07-06",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 144,
+ "method": "ca99dd61c130db1f",
+ "print": {
+  "day": "2026-12-26",
+  "words": "a8cfab8ce034eb8951f48ab3d4c35adb976d59459aa409bd4d6148e697373818",
+  "exact": "f6824720c7d84d12acd92f949c29da6faaaa1cb7543b6a6fbc916c38dd7595d1",
+  "provisions": 558
+ }
+}

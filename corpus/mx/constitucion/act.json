@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.ordenjuridico.gob.mx/Constitucion/cn16.pdf",
+ "title": "Constitución Política de los Estados Unidos Mexicanos",
+ "country": "mx",
+ "language": "es",
+ "publisher": "Secretaría de Gobernación, Orden Jurídico Nacional; the Diario Oficial de la Federación holds the authentic acts",
+ "site": "https://www.ordenjuridico.gob.mx",
+ "official": "Consolidated PDF of the constitution with notes on each reform and, after it, the transitory provisions of the reform decrees. The Diario Oficial is authentic.",
+ "enacted": "1917-02-05",
+ "outdated": "The file is consolidated up to the reform published on 15 November 2024. Later reforms (the publisher's list shows a text of 15 April 2025, in Word only) are not in it.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 301,
+ "method": "6c48c78eed34592a",
+ "print": {
+  "day": "2026-12-26",
+  "words": "c286f839538ff882a7aa0bbeae51e113db03824dd9bc1fa1723e0c0c1ea3b776",
+  "exact": "1ead5c861f408dd01a514e1d6a9e3cae0fb7f6265327b06cabafd36397e7d3d7",
+  "provisions": 325
+ }
+}

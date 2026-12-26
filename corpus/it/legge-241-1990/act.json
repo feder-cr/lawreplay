@@ -1,0 +1,39 @@
+{
+ "lawreplay": "0.1",
+ "id": "urn:nir:stato:legge:1990-08-07;241",
+ "title": "Nuove norme in materia di procedimento amministrativo e di diritto di accesso ai documenti amministrativi",
+ "country": "it",
+ "language": "it",
+ "publisher": "Normattiva, Istituto Poligrafico e Zecca dello Stato",
+ "site": "https://dati.normattiva.it/",
+ "licence": "CC BY 4.0",
+ "official": "The gazette (Gazzetta Ufficiale) is authentic; this text is not.",
+ "same_as": [
+  "090G0294"
+ ],
+ "enacted": "1990-08-07",
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1990-09-02",
+  "to": "2026-04-21",
+  "days": 49
+ },
+ "causes": {
+  "changes": 181,
+  "words": 177,
+  "named": 167
+ },
+ "index": {
+  "listed": 51,
+  "in_force": 50,
+  "gone": 1
+ },
+ "notes": 34,
+ "method": "5786c3a04dd7c07b",
+ "print": {
+  "day": "2026-04-21",
+  "words": "712103f2a01231b3ee0c61d37310d9a6e20de31d853c8d4c20a806b8d69326a6",
+  "exact": "24b04ead99a3d31bf685fe614b17c5bef309e2215bc73b26d75024ba4fa6d1a4",
+  "provisions": 60
+ }
+}

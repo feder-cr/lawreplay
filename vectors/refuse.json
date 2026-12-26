@@ -1,0 +1,340 @@
+[
+ {
+  "case": "a key that is not in the standard",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000",
+    "note": "x"
+   }
+  ]
+ },
+ {
+  "case": "an empty value",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000",
+    "heading": ""
+   }
+  ]
+ },
+ {
+  "case": "gone is false",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000",
+    "gone": false
+   }
+  ]
+ },
+ {
+  "case": "no source document",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One."
+   }
+  ]
+ },
+ {
+  "case": "no day",
+  "log": [
+   {
+    "at": "art_1",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000"
+   }
+  ]
+ },
+ {
+  "case": "two kinds of day",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000",
+    "seen": "2000-01-02"
+   }
+  ]
+ },
+ {
+  "case": "a day that does not exist",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2001-02-29",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000"
+   }
+  ]
+ },
+ {
+  "case": "not a provision name",
+  "log": [
+   {
+    "at": "Art. 1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000"
+   }
+  ]
+ },
+ {
+  "case": "text that is not canonical: two spaces",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One  two.",
+    "src": "0000000000000000"
+   }
+  ]
+ },
+ {
+  "case": "text that is not canonical: an empty line",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One.\n\nTwo.",
+    "src": "0000000000000000"
+   }
+  ]
+ },
+ {
+  "case": "text that is not canonical: accents not composed",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "Perché.",
+    "src": "0000000000000000"
+   }
+  ]
+ },
+ {
+  "case": "nothing said",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "src": "0000000000000000"
+   }
+  ]
+ },
+ {
+  "case": "gone, and yet a text",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000"
+   },
+   {
+    "at": "art_1",
+    "from": "2001-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000",
+    "gone": true
+   }
+  ]
+ },
+ {
+  "case": "out of order",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2001-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000"
+   },
+   {
+    "at": "art_2",
+    "from": "2000-01-01",
+    "num": "Art. 2",
+    "text": "Two.",
+    "src": "0000000000000000"
+   }
+  ]
+ },
+ {
+  "case": "two statements on one provision for one day",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000"
+   },
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "Uno.",
+    "src": "0000000000000000"
+   }
+  ]
+ },
+ {
+  "case": "after a provision that is not there",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000"
+   },
+   {
+    "at": "art_2",
+    "from": "2001-01-01",
+    "num": "Art. 2",
+    "text": "Two.",
+    "src": "0000000000000000",
+    "after": "art_9"
+   }
+  ]
+ },
+ {
+  "case": "after itself",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000"
+   },
+   {
+    "at": "art_2",
+    "from": "2000-01-01",
+    "num": "Art. 2",
+    "text": "Two.",
+    "src": "0000000000000000"
+   },
+   {
+    "at": "art_1",
+    "from": "2001-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000",
+    "after": "art_1"
+   }
+  ]
+ },
+ {
+  "case": "after moves nothing: a new provision that goes last anyway",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000"
+   },
+   {
+    "at": "art_2",
+    "from": "2000-01-01",
+    "num": "Art. 2",
+    "text": "Two.",
+    "src": "0000000000000000",
+    "after": "art_1"
+   }
+  ]
+ },
+ {
+  "case": "after moves nothing: a provision already there",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000"
+   },
+   {
+    "at": "art_2",
+    "from": "2000-01-01",
+    "num": "Art. 2",
+    "text": "Two.",
+    "src": "0000000000000000"
+   },
+   {
+    "at": "art_2",
+    "from": "2001-01-01",
+    "num": "Art. 2",
+    "text": "Due.",
+    "src": "0000000000000000",
+    "after": "art_1"
+   }
+  ]
+ },
+ {
+  "case": "changes nothing",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000"
+   },
+   {
+    "at": "art_1",
+    "from": "2001-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000"
+   }
+  ]
+ },
+ {
+  "case": "causes not in order",
+  "log": [
+   {
+    "at": "art_1",
+    "from": "2000-01-01",
+    "num": "Art. 1",
+    "text": "One.",
+    "src": "0000000000000000"
+   },
+   {
+    "at": "art_1",
+    "from": "2001-01-01",
+    "num": "Art. 1",
+    "text": "Uno.",
+    "src": "0000000000000000",
+    "by": [
+     "urn:b",
+     "urn:a"
+    ]
+   }
+  ]
+ }
+]

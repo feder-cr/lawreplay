@@ -1,0 +1,17 @@
+{
+ "state": "Russia",
+ "language": "ru",
+ "publisher": "Президент России (kremlin.ru)",
+ "site": "http://kremlin.ru",
+ "laws": "http://publication.pravo.gov.ru",
+ "act": "Конституция Российской Федерации",
+ "sample": "http://kremlin.ru/acts/constitution/item",
+ "has": "Депутаты Совета Федерации первого созыва осуществляют свои полномочия на непостоянной основе.",
+ "official": "Text with the amendments approved on 1 July 2020. Official publication is on pravo.gov.ru, whose publication portal has amending laws as scans.",
+ "licence": "CC BY 4.0",
+ "gazette": {
+  "name": "Официальный интернет-портал правовой информации",
+  "site": "http://publication.pravo.gov.ru"
+ },
+ "note": "One HTML page; footnotes on amendments are in div.reference_block, three of its anchor ids for added articles (75.1, 79.1, 92.1) repeat the number of the article before."
+}

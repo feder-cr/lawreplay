@@ -1,0 +1,17 @@
+{
+ "state": "Bangladesh",
+ "language": "bn",
+ "publisher": "Legislative and Parliamentary Affairs Division, Ministry of Law, Justice and Parliamentary Affairs (Laws of Bangladesh)",
+ "site": "http://bdlaws.minlaw.gov.bd",
+ "laws": "http://bdlaws.minlaw.gov.bd",
+ "act": "গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান (The Constitution of the People's Republic of Bangladesh)",
+ "sample": "http://bdlaws.minlaw.gov.bd/act-print-957.html",
+ "has": "তবে শর্ত থাকে যে, বাংলা ও ইংরাজী পাঠের মধ্যে বিরোধের ক্ষেত্রে বাংলা পাঠ প্রাধান্য পাইবে",
+ "past": "none",
+ "official": "The ministry's website of the laws; act 957 is the Bengali text, which article 153 makes prevail over the English one (act 367). Not the Gazette.",
+ "gazette": {
+  "name": "Bangladesh Gazette",
+  "site": "https://www.dpp.gov.bd"
+ },
+ "note": "The page ends at article 153: the schedules are not printed. The site sometimes drops the connection."
+}

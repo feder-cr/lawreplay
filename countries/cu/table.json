@@ -1,0 +1,312 @@
+{
+ "country": "cu",
+ "name": "Cuba",
+ "language": "es",
+ "publisher": "Asamblea Nacional del Poder Popular",
+ "site": "https://www.parlamentocubano.gob.cu",
+ "official": "Gaceta Oficial de la República, Edición Especial No. 9 of 6 November 2025 (GOC-2025-487-ES9), the text after the constitutional reform of 2025, as served by the National Assembly.",
+ "acts": [
+  {
+   "key": "constitucion",
+   "id": "https://www.parlamentocubano.gob.cu/sites/default/files/documento/2026-01/goc-2025-es9_0_1.pdf",
+   "url": "https://www.parlamentocubano.gob.cu/sites/default/files/documento/2026-01/goc-2025-es9_0_1.pdf",
+   "title": "Constitución de la República de Cuba",
+   "has": "La presente Constitución entra en vigor, una vez proclamada, a partir de su publicación en la Gaceta Oficial de la República"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "word_gap": 0.04,
+  "arrange": [
+   {
+    "name": "page/line[@running]",
+    "as": "running"
+   },
+   {
+    "name": "page[@n=1]/line[@y~=^(61|109|174|201|220|232|244|255)$]",
+    "as": "masthead"
+   },
+   {
+    "name": "page[@n=1]/line[@y~=^(274|293|310)$]",
+    "as": "contents"
+   },
+   {
+    "name": "page[@n=1]/line[@y~=^(339|352|375)$]",
+    "as": "gazette"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^(CONSTITUCIÓN DE LA REPÚBLICA|PREÁMBULO|NOSOTROS, EL PUEBLO DE CUBA,|GUIADOS|APOYADOS|DECIDIDOS|CONVENCIDOS|CONSCIENTES|IDENTIFICADOS|DECLARAMOS|ADOPTAMOS|CONSTITUCIÓN)$",
+    "as": "first"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^DISPOSICIONES (ESPECIALES|TRANSITORIAS|FINALES)$",
+    "as": "disphead"
+   },
+   {
+    "name": "line[@bold]",
+    "as": "headline"
+   },
+   {
+    "name": "line",
+    "re": "^TÍTULO [IVXL]+$",
+    "as": "titlehead"
+   },
+   {
+    "name": "line",
+    "re": "^CAPÍTULO [IVXL]+$",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line",
+    "re": "^Sección (Primera|Segunda|Tercera|Cuarta|Quinta|Sexta|Séptima)$",
+    "as": "sectionhead"
+   },
+   {
+    "name": "line[@x~=^(1(5|6|7|8|9)\\d|(2|3)\\d\\d)$]",
+    "re": "^[A-ZÁÉÍÓÚÑ ,]+$",
+    "as": "headline"
+   },
+   {
+    "name": "line[@x~=^(110|111)$]",
+    "re": "^Artículo \\d+\\.",
+    "as": "articlehead"
+   },
+   {
+    "name": "line",
+    "re": "^([A-ZÉ]*PRIMERA|[A-ZÉ]*SEGUNDA|[A-ZÉ]*TERCERA|CUARTA|QUINTA|SEXTA|SÉPTIMA|OCTAVA|NOVENA|DÉCIMA):",
+    "as": "itemhead"
+   },
+   {
+    "name": "line[@x~=^(110|111)$]",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "re": "^[a-zñ]\\)",
+    "as": "first"
+   },
+   {
+    "mark": "titlehead",
+    "re": "TÍTULO [IVXL]+",
+    "as": "no"
+   },
+   {
+    "mark": "chapterhead",
+    "re": "CAPÍTULO [IVXL]+",
+    "as": "no"
+   },
+   {
+    "mark": "sectionhead",
+    "re": "Sección \\S+",
+    "as": "no"
+   },
+   {
+    "mark": "articlehead",
+    "re": "Artículo \\d+\\.",
+    "as": "no"
+   },
+   {
+    "mark": "itemhead",
+    "re": "[A-ZÉ]+:",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "title"
+     },
+     {
+      "match": "disphead",
+      "as": "disp"
+     }
+    ]
+   },
+   {
+    "group": "title",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "sectionhead",
+      "as": "section"
+     }
+    ]
+   },
+   {
+    "group": [
+     "title",
+     "chapter",
+     "section"
+    ],
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "article"
+     },
+     {
+      "match": "chapter",
+      "as": "stop"
+     },
+     {
+      "match": "section",
+      "as": "stop"
+     }
+    ]
+   },
+   {
+    "unwrap": "stop"
+   },
+   {
+    "group": "disp",
+    "starts": [
+     {
+      "match": "itemhead",
+      "as": "item"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "article",
+     "item"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "title",
+    "kind": "tit",
+    "id": "titlehead/no",
+    "re": "([IVXL]+)$"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead/no",
+    "re": "([IVXL]+)$",
+    "nest": true
+   },
+   {
+    "match": "section",
+    "kind": "sec",
+    "id": "sectionhead/no",
+    "re": "(\\S+)$",
+    "nest": true
+   },
+   {
+    "match": "article",
+    "kind": "art",
+    "id": "articlehead/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "disp",
+    "kind": "dis",
+    "id": "disphead",
+    "re": "([A-ZÉ]+)$"
+   },
+   {
+    "match": "item",
+    "kind": "dsp",
+    "id": "itemhead/no",
+    "re": "([A-ZÉ]+)",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "running",
+    "role": "out",
+    "why": "running head of the gazette and page number"
+   },
+   {
+    "match": "masthead",
+    "role": "out",
+    "why": "masthead of the gazette"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents of the gazette issue"
+   },
+   {
+    "match": "gazette",
+    "role": "out",
+    "why": "heading and code the gazette puts before what it publishes"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "titlehead",
+    "role": "heading"
+   },
+   {
+    "match": "chapterhead",
+    "role": "heading"
+   },
+   {
+    "match": "sectionhead",
+    "role": "heading"
+   },
+   {
+    "match": "disphead",
+    "role": "heading"
+   },
+   {
+    "match": "title/headline",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/headline",
+    "role": "heading"
+   },
+   {
+    "match": "section/headline",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "article",
+    "role": "text"
+   },
+   {
+    "match": "item",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ]
+ }
+}

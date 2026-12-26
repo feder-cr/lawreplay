@@ -1,0 +1,47 @@
+{
+ "lawreplay": "0.1",
+ "id": "urn:lex:br:federal:lei:2018-08-14;13709",
+ "title": "Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais)",
+ "country": "br",
+ "language": "pt",
+ "publisher": "Congresso Nacional",
+ "site": "https://normas.leg.br/",
+ "licence": "CC BY 4.0",
+ "official": "The gazette (Diário Oficial da União) is authentic; the text of this service has no official legal value.",
+ "same_as": [
+  "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2018-08-14;13709"
+ ],
+ "enacted": "2018-08-14",
+ "published": "2018-08-15",
+ "dates": "enacted",
+ "known_errors": [
+  {
+   "at": "art55-3_cpt_inc5-2mpv-1317-2025-09-17",
+   "why": "art. 55-C V-B is in force twice: the publisher does not close the one inserted by MP 1.317/2025 when Lei 15.352/2026 inserts it again"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2018-08-14",
+  "to": "2026-02-25",
+  "days": 12
+ },
+ "causes": {
+  "changes": 394,
+  "words": 392,
+  "named": 392
+ },
+ "index": {
+  "listed": 94,
+  "in_force": 79,
+  "gone": 15
+ },
+ "notes": 34,
+ "method": "df6baebdb8da166a",
+ "print": {
+  "day": "2026-02-25",
+  "words": "dadf0763a6752ecc0aff96f283283230e2afd915f2559f82b72d74d915a92d2c",
+  "exact": "88a922d4a4cd4b67cd5b573c01aff78cb304e6d132272bac854648c8fc20f0ac",
+  "provisions": 567
+ }
+}

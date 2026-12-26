@@ -1,0 +1,74 @@
+{
+ "country": "vu",
+ "name": "Vanuatu",
+ "language": "en",
+ "publisher": "Parliament of the Republic of Vanuatu",
+ "site": "https://parliament.gov.vu",
+ "official": "Parliament's PDF of the Laws of the Republic of Vanuatu, Consolidated Edition 2020.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://parliament.gov.vu/documents/Constitution_of_Vanuatu.pdf",
+   "url": "https://parliament.gov.vu/documents/Constitution_of_Vanuatu.pdf",
+   "title": "Constitution of the Republic of Vanuatu",
+   "has": "or if only two candidates remain the support of a simple majority",
+   "outdated": "This is the Consolidated Edition 2020, which does not contain later amendments, among them Articles 17A and 17B on members' political parties, approved by referendum on 29 May 2024."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {"name": "page[@n=1]/line", "as": "cover"},
+   {"name": "page[@n=2]/line", "re": "^(Commencement:|except Articles|which commenced|Act \\d+ of \\d{4})", "as": "compiler"},
+   {"name": "page[@n~=^(2|3)$]/line", "as": "contents"},
+   {"unwrap": "page"},
+   {"name": "line[@running]", "as": "header"},
+   {"name": "line", "re": "^–$", "as": "dash"},
+   {"name": "line[@bold]", "re": "^CHAPTER \\d+", "as": "chaphead"},
+   {"name": "line[@bold]", "re": "^(PART|Part) [IVX]+", "as": "parthead"},
+   {"name": "line[@bold]", "re": "^\\d+[A-Z]?\\. ", "as": "arthead"},
+   {"name": "line[@bold]", "re": "^SCHEDULE \\d+", "as": "schedhead"},
+   {"name": "line", "re": "^(\\(\\w+\\)|\\d+\\.) ", "as": "first"},
+   {"name": "line", "re": "^WE, the people", "as": "first"},
+   {"name": "line[@gap~=^(1(6|7|8|9)|2\\d|3\\d)$]", "as": "first"},
+   {"mark": "chaphead", "re": "CHAPTER \\d+", "as": "no"},
+   {"mark": "parthead", "re": "(PART|Part) [IVX]+", "as": "no"},
+   {"mark": "arthead", "re": "\\d+[A-Z]?\\.", "as": "no"},
+   {"mark": "schedhead", "re": "SCHEDULE \\d+", "as": "no"},
+   {"group": "document", "before": "top", "starts": [
+     {"match": "chaphead", "as": "chapter"},
+     {"match": "schedhead", "as": "schedule"}
+   ]},
+   {"group": "chapter", "starts": [{"match": "parthead", "as": "part"}]},
+   {"group": ["chapter", "part"], "starts": [{"match": "arthead", "as": "art"}]},
+   {"group": ["top", "art", "schedule"], "starts": [{"match": "first", "as": "p"}]}
+  ],
+  "provisions": [
+   {"match": "top", "name": "preamble"},
+   {"match": "chapter", "kind": "chp", "id": "chaphead/no", "re": "CHAPTER (\\d+)"},
+   {"match": "part", "kind": "part", "id": "parthead/no", "re": "(?:PART|Part) ([IVX]+)", "nest": true},
+   {"match": "art", "kind": "art", "id": "arthead/no", "re": "(\\d+[A-Z]?)"},
+   {"match": "schedule", "kind": "sch", "id": "schedhead/no", "re": "SCHEDULE (\\d+)"}
+  ],
+  "roles": [
+   {"match": "*[@running]", "role": "out", "why": "page header and page number"},
+   {"match": "cover", "role": "out", "why": "cover of the edition"},
+   {"match": "compiler", "role": "out", "why": "commencement note and list of amending Acts of the edition", "keep": true},
+   {"match": "contents", "role": "out", "why": "table of contents"},
+   {"match": "no", "role": "num"},
+   {"match": "chaphead", "role": "heading"},
+   {"match": "parthead", "role": "heading"},
+   {"match": "arthead", "role": "heading"},
+   {"match": "schedhead", "role": "heading"},
+   {"match": "chapter/line[@bold]", "role": "heading"},
+   {"match": "art/line[@bold]", "role": "heading"},
+   {"match": "schedule/line[@bold]", "role": "heading"},
+   {"match": "schedule//line[@size=9]", "role": "heading"},
+   {"match": "top", "role": "text"},
+   {"match": "art", "role": "text"},
+   {"match": "schedule", "role": "text"}
+  ],
+  "blocks": ["p"],
+  "spaced": ["dash", "line", "first", "chaphead", "parthead", "arthead", "schedhead"]
+ }
+}

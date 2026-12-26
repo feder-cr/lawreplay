@@ -1,0 +1,18 @@
+{
+ "state": "Ireland",
+ "language": "en",
+ "publisher": "Office of the Attorney General (electronic Irish Statute Book)",
+ "site": "https://www.irishstatutebook.ie",
+ "laws": "https://www.irishstatutebook.ie/acts.html",
+ "act": "Constitution of Ireland",
+ "sample": "https://www.irishstatutebook.ie/eli/cons/en/html",
+ "has": "the laws in force in Saorstát Éireann immediately prior to the date of the coming into operation of this",
+ "past": "none",
+ "official": "Acts as passed, and the constitution as it is today. The signed copies in the Supreme Court are authentic.",
+ "licence": "PSI licence of the Houses of the Oireachtas",
+ "gazette": {
+  "name": "Iris Oifigiúil",
+  "site": "https://www.irisoifigiuil.ie"
+ },
+ "note": "Acts with their amendments are kept by the Law Reform Commission, https://revisedacts.lawreform.ie"
+}

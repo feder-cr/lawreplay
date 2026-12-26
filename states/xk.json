@@ -1,0 +1,17 @@
+{
+ "state": "Kosovo",
+ "language": "sq",
+ "publisher": "Constitutional Court of the Republic of Kosovo (Gjykata Kushtetuese), copy of the constitution; the Official Gazette (gzk.rks-gov.net, Office of the Prime Minister) holds the act",
+ "site": "https://gjk-ks.org",
+ "laws": "https://gzk.rks-gov.net",
+ "act": "Kushtetuta e Republikës së Kosovës (2008)",
+ "sample": "https://gjk-ks.org/wp-content/uploads/2021/11/gjkk_kushtetuta_e_republikes_se_kosoves_shq.pdf",
+ "has": "Avokati i Popullit ka të drejtë të bëjë rekomandime dhe të propozojë masa, nëse vëren shkelje të të drejtave dhe lirive të njeriut nga ana e organeve të administratës publike dhe organeve të tjera shtetërore.",
+ "past": "none",
+ "official": "The Constitutional Court's Albanian PDF of the constitution, with a text layer. The gazette's own act page lists the amendments with their publication dates.",
+ "gazette": {
+  "name": "Gazeta Zyrtare e Republikës së Kosovës",
+  "site": "https://gzk.rks-gov.net"
+ },
+ "note": "The gazette page https://gzk.rks-gov.net/ActDetail.aspx?ActID=3702 lists the amendments, but its text and download are ASP.NET image postbacks a program cannot read. The gazette offers Albanian, Serbian, English, Turkish and Bosnian."
+}

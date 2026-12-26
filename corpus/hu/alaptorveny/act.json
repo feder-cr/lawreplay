@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00",
+ "title": "Magyarország Alaptörvénye",
+ "country": "hu",
+ "language": "hu",
+ "publisher": "Nemzeti Jogszabálytár (Magyar Közlönykiadó és Igazságügyi Fordítóközpont Zrt.)",
+ "site": "https://njt.jog.gov.hu",
+ "official": "The consolidated text of the national law database; the Magyar Közlöny, the official gazette, holds the authentic text of each act.",
+ "enacted": "2011-04-25",
+ "gaps": [
+  {
+   "why": "The coat of arms and the flag in article I) and the picture after the closing words are printed by the publisher as images, which the record does not hold."
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2012-01-01",
+  "to": "2026-10-01",
+  "days": 27
+ },
+ "causes": {
+  "changes": 194,
+  "words": 192,
+  "named": 169
+ },
+ "index": null,
+ "notes": 960,
+ "method": "f3cf106ca280f348",
+ "print": {
+  "day": "2026-10-01",
+  "words": "59f707da22aff50721f06f2a3186aadaf6d73bc9db25b91a47a5697b479b4b04",
+  "exact": "4661ee0e44e1a433e86307c942da63b9a127002c64163e0f17bde5c3fbcdda7b",
+  "provisions": 174
+ }
+}

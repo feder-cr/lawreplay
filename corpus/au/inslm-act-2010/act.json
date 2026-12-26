@@ -1,0 +1,45 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.legislation.gov.au/C2010A00032",
+ "title": "Independent National Security Legislation Monitor Act 2010",
+ "country": "au",
+ "language": "en",
+ "publisher": "Office of Parliamentary Counsel (Federal Register of Legislation)",
+ "site": "https://www.legislation.gov.au",
+ "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+ "official": "Acts and their compilations as registered on the government's Federal Register of Legislation. A compilation shows the law as amended; the amending Acts themselves are what was enacted.",
+ "same_as": [
+  "C2010A00032"
+ ],
+ "enacted": "2010-04-13",
+ "known_errors": [
+  {
+   "at": "enacting",
+   "why": "the publisher's compilations do not print the enacting words, which are part of the Act (Acts Interpretation Act 1901, s 13(2)(c)): they show as gone from the first compilation, but were never repealed"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2010-04-14",
+  "to": "2025-12-05",
+  "days": 20
+ },
+ "causes": {
+  "changes": 53,
+  "words": 52,
+  "named": 51
+ },
+ "index": {
+  "listed": 49,
+  "in_force": 49,
+  "gone": 0
+ },
+ "notes": 2,
+ "method": "27b9e6722e7134f7",
+ "print": {
+  "day": "2025-12-05",
+  "words": "6161fe9cb8a877fddc4afbb534bd3479542ca4d7bea1542ec71717dc2ec31f40",
+  "exact": "af15dfe0173cfdb73f0a87aeb058aa9e14c99f809a7564237aa8fedd6f2d5b33",
+  "provisions": 50
+ }
+}

@@ -1,0 +1,239 @@
+{
+ "country": "mv",
+ "name": "Maldives",
+ "language": "en",
+ "publisher": "The President's Office, Maldives",
+ "site": "https://presidency.gov.mv",
+ "official": "A functional translation into English (2008), done at the request of the Ministry of Legal Reform, Information and Arts; the Constitution is in Dhivehi and this translation is not the authentic text.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://storage.googleapis.com/presidency.gov.mv/Documents/ConstitutionOfMaldives.pdf",
+   "url": "https://storage.googleapis.com/presidency.gov.mv/Documents/ConstitutionOfMaldives.pdf",
+   "title": "Constitution of the Republic of Maldives (2008)",
+   "has": "nylon worsted bunting and T 819 A for other bunting",
+   "outdated": "The publisher offers only the functional translation of the Constitution as adopted in 2008, and no later amendment is in it. The People's Majlis lists a consolidated text of 25 November 2025 on a page that refused this program"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "columns": [],
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2|3|4|5|6|7|8|9|10|11|12|13|14|15)$]/line",
+    "as": "front"
+   },
+   {
+    "name": "line[@running]",
+    "as": "header"
+   },
+   {
+    "name": "line[@size=14][@bold]",
+    "re": "^CHAPTER [IVXL]+$",
+    "as": "chaphead"
+   },
+   {
+    "name": "line[@size=14][@bold]",
+    "re": "^SCHEDULE \\d+$",
+    "as": "schedhead"
+   },
+   {
+    "name": "line[@size=14][@bold]",
+    "re": "^(JUDICIAL SERVICE COMMISSION|ELECTIONS COMMISSION|CIVIL SERVICE COMMISSION|HUMAN RIGHTS COMMISSION|ANTI-CORRUPTION COMMISSION|AUDITOR GENERAL|PROSECUTOR GENERAL)$",
+    "as": "subhead"
+   },
+   {
+    "name": "page[@n=59]/line[@x=45][@y~=^(210|219|230|409|420|429|436)$]",
+    "as": "sidenote"
+   },
+   {
+    "name": "page[@n~=^(128|129)$]/line",
+    "re": "^[a-z]",
+    "as": "cline"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chapter"
+     },
+     {
+      "match": "schedhead",
+      "as": "sched"
+     }
+    ]
+   },
+   {
+    "name": "chapter/line[@x~=^(\\d\\d|1(0|1|2|3)\\d)$][@gap~=^(-1\\d|-2(0|1|2|3|4|5)|-\\d|\\d|1(0|1|2|3))$]",
+    "as": "cont"
+   },
+   {
+    "name": "chapter/line[@x~=^(3|4|5)\\d$]",
+    "re": "^disadvantaged$",
+    "as": "cont"
+   },
+   {
+    "mark": "chapter/cont[.^=people the family]",
+    "re": "people",
+    "as": "word"
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "subhead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chapter",
+     "sec"
+    ],
+    "starts": [
+     {
+      "match": "line[@x~=^(\\d\\d|1(0|1|2|3)\\d)$][@size~=^(8|12)$]",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "mark": "art/line[@x~=^(\\d\\d|1(0|1|2|3)\\d)$]",
+    "re": "\\D{0,60}?\\d+\\.",
+    "as": "nh"
+   },
+   {
+    "mark": "art/cont",
+    "re": "\\D{0,60}?\\d+\\.",
+    "as": "nh"
+   },
+   {
+    "mark": "nh",
+    "re": "\\D{1,60}?(?=\\d+\\.)",
+    "as": "word"
+   },
+   {
+    "group": [
+     "art",
+     "sched"
+    ],
+    "starts": [
+     {
+      "match": "line[@gap~=^((2|3|4|5|6|7|8|9)\\d|1\\d\\d)$]",
+      "as": "p"
+     },
+     {
+      "match": "line[@y~=^(5\\d|6\\d)$][.~=^(\\(\\w+\\)|\\d+\\.|\\W)]",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chaphead",
+    "re": "CHAPTER (\\w+)"
+   },
+   {
+    "match": "sec",
+    "kind": "hdg",
+    "id": "subhead",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "*//nh",
+    "re": "(\\d+)\\."
+   },
+   {
+    "match": "sched",
+    "kind": "sched",
+    "id": "schedhead",
+    "re": "SCHEDULE (\\d+)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "front",
+    "role": "out",
+    "why": "cover, the translator's title page and the table of contents"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "schedhead",
+    "role": "num"
+   },
+   {
+    "match": "subhead",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/line[@size=14][@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "sched//line[@size=14][@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "word",
+    "role": "heading"
+   },
+   {
+    "match": "sidenote",
+    "role": "heading"
+   },
+   {
+    "match": "nh",
+    "role": "num"
+   },
+   {
+    "match": "line[@size=8]",
+    "role": "heading"
+   },
+   {
+    "match": "cont[@size=8]",
+    "role": "heading"
+   },
+   {
+    "match": "line",
+    "role": "text"
+   },
+   {
+    "match": "cline",
+    "role": "text"
+   },
+   {
+    "match": "cont",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "cont",
+   "word",
+   "sidenote",
+   "cline"
+  ]
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://matsne.gov.ge/ka/document/view/30346",
+ "title": "საქართველოს კონსტიტუცია",
+ "country": "ge",
+ "language": "ka",
+ "publisher": "სსიპ საქართველოს საკანონმდებლო მაცნე",
+ "site": "https://matsne.gov.ge",
+ "official": "The Legislative Herald is the state's publisher of normative acts; these are its consolidated versions, each listed by the day it was published.",
+ "same_as": [
+  "30346"
+ ],
+ "enacted": "1995-08-24",
+ "published": "1995-08-24",
+ "dates": "published",
+ "gaps": [
+  {
+   "why": "A change starts on the day the publisher published the amendment that its version consolidates, not on the day it took effect. Wording whose effect was put off is printed highlighted beside the text in force until the publisher moves it into the law; until then the record keeps it as a note."
+  },
+  {
+   "from": "2012-07-01",
+   "to": "2012-10-19",
+   "why": "The versions the publisher says it brought up to date on 1 July 2012 and on 19 October 2012 start on those days, and give no day of publication."
+  },
+  {
+   "from": "2013-10-16",
+   "why": "The version published on 16 October 2013 prints as the law the wording that the Constitutional Law of 15 October 2010 put off until the president elected in October 2013 took the oath: the record shows it before it took effect."
+  },
+  {
+   "from": "2018-04-02",
+   "why": "The version published on 2 April 2018 prints only the text of the revision of 13 October 2017, which the version of 19 October 2017 says takes effect when the next elected president takes the oath: the record shows it before it took effect."
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1995-08-24",
+  "to": "2018-04-02",
+  "days": 27
+ },
+ "causes": {
+  "changes": 590,
+  "words": 289,
+  "named": 202
+ },
+ "index": {
+  "listed": 78,
+  "in_force": 78,
+  "gone": 0
+ },
+ "notes": 381,
+ "method": "0c6432d8533c540e",
+ "print": {
+  "day": "2018-04-02",
+  "words": "962d82f1e7f66fc1eee3e50cb6a01c67953d8f502eeaeee0499318491a8c546d",
+  "exact": "51a90ee8a02b33b119bd0b908d12dcf91c82af25dd79217a8e280e74b15b35d7",
+  "provisions": 92
+ }
+}

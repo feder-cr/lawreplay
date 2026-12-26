@@ -1,0 +1,209 @@
+{
+ "country": "bj",
+ "name": "Benin",
+ "language": "fr",
+ "publisher": "Cour constitutionnelle du Bénin",
+ "site": "https://courconstitutionnelle.bj",
+ "official": "The Constitutional Court's copy of the Constitution of 11 December 1990 as revised by Law 2019-40 of 7 November 2019.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://courconstitutionnelle.bj/files/documents/1677952525_constitution_de_.pdf",
+   "url": "https://courconstitutionnelle.bj/files/documents/1677952525_constitution_de_.pdf",
+   "title": "Constitution de la République du Bénin",
+   "enacted": "1990-12-11",
+   "outdated": "The Constitution was revised on 17 December 2025 (Loi n° 2025-20), and the Secrétariat Général du Gouvernement and the Court publish that revision only as scans; this text stops at the revision of 2019.",
+   "has": "La présente Loi sera exécutée comme Constitution de la République du Bénin"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@size=14]",
+    "as": "cover"
+   },
+   {
+    "name": "line",
+    "re": "^TITRE (PREMIER|[IVX]+)",
+    "as": "titlehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^[IVX]+ - ",
+    "as": "sectionhead"
+   },
+   {
+    "name": "line",
+    "re": "^Article \\d+",
+    "as": "articlehead"
+   },
+   {
+    "name": "line[@size=8]",
+    "re": "^er$",
+    "as": "ordinal"
+   },
+   {
+    "name": "line",
+    "re": "^\\. -$",
+    "as": "ordinal"
+   },
+   {
+    "name": "line[@x~=^10(7|8)$]",
+    "re": "^(?!République et )([A-ZÉÈÀ][a-zàâéèêîôùûç'’ ]|«|\")",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "re": "^(-|–|||NOUS, PEUPLE)",
+    "as": "first"
+   },
+   {
+    "mark": "articlehead",
+    "re": "Article \\d+(-\\d+)?( ?\\(nouveau\\))?( ?\\. ?[-–])?",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "title"
+     }
+    ]
+   },
+   {
+    "group": "title",
+    "starts": [
+     {
+      "match": "sectionhead",
+      "as": "section"
+     }
+    ]
+   },
+   {
+    "group": [
+     "title",
+     "section"
+    ],
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "article"
+     },
+     {
+      "match": "section",
+      "as": "box"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "article"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "title",
+    "kind": "ttl",
+    "id": "titlehead",
+    "re": "TITRE (PREMIER|[IVX]+(?:-\\d)?)"
+   },
+   {
+    "match": "section",
+    "kind": "sec",
+    "id": "sectionhead",
+    "re": "^([IVX]+) -",
+    "nest": true
+   },
+   {
+    "match": "article",
+    "kind": "art",
+    "id": "articlehead/no",
+    "re": "Article (\\d+(?:-\\d+)?)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "heading of the Court's edition: the law's number and the revision it includes"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "ordinal",
+    "role": "num"
+   },
+   {
+    "match": "titlehead",
+    "role": "head",
+    "split": "^(TITRE (?:PREMIER|[IVX]+(?:-\\d)?(?: \\(NOUVEAU\\))?)) ?:? ?(.*)$"
+   },
+   {
+    "match": "sectionhead",
+    "role": "head",
+    "split": "^([IVX]+) - (.*)$"
+   },
+   {
+    "match": "title/line",
+    "role": "heading"
+   },
+   {
+    "match": "section/line",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "title",
+    "role": "text"
+   },
+   {
+    "match": "section",
+    "role": "text"
+   },
+   {
+    "match": "article",
+    "role": "text"
+   }
+  ],
+  "clean": [
+   {
+    "re": "[] ?",
+    "why": "list bullet from a symbol font (a private-use character)"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "titlehead",
+   "sectionhead",
+   "articlehead",
+   "ordinal"
+  ]
+ }
+}

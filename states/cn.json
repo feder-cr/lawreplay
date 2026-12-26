@@ -1,0 +1,17 @@
+{
+ "state": "China",
+ "language": "zh",
+ "publisher": "National People's Congress (China NPC Net, 中国人大网)",
+ "site": "http://www.npc.gov.cn",
+ "laws": "http://www.npc.gov.cn/npc/c2/c12435/c12488/index_3.html",
+ "act": "中华人民共和国宪法 (Constitution of the People's Republic of China)",
+ "sample": "http://www.npc.gov.cn/zgrdw/npc///xinwen/2018-03/22/content_2052489.htm",
+ "has": "民族自治地方的人民代表大会有权依照当地民族的政治、经济和文化的特点，制定自治条例和单行条例。",
+ "past": "none",
+ "official": "The constitution as amended to 2018, with the list of amendments in its heading.",
+ "gazette": {
+  "name": "中华人民共和国国务院公报",
+  "site": "https://www.gov.cn/gongbao/"
+ },
+ "note": "flk.npc.gov.cn, the NPC database of national laws, refuses programs in its robots.txt. The sample is an HTML article with its text in the page itself."
+}

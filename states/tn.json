@@ -1,0 +1,12 @@
+{
+ "state": "Tunisia",
+ "publisher": "Imprimerie Officielle de la République Tunisienne (JORT)",
+ "site": "http://www.iort.gov.tn",
+ "laws": "http://www.iort.gov.tn/WD120AWP/WD120Awp.exe/CONNECT/SITEIORT",
+ "act": "Constitution of the Tunisian Republic",
+ "gazette": {
+  "name": "الرائد الرسمي للجمهورية التونسية",
+  "site": "http://www.iort.gov.tn"
+ },
+ "note": "The gazette site is a scripted session: the constitution link and the PDF button are JavaScript calls, with no direct address."
+}

@@ -1,0 +1,402 @@
+{
+ "country": "vg",
+ "name": "British Virgin Islands",
+ "language": "en",
+ "publisher": "Attorney General's Chambers, Virgin Islands Laws Online",
+ "site": "https://laws.gov.vg",
+ "official": "The instrument as made (S.I. 2007 No. 1678), as published on laws.gov.vg; the site says it is a work in progress and official sources should be checked.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://laws.gov.vg/sites/default/files/2023-07/The%20Virgin%20Islands%20Constitution%20Order%2C%202007.pdf",
+   "url": "https://laws.gov.vg/sites/default/files/2023-07/The%20Virgin%20Islands%20Constitution%20Order%2C%202007.pdf",
+   "title": "The Virgin Islands Constitution Order 2007",
+   "enacted": "2007-06-13",
+   "has": "The Virgin Islands (Constitution) (Amendment) Order 2000 (S.I. 2000/1343)",
+   "outdated": "This is the Order as made in 2007, not today's whole text: the Virgin Islands Constitution (Amendment) Order 2015 (S.I. 2015/1767), in force on 5 November 2015, inserts section 52A after section 52, and the publisher prints no consolidated text."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@size=8]",
+    "as": "footnote"
+   },
+   {
+    "name": "line",
+    "re": "^CONTENTS$",
+    "as": "contentshead"
+   },
+   {
+    "name": "line",
+    "re": "^At the Court at Buckingham Palace",
+    "as": "atcourt"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "contentshead",
+      "as": "contents"
+     },
+     {
+      "match": "atcourt",
+      "as": "enact"
+     }
+    ]
+   },
+   {
+    "unwrap": "enact"
+   },
+   {
+    "name": "document/line[@x~=^9(0|1)$]",
+    "re": "^Citation, commencement and establishment of Constitution$",
+    "as": "ordtitle"
+   },
+   {
+    "name": "document/line",
+    "re": "^THE CONSTITUTION OF THE VIRGIN ISLANDS$",
+    "as": "consthead"
+   },
+   {
+    "name": "document/line",
+    "re": "^CHAPTER \\d+$",
+    "as": "chapterhead"
+   },
+   {
+    "name": "document/line",
+    "re": "^SCHEDULE \\d ",
+    "as": "schedhead"
+   },
+   {
+    "name": "document/line",
+    "re": "^Meriel McCullagh$",
+    "as": "signhead"
+   },
+   {
+    "name": "document/line",
+    "re": "^EXPLANATORY NOTE$",
+    "as": "explhead"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "ordtitle",
+      "as": "ordsec"
+     },
+     {
+      "match": "consthead",
+      "as": "recitals"
+     },
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     },
+     {
+      "match": "schedhead",
+      "as": "sched"
+     },
+     {
+      "match": "signhead",
+      "as": "signature"
+     },
+     {
+      "match": "explhead",
+      "as": "explanatory"
+     }
+    ]
+   },
+   {
+    "name": "chapter/line",
+    "re": "^(Composition|Powers and Procedure|Miscellaneous|Public Service - General|Pensions)$",
+    "as": "subhead"
+   },
+   {
+    "name": "chapter/line[@bold][@x~=^9(0|1)$]",
+    "re": "^(?!\\d)",
+    "as": "sectitle"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^\\d{1,3}\\.(—| )",
+    "as": "numline"
+   },
+   {
+    "name": "line[@x~=^(9|1|2|3|4)\\d+$]",
+    "re": "^[A-Z][A-Z ,’'\\-—()]*$",
+    "as": "captitle"
+   },
+   {
+    "name": "top/line",
+    "re": "^(2007 No\\. 1678|The Virgin Islands Constitution Order 2007)$",
+    "as": "captitle"
+   },
+   {
+    "name": "line[@x~=^99$]",
+    "re": "^\\(\\d{1,2}[A-Z]?\\) ",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^10(5|6|7|8)$]",
+    "re": "^“",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^1(0|1|2|3)\\d$]",
+    "re": "^(\\([a-z]{1,2}\\) |\\([ivx]+\\) )",
+    "as": "first"
+   },
+   {
+    "name": "line[@gap~=^(1(7|8|9)|(2|3|4|5|6)\\d)$]",
+    "re": "^Provided ",
+    "as": "first"
+   },
+   {
+    "name": "top/line[@gap~=^(1(7|8|9)|(2|3|4|5|6)\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "recitals/line[@gap~=^(1(7|8|9)|(2|3|4|5|6)\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "sched/line[@gap~=^(1(7|8|9)|(2|3|4|5|6)\\d)$]",
+    "as": "first"
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "subhead",
+      "as": "subpart"
+     }
+    ]
+   },
+   {
+    "group": "subpart",
+    "starts": [
+     {
+      "match": "sectitle",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "sectitle",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": "sched",
+    "starts": [
+     {
+      "match": "numline",
+      "as": "para"
+     }
+    ]
+   },
+   {
+    "mark": "numline",
+    "re": "\\d{1,3}\\.—?",
+    "as": "no"
+   },
+   {
+    "mark": "schedhead",
+    "re": "SCHEDULE \\d",
+    "as": "no"
+   },
+   {
+    "group": [
+     "top",
+     "ordsec",
+     "recitals",
+     "sec",
+     "para",
+     "sched"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "ordsec",
+    "kind": "sec",
+    "id": "numline/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "recitals",
+    "name": "constitution__preamble"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead",
+    "re": "CHAPTER (\\d+)"
+   },
+   {
+    "match": "subpart",
+    "kind": "part",
+    "id": "subhead",
+    "re": "(.+)",
+    "nest": true
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "numline/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "sched",
+    "kind": "sched",
+    "id": "schedhead/no",
+    "re": "(\\d)"
+   },
+   {
+    "match": "para",
+    "kind": "para",
+    "id": "numline/no",
+    "re": "(\\d)",
+    "nest": true
+   },
+   {
+    "match": "signature",
+    "name": "signature"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "footnote",
+    "role": "out",
+    "why": "footnote that cites the instrument or Act named in the text",
+    "keep": true
+   },
+   {
+    "match": "explanatory",
+    "role": "out",
+    "why": "explanatory note, which says of itself that it is not part of the Order"
+   },
+   {
+    "match": "sup",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "chapterhead",
+    "role": "num"
+   },
+   {
+    "match": "schedhead",
+    "role": "heading"
+   },
+   {
+    "match": "sectitle",
+    "role": "heading"
+   },
+   {
+    "match": "ordtitle",
+    "role": "heading"
+   },
+   {
+    "match": "consthead",
+    "role": "heading"
+   },
+   {
+    "match": "captitle",
+    "role": "heading"
+   },
+   {
+    "match": "subhead",
+    "role": "heading"
+   },
+   {
+    "match": "para/numline",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "ordsec",
+    "role": "text"
+   },
+   {
+    "match": "recitals",
+    "role": "text"
+   },
+   {
+    "match": "chapter",
+    "role": "text"
+   },
+   {
+    "match": "sched",
+    "role": "text"
+   },
+   {
+    "match": "signature",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "signhead",
+   "consthead",
+   "atcourt"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "numline",
+   "sectitle",
+   "ordtitle",
+   "captitle",
+   "consthead",
+   "subhead",
+   "chapterhead",
+   "schedhead",
+   "signhead",
+   "atcourt"
+  ],
+  "clean": [
+   {
+    "re": "(?<=19\\d\\d)\\(a\\)",
+    "why": "footnote mark"
+   }
+  ]
+ }
+}

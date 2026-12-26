@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.irishstatutebook.ie/eli/cons/en/html",
+ "title": "Constitution of Ireland",
+ "country": "ie",
+ "language": "en",
+ "publisher": "Office of the Attorney General (electronic Irish Statute Book)",
+ "site": "https://www.irishstatutebook.ie",
+ "licence": "PSI licence of the Houses of the Oireachtas",
+ "official": "The signed copy enrolled in the office of the Registrar of the Supreme Court is authentic; this is the English text of the electronic Irish Statute Book (edition of January 2020). As required by their own terms, the Transitory Provisions (Articles 34A and 51 to 64) are not printed.",
+ "enacted": "1937-07-01",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "f2a64d06eaf60e1a",
+ "print": {
+  "day": "2026-12-26",
+  "words": "d8862b9dffcd7123fa13c4aec2cdb6e1125d47f3fbb0fc8b1dea9cac53a7a100",
+  "exact": "d2487f249e1cd476e4c48b5a85870ed9345646e0dac373d50b5d4fe804206d5b",
+  "provisions": 86
+ }
+}

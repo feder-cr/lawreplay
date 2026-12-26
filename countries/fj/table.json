@@ -1,0 +1,81 @@
+{
+ "country": "fj",
+ "name": "Fiji",
+ "language": "en",
+ "publisher": "Laws of Fiji (laws.gov.fj)",
+ "site": "https://www.laws.gov.fj",
+ "official": "The English PDF of the Constitution given by the Laws of Fiji site. The file does not say whether it is the authentic text.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.laws.gov.fj/api/retrieve_constitution",
+   "url": "https://www.laws.gov.fj/api/retrieve_constitution",
+   "title": "Constitution of the Republic of Fiji",
+   "has": "accept, hear or determine any proceeding which had been terminated under the Administration of Justice Decree 2009"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "word_gap": 0.05,
+  "arrange": [
+   {"name": "page[@n~=^(1|2)$]/line", "as": "cover"},
+   {"name": "page[@n~=^(3|4|5|6|7|8)$]/line", "as": "contents"},
+   {"unwrap": "page"},
+   {"name": "line[@bold]", "re": "^CHAPTER \\d+—", "as": "chaphead"},
+   {"name": "line[@bold]", "re": "^REPEALS AND TRANSITIONAL$", "as": "chapmore"},
+   {"name": "line[@bold]", "re": "^Part [A-D]—", "as": "parthead"},
+   {"name": "line[@bold]", "re": "^PREAMBLE$", "as": "preamblehead"},
+   {"name": "line[@bold]", "re": "^SCHEDULE$", "as": "schedulehead"},
+   {"name": "line[@bold]", "re": "^OATHS AND AFFIRMATIONS$", "as": "schedulename"},
+   {"name": "line[@bold]", "re": "^(OATH|AFFIRMATION) (OF|FOR) ", "as": "oathhead"},
+   {"name": "line[@size=9]", "as": "title"},
+   {"name": "line", "re": "^\\d+\\.(—|\\s)", "as": "lead"},
+   {"name": "line[@x=57][@y=78]", "as": "cont"},
+   {"name": "line[@gap~=^(18|19|2\\d|3\\d|4\\d)$]", "as": "first"},
+   {"name": "line[@x~=^(7\\d|8\\d|9\\d|10\\d|12\\d)$]", "re": "^\\(([0-9]+|[a-z]+)\\)", "as": "first"},
+   {"mark": "lead", "re": "\\d+\\.(\\s*—)?", "as": "no"},
+   {"mark": "chaphead", "re": "CHAPTER \\d+—", "as": "no"},
+   {"mark": "parthead", "re": "Part [A-D]—", "as": "no"},
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {"match": "preamblehead", "as": "preamble"},
+     {"match": "chaphead", "as": "chap"},
+     {"match": "schedulehead", "as": "sched"}
+    ]
+   },
+   {"group": "chap", "starts": [{"match": "parthead", "as": "part"}]},
+   {"group": ["chap", "part"], "starts": [{"match": "title", "as": "art"}]},
+   {"group": ["preamble", "art", "sched"], "starts": [{"match": "first", "as": "p"}]}
+  ],
+  "provisions": [
+   {"match": "preamble", "name": "preamble"},
+   {"match": "chap", "kind": "chp", "id": "chaphead/no", "re": "(\\d+)"},
+   {"match": "part", "kind": "part", "id": "parthead/no", "re": "Part ([A-D])", "nest": true},
+   {"match": "art", "kind": "art", "id": "lead/no", "re": "(\\d+)"},
+   {"match": "sched", "name": "schedule"}
+  ],
+  "roles": [
+   {"match": "cover", "role": "out", "why": "title pages of the file"},
+   {"match": "contents", "role": "out", "why": "table of contents"},
+   {"match": "line[@running]", "role": "out", "why": "page number"},
+   {"match": "*[.~=^_+$]", "role": "out", "why": "rule drawn after the last line"},
+   {"match": "no", "role": "num"},
+   {"match": "preamblehead", "role": "heading"},
+   {"match": "chaphead", "role": "heading"},
+   {"match": "chapmore", "role": "heading"},
+   {"match": "parthead", "role": "heading"},
+   {"match": "title", "role": "heading"},
+   {"match": "schedulehead", "role": "heading"},
+   {"match": "schedulename", "role": "heading"},
+   {"match": "preamble", "role": "text"},
+   {"match": "chap", "role": "text"},
+   {"match": "part", "role": "text"},
+   {"match": "art", "role": "text"},
+   {"match": "sched", "role": "text"}
+  ],
+  "blocks": ["p", "oathhead"],
+  "spaced": ["line", "first", "lead", "cont", "title", "chaphead", "chapmore", "parthead", "preamblehead", "schedulehead", "schedulename", "oathhead"]
+ }
+}

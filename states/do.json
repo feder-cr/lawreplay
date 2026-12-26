@@ -1,0 +1,17 @@
+{
+ "state": "Dominican Republic",
+ "language": "es",
+ "publisher": "Banco Central de la República Dominicana",
+ "site": "https://www.bancentral.gov.do",
+ "laws": "https://www.consultoria.gov.do/consultas?tab=legislacion",
+ "act": "Constitución de la República Dominicana",
+ "sample": "https://cdn.bancentral.gov.do/documents/normativa/documents/ConstitucionDominicana2024.pdf",
+ "has": "Esta Constitución entrará en vigencia a partir de su proclamación por la Asamblea Nacional y se dispone su publicación íntegra e inmediata",
+ "past": "none",
+ "official": "Constitution proclaimed 27 October 2024, Gaceta Oficial No. 11170 of 31 October 2024, the gazette itself in PDF with text.",
+ "gazette": {
+  "name": "Gaceta Oficial",
+  "site": "https://www.consultoria.gov.do"
+ },
+ "note": "The Chamber of Deputies also serves 2024: download/64 is a book edition with letters for spaces in some articles, download/65 is a scan. Art. 278 is the last."
+}

@@ -1,0 +1,16 @@
+{
+ "state": "Papua New Guinea",
+ "language": "en",
+ "publisher": "Parliament of Papua New Guinea",
+ "site": "https://parliament.gov.pg",
+ "laws": "https://parliament.gov.pg/bills-legislations/",
+ "act": "Constitution of the Independent State of Papua New Guinea",
+ "sample": "https://parliament.gov.pg/wp-content/uploads/2026/04/PNG-CONSTITUTION.pdf",
+ "has": "take full account of its need and capacity in relation to the function or power",
+ "past": "none",
+ "official": "PDF of the whole text, with a text layer. Its certification line is blank ('Certified on: / /20'), so it is not shown as an authentic copy.",
+ "gazette": {
+  "name": "Papua New Guinea National Gazette"
+ },
+ "note": "The page https://parliament.gov.pg/constitution-of-png/ links a copy on demo.parliament.gov.pg, which does not resolve."
+}

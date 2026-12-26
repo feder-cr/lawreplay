@@ -1,0 +1,14 @@
+{
+ "state": "Namibia",
+ "language": "en",
+ "publisher": "Electoral Commission of Namibia",
+ "site": "https://www.ecn.na",
+ "act": "Constitution of the Republic of Namibia",
+ "sample": "https://www.ecn.na/wp-content/uploads/2024/11/Constitution-of-Namibia-English-2021.pdf",
+ "has": "Government of Rehoboth Powers Transfers Proclamation, 1989 (Proclamation AG. 32 of 1989)",
+ "official": "Annotated edition of 2021 (Konrad-Adenauer-Stiftung and Namibia Scientific Society) with the amendments of 1998, 2010 and 2014, as published on the Electoral Commission's site. The Government Gazette holds the authentic text.",
+ "forbids": "All rights reserved. No part of this publication may be reproduced, stored in a retrieval system or transmitted in any form",
+ "gazette": {
+  "name": "Government Gazette of the Republic of Namibia"
+ }
+}

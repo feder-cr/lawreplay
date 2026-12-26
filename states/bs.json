@@ -1,0 +1,15 @@
+{
+ "state": "Bahamas",
+ "language": "en",
+ "publisher": "Bahamas Laws Online (Law Revision Office)",
+ "site": "https://laws.bahamas.gov.bs",
+ "act": "The Constitution of The Bahamas (1973, LRO 1/2006 printing)",
+ "sample": "https://laws.bahamas.gov.bs/cms/images/LEGISLATION/PRINCIPAL/1973/1973-1080/1973-1080.pdf",
+ "has": "shall at all times be entitled to have access to all books, records, returns and reports relating to such accounts",
+ "past": "none",
+ "official": "Consolidated database of the 2000 Revised Edition of the Statute Law, in force at 31 December 2016, plus later principal and subsidiary legislation. Constitution printed as LRO 1/2006.",
+ "gazette": {
+  "name": "Official Gazette, The Bahamas"
+ },
+ "note": "The site has no point-in-time search. The Constitution PDF has text. By its printing, it is unamended since 1973."
+}

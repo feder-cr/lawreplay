@@ -1,0 +1,17 @@
+{
+ "state": "Maldives",
+ "language": "en",
+ "publisher": "The President's Office, Maldives",
+ "site": "https://presidency.gov.mv",
+ "laws": "https://mvlaw.gov.mv/en/legislations",
+ "act": "Constitution of the Republic of Maldives (2008), functional translation",
+ "sample": "https://storage.googleapis.com/presidency.gov.mv/Documents/ConstitutionOfMaldives.pdf",
+ "has": "nylon worsted bunting and T 819 A for other bunting",
+ "past": "none",
+ "official": "A functional translation into English of the text of 2008; the authentic text is in Dhivehi.",
+ "gazette": {
+  "name": "ދިވެހިސަރުކާރުގެ ގެޒެޓް",
+  "site": "https://www.gazette.gov.mv"
+ },
+ "note": "Not the text in force: the 2008 text, unamended. The Majlis page listing a 2025 consolidation answers 403; mvlaw.gov.mv needs JavaScript and its API answers 401."
+}

@@ -1,0 +1,63 @@
+{
+ "country": "cn",
+ "name": "China",
+ "language": "zh",
+ "publisher": "全国人民代表大会 (中国人大网)",
+ "site": "http://www.npc.gov.cn",
+ "official": "The website of the National People's Congress carries the constitution as amended to 11 March 2018, in a report of the Xinhua News Agency.",
+ "acts": [
+  {
+   "key": "xianfa",
+   "id": "http://www.npc.gov.cn/zgrdw/npc///xinwen/2018-03/22/content_2052489.htm",
+   "url": "http://www.npc.gov.cn/zgrdw/npc///xinwen/2018-03/22/content_2052489.htm",
+   "title": "中华人民共和国宪法",
+   "enacted": "1982-12-04",
+   "has": "中华人民共和国首都是北京。"
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {"name": "p[@align]", "re": "^目\\s*录$", "as": "contentshead"},
+   {"name": "p[@align]", "re": "^序\\s*言$", "as": "preamblehead"},
+   {"name": "p[@align]", "re": "^第(一|二|三|四|五|六|七|八)章", "as": "chapterhead"},
+   {"name": "p[@align]", "re": "^第(一|二|三|四|五|六|七|八)节", "as": "sectionhead"},
+   {"name": "div[@id=Zoom]/p", "re": "^(序\\s*言$|第(一|二|三|四|五|六|七|八)(章|节))", "as": "contentsline"},
+   {"name": "div[@id=Zoom]/p", "re": "^第(一|二|三|四|五|六|七|八|九|十|百|零)+条", "as": "first"},
+   {"mark": "first", "re": "第(一|二|三|四|五|六|七|八|九|十|百|零)+条", "as": "no"},
+   {"group": "div[@id=Zoom]", "before": "top", "starts": [
+     {"match": "chapterhead", "as": "chapter"},
+     {"match": "sectionhead", "as": "section"},
+     {"match": "first", "as": "article"}
+   ]}
+  ],
+  "provisions": [
+   {"match": "top", "name": "preamble"},
+   {"match": "chapter", "kind": "chp", "id": "chapterhead", "re": "^第(.+?)章"},
+   {"match": "section", "kind": "sec", "id": "sectionhead", "re": "^第(.+?)节"},
+   {"match": "article", "kind": "art", "id": "first/no", "re": "第(.+)条"}
+  ],
+  "roles": [
+   {"match": "head", "role": "out", "why": "title of the web page"},
+   {"match": "script", "role": "out", "why": "script of the web page"},
+   {"match": "div[@class=article-crumbs]", "role": "out", "why": "breadcrumbs of the web page"},
+   {"match": "span[@class=fr]", "role": "out", "why": "buttons for the size of the letters"},
+   {"match": "h1", "role": "out", "why": "title of the web page"},
+   {"match": "div[@class^=fontsize]", "role": "out", "why": "the web page's line with the source and time of the report"},
+   {"match": "div[@class=editor]", "role": "out", "why": "name of the web page's editor"},
+   {"match": "div[@class=share]", "role": "out", "why": "links and share buttons of the web page"},
+   {"match": "p[.~=^新华社]", "role": "out", "why": "dateline of the news agency that reported the text"},
+   {"match": "contentshead", "role": "out", "why": "table of contents"},
+   {"match": "contentsline", "role": "out", "why": "table of contents"},
+   {"match": "no", "role": "num"},
+   {"match": "preamblehead", "role": "text"},
+   {"match": "chapterhead", "role": "head", "split": "^(第.+?章)\\s*(.*)$"},
+   {"match": "sectionhead", "role": "head", "split": "^(第.+?节)\\s*(.*)$"},
+   {"match": "top", "role": "text"},
+   {"match": "article", "role": "text"},
+   {"match": "chapter", "role": "text"},
+   {"match": "section", "role": "text"}
+  ],
+  "blocks": ["p", "first", "preamblehead", "chapterhead", "sectionhead"]
+ }
+}

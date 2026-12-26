@@ -1,0 +1,38 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://cdn.www.gob.pe/uploads/document/file/9139522/7498785-constitucion-politica_2025-final-dic-2025.pdf?v=1765572191",
+ "title": "Constitución Política del Perú",
+ "country": "pe",
+ "language": "es",
+ "publisher": "Ministerio de Justicia y Derechos Humanos del Perú",
+ "site": "https://www.gob.pe/minjus",
+ "licence": "Derechos reservados (Decreto Legislativo N° 822), distribución gratuita",
+ "official": "Vigésima Primera Edición Oficial (diciembre de 2025) of the Ministry of Justice. The text published in El Peruano is authentic.",
+ "enacted": "1993-12-29",
+ "published": "1993-12-30",
+ "gaps": [
+  {
+   "why": "The edition, updated to 5 December 2025, keeps as the text of an article the wording from before Law 31988 (two chambers) and prints the new wording only in footnotes, because that reform starts with the general elections of 2026. For the articles that Law 31988 changes, this is not the text in force today."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 75,
+ "method": "22cf0a61da528b36",
+ "print": {
+  "day": "2026-12-26",
+  "words": "5c993acd66e897aaf28b267530d13860081180645353261fd476ee7f04e9b6b8",
+  "exact": "4c4b7c7f59210939da84dc4f73c823043a3b20572c9735b5dfcd4e26399f03f1",
+  "provisions": 267
+ }
+}

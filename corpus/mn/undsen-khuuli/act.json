@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://legalinfo.mn/mn/detail/367",
+ "title": "Монгол Улсын Үндсэн Хууль",
+ "country": "mn",
+ "language": "mn",
+ "publisher": "Эрх зүйн мэдээллийн нэгдсэн систем (legalinfo.mn)",
+ "site": "https://legalinfo.mn",
+ "official": "The consolidated text of the Unified Legal Information System, with the amendments of 1999, 2000, 2019, 2022 and 2023; the page does not say whether this database is the authentic text.",
+ "enacted": "1992-01-13",
+ "gaps": [
+  {
+   "why": "Part 2 of article 19.1 applies from 1 January 2028, says the publisher's note; it is printed, so it is in the text."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 20,
+ "method": "3bc1da2d2e4fbfe3",
+ "print": {
+  "day": "2026-12-26",
+  "words": "40d6a25310e0b56777ada4bc9efa28ea1a0828835ae66d499089f88e000a8308",
+  "exact": "1ebcb13fd849e4739a0dde392c7b1be9d6bae0db2a95772ac9836067960c4282",
+  "provisions": 83
+ }
+}

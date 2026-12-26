@@ -1,0 +1,17 @@
+{
+ "state": "Honduras",
+ "language": "es",
+ "publisher": "Tribunal Superior de Cuentas (copy of a compilation); La Gaceta holds the authentic acts",
+ "site": "https://www.tsc.gob.hn",
+ "laws": "https://www.tsc.gob.hn/biblioteca/index.php/leyes",
+ "act": "Constitución de la República de Honduras (1982)",
+ "sample": "https://www.tsc.gob.hn/web/leyes/Constitucion_de_la_republica.pdf",
+ "has": "Esta Constitución será jurada en sesión pública y solemne y entrará en vigencia el veinte de enero de mil novecientos ochenta y dos.",
+ "past": "none",
+ "official": "PDF with a text layer, consolidated with the reforms from 1982 to 2004 and footnotes. Not current: the same site lists later reform decrees (2010 to 2016) as separate files.",
+ "gazette": {
+  "name": "La Gaceta",
+  "site": "https://www.enag.gob.hn"
+ },
+ "note": "Entry page: /biblioteca/index.php/leyes/177-constitucion-de-la-republica-de-honduras links the PDF and the later reform decrees. /web/leyes/ itself is 403."
+}

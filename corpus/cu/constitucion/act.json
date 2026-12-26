@@ -1,0 +1,30 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.parlamentocubano.gob.cu/sites/default/files/documento/2026-01/goc-2025-es9_0_1.pdf",
+ "title": "Constitución de la República de Cuba",
+ "country": "cu",
+ "language": "es",
+ "publisher": "Asamblea Nacional del Poder Popular",
+ "site": "https://www.parlamentocubano.gob.cu",
+ "official": "Gaceta Oficial de la República, Edición Especial No. 9 of 6 November 2025 (GOC-2025-487-ES9), the text after the constitutional reform of 2025, as served by the National Assembly.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "b7f4c0e07c1cdd3a",
+ "print": {
+  "day": "2026-12-26",
+  "words": "2bf90ebafc63087be64218de701c5174647634b234ca586b63bdbd6706c5a814",
+  "exact": "d9779e7583c028163bdb103aea729db2e51b41897a7bd485bd2253f7148cec45",
+  "provisions": 303
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawLiberty.pdf",
+ "title": "Basic-Law: Human Dignity and Liberty",
+ "country": "il",
+ "language": "en",
+ "publisher": "The Knesset",
+ "site": "https://main.knesset.gov.il",
+ "official": "The Knesset's own English translations, which call themselves unofficial (\"This unofficial English translation of the basic law\"); the law in force is the Hebrew one, published in the official gazette (Reshumot). Israel has no single constitution but Basic Laws.",
+ "gaps": [
+  {
+   "why": "the publisher's English translation includes the amendments adopted through May 1, 2022: a later amendment is not in it"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 2,
+ "method": "315754194abacbb9",
+ "print": {
+  "day": "2026-12-26",
+  "words": "05be7bb7ca306ead978567cc328db60a3ab75e7b39546ddd3c175ec8cbd418c4",
+  "exact": "4760261e3cdf6512332fb9a2b5333ba15841072da7a934b196941a54454f42fa",
+  "provisions": 14
+ }
+}

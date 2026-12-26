@@ -1,0 +1,224 @@
+{
+ "country": "id",
+ "name": "Indonesia",
+ "language": "id",
+ "publisher": "Mahkamah Konstitusi Republik Indonesia",
+ "site": "https://www.mkri.id",
+ "official": "The Constitutional Court's reading edition, which prints the Constitution of 1945 and its four amendments as one text (\"Dalam Satu Naskah\"); the official texts are the five separate ones.",
+ "acts": [
+  {
+   "key": "uud-1945",
+   "id": "https://www.mkri.id/public/content/infoumum/regulation/pdf/UUD%2045%2C%20UU%20MK%2C%20UU%20MK%20perubahan%20baru.pdf",
+   "url": "https://www.mkri.id/public/content/infoumum/regulation/pdf/UUD%2045%2C%20UU%20MK%2C%20UU%20MK%20perubahan%20baru.pdf",
+   "title": "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945",
+   "has": "terdiri atas Pembukaan dan pasal-pasal"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page/line[@size=6]",
+    "as": "legend",
+    "re": "Perubahan"
+   },
+   {
+    "name": "page/line[@running]",
+    "as": "foot"
+   },
+   {
+    "group": "document",
+    "before": "front",
+    "starts": [
+     {
+      "match": "page[.~=^UNDANG-UNDANG DASAR NEGARA REPUBLIK INDONESIA TAHUN 1945 DALAM SATU NASKAH$]",
+      "as": "law"
+     },
+     {
+      "match": "page[.~=NOMOR 24 TAHUN 2003 TENTANG MAHKAMAH]",
+      "as": "back"
+     }
+    ]
+   },
+   {
+    "unwrap": "law/page"
+   },
+   {
+    "name": "law/line[@bold]",
+    "as": "chno",
+    "re": "^BAB [IVXAB]+"
+   },
+   {
+    "name": "law/line[@bold]",
+    "as": "no",
+    "re": "^Pasal (\\d+[A-J]?|[IVX]+)\\W*$"
+   },
+   {
+    "name": "law/line[@bold]",
+    "as": "trans",
+    "re": "^ATURAN PERALIHAN$"
+   },
+   {
+    "name": "law/line[@bold]",
+    "as": "extra",
+    "re": "^ATURAN TAMBAHAN$"
+   },
+   {
+    "name": "law/line",
+    "as": "first",
+    "re": "^(\\(\\d+\\)|Bahwa |Dan perjuangan|Atas berkat|Kemudian daripada|Sumpah Presiden|Janji Presiden|“|PEMBUKAAN$|UNDANG-UNDANG DASAR$)"
+   },
+   {
+    "group": "law",
+    "before": "preamble",
+    "starts": [
+     {
+      "match": "chno",
+      "as": "chp"
+     },
+     {
+      "match": "trans",
+      "as": "peralihan"
+     },
+     {
+      "match": "extra",
+      "as": "tambahan"
+     }
+    ]
+   },
+   {
+    "group": [
+     "law/chp",
+     "law/peralihan",
+     "law/tambahan"
+    ],
+    "starts": [
+     {
+      "match": "no",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": [
+     "law/preamble",
+     "chp/art",
+     "peralihan/art",
+     "tambahan/art"
+    ],
+    "before": "p",
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "law/preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "law/chp",
+    "kind": "chp",
+    "id": "chno",
+    "re": "^BAB ([IVX]+[AB]?)"
+   },
+   {
+    "match": "chp/art",
+    "kind": "art",
+    "id": ".",
+    "re": "^Pasal (\\d+[A-J]?)"
+   },
+   {
+    "match": "law/peralihan",
+    "name": "peralihan"
+   },
+   {
+    "match": "law/tambahan",
+    "name": "tambahan"
+   },
+   {
+    "match": "peralihan/art",
+    "kind": "art",
+    "id": ".",
+    "re": "^Pasal ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "tambahan/art",
+    "kind": "art",
+    "id": ".",
+    "re": "^Pasal ([IVX]+)",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "front",
+    "role": "out",
+    "why": "the publisher's booklet before the single text: cover, contents, forewords, the 1945 text before amendment and the four amendment decrees"
+   },
+   {
+    "match": "back",
+    "role": "out",
+    "why": "another law printed after the constitution in the same booklet: the Constitutional Court Act"
+   },
+   {
+    "match": "legend",
+    "role": "out",
+    "why": "the publisher's legend of the amendment marks at the foot of each page"
+   },
+   {
+    "match": "foot",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "chno",
+    "role": "num"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "trans",
+    "role": "heading"
+   },
+   {
+    "match": "extra",
+    "role": "heading"
+   },
+   {
+    "match": "chp/line[.~=^Dihapus]",
+    "role": "gone"
+   },
+   {
+    "match": "chp/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "line",
+    "role": "text"
+   },
+   {
+    "match": "first",
+    "role": "text"
+   }
+  ],
+  "clean": [
+   {
+    "re": "\\s*\\*+(/\\*+)?\\)?",
+    "why": "the publisher's mark of the amendment that made the text: *) first, **) second, ***) third, ****) fourth",
+    "keep": true
+   }
+  ],
+  "blocks": [
+   "p",
+   "chp"
+  ]
+ }
+}

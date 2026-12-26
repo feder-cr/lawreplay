@@ -1,0 +1,16 @@
+{
+ "state": "Tajikistan",
+ "language": "tg",
+ "publisher": "National Centre of Legislation under the President of the Republic of Tajikistan (Маркази миллии қонунгузории назди Президенти Ҷумҳурии Тоҷикистон)",
+ "site": "https://mmk.tj",
+ "laws": "https://mmk.tj",
+ "act": "Конститутсияи Ҷумҳурии Тоҷикистон",
+ "sample": "https://mmk.tj/content/конститутсияи-ҷумҳурии-тоҷикистон",
+ "has": "дунявӣ ва иҷтимоии давлат тағйирнопазиранд.",
+ "past": "none",
+ "official": "The National Centre of Legislation under the President publishes the Constitution in Tajik, the state language, and marks it in force; the page does not say that this copy is the authentic text.",
+ "gazette": {
+  "name": "Ахбори Маҷлиси Олии Ҷумҳурии Тоҷикистон"
+ },
+ "note": "Text as amended to 22 May 2016, inside a very large page with the site's guide above it. The list numbers in articles 55, 56, 57, 69 and the transitional provisions are HTML ordered lists, drawn by the browser (list_numbers)."
+}

@@ -1,0 +1,40 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.bundestag.de/parlament/aufgaben/rechtsgrundlagen/grundgesetz",
+ "title": "Grundgesetz für die Bundesrepublik Deutschland",
+ "country": "de",
+ "language": "de",
+ "publisher": "Deutscher Bundestag",
+ "site": "https://www.bundestag.de",
+ "official": "The gazette (Bundesgesetzblatt) is authentic; this is the Bundestag's copy of the Basic Law on its website.",
+ "same_as": [
+  "BJNR000010949"
+ ],
+ "enacted": "1949-05-23",
+ "gaps": [
+  {
+   "to": "first reading",
+   "why": "the publisher keeps only today's text: the record starts on the day it is first read"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "19e7689f048830a5",
+ "print": {
+  "day": "2026-12-26",
+  "words": "72b256e413ffbf063cc3180a456ac203ff85db080da765663580bade27bc9201",
+  "exact": "28634e0bd1d0eedef8190b8199cd2adb3fa29a7a44592476f21c714226c7c58a",
+  "provisions": 220
+ }
+}

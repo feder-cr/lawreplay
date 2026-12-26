@@ -1,0 +1,33 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.chd.lu/sites/default/files/2023-04/Constitution_en%203%20langues.pdf",
+ "title": "Constitution du Grand-Duché de Luxembourg",
+ "country": "lu",
+ "language": "fr",
+ "publisher": "Chambre des Députés du Grand-Duché de Luxembourg",
+ "site": "https://www.chd.lu",
+ "licence": "Unless otherwise indicated, the reproduction of the information contained on this website is authorised for non-commercial purposes, on condition that the source is explicitly mentioned. (legal notice of www.chd.lu)",
+ "official": "The Chamber's brochure in French, Luxembourgish and German. Only the French text, as published in the Journal officiel, is authentic; the other two are free translations and are not here.",
+ "enacted": "1868-10-17",
+ "outdated": "This is the Chamber's brochure of the text of 1 July 2023. The Chamber adopted on 16 June 2026, in second vote, a new paragraph of article 15 on the freedom to end a pregnancy, and the state's database lists a consolidated version of 29 August 2026: neither is in this text.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "8ba9cbf0dad36f6a",
+ "print": {
+  "day": "2026-12-26",
+  "words": "07017f214b391eed9d98c9256c0bc75fb62d06b2e0b3146bdbe3cc5740b4ca1d",
+  "exact": "1784266108d426cc6432a8272e0d73a6d2f7dde26e83eb397c020f95a6b7eedc",
+  "provisions": 165
+ }
+}

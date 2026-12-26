@@ -1,0 +1,30 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://rmicourts.org/wp-content/uploads/2025-Const.pdf",
+ "title": "Constitution of the Republic of the Marshall Islands",
+ "country": "mh",
+ "language": "en",
+ "publisher": "Judiciary of the Republic of the Marshall Islands",
+ "site": "https://rmicourts.org",
+ "official": "The Judiciary's copy of the Constitution with the amendments certified on 26 May 2025. The Marshallese and English texts are equally authentic; the Marshallese prevails if they differ.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 46,
+ "method": "8172e6849e0bbb80",
+ "print": {
+  "day": "2026-12-26",
+  "words": "a5605779b4bebc2c372d75a414c54804ad50bcf843e97dc0a0285503d0d49325",
+  "exact": "989de3627951ff4562ceb4817c49c2aa5740b8514e33f38ee4dff71a0c4ff3c1",
+  "provisions": 139
+ }
+}

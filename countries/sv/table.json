@@ -1,0 +1,89 @@
+{
+ "country": "sv",
+ "name": "El Salvador",
+ "language": "es",
+ "publisher": "Asamblea Legislativa de El Salvador",
+ "site": "https://www.asamblea.gob.sv",
+ "licence": "Todos los derechos reservados, Asamblea Legislativa de El Salvador",
+ "official": "Constitution with its reforms, as the Assembly publishes it. The Diario Oficial is authentic.",
+ "acts": [
+  {
+   "key": "constitucion",
+   "id": "https://www.asamblea.gob.sv/sites/default/files/2026-05/1.%20CONSTITUCI%C3%93N%20DE%20LA%20REP%C3%9ABLICA.pdf",
+   "url": "https://www.asamblea.gob.sv/sites/default/files/2026-05/1.%20CONSTITUCI%C3%93N%20DE%20LA%20REP%C3%9ABLICA.pdf",
+   "title": "Constitución de la República de El Salvador",
+   "enacted": "1983-12-15",
+   "published": "1983-12-16",
+   "has": "La presente Constitución entrará en vigencia el día veinte de diciembre de mil novecientos ochenta y tres",
+   "known_errors": [{"at": "art_75", "why": "the text layer of the PDF gives the digit 1 where the page shows a small o (font WPTypographicSymbols): the items read 11- to 41- where the page shows 1o- to 4o-"}, {"at": "art_133", "why": "the text layer of the PDF gives the digit 1 where the page shows a small o (font WPTypographicSymbols): the items read 11- to 41- where the page shows 1o- to 4o-"}, {"at": "art_152", "why": "the text layer of the PDF gives the digit 1 where the page shows a small o (font WPTypographicSymbols): the items read 11- to 51- where the page shows 1o- to 5o-"}, {"at": "art_195", "why": "the same font gives the digit 0 where the page shows a small a: the text reads 20 Y 40 where the page shows 2a Y 4a"}]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {"unwrap": "page"},
+   {"name": "line[@running]", "as": "runline"},
+   {"name": "line[@size=6]", "as": "initials"},
+   {"name": "line[@size=6.5]", "as": "glue"},
+   {"name": "line", "re": "^\\.- ", "as": "glue"},
+   {"name": "line[@bold]", "re": "^TITULO [IVX]+$", "as": "titlehead"},
+   {"name": "line[@bold]", "re": "^CAPITULO ([IVX]+|UNICO)$", "as": "chaphead"},
+   {"name": "line[@bold]", "re": "^SECCION (PRIMERA|SEGUNDA|TERCERA|CUARTA)$", "as": "sechead"},
+   {"name": "line[@bold]", "re": "^Art\\. \\d+\\.-", "as": "arthead"},
+   {"name": "line[@bold]", "re": "^DISPOSICIÓN TRANSITORIA\\.$", "as": "transhead"},
+   {"name": "line[@bold]", "re": "^DADO EN EL SALON", "as": "dadohead"},
+   {"name": "line", "re": "^D\\. O\\. N° 234$", "as": "pubhead"},
+   {"name": "line[@size=18]", "as": "doctitle"},
+   {"name": "line[@x~=^(103|104|105|106|107|108|109|11\\d|120|121|122)$]", "as": "first"},
+   {"mark": "arthead", "re": "Art\\. \\d+\\.-", "as": "no"},
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {"match": "titlehead", "as": "title"},
+     {"match": "transhead", "as": "transitory"},
+     {"match": "dadohead", "as": "signatures"},
+     {"match": "pubhead", "as": "appendix"}
+    ]
+   },
+   {"group": "title", "starts": [{"match": "chaphead", "as": "chapter"}]},
+   {"group": "chapter", "starts": [{"match": "sechead", "as": "sec"}]},
+   {"group": ["title", "chapter", "sec"], "starts": [{"match": "arthead", "as": "art"}]},
+   {"group": ["top", "art", "transitory"], "starts": [{"match": "first", "as": "p"}]},
+   {"name": "signatures/line", "as": "sig"},
+   {"name": "signatures/first", "as": "sig"}
+  ],
+  "provisions": [
+   {"match": "top", "name": "preamble"},
+   {"match": "title", "kind": "tit", "id": "titlehead", "re": "TITULO ([IVX]+)"},
+   {"match": "chapter", "kind": "chp", "id": "chaphead", "re": "CAPITULO ([IVX]+|UNICO)", "nest": true},
+   {"match": "sec", "kind": "sec", "id": "sechead", "re": "SECCION (\\w+)", "nest": true},
+   {"match": "art", "kind": "art", "id": "arthead/no", "re": "(\\d+)"},
+   {"match": "transitory", "name": "transitory"},
+   {"match": "signatures", "name": "signatures"},
+   {"match": "appendix", "name": "appendix"}
+  ],
+  "roles": [
+   {"match": "runline", "role": "out", "why": "running header, footer and page number of the publisher"},
+   {"match": "initials", "role": "out", "why": "initials and dates of the publisher's typists"},
+   {"match": "appendix", "role": "out", "why": "publisher's data on publication, list of reform decrees and notes", "keep": true},
+   {"match": "art[.~=^Art\\. 210\\.- DEROGADO\\.]", "role": "gone", "why": "repealed by D. L. 235/2025, and still printed"},
+   {"match": "no", "role": "num"},
+   {"match": "titlehead", "role": "num"},
+   {"match": "chaphead", "role": "num"},
+   {"match": "sechead", "role": "num"},
+   {"match": "title/line[@bold]", "role": "heading"},
+   {"match": "chapter/line[@bold]", "role": "heading"},
+   {"match": "sec/line[@bold]", "role": "heading"},
+   {"match": "top", "role": "text"},
+   {"match": "art", "role": "text"},
+   {"match": "transitory", "role": "text"},
+   {"match": "signatures", "role": "text"}
+  ],
+  "blocks": ["p", "sig", "doctitle", "dadohead", "transhead"],
+  "spaced": ["line", "first", "arthead"],
+  "clean": [
+   {"re": "\\(\\d{1,2}\\)", "why": "number of the reform decree that changed the passage, listed at the end of the file", "keep": true}
+  ]
+ }
+}

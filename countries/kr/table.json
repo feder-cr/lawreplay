@@ -1,0 +1,208 @@
+{
+ "country": "kr",
+ "name": "South Korea",
+ "language": "en",
+ "publisher": "Korea Legislation Research Institute (한국법제연구원)",
+ "site": "https://elaw.klri.re.kr",
+ "official": "The English translation of the Korea Legislation Research Institute, a government research institute. Only the Korean text is the law.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=1&lang=ENG",
+   "url": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=1&lang=ENG",
+   "title": "Constitution of the Republic of Korea",
+   "enacted": "1987-10-29",
+   "has": "until such time as the new organizations are created under this Constitution",
+   "gaps": [
+    {
+     "why": "This is an English translation, not the Korean text that is the law."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {
+    "name": "div[@id]",
+    "re": "^ADDENDA",
+    "as": "addenda"
+   },
+   {
+    "name": "div[@class=lastUpdate]",
+    "as": "updated"
+   },
+   {
+    "group": "div[@id=lawcontent]",
+    "before": "top",
+    "starts": [
+     {
+      "match": "div[@class=CT]",
+      "as": "chap"
+     },
+     {
+      "match": "addenda",
+      "as": "tail"
+     },
+     {
+      "match": "updated",
+      "as": "foot"
+     }
+    ]
+   },
+   {
+    "group": "chap",
+    "starts": [
+     {
+      "match": "div[@class=ST]",
+      "as": "secn"
+     }
+    ]
+   },
+   {
+    "group": "secn",
+    "starts": [
+     {
+      "match": "div[@class=UT]",
+      "as": "subs"
+     }
+    ]
+   },
+   {
+    "group": "addenda",
+    "starts": [
+     {
+      "match": "div[@class=article]",
+      "as": "adart"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "div//div",
+    "re": "CHAPTER ([IVX]+)"
+   },
+   {
+    "match": "secn",
+    "kind": "sec",
+    "nest": true,
+    "id": "div//div",
+    "re": "SECTION (\\d+)"
+   },
+   {
+    "match": "subs",
+    "kind": "subsec",
+    "nest": true,
+    "id": "div//div",
+    "re": "Sub-Section (\\d+)"
+   },
+   {
+    "match": "div[@class=JO]",
+    "kind": "art",
+    "id": "div//td",
+    "re": "Article (\\d+)"
+   },
+   {
+    "match": "adart",
+    "kind": "art",
+    "nest": true,
+    "id": "div",
+    "re": "Article (\\d+)"
+   },
+   {
+    "match": "addenda",
+    "name": "addenda"
+   }
+  ],
+  "roles": [
+   {
+    "match": "head",
+    "role": "out",
+    "why": "head of the web page: title, style and script"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script"
+   },
+   {
+    "match": "caption",
+    "role": "out",
+    "why": "caption of the publisher's table for screen readers"
+   },
+   {
+    "match": "div[@class=history_title]",
+    "role": "out",
+    "why": "the publisher's line on the history of the text, shown and hidden"
+   },
+   {
+    "match": "updated",
+    "role": "out",
+    "why": "date of the publisher's last update of the page"
+   },
+   {
+    "match": "div[@class=lawname]",
+    "role": "heading"
+   },
+   {
+    "match": "div[@class=articletitle]",
+    "role": "num"
+   },
+   {
+    "match": "div[@class=chapter]",
+    "role": "head",
+    "split": "^(CHAPTER [IVX]+) (.*)$"
+   },
+   {
+    "match": "div[@class=section]",
+    "role": "head",
+    "split": "^(SECTION \\d+) (.*)$"
+   },
+   {
+    "match": "div[@class=subsection]",
+    "role": "head",
+    "split": "^(Sub-Section \\d+) (.*)$"
+   },
+   {
+    "match": "div[@class=addenda]",
+    "role": "heading"
+   },
+   {
+    "match": "adart/div[@class=article]",
+    "role": "num"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "chap",
+    "role": "text"
+   },
+   {
+    "match": "div[@class=JO]",
+    "role": "text"
+   },
+   {
+    "match": "addenda",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "div",
+   "tr",
+   "p",
+   "br"
+  ],
+  "spaced": [
+   "td"
+  ]
+ }
+}

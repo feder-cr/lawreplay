@@ -1,0 +1,152 @@
+{
+ "country": "dj",
+ "name": "Djibouti",
+ "language": "fr",
+ "publisher": "Présidence de la République de Djibouti",
+ "site": "https://www.presidence.dj",
+ "official": "Text on the site of the Presidency. Article 93 says the Constitution is published in French and Arabic in the Journal Officiel, the French text being authoritative.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.presidence.dj/page/constitution",
+   "url": "https://www.presidence.dj/page/constitution",
+   "title": "Constitution de la République de Djibouti",
+   "has": "Les dispositions relatives à son organisation et à son fonctionnement seront fixées par une loi organique."
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {
+    "group": "div[@class=top-content]",
+    "starts": [
+     {
+      "match": "p[.=Préambule]",
+      "as": "corps"
+     }
+    ]
+   },
+   {
+    "name": "corps/h3",
+    "as": "p"
+   },
+   {
+    "group": "corps",
+    "before": "preambule",
+    "starts": [
+     {
+      "match": "p[.~=^TITRE (I|V|X)+\\b]",
+      "as": "titre"
+     },
+     {
+      "match": "p[.~=^ARTICLE \\d+ ?:]",
+      "as": "artcl"
+     },
+     {
+      "match": "p[.=INDEX ANALYTIQUE DE LA CONSTITUTION]",
+      "as": "index"
+     }
+    ]
+   },
+   {
+    "mark": "titre/p",
+    "re": "TITRE (I|V|X)+\\s*:?",
+    "as": "no"
+   },
+   {
+    "mark": "artcl/p",
+    "re": "ARTICLE \\d+\\s*:",
+    "as": "no"
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preambule",
+    "name": "preamble"
+   },
+   {
+    "match": "titre",
+    "kind": "title",
+    "id": "p/no",
+    "re": "TITRE (\\w+)"
+   },
+   {
+    "match": "artcl",
+    "kind": "art",
+    "id": "p/no",
+    "re": "(\\d+)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "head",
+    "role": "out",
+    "why": "head of the web page"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script of the web page"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "menu and banner of the web page"
+   },
+   {
+    "match": "footer",
+    "role": "out",
+    "why": "footer of the web page"
+   },
+   {
+    "match": "button",
+    "role": "out",
+    "why": "button of the web page"
+   },
+   {
+    "match": "h1",
+    "role": "out",
+    "why": "heading of the web page"
+   },
+   {
+    "match": "div[@class=top-content]/p",
+    "role": "out",
+    "why": "table of contents of the web page"
+   },
+   {
+    "match": "index",
+    "role": "out",
+    "why": "analytical index added by the publisher"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "titre",
+    "role": "heading"
+   },
+   {
+    "match": "preambule/p[.=Préambule]",
+    "role": "heading"
+   },
+   {
+    "match": "preambule",
+    "role": "text"
+   },
+   {
+    "match": "artcl",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "h2",
+   "br",
+   "li"
+  ],
+  "spaced": [
+   "no"
+  ]
+ }
+}

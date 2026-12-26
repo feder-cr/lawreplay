@@ -1,0 +1,17 @@
+{
+ "state": "Sweden",
+ "language": "sv",
+ "publisher": "Riksdagen (open data, SFS register; text from Regeringskansliet)",
+ "site": "https://data.riksdagen.se",
+ "laws": "https://data.riksdagen.se",
+ "act": "Regeringsformen (1974:152), Sweden's Instrument of Government",
+ "sample": "https://data.riksdagen.se/dokument/sfs-1974-152.html",
+ "has": "Talmannen utfärdar förordnande för statsministern på riksdagens vägnar.",
+ "past": "none",
+ "official": "Riksdagen's open data holds the SFS act with its consolidated text (Omtryck, changed up to SFS 2026:1895). Full text is from the Government Offices (Regeringskansliet).",
+ "gazette": {
+  "name": "Svensk författningssamling",
+  "site": "https://svenskforfattningssamling.se"
+ },
+ "note": "The HTML page gives the whole act with its amendments. Only the current consolidated text is given; the page has no structured list of the amending acts."
+}

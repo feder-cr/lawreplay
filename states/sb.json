@@ -1,0 +1,12 @@
+{
+ "state": "Solomon Islands",
+ "language": "en",
+ "publisher": "Attorney General's Chambers",
+ "site": "https://www.solomons.gov.sb",
+ "laws": "https://www.solomons.gov.sb",
+ "act": "Constitution of Solomon Islands (1978)",
+ "gazette": {
+  "name": "Solomon Islands Gazette"
+ },
+ "note": "solomons.gov.sb answers HTTP 307 (temporary redirect) to every address. The PDF address on siec.gov.sb (Electoral Commission) gives an HTML page, not the act. PacLII's 2024 reprint is not an official service."
+}

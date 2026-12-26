@@ -1,0 +1,558 @@
+{
+ "country": "mu",
+ "name": "Mauritius",
+ "language": "en",
+ "publisher": "Attorney General's Office, Government of Mauritius (Laws of Mauritius)",
+ "site": "https://attorneygeneral.govmu.org",
+ "licence": "Copies allowed in compliance with the Copyright Act of Mauritius; \"you should not publish, disseminate or incorporate, in written or electronic form, the legislations for commercial use without the prior approval of the Solicitor General\"",
+ "official": "Revised Laws of Mauritius published by the Attorney General's Office; the Constitution is the Revised Laws text as one PDF with a text layer.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://attorneygeneral.govmu.org/Documents/Laws%20of%20Mauritius/Constitutions/THE%20CONSTITUTION,%20GN%2054%20of%201968.pdf",
+   "url": "https://attorneygeneral.govmu.org/Documents/Laws%20of%20Mauritius/Constitutions/THE%20CONSTITUTION,%20GN%2054%20of%201968.pdf",
+   "title": "Constitution of Mauritius",
+   "enacted": "1968-03-12",
+   "has": "Court and I will do right to all manner of people after the laws and usages of Mauritius without fear or favour",
+   "gaps": [
+    {
+     "why": "This is the publisher's Revised Laws text (the site says updated to 30 June 2017); the latest amendment it notes is Act 35 of 2011. Whether later amendments exist was not established."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page/line[@x~=^(176|177|200)$]",
+    "re": "^(Revised Laws of Mauritius|The Constitution)$",
+    "as": "rh"
+   },
+   {
+    "name": "page/line",
+    "re": "^(\\[Issue \\d+\\] )?CON – \\d+( \\(\\d\\))?( \\[Issue \\d+\\])?$",
+    "as": "rh"
+   },
+   {
+    "name": "page/line[@size=8]",
+    "re": "^(\\d\\. )?\\d{4} c \\d+ \\(UK\\)\\.$",
+    "as": "foot"
+   },
+   {
+    "name": "page/line[@size=5.5]",
+    "re": "^\\*$",
+    "as": "foot"
+   },
+   {
+    "name": "page/line[@size=8]",
+    "re": "^\\[(S\\. 73A .*repealed|Fourth Sch\\. repealed)",
+    "as": "repealnote"
+   },
+   {
+    "name": "page/line[@size=8]",
+    "re": "^\\[(S\\. |Para\\. |Second Sch|Third Sch|Chapter |EDITORIAL)",
+    "as": "note"
+   },
+   {
+    "name": "page/line[@size=8]",
+    "re": "^(\\d{1,2} [A-Z][a-z]+ \\d{4}\\.\\]|w\\.e\\.f\\.|s\\. \\d|Act \\d|Khoyratty)",
+    "as": "note"
+   },
+   {
+    "name": "page[@n=69]/line",
+    "re": "^continued on page CON – 67$",
+    "as": "leaf"
+   },
+   {
+    "name": "page[@n=95]/line",
+    "re": "^THIRD SCHEDULE—continued$",
+    "as": "contin"
+   },
+   {
+    "name": "page[@n=3]/line[@bold]",
+    "re": "^PART I$",
+    "as": "bodystart"
+   },
+   {
+    "name": "page[@n=3]/line[@bold]",
+    "re": "^THE CONSTITUTION$",
+    "as": "title"
+   },
+   {
+    "name": "page[@n=96]/line[@bold]",
+    "re": "^PART II$",
+    "as": "part2"
+   },
+   {
+    "name": "page[@n=105]/line[@bold]",
+    "re": "^PART III ",
+    "as": "part3"
+   },
+   {
+    "name": "page[@n=223]/rh",
+    "re": "CON – 135 ",
+    "as": "regs2"
+   },
+   {
+    "name": "page/line[@bold]",
+    "re": "^CHAPTER [IVXA]+ –",
+    "as": "chaphead"
+   },
+   {
+    "name": "page/line[@bold]",
+    "re": "^(FREEDOMS OF INDIVIDUAL|THE REPUBLIC OF MAURITIUS)$",
+    "as": "chapcont"
+   },
+   {
+    "name": "page/line[@bold]",
+    "re": "^PART (I|II) – ",
+    "as": "parthead"
+   },
+   {
+    "name": "page/line[@bold]",
+    "re": "^FIRST SCHEDULE$",
+    "as": "s1head"
+   },
+   {
+    "name": "page/line[@bold]",
+    "re": "^SECOND SCHEDULE$",
+    "as": "s2head"
+   },
+   {
+    "name": "page/line[@bold]",
+    "re": "^THIRD SCHEDULE$",
+    "as": "s3head"
+   },
+   {
+    "name": "page/line[@bold]",
+    "re": "^FOURTH SCHEDULE$",
+    "as": "s4head"
+   },
+   {
+    "name": "page/line[@bold]",
+    "re": "^(102A|6)\\. —$",
+    "as": "dashhead"
+   },
+   {
+    "name": "page/line[@bold][@size=10][@x~=^(57|58)$]",
+    "re": "^\\d+[A-Z]?\\. ",
+    "as": "sechead"
+   },
+   {
+    "name": "page/line[@bold][@size=10][@x~=^(57|58)$]",
+    "re": "^(powers|Commissioner)$",
+    "as": "seccont"
+   },
+   {
+    "name": "page/line[@bold][@size=9.5][@x~=^(57|58)$]",
+    "re": "^\\d\\. ",
+    "as": "parhead"
+   },
+   {
+    "name": "page/line[@bold][@size=9.5]",
+    "re": "^(OATH |OR OTHER MINISTER|JUDICIAL OATH)",
+    "as": "oathhead"
+   },
+   {
+    "name": "page/line[@x~=^(6\\d|7\\d|8\\d)$][@gap~=^(14|15|16|17|18|19|2\\d|3\\d|4\\d|5\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "page/line[@x~=^(6\\d|7\\d)$]",
+    "re": "^(\\(\\d+[A-Z]?\\)|“|Provided |I, )",
+    "as": "first"
+   },
+   {
+    "name": "page/line[@x~=^(8\\d|9\\d|1\\d\\d)$]",
+    "re": "^(\\([a-z]{1,4}\\)|\\([A-Z]\\)|“|Provided )",
+    "as": "first"
+   },
+   {
+    "name": "page/line[@x~=^(57|58)$][@size~=^(10|9\\.5)$][@gap~=^(14|15|16|17|18|19|2\\d|3\\d|4\\d|5\\d)$]",
+    "re": "^(and[ ,]|or |except |Provided |shall not be passed |those benefits |the Ombudsman shall report |a supplementary estimate |whichever )",
+    "as": "first"
+   },
+   {
+    "name": "page[@n=6]/line",
+    "re": "^and who is not released",
+    "as": "first"
+   },
+   {
+    "name": "page[@n=24]/line",
+    "re": "^shall be entitled, upon",
+    "as": "first"
+   },
+   {
+    "name": "page[@n=85]/foot[@size=5.5]",
+    "as": "star"
+   },
+   {
+    "group": "page[@n=85]",
+    "starts": [
+     {
+      "match": "star",
+      "as": "fstar"
+     }
+    ]
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "mark": "foot",
+    "re": "\\d(?=\\.)",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "front",
+    "starts": [
+     {
+      "match": "bodystart",
+      "as": "act"
+     },
+     {
+      "match": "part2",
+      "as": "regs"
+     },
+     {
+      "match": "part3",
+      "as": "digest"
+     },
+     {
+      "match": "regs2",
+      "as": "regs"
+     }
+    ]
+   },
+   {
+    "group": "act",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chapter"
+     },
+     {
+      "match": "s1head",
+      "as": "sched1"
+     },
+     {
+      "match": "s2head",
+      "as": "sched2"
+     },
+     {
+      "match": "s3head",
+      "as": "sched3"
+     },
+     {
+      "match": "s4head",
+      "as": "sched4"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chapter",
+     "part"
+    ],
+    "starts": [
+     {
+      "match": "sechead",
+      "as": "sec"
+     },
+     {
+      "match": "dashhead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": "sched1",
+    "starts": [
+     {
+      "match": "parhead",
+      "as": "para"
+     },
+     {
+      "match": "dashhead",
+      "as": "para"
+     }
+    ]
+   },
+   {
+    "name": "sched2/line[@x~=^(77|78)$]",
+    "as": "first"
+   },
+   {
+    "group": [
+     "act",
+     "chapter",
+     "part",
+     "sec",
+     "sched1",
+     "para",
+     "sched2",
+     "sched3"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   },
+   {
+    "mark": "sechead",
+    "re": "\\d+[A-Z]?\\.",
+    "as": "no"
+   },
+   {
+    "mark": "parhead",
+    "re": "\\d\\.",
+    "as": "no"
+   },
+   {
+    "mark": "dashhead",
+    "re": "\\d+[A-Z]?\\.",
+    "as": "no"
+   },
+   {
+    "mark": "chaphead",
+    "re": "CHAPTER [IVXA]+ –",
+    "as": "no"
+   },
+   {
+    "mark": "parthead",
+    "re": "PART [IVX]+ –",
+    "as": "no"
+   }
+  ],
+  "provisions": [
+   {
+    "match": "act",
+    "name": "preamble"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chaphead/no",
+    "re": "CHAPTER ([IVXA]+)"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "nest": true,
+    "id": "parthead/no",
+    "re": "PART ([IVX]+)"
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "dashhead/no",
+    "re": "(\\d+[A-Z]?)",
+    "maybe": true
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "sechead/no",
+    "re": "(\\d+[A-Z]?)"
+   },
+   {
+    "match": "sched1",
+    "name": "schedule_1"
+   },
+   {
+    "match": "sched2",
+    "name": "schedule_2"
+   },
+   {
+    "match": "sched3",
+    "name": "schedule_3"
+   },
+   {
+    "match": "sched4",
+    "name": "schedule_4"
+   },
+   {
+    "match": "para",
+    "kind": "par",
+    "nest": true,
+    "id": "dashhead/no",
+    "re": "(\\d)",
+    "maybe": true
+   },
+   {
+    "match": "para",
+    "kind": "par",
+    "nest": true,
+    "id": "parhead/no",
+    "re": "(\\d)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "rh",
+    "role": "out",
+    "why": "running head and page number"
+   },
+   {
+    "match": "front",
+    "role": "out",
+    "why": "publisher's title page, note on the origin of the text and arrangement of sections"
+   },
+   {
+    "match": "regs",
+    "role": "out",
+    "why": "another document of the same file: the Orders, Regulations and Rules made under the Constitution (Part II of the chapter)"
+   },
+   {
+    "match": "digest",
+    "role": "out",
+    "why": "publisher's digest of court decisions on the Constitution (Part III of the chapter)"
+   },
+   {
+    "match": "bodystart",
+    "role": "out",
+    "why": "number of the Part in the publisher's volume"
+   },
+   {
+    "match": "leaf",
+    "role": "out",
+    "why": "publisher's loose-leaf mark sending the reader to the next page"
+   },
+   {
+    "match": "contin",
+    "role": "out",
+    "why": "heading of the Third Schedule repeated on the next page"
+   },
+   {
+    "match": "foot",
+    "role": "out",
+    "why": "publisher's footnote with the citation of an Act, kept as a note where its mark stands"
+   },
+   {
+    "match": "fstar",
+    "role": "out",
+    "why": "publisher's footnote with the citation of an Act, kept as a note where its mark stands"
+   },
+   {
+    "match": "repealnote",
+    "role": "gone"
+   },
+   {
+    "match": "note",
+    "role": "out",
+    "keep": true,
+    "why": "publisher's note on amendments, or editorial note"
+   },
+   {
+    "match": "sup",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "dashhead",
+    "role": "gone"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "title",
+    "role": "heading"
+   },
+   {
+    "match": "chaphead",
+    "role": "heading"
+   },
+   {
+    "match": "chapcont",
+    "role": "heading"
+   },
+   {
+    "match": "parthead",
+    "role": "heading"
+   },
+   {
+    "match": "sechead",
+    "role": "heading"
+   },
+   {
+    "match": "seccont",
+    "role": "heading"
+   },
+   {
+    "match": "parhead",
+    "role": "heading"
+   },
+   {
+    "match": "s1head",
+    "role": "heading"
+   },
+   {
+    "match": "s2head",
+    "role": "heading"
+   },
+   {
+    "match": "s3head",
+    "role": "heading"
+   },
+   {
+    "match": "s4head",
+    "role": "heading"
+   },
+   {
+    "match": "act",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "oathhead"
+  ],
+  "footnotes": [
+   {
+    "mark": "sup",
+    "to": ".",
+    "note": "foot",
+    "id": "no",
+    "drop": "^(\\d\\.|\\*) "
+   },
+   {
+    "mark": "sup",
+    "to": ".",
+    "note": "fstar",
+    "id": "star",
+    "drop": "^(\\d\\.|\\*) "
+   }
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "chaphead",
+   "chapcont",
+   "parthead",
+   "sechead",
+   "seccont",
+   "parhead",
+   "oathhead",
+   "s1head",
+   "s2head",
+   "s3head",
+   "s4head",
+   "title"
+  ]
+ }
+}

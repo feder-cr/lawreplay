@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://giwmscdnone.gov.np/media/files/Constitution%20of%20Nepal%20(2nd%20amd.%20English)_xf33zb3.pdf",
+ "title": "The Constitution of Nepal",
+ "country": "np",
+ "language": "en",
+ "publisher": "Nepal Law Commission",
+ "site": "https://lawcommission.gov.np",
+ "official": "The Law Commission's English PDF of the constitution with the First (2016) and Second (2020) Amendments. The authentic text is the Nepali one in the Nepal Gazette.",
+ "enacted": "2015-09-20",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 4,
+ "method": "16d769a94864e7cb",
+ "print": {
+  "day": "2026-12-26",
+  "words": "18b37f0a532e9b88ecadb0b903c0131464455b13d5f4a62d85eff0387aa4c8b7",
+  "exact": "1810f33dd7e5cd805328661095a3e669969f3e5c6bc9151144a98b2f6972f1bd",
+  "provisions": 353
+ }
+}

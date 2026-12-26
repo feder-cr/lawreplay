@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "http://legislacion.asamblea.gob.ni/Normaweb.nsf/b34f77cd9d23625e06257265005d21fa/76aede617857465d06258c360052b2e4",
+ "title": "Constitución Política de la República de Nicaragua",
+ "country": "ni",
+ "language": "es",
+ "publisher": "Asamblea Nacional de la República de Nicaragua",
+ "site": "http://legislacion.asamblea.gob.ni",
+ "official": "The National Assembly's database of laws prints the full text of the Constitution with the reforms of Ley N°. 1234; the authentic publication is La Gaceta, Diario Oficial.",
+ "enacted": "1986-11-19",
+ "outdated": "The reform of Articles 23 and 25 on nationality, passed in its second legislature on 14 January 2026 (reported by the press), is not in it. The database links this document as the latest published text.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "01c09bd3ff4fde63",
+ "print": {
+  "day": "2026-12-26",
+  "words": "fad31208bcbb9e7f6e752cbb8ad9f10dc32ca3cbae281b678be904454a86d8d3",
+  "exact": "9440199c6a1b8c77afeb53faadb2209eb647997a333b5942b64ff36afda7b4a4",
+  "provisions": 222
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://cms.parliament.gov.bt/uploads/Constitution_Dzongkha_n_english_1a63683445.pdf",
+ "title": "The Constitution of the Kingdom of Bhutan",
+ "country": "bt",
+ "language": "en",
+ "publisher": "Parliament of Bhutan",
+ "site": "https://cms.parliament.gov.bt",
+ "official": "The Parliament's bilingual edition. Article 35(4): the Dzongkha and English texts are each equally authoritative and the courts reconcile a difference in meaning. Only the English text is kept here.",
+ "enacted": "2008-07-18",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "a51f6454337ea949",
+ "print": {
+  "day": "2026-12-26",
+  "words": "fdf4f8f19618e272bd7a26d3c1ce55f0036244ea29184bf6c48bc41e5100c9a0",
+  "exact": "184bda65d81cceb4f72b35532b9b34eccf614c901a12d06376244aceeb459e1f",
+  "provisions": 40
+ }
+}

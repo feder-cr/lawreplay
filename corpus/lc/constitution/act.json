@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.govt.lc/media.govt.lc/www/resources/legislation/ConstitutionOfSaintLucia.pdf",
+ "title": "Constitution of Saint Lucia",
+ "country": "lc",
+ "language": "en",
+ "publisher": "Government of Saint Lucia",
+ "site": "https://www.govt.lc",
+ "official": "Revised Edition of the Laws of Saint Lucia (Cap. 1.01), prepared by the Law Revision Commissioner, as published on the government's site.",
+ "enacted": "1978-12-20",
+ "outdated": "This revised edition shows the law as at 31 December 2006. Act 2 of 2023 (in force on 9 March 2023: appeals to the Caribbean Court of Justice) and Act 7 of 2023 are not in it.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "943818362555d6a4",
+ "print": {
+  "day": "2026-12-26",
+  "words": "fd6cde22da95a70318c4c784ceb337da87eecc16b2bad4607ef100ce2cbe5c9a",
+  "exact": "30cd2fc2f3f5980ea22a2dc227978f5e1c1188cb9c0c5a7dc3a5fad5682e3d10",
+  "provisions": 151
+ }
+}

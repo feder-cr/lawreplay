@@ -1,0 +1,46 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.parliament.lk/files/pdf/constitution.pdf",
+ "title": "The Constitution of the Democratic Socialist Republic of Sri Lanka",
+ "country": "lk",
+ "language": "en",
+ "publisher": "Parliament of Sri Lanka (Parliament Secretariat)",
+ "site": "https://www.parliament.lk",
+ "official": "Revised Edition 2023, as amended up to 31st October 2022: the file calls itself an unofficial edition of the Parliament Secretariat.",
+ "outdated": "This edition stops at 31 October 2022. The Twenty Second Amendment, certified on 25 September 2026 (https://www.parliament.lk/uploads/acts/gbills/english/6433.pdf), changes Articles 107(5) and 137: it is not in this text.",
+ "gaps": [
+  {
+   "why": "The National Flag (Second Schedule) and the words and music of the National Anthem (Third Schedule) are pictures in the PDF: the record has only their titles."
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "art_4lD",
+   "why": "the PDF prints the number of Article 41D as 4lD, with a letter l"
+  },
+  {
+   "at": "art_l28",
+   "why": "the PDF prints the number of Article 128 as l28, with a letter l"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 84,
+ "method": "acca416ead524fab",
+ "print": {
+  "day": "2026-12-26",
+  "words": "a836c96f3a686f18248599a4f647a05cc4be9dd78374fd1d911a0d3cdaa06d95",
+  "exact": "6aa840f71f4d73138a728b934a877493ceceaaf8af7cdc59763c2012cd81eca5",
+  "provisions": 300
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "state": "Mozambique",
+ "language": "pt",
+ "publisher": "Assembleia da República de Moçambique",
+ "site": "https://www.parlamento.mz",
+ "laws": "https://www.parlamento.mz/?page_id=989",
+ "act": "Constituição da República de Moçambique (2004, as revised in 2018)",
+ "sample": "https://www.parlamento.mz/wp-content/uploads/2022/08/Constittuicao_Republica.pdf",
+ "has": "A Constituição entra em vigor no dia imediato ao da validação e proclamação dos resultados eleitorais das Eleições Gerais de 2004.",
+ "official": "The Parliament's manual edition of the Constitution as revised in 2018, listed as in force; the authentic text is in the Boletim da República.",
+ "gazette": {
+  "name": "Boletim da República",
+  "site": "https://www.inm.gov.mz"
+ },
+ "note": "The text lacks the 2023 revision of article 311. Parliament's Boletim da República copy of the 2018 text is a scan. inm.gov.mz times out."
+}

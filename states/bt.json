@@ -1,0 +1,12 @@
+{
+ "state": "Bhutan",
+ "language": "en",
+ "publisher": "Parliament of Bhutan",
+ "site": "https://cms.parliament.gov.bt",
+ "laws": "https://oag.gov.bt/language/en/resources/acts-2/",
+ "act": "The Constitution of the Kingdom of Bhutan (2008)",
+ "sample": "https://cms.parliament.gov.bt/uploads/Constitution_Dzongkha_n_english_1a63683445.pdf",
+ "has": "Parliament shall have the power to amend by way of addition, variation, or repeal the provisions of this Constitution",
+ "official": "Parliament's bilingual edition (ISBN 99936-754-0-7). Article 35(4): the Dzongkha and English texts are each equally authoritative and courts reconcile a difference in meaning.",
+ "note": "In the PDF the English text extracts; the Dzongkha comes out garbled. www.nab.gov.bt fails the certificate host name check. Other copies: dlgdm.gov.bt/storage/upload-documents/2021/9/20/Constitution-of-bhutan-2008.pdf, gov.bt/constitution-of-bhutan/"
+}

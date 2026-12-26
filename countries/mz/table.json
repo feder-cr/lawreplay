@@ -1,0 +1,287 @@
+{
+ "country": "mz",
+ "name": "Mozambique",
+ "language": "pt",
+ "publisher": "Assembleia da República de Moçambique",
+ "site": "https://www.parlamento.mz",
+ "official": "The Parliament's manual edition of the Constitution as revised in 2018, listed as in force on its site. The authentic text is that of the Boletim da República, of which the Parliament offers a scan.",
+ "acts": [
+  {
+   "key": "constituicao",
+   "id": "https://www.parlamento.mz/wp-content/uploads/2022/08/Constittuicao_Republica.pdf",
+   "url": "https://www.parlamento.mz/wp-content/uploads/2022/08/Constittuicao_Republica.pdf",
+   "title": "Constituição da República de Moçambique",
+   "enacted": "2004-11-16",
+   "has": "A Constituição entra em vigor no dia imediato ao da validação e proclamação dos resultados eleitorais das Eleições Gerais de 2004.",
+   "outdated": "The point revision of 2023 (article 311, on the first district elections) is not in this file: paragraph 3 of article 311 still says that they take place in 2024. No text of that revision was found on the Parliament's site.",
+   "known_errors": [
+    {
+     "at": "conclusions",
+     "why": "the edition prints the day of promulgation as 16 November 2014; the Assembly approved the text on 16 November 2004, and the President who signs it left office in 2005"
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "line[@size=6]",
+    "as": "pagenumber"
+   },
+   {
+    "name": "line[@size=7]",
+    "as": "header"
+   },
+   {
+    "name": "page[@n=1]/line",
+    "as": "cover"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@size=11]",
+    "re": "^(CONSTITUIÇÃO DA REPÚBLICA|Preâmbulo)$",
+    "as": "preamblehead"
+   },
+   {
+    "name": "line[@size=11]",
+    "re": "^TÍTULO [IVXL]+$",
+    "as": "titlehead"
+   },
+   {
+    "name": "line[@size=11]",
+    "re": "^CAPÍTULO ([IVXL]+|ÚNICO)$",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line[@size=11]",
+    "re": "^SECÇÃO [IVX]+$",
+    "as": "sectionhead"
+   },
+   {
+    "name": "line[@size=11]",
+    "re": "^Artigo \\d+$",
+    "as": "articlehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^\\(",
+    "as": "subhead"
+   },
+   {
+    "name": "line[@bold][@gap~=^(11|12|13|14|15)$]",
+    "re": "^[^\\d(].*\\)$",
+    "as": "subhead"
+   },
+   {
+    "name": "line",
+    "re": "^Aprovada pela Assembleia da República",
+    "as": "closing"
+   },
+   {
+    "name": "line",
+    "re": "^(\\d+\\. |[a-z]\\) )",
+    "as": "first"
+   },
+   {
+    "name": "line[@gap~=^(19|2\\d|3\\d|4\\d|5\\d)$]",
+    "as": "first"
+   },
+   {
+    "mark": "titlehead",
+    "re": "TÍTULO [IVXL]+",
+    "as": "no"
+   },
+   {
+    "mark": "chapterhead",
+    "re": "CAPÍTULO ([IVXL]+|ÚNICO)",
+    "as": "no"
+   },
+   {
+    "mark": "sectionhead",
+    "re": "SECÇÃO [IVX]+",
+    "as": "no"
+   },
+   {
+    "mark": "articlehead",
+    "re": "Artigo \\d+",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "title"
+     }
+    ]
+   },
+   {
+    "group": "title",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": "chap",
+    "starts": [
+     {
+      "match": "sectionhead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": [
+     "title",
+     "chap",
+     "sec"
+    ],
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "art"
+     },
+     {
+      "match": "closing",
+      "as": "end"
+     },
+     {
+      "match": "chap",
+      "as": "part"
+     },
+     {
+      "match": "sec",
+      "as": "part"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "art",
+     "end"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "title",
+    "kind": "title",
+    "id": "titlehead/no",
+    "re": "TÍTULO ([IVXL]+)"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "nest": true,
+    "id": "chapterhead/no",
+    "re": "CAPÍTULO ([IVXL]+|ÚNICO)"
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "nest": true,
+    "id": "sectionhead/no",
+    "re": "SECÇÃO ([IVX]+)"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "articlehead/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "end",
+    "name": "conclusions"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "running header or page number"
+   },
+   {
+    "match": "pagenumber",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "running header"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "title page of the edition"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "preamblehead",
+    "role": "heading"
+   },
+   {
+    "match": "titlehead",
+    "role": "heading"
+   },
+   {
+    "match": "chapterhead",
+    "role": "heading"
+   },
+   {
+    "match": "sectionhead",
+    "role": "heading"
+   },
+   {
+    "match": "title/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "chap/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "sec/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "subhead",
+    "role": "heading"
+   },
+   {
+    "match": "document",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "subhead",
+   "closing"
+  ]
+ }
+}

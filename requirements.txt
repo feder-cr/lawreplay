@@ -1,0 +1,1 @@
+pypdfium2==5.16.1    # reads PDFs; only the countries whose law comes as a PDF need it

@@ -1,0 +1,16 @@
+{
+ "state": "Latvia",
+ "language": "lv",
+ "publisher": "Likumi.lv (Latvijas Vēstnesis)",
+ "site": "https://likumi.lv",
+ "laws": "https://likumi.lv",
+ "act": "Latvijas Republikas Satversme (Constitution of the Republic of Latvia)",
+ "sample": "https://likumi.lv/ta/id/57980",
+ "has": "Ikvienam ir tiesības zināt savas tiesības.",
+ "official": "likumi.lv carries the Satversme as a text version (Teksta versija) with the amendments marked by date.",
+ "gazette": {
+  "name": "Latvijas Vēstnesis",
+  "site": "https://www.vestnesis.lv"
+ },
+ "note": "Server-rendered HTML with the whole act. Each provision carries its amendment dates, and a version selector (Redakcija uz ...) shows earlier versions."
+}

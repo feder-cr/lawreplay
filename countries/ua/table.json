@@ -1,0 +1,367 @@
+{
+ "country": "ua",
+ "name": "Ukraine",
+ "language": "uk",
+ "publisher": "Конституційний Суд України",
+ "site": "https://ccu.gov.ua",
+ "official": "Commemorative edition of the Constitutional Court, 2021, with the text as of 1 May 2021; the authentic text is the one published in the official gazettes of Ukraine.",
+ "acts": [
+  {
+   "key": "konstytutsiia",
+   "id": "https://ccu.gov.ua/sites/default/files/commemorative_constitution_2021.pdf",
+   "url": "https://ccu.gov.ua/sites/default/files/commemorative_constitution_2021.pdf",
+   "title": "Конституція України",
+   "enacted": "1996-06-28",
+   "has": "Конституція України прийнята на п’ятій сесії Верховної Ради",
+   "gaps": [
+    {
+     "why": "The only copy read is the Constitutional Court's edition with the text as of 1 May 2021; the sites of the Parliament and of the President did not answer a program, so whether anything changed after that day was not checked."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page/line[@running]",
+    "as": "folio"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@size=18]",
+    "re": "^КОНСТИТУЦІЯ УКРАЇНИ$",
+    "as": "acttitle"
+   },
+   {
+    "name": "line[@size=18]",
+    "re": "^РІШЕННЯ$",
+    "as": "appendix"
+   },
+   {
+    "group": "document",
+    "before": "cover",
+    "starts": [
+     {
+      "match": "acttitle",
+      "as": "body"
+     },
+     {
+      "match": "appendix",
+      "as": "decisions"
+     }
+    ]
+   },
+   {
+    "name": "body/line[@size=18]",
+    "re": "^Розділ [IVXІХ]+$",
+    "as": "chaphead"
+   },
+   {
+    "name": "body/line[@size=18]",
+    "as": "chapname"
+   },
+   {
+    "name": "body/line[@size=15]",
+    "re": "^Стаття \\d+",
+    "as": "arthead"
+   },
+   {
+    "name": "body/line[@bold]",
+    "re": "^Конституція України прийнята",
+    "as": "closing"
+   },
+   {
+    "name": "body/line[@bold]",
+    "re": "^України 28 червня 1996",
+    "as": "closing2"
+   },
+   {
+    "name": "body/line[@bold]",
+    "re": "^(Виключено згідно|від 2 червня 2016 року № 1401–VIII$)",
+    "as": "excluded"
+   },
+   {
+    "name": "body/line[@bold]",
+    "as": "amlist"
+   },
+   {
+    "name": "body/line[.~=^\\uf076]",
+    "as": "ornament"
+   },
+   {
+    "name": "body/line[@size=9]",
+    "re": "^\\((Абзац|Конституцію|Пункт|Розділ|Статтю|Стаття|Частина) ",
+    "as": "amend"
+   },
+   {
+    "name": "body/line[@size=9]",
+    "re": "^(«|„|\\* \\* \\*|\\(Офіційн)",
+    "as": "comment"
+   },
+   {
+    "name": "body/line[@size=10][@x~=^(64|65|66|84|85|86|87)$]",
+    "as": "first"
+   },
+   {
+    "group": "body",
+    "before": "top",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "name": "chapter[.^=Розділ XV]/line[@size=10]",
+    "re": "^(\\d{1,3}\\.|161)($| )",
+    "as": "pointhead"
+   },
+   {
+    "name": "chapter[.^=Розділ XV]/first",
+    "re": "^(\\d{1,3}\\.|161)($| )",
+    "as": "pointhead"
+   },
+   {
+    "mark": "pointhead",
+    "re": "\\d+\\.?",
+    "as": "no"
+   },
+   {
+    "mark": "arthead",
+    "re": "Стаття \\d+",
+    "as": "no"
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "pointhead",
+      "as": "point"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "art",
+     "point"
+    ],
+    "starts": [
+     {
+      "match": "amend",
+      "as": "note"
+     },
+     {
+      "match": "comment",
+      "as": "commentary"
+     },
+     {
+      "match": "first",
+      "as": "p"
+     },
+     {
+      "match": "closing",
+      "as": "final"
+     },
+     {
+      "match": "ornament",
+      "as": "deco"
+     }
+    ]
+   },
+   {
+    "mark": "chapter/point[.^=161]/line",
+    "re": "\\.",
+    "as": "no"
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chaphead",
+    "re": "^Розділ (\\S+)$"
+   },
+   {
+    "match": "art[.~=^Стаття 129 ?1(?!\\d)]",
+    "name": "art_129-1"
+   },
+   {
+    "match": "art[.~=^Стаття 130 ?1(?!\\d)]",
+    "name": "art_130-1"
+   },
+   {
+    "match": "art[.~=^Стаття 131 ?1(?!\\d)]",
+    "name": "art_131-1"
+   },
+   {
+    "match": "art[.~=^Стаття 131 ?2(?!\\d)]",
+    "name": "art_131-2"
+   },
+   {
+    "match": "art[.~=^Стаття 148 ?1(?!\\d)]",
+    "name": "art_148-1"
+   },
+   {
+    "match": "art[.~=^Стаття 149 ?1(?!\\d)]",
+    "name": "art_149-1"
+   },
+   {
+    "match": "art[.~=^Стаття 151 ?1(?!\\d)]",
+    "name": "art_151-1"
+   },
+   {
+    "match": "art[.~=^Стаття 151 ?2(?!\\d)]",
+    "name": "art_151-2"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead/no",
+    "re": "^Стаття (\\d+)$"
+   },
+   {
+    "match": "point[.^=161]",
+    "name": "pnt_16-1",
+    "nest": true
+   },
+   {
+    "match": "point",
+    "kind": "pnt",
+    "id": "pointhead/no",
+    "re": "^(\\d+)\\.?$",
+    "nest": true
+   },
+   {
+    "match": "final",
+    "name": "final"
+   }
+  ],
+  "roles": [
+   {
+    "match": "folio",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "cover and imprint of the edition"
+   },
+   {
+    "match": "decisions",
+    "role": "out",
+    "why": "appendix of the edition: the list of the Court's decisions and legal positions"
+   },
+   {
+    "match": "excluded",
+    "role": "gone"
+   },
+   {
+    "match": "amlist",
+    "role": "out",
+    "why": "the edition's list of amending laws",
+    "keep": true
+   },
+   {
+    "match": "deco",
+    "role": "out",
+    "why": "ornament of the edition"
+   },
+   {
+    "match": "ornament",
+    "role": "out",
+    "why": "ornament of the edition"
+   },
+   {
+    "match": "note/line[@size=9]",
+    "role": "out",
+    "why": "the edition's note on the amendment",
+    "keep": true
+   },
+   {
+    "match": "amend",
+    "role": "out",
+    "why": "the edition's note on the amendment",
+    "keep": true
+   },
+   {
+    "match": "comment",
+    "role": "out",
+    "why": "the Constitutional Court's official interpretations, printed by the edition between the articles"
+   },
+   {
+    "match": "line[@size=9]",
+    "role": "out",
+    "why": "the Constitutional Court's official interpretations, printed by the edition between the articles"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "chapname",
+    "role": "heading"
+   },
+   {
+    "match": "arthead",
+    "role": "heading"
+   },
+   {
+    "match": "acttitle",
+    "role": "text"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "chapter",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "point",
+    "role": "text"
+   },
+   {
+    "match": "final",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "arthead",
+   "chaphead",
+   "chapname",
+   "acttitle",
+   "pointhead",
+   "closing",
+   "closing2",
+   "sup"
+  ]
+ }
+}

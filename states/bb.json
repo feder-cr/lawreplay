@@ -1,0 +1,16 @@
+{
+ "state": "Barbados",
+ "language": "en",
+ "publisher": "Laws of Barbados, Revised Edition 2002 (Barbados Law Courts website)",
+ "site": "https://www.barbadoslawcourts.gov.bb",
+ "laws": "https://www.barbadoslawcourts.gov.bb/laws/consolidated-laws/statutes-of-barbados/",
+ "act": "The Constitution of Barbados",
+ "sample": "https://www.barbadoslawcourts.gov.bb/assets/content/pdfs/statutes/ConstitutionofBarbados.pdf",
+ "has": "vest in the Governor-General acting on the recommendation of the Public Service Commission",
+ "past": "none",
+ "official": "Laws of Barbados, 2002 revision (1 L.R.O. 2002), PDF with text.",
+ "gazette": {
+  "name": "Official Gazette"
+ },
+ "note": "2002 revision: 62 of 121 pages are OCR scans, and it predates the 2021 republic. barbadosparliament-laws.com refuses programs (robots.txt). PDFs are under /assets/content/pdfs/statutes/."
+}

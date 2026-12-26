@@ -1,0 +1,17 @@
+{
+ "state": "Jersey",
+ "language": "en",
+ "publisher": "Jersey Legal Information Board (Official Consolidated Version, Legislation (Jersey) Law 2021)",
+ "site": "https://www.jerseylaw.je",
+ "laws": "https://www.jerseylaw.je/laws/current/Pages/search.aspx",
+ "act": "States of Jersey Law 2005",
+ "sample": "https://www.jerseylaw.je/laws/current/PDFs/L_8_2005.pdf",
+ "has": "No prosecutions for an offence under this Law shall be instituted except by or with the consent of the Attorney General.",
+ "past": "some",
+ "official": "Official consolidated version of the law as in force on the date shown; the page says it is issued under the Legislation (Jersey) Law 2021.",
+ "licence": "Open States Assembly Licence (OSAL-J) v.1",
+ "gazette": {
+  "name": "Jersey Gazette"
+ },
+ "note": "The HTML page /laws/current/l_8_2005 lists the versions since 1 January 2019, chosen by a form: they have no address of their own."
+}

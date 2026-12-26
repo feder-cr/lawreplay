@@ -1,0 +1,274 @@
+{
+ "country": "qa",
+ "name": "Qatar",
+ "language": "en",
+ "publisher": "Government Communications Office, Qatar",
+ "site": "https://www.gco.gov.qa",
+ "official": "The Government Communications Office's English edition (second edition, 2024); the Constitution is in Arabic and this translation is not the authentic text.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.gco.gov.qa/wp-content/uploads/2025/09/permanent_constitution_state_qatar_en.pdf",
+   "url": "https://www.gco.gov.qa/wp-content/uploads/2025/09/permanent_constitution_state_qatar_en.pdf",
+   "title": "The Permanent Constitution of the State of Qatar",
+   "enacted": "2004-06-08",
+   "has": "continue to exercise its functions until the members of the new",
+   "known_errors": [
+    {
+     "at": "art_1",
+     "why": "the publisher's footnote says Article (1) was amended in 2024; its mark carries a stray figure and the note is not hung on the article"
+    },
+    {
+     "at": "part_Three",
+     "why": "the PDF's text of the heading has no space between \"and\" and \"Duties\""
+    }
+   ],
+   "gaps": [
+    {
+     "why": "the publisher's English edition of 2024 carries the amendments of 2024; an amendment made after it, if any, is not in it. The text before those amendments is not held"
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "word_gap": 0.11,
+  "letters": {
+   "ဨ": "-"
+  },
+  "arrange": [
+   {
+    "name": "line[@size~=^(1|8.5)$]",
+    "as": "mk"
+   },
+   {
+    "group": "page",
+    "starts": [
+     {
+      "match": "line[@size~=^(6|10|11)$][.~=^(1 )?(\\(\\d\\)|\\(\\*\\))]",
+      "as": "fn"
+     }
+    ]
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "group": "document",
+    "before": "front",
+    "starts": [
+     {
+      "match": "line[@size=16][.~=^The Promulgation of$]",
+      "as": "prom"
+     },
+     {
+      "match": "line[@size=26][.~=^The Permanent Constitution of$]",
+      "as": "half"
+     },
+     {
+      "match": "line[@size=16][.~=^Part (One|Two|Three|Four|Five)$]",
+      "as": "part"
+     },
+     {
+      "match": "line[@size=24][.~=^The Explanatory Memorandum to$]",
+      "as": "memo"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "line[@size=16][.~=^Chapter (One|Two|Three|Four|Five):]",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": [
+     "part",
+     "chapter"
+    ],
+    "starts": [
+     {
+      "match": "line[@bold=yes][@size=14][.~=^Article:? ?\\( ?\\d+ ?\\)]",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "mark": "art/line[@bold=yes]",
+    "re": "Article:? ?\\( ?\\d+ ?\\)( bis)?",
+    "as": "no"
+   },
+   {
+    "mark": "fn/line",
+    "re": "(1 )?(\\(\\d\\)|\\(\\*\\))( ?, ?\\(\\d\\))?",
+    "as": "fnno"
+   },
+   {
+    "group": "art",
+    "starts": [
+     {
+      "match": "line[.~=^(\\d+\\.|“)]",
+      "as": "li"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "prom",
+    "name": "preamble"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "line",
+    "re": "^Part (\\w+)$"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "line",
+    "re": "^Chapter (\\w+):",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "line/no",
+    "re": "\\( ?(\\d+ ?\\)(?: bis)?)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "art[.~=^Article:? ?\\( ?(2|8|14|75|116|119|126) ?\\)(?! bis)]//fn",
+    "role": "out",
+    "why": "the publisher's footnote: the gazette issue, or which amendment changed, added or repealed"
+   },
+   {
+    "match": "fn",
+    "role": "out",
+    "why": "the publisher's footnote: the gazette issue, or which amendment changed, added or repealed",
+    "keep": true
+   },
+   {
+    "match": "mk",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "sup[.~=\\(]",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "front",
+    "role": "out",
+    "why": "cover and table of contents"
+   },
+   {
+    "match": "half",
+    "role": "out",
+    "why": "half-title page before Part One"
+   },
+   {
+    "match": "memo",
+    "role": "out",
+    "why": "the Explanatory Memorandum, a separate instrument of the Amir (Official Gazette No. 7 of 2005) printed after the Constitution"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "part/line[.~=^Part (One|Two|Three|Four|Five)$]",
+    "role": "num"
+   },
+   {
+    "match": "part/line[@size=16][@bold=yes]",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/line[@size=16][@bold=yes]",
+    "role": "head",
+    "split": "^(Chapter \\w+): ?(.*)$"
+   },
+   {
+    "match": "line",
+    "role": "text"
+   }
+  ],
+  "clean": [
+   {
+    "re": "^2$",
+    "why": "footnote mark printed on the number of Article (104)"
+   }
+  ],
+  "footnotes": [
+   {
+    "mark": "art[.~=^Article:? ?\\( ?(1) ?\\)(?! bis)]/line/sup[.~=\\(]",
+    "to": ".",
+    "note": "art[.~=^Article:? ?\\( ?(2) ?\\)(?! bis)]//fn",
+    "id": "line/fnno"
+   },
+   {
+    "mark": "art[.~=^Article:? ?\\( ?(7) ?\\)(?! bis)]/line/sup[.~=\\(]",
+    "to": ".",
+    "note": "art[.~=^Article:? ?\\( ?(8) ?\\)(?! bis)]//fn",
+    "id": "line/fnno"
+   },
+   {
+    "mark": "art[.~=^Article:? ?\\( ?(13) ?\\)(?! bis)]/line/sup[.~=\\(]",
+    "to": ".",
+    "note": "art[.~=^Article:? ?\\( ?(14) ?\\)(?! bis)]//fn",
+    "id": "line/fnno"
+   },
+   {
+    "mark": "art[.~=^Article:? ?\\( ?(74) ?\\)(?! bis)]/line/sup[.~=\\(]",
+    "to": ".",
+    "note": "art[.~=^Article:? ?\\( ?(75) ?\\)(?! bis)]//fn",
+    "id": "line/fnno"
+   },
+   {
+    "mark": "art[.~=^Article:? ?\\( ?(77) ?\\)(?! bis)]/line/sup[.~=\\(]",
+    "to": ".",
+    "note": "art[.~=^Article:? ?\\( ?(80) ?\\)(?! bis)]//fn",
+    "id": "line/fnno"
+   },
+   {
+    "mark": "art[.~=^Article:? ?\\( ?(103) ?\\)(?! bis)]/line/sup[.~=\\(]",
+    "to": ".",
+    "note": "art[.~=^Article:? ?\\( ?(104) ?\\)(?! bis)]//fn",
+    "id": "line/fnno"
+   },
+   {
+    "mark": "art[.~=^Article:? ?\\( ?(114) ?\\)(?! bis)]/line/sup[.~=\\(]",
+    "to": ".",
+    "note": "art[.~=^Article:? ?\\( ?(116) ?\\)(?! bis)]//fn",
+    "id": "line/fnno"
+   },
+   {
+    "mark": "art[.~=^Article:? ?\\( ?(117) ?\\)(?! bis)]/line/sup[.~=\\(]",
+    "to": ".",
+    "note": "art[.~=^Article:? ?\\( ?(119) ?\\)(?! bis)]//fn",
+    "id": "line/fnno"
+   },
+   {
+    "mark": "art[.~=^Article:? ?\\( ?(125) ?\\)(?! bis)]/line/sup[.~=\\(]",
+    "to": ".",
+    "note": "art[.~=^Article:? ?\\( ?(126) ?\\)(?! bis)]//fn",
+    "id": "line/fnno"
+   }
+  ],
+  "blocks": [
+   "li"
+  ]
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://lipj.gov.jm/cms/uploads/The_Jamaica_Constitution_Order_in_Council_1962_updated_to_2024_clean_v_2024_1f54c9c5d4.pdf",
+ "title": "The Jamaica (Constitution) Order in Council 1962",
+ "country": "jm",
+ "language": "en",
+ "publisher": "Legal Information Portal of Jamaica (lipj.gov.jm)",
+ "site": "https://lipj.gov.jm",
+ "official": "Constitution text updated to 2024, published on the Legal Information Portal of Jamaica.",
+ "enacted": "1962-07-23",
+ "known_errors": [
+  {
+   "at": "sec_1",
+   "why": "the margin note breaks \"commencement\" over two lines with no hyphen"
+  },
+  {
+   "at": "sched_2__sec_104",
+   "why": "the copy prints no margin title; its arrangement of sections calls it \"Appointment of Judges of the Court of Appeal\""
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 35,
+ "method": "00450cbb6ae30c04",
+ "print": {
+  "day": "2026-12-26",
+  "words": "561343177f437e1a31388205231407c8db7e0929ef1a33c474d30f0de17bfe55",
+  "exact": "92affc24cc16c3900338121d487d378b492c015516b4b6b128362eae2ba38133",
+  "provisions": 181
+ }
+}

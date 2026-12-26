@@ -1,0 +1,15 @@
+{
+ "state": "Japan",
+ "language": "ja",
+ "publisher": "Digital Agency, e-Gov",
+ "site": "https://laws.e-gov.go.jp/",
+ "laws": "https://laws.e-gov.go.jp/",
+ "act": "日本国憲法",
+ "sample": "https://laws.e-gov.go.jp/law/321CONSTITUTION",
+ "past": "every version",
+ "official": "The gazette (Kanpō) is authentic; this text is not.",
+ "gazette": {
+  "name": "官報",
+  "site": "https://www.kanpo.go.jp"
+ }
+}

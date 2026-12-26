@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "http://kremlin.ru/acts/constitution/item",
+ "title": "Конституция Российской Федерации",
+ "country": "ru",
+ "language": "ru",
+ "publisher": "Президент России (kremlin.ru)",
+ "site": "http://kremlin.ru",
+ "licence": "CC BY 4.0",
+ "official": "The text as the President's site prints it, with the amendments approved on 1 July 2020 and the names of the subjects in article 65; the page does not say it is the authentic text. Official publication is on pravo.gov.ru.",
+ "enacted": "1993-12-12",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 51,
+ "method": "e0dc849f804bd9e8",
+ "print": {
+  "day": "2026-12-26",
+  "words": "4939e0474d96887c85be06ada3e8593540bbd574e5993071a2b2fea09fb0eb93",
+  "exact": "0027530bad530c33760f2455167b5b6bb420b10c28a527a3c3458cf7e808ee36",
+  "provisions": 153
+ }
+}

@@ -1,0 +1,286 @@
+{
+ "country": "ba",
+ "name": "Bosnia and Herzegovina",
+ "language": "bs",
+ "publisher": "Ustavni sud Bosne i Hercegovine",
+ "site": "https://www.ustavnisud.ba",
+ "official": "The Constitutional Court's edition; the file calls itself a translation into Bosnian (Prijevod na bosanski jezik) and names the Office of the High Representative as its source. Amendment I is from the Službeni glasnik BiH 25/09.",
+ "acts": [
+  {
+   "key": "ustav",
+   "id": "https://www.ustavnisud.ba/uploads/documents/ustav-bih-bs_1611076095.pdf",
+   "url": "https://www.ustavnisud.ba/uploads/documents/ustav-bih-bs_1611076095.pdf",
+   "title": "Ustav Bosne i Hercegovine",
+   "has": "da bi se osigurala saglasnost sa ovim Ustavom",
+   "gaps": [
+    {
+     "why": "This is a translation: the constitution is Annex 4 of the General Framework Agreement, and the Court's file calls its Bosnian text a translation (Prijevod na bosanski jezik). Amendment I is printed after the annexes and is not worked into Article VI."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "word_gap": 0.12,
+  "arrange": [
+   {
+    "name": "page[@n=1]/line",
+    "as": "contents"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line",
+    "re": "^USTAV BOSNE I HERCEGOVINE",
+    "as": "title"
+   },
+   {
+    "name": "line",
+    "re": "^Prijevod na bosanski jezik$",
+    "as": "translation"
+   },
+   {
+    "name": "line[@size=11]",
+    "as": "footnote"
+   },
+   {
+    "name": "line",
+    "re": "^PREAMBULA$",
+    "as": "preamblehead"
+   },
+   {
+    "name": "line",
+    "re": "^Član [IVX]+$",
+    "as": "articlehead"
+   },
+   {
+    "name": "line",
+    "re": "^Aneks [IVX]+$",
+    "as": "annexhead"
+   },
+   {
+    "name": "line",
+    "re": "^Izjava u ime Republike Bos",
+    "as": "declarationhead"
+   },
+   {
+    "name": "line",
+    "re": "^Na osnovu člana X\\.1\\.",
+    "as": "amendmenthead"
+   },
+   {
+    "name": "line",
+    "re": "^AMANDMAN [IVX]+\\.$",
+    "as": "amendmentnum"
+   },
+   {
+    "name": "line",
+    "re": "^NA USTAV BOSNE",
+    "as": "amendmenttitle"
+   },
+   {
+    "name": "line[@bold][@x~=^(9\\d|1\\d\\d|2\\d\\d|3\\d\\d)$]",
+    "as": "centre"
+   },
+   {
+    "name": "line[@bold][@x~=^3\\d$]",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "re": "^Bo\\xad?šnja",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^(53|54)$]",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^2\\d\\d$]",
+    "re": "^(PSBiH|26\\. marta|Sarajevo$)",
+    "as": "first"
+   },
+   {
+    "mark": "title",
+    "re": "USTAV BOSNE I HERCEGOVINE",
+    "as": "word"
+   },
+   {
+    "mark": "amendmenttitle",
+    "re": "NA USTAV BOSNE I HERCEGOVINE",
+    "as": "word"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "title",
+      "as": "preface"
+     },
+     {
+      "match": "preamblehead",
+      "as": "preamble"
+     },
+     {
+      "match": "articlehead",
+      "as": "article"
+     },
+     {
+      "match": "annexhead",
+      "as": "annex"
+     },
+     {
+      "match": "declarationhead",
+      "as": "declarations"
+     },
+     {
+      "match": "amendmenthead",
+      "as": "amendment"
+     }
+    ]
+   },
+   {
+    "group": [
+     "preamble",
+     "article",
+     "annex",
+     "declarations",
+     "amendment"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preface",
+    "name": "preface"
+   },
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "article",
+    "kind": "art",
+    "id": "articlehead",
+    "re": "^Član ([IVX]+)"
+   },
+   {
+    "match": "annex",
+    "kind": "annex",
+    "id": "annexhead",
+    "re": "^Aneks ([IVX]+)"
+   },
+   {
+    "match": "declarations",
+    "name": "declarations"
+   },
+   {
+    "match": "amendment",
+    "kind": "amendment",
+    "id": "amendmentnum",
+    "re": "^AMANDMAN ([IVX]+)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "running header of the pages (SADRŽAJ, a link to the table of contents)"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "cover title and table of contents on the first page"
+   },
+   {
+    "match": "translation",
+    "role": "out",
+    "why": "publisher's note that the text is a translation into Bosnian",
+    "keep": true
+   },
+   {
+    "match": "footnote",
+    "role": "out",
+    "why": "publisher's footnote naming its source",
+    "keep": true
+   },
+   {
+    "match": "preamblehead",
+    "role": "heading"
+   },
+   {
+    "match": "articlehead",
+    "role": "num"
+   },
+   {
+    "match": "annexhead",
+    "role": "num"
+   },
+   {
+    "match": "amendmentnum",
+    "role": "num"
+   },
+   {
+    "match": "amendmenttitle",
+    "role": "heading"
+   },
+   {
+    "match": "centre",
+    "role": "heading"
+   },
+   {
+    "match": "preface",
+    "role": "text"
+   },
+   {
+    "match": "preamble",
+    "role": "text"
+   },
+   {
+    "match": "article",
+    "role": "text"
+   },
+   {
+    "match": "annex",
+    "role": "text"
+   },
+   {
+    "match": "declarations",
+    "role": "text"
+   },
+   {
+    "match": "amendment",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "title",
+   "preamblehead",
+   "articlehead",
+   "annexhead",
+   "declarationhead",
+   "amendmenthead",
+   "amendmentnum",
+   "amendmenttitle",
+   "centre"
+  ],
+  "clean": [
+   {
+    "re": "^\\s*[12]\\s*$",
+    "why": "footnote mark"
+   }
+  ]
+ }
+}

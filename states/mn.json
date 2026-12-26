@@ -1,0 +1,17 @@
+{
+ "state": "Mongolia",
+ "language": "mn",
+ "publisher": "Эрх зүйн мэдээллийн нэгдсэн систем (legalinfo.mn)",
+ "site": "https://legalinfo.mn",
+ "laws": "https://legalinfo.mn/mn/latestlaw",
+ "act": "Монгол Улсын Үндсэн Хууль",
+ "sample": "https://legalinfo.mn/mn/detail/367",
+ "has": "Үндсэн хуульд хууль, зарлиг, төрийн байгууллагын бусад шийдвэр, нийт байгууллага, иргэний үйл ажиллагаа бүрнээ нийцсэн байвал зохино.",
+ "past": "some",
+ "official": "The Unified Legal Information System's consolidated text, with the amendments up to 31 May 2023; the same page also has the 1992 original.",
+ "gazette": {
+  "name": "Төрийн мэдээлэл",
+  "site": "https://legalinfo.mn"
+ },
+ "note": "One page with tabs: the text in force (#bordered-tab1), the 1992 original (#active-tab-10) and an unofficial English translation. Article numbers are written in words."
+}

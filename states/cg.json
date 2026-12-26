@@ -1,0 +1,16 @@
+{
+ "state": "Republic of Congo",
+ "language": "fr",
+ "publisher": "Secrétariat Général du Gouvernement (Journal officiel)",
+ "site": "https://sgg.cg",
+ "act": "Constitution de la République du Congo",
+ "sample": "https://sgg.cg/fr/droit-congolais/constitution.html",
+ "has": "La présente loi, qui entre en vigueur dès sa promulgation, sera exécutée comme Constitution de la République du Congo.",
+ "past": "none",
+ "official": "The SGG publishes the constitution in force, as amended by Loi constitutionnelle 2-2022, on this page.",
+ "gazette": {
+  "name": "Journal officiel de la République du Congo",
+  "site": "https://www.sgg.cg"
+ },
+ "note": "One HTML page with the whole text. Earlier constitutions are separate pages under 'Constitutions antérieures'."
+}

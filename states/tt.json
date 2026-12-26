@@ -1,0 +1,18 @@
+{
+ "state": "Trinidad and Tobago",
+ "language": "en",
+ "publisher": "Law Revision Commission (laws.gov.tt)",
+ "site": "https://laws.gov.tt",
+ "act": "Constitution of the Republic of Trinidad and Tobago Act, Chapter 1:01",
+ "sample": "https://laws.gov.tt/pdf/Constitution.pdf",
+ "has": "Any action which by virtue of any provision of this Constitution may not be enquired into by any Court",
+ "past": "some",
+ "then": "https://laws.gov.tt/ttdll-web/revision/download/51228",
+ "then_has": "shall hold an office higher than that of the officer against whom the report or allegation has been made",
+ "official": "Online versions are unofficial; the printed revised edition is the official text, per the site.",
+ "gazette": {
+  "name": "Trinidad and Tobago Gazette",
+  "site": "http://www.news.gov.tt"
+ },
+ "note": "The PDF holds the Act of Chapter 1:01, its Schedule (the Constitution) and the subsidiary legislation. The site lists later amending Acts, 14 of 2024 and 6 of 2025."
+}

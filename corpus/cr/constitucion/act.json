@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.tse.go.cr/pdf/normativa/constitucion.pdf",
+ "title": "Constitución Política de la República de Costa Rica",
+ "country": "cr",
+ "language": "es",
+ "publisher": "Tribunal Supremo de Elecciones; La Gaceta holds the authentic acts",
+ "site": "https://www.tse.go.cr",
+ "official": "The Electoral Tribunal's consolidated PDF of the Constitution with notes on each amendment; La Gaceta is authentic.",
+ "enacted": "1949-11-07",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 77,
+ "method": "6e0b309b66c63bce",
+ "print": {
+  "day": "2026-12-26",
+  "words": "84fa667f9e9256490e5febd104736e172eba1e554a9d687db6ffdbc6042c9350",
+  "exact": "760b8c8297a1c89255d7b8bb86697181e7208f1824107b6dc171f4c8ab6dd810",
+  "provisions": 260
+ }
+}

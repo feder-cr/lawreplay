@@ -1,0 +1,19 @@
+{
+ "state": "Uzbekistan",
+ "language": "uz",
+ "publisher": "Oʻzbekiston Respublikasi Qonunchilik maʼlumotlari milliy bazasi (lex.uz, Ministry of Justice)",
+ "site": "https://lex.uz",
+ "laws": "https://lex.uz/en/search/bybody",
+ "act": "Oʻzbekiston Respublikasi Konstitutsiyasi (30.04.2023)",
+ "sample": "https://lex.uz/docs/-6445145",
+ "has": "Agar Oʻzbekiston Respublikasi Oliy Majlisi Konstitutsiyani oʻzgartirish toʻgʻrisidagi taklifni rad etsa, taklif bir yil oʻtgandan keyingina qayta kiritilishi mumkin.",
+ "past": "every version",
+ "then": "https://lex.uz/docs/-6445145?ONDATE=01.05.2023",
+ "then_has": "Oʻzbekiston Respublikasi Konstitutsiyasi mamlakatning butun hududida oliy yuridik kuchga ega, toʻgʻridan-toʻgʻri amal qiladi",
+ "official": "The national database of legislation publishes the acts and their editions; the Uzbek text is the official one.",
+ "gazette": {
+  "name": "Qonunchilik maʼlumotlari milliy bazasi",
+  "site": "https://lex.uz"
+ },
+ "note": "Each edition is ?ONDATE=DD.MM.YYYY, listed in the page (id lx_var_t). /docs/-N is Uzbek Latin; Russian 2026 text is unofficial. The 1992 constitution is another act: /docs/35869. No robots.txt."
+}

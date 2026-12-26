@@ -1,0 +1,397 @@
+{
+ "country": "tv",
+ "name": "Tuvalu",
+ "language": "en",
+ "publisher": "Tuvalu Legislation On-line",
+ "site": "https://tuvalu-legislation.tv",
+ "official": "The 2023 Revised Edition of the Laws of Tuvalu, as published on Tuvalu Legislation On-line.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://tuvalu-legislation.tv/cms/images/LEGISLATION/PRINCIPAL/1986/1986-0001/1986-0001_3.pdf",
+   "url": "https://tuvalu-legislation.tv/cms/images/LEGISLATION/PRINCIPAL/1986/1986-0001/1986-0001_3.pdf",
+   "title": "Constitution of Tuvalu",
+   "has": "In making the nominations under this Schedule, the Prime Minister shall consult",
+   "known_errors": [
+    {
+     "at": "sec_140",
+     "why": "the copy prints a double low line (U+2017) as the opening quotation mark before \"Falekaupule\""
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2|3|4|5|6|7|8)$]/line",
+    "as": "contents"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "document/line[@size=10][@y=45]",
+    "as": "header"
+   },
+   {
+    "name": "document/line",
+    "as": "ornament",
+    "re": "^[\\uf000-\\uf8ff]+$"
+   },
+   {
+    "name": "document/line[@bold]",
+    "as": "endhead",
+    "re": "^ENDNOTES$"
+   },
+   {
+    "name": "document/line[@bold][@size=14]",
+    "as": "parthead",
+    "re": "^PART [IVX]+$"
+   },
+   {
+    "name": "document/line[@bold]",
+    "as": "schedhead",
+    "re": "^SCHEDULE \\d$"
+   },
+   {
+    "name": "document/line[@bold]",
+    "as": "coordhead",
+    "re": "^PART \\d – "
+   },
+   {
+    "name": "document/line",
+    "as": "divhead",
+    "re": "^DIVISION \\d+ ?[-–]"
+   },
+   {
+    "name": "document/line",
+    "as": "subdivhead",
+    "re": "^SUBDIVISION [A-E]"
+   },
+   {
+    "name": "document/line[@bold][@size=11][@x~=^(36|37|38|39|76|77|78|79)$]",
+    "as": "sechead",
+    "re": "^\\d{1,3}[A-Z]? \\S"
+   },
+   {
+    "name": "document/line[@bold]",
+    "as": "colhead",
+    "re": "^(Point Identifier Latitude Longitude Outer Limit|Point|Identifier|Latitude Longitude Point Reference)$"
+   },
+   {
+    "name": "document/line[@bold]",
+    "as": "quoted",
+    "re": "^“"
+   },
+   {
+    "name": "document/line[@bold]",
+    "as": "boldline"
+   },
+   {
+    "name": "document/line[@size=12]",
+    "as": "parttitle"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "schedhead",
+      "as": "schedule"
+     },
+     {
+      "match": "endhead",
+      "as": "endnotes"
+     }
+    ],
+    "before": "top"
+   },
+   {
+    "name": "schedule/line[@x~=^(36|37|38|39|76|77|78|79)$]",
+    "as": "parahead",
+    "re": "^\\d{1,2}[A-Z]?\\. (?!The order of rotation|In making|For purposes)"
+   },
+   {
+    "name": "line[@gap~=^(1(6|7|8|9)|2\\d|3\\d|4\\d|5\\d|6\\d|7\\d)$]",
+    "as": "first",
+    "re": "^(?![a-z–—])"
+   },
+   {
+    "name": "line",
+    "as": "first",
+    "re": "^(\\(\\d+[A-Z]?\\) |\\([a-z]{1,4}\\) |“|TVBP\\d|\\d{1,2}\\. |THANKFUL |CELEBRATING |RECALLING |REAFFIRMING |REJOICING |AFFIRMING |RECOGNISING |DEEPLY |AND HAVING |DO HEREBY |IN SO DOING|THESE PRINCIPLES|WE, )"
+   },
+   {
+    "mark": "sechead",
+    "re": "\\d{1,3}[A-Z]?",
+    "as": "no"
+   },
+   {
+    "mark": "parahead",
+    "re": "\\d{1,2}[A-Z]?\\.",
+    "as": "no"
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "divhead",
+      "as": "div"
+     }
+    ]
+   },
+   {
+    "group": "div",
+    "starts": [
+     {
+      "match": "subdivhead",
+      "as": "subdiv"
+     }
+    ]
+   },
+   {
+    "group": [
+     "part",
+     "part/div",
+     "part/div/subdiv"
+    ],
+    "starts": [
+     {
+      "match": "sechead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": "schedule",
+    "starts": [
+     {
+      "match": "coordhead",
+      "as": "coord"
+     },
+     {
+      "match": "parahead",
+      "as": "para"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "sec",
+     "para",
+     "schedule"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   },
+   {
+    "group": "coord",
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     },
+     {
+      "match": "colhead",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead",
+    "re": "PART ([IVX]+)"
+   },
+   {
+    "match": "div",
+    "kind": "div",
+    "id": "divhead",
+    "re": "DIVISION (\\d+)",
+    "nest": true
+   },
+   {
+    "match": "subdiv",
+    "kind": "subdiv",
+    "id": "subdivhead",
+    "re": "SUBDIVISION ([A-E])",
+    "nest": true
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "sechead/no",
+    "re": "(\\d+[A-Z]?)"
+   },
+   {
+    "match": "schedule",
+    "kind": "sched",
+    "id": "schedhead",
+    "re": "SCHEDULE (\\d)"
+   },
+   {
+    "match": "coord",
+    "kind": "part",
+    "id": "coordhead",
+    "re": "PART (\\d)",
+    "nest": true
+   },
+   {
+    "match": "para",
+    "kind": "para",
+    "id": "parahead/no",
+    "re": "(\\d+[A-Z]?)",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "*[@running]",
+    "role": "out",
+    "why": "footer of the revised edition, with the page number"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "running head of the page"
+   },
+   {
+    "match": "ornament",
+    "role": "out",
+    "why": "ornament of a symbol font, no words"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "cover, title page and arrangement of sections"
+   },
+   {
+    "match": "sup",
+    "role": "out",
+    "why": "endnote mark"
+   },
+   {
+    "match": "endnotes",
+    "role": "out",
+    "why": "endnotes of the revised edition, with the charts they reproduce for information",
+    "keep": true
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "parthead",
+    "role": "num"
+   },
+   {
+    "match": "schedhead",
+    "role": "num"
+   },
+   {
+    "match": "divhead",
+    "role": "head",
+    "split": "^(DIVISION \\d+) ?[-–] ?(.*)$"
+   },
+   {
+    "match": "subdivhead",
+    "role": "head",
+    "split": "^(SUBDIVISION [A-E])\\.? ?[-–] ?(.*)$"
+   },
+   {
+    "match": "coordhead",
+    "role": "head",
+    "split": "^(PART \\d) ?– ?(.*)$"
+   },
+   {
+    "match": "parahead",
+    "role": "heading"
+   },
+   {
+    "match": "sechead",
+    "role": "heading"
+   },
+   {
+    "match": "parttitle",
+    "role": "heading"
+   },
+   {
+    "match": "boldline",
+    "role": "heading"
+   },
+   {
+    "match": "div/line",
+    "role": "heading"
+   },
+   {
+    "match": "div/first",
+    "role": "heading"
+   },
+   {
+    "match": "subdiv/line",
+    "role": "heading"
+   },
+   {
+    "match": "subdiv/first",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "sec",
+    "role": "text"
+   },
+   {
+    "match": "schedule",
+    "role": "text"
+   },
+   {
+    "match": "coord",
+    "role": "text"
+   },
+   {
+    "match": "para",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "quoted",
+   "sechead",
+   "boldline",
+   "parttitle",
+   "parthead",
+   "divhead",
+   "subdivhead",
+   "schedhead",
+   "coordhead",
+   "parahead",
+   "colhead"
+  ]
+ }
+}

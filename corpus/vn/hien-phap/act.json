@@ -1,0 +1,37 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/52-vbhn-vpqh.pdf",
+ "title": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam",
+ "country": "vn",
+ "language": "vi",
+ "publisher": "Cổng Thông tin điện tử Chính phủ",
+ "site": "https://chinhphu.vn",
+ "licence": "The Government's portal sites allow copies if the source is named (\"Ghi rõ nguồn ... khi phát hành lại thông tin từ các nguồn này\").",
+ "official": "The consolidated text of the Constitution (văn bản hợp nhất 52/VBHN-VPQH, 2025) made by the Office of the National Assembly, with the amendments of June 2025, from the Government portal's file server.",
+ "enacted": "2013-11-28",
+ "gaps": [
+  {
+   "why": "The note printed after art. 120 on how to carry out the Constitution (Resolution 64/2013/QH13 and art. 2 of Resolution 203/2025/QH15, transitional rules) is not held: the last page of the file is a scan with misread letters."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 6,
+ "method": "c21f5721fc0f903e",
+ "print": {
+  "day": "2026-12-26",
+  "words": "6bf5da06cc5b6c89e990003ccfdc8bb22f21ed4e1150d32253ccf857a5621937",
+  "exact": "733b53df3e28271434f5e74f8c289557ac6f43195b6ed79d53cefe4701e9f82a",
+  "provisions": 132
+ }
+}

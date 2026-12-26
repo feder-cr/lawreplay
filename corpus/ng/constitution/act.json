@@ -1,0 +1,55 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf",
+ "title": "Constitution of the Federal Republic of Nigeria, 1999",
+ "country": "ng",
+ "language": "en",
+ "publisher": "Federal Ministry of Justice (Nigeria)",
+ "site": "https://justice.gov.ng",
+ "official": "The Federal Ministry of Justice's file of the Constitution; the Official Gazette is authentic.",
+ "enacted": "1999-05-05",
+ "outdated": "Although the cover says it has the First, Second and Third Alterations, the Constitution in this file is the text of 1999 (for example s. 145 has no subsection (2), s. 285 has no time limits, ss. 254A to 254F are not there). The three Alteration Acts of 2010 are only printed after it, and the Fourth and Fifth Alterations are not in the file.",
+ "gaps": [
+  {
+   "why": "One line of the First Schedule, Part II, is out of order: the file says 'project a line along parallel 8° 27½' N Latitude to Ahinza village 7° 6' E (on the Kanama River)', and the reader puts the words after the fraction, which the page sets three points higher, before the words in front of it (page 141 of the file)."
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "schedule_3__part_I__div_J",
+   "why": "printed with the letter I, which the body before it has too"
+  },
+  {
+   "at": "schedule_5__part_II__par_1",
+   "why": "printed with the number l. (a small L) for 1."
+  },
+  {
+   "at": "sec_281",
+   "why": "printed with the number 285: it is s. 281 in the arrangement of sections, between ss. 280 and 282, and s. 285 comes later"
+  },
+  {
+   "at": "sec_219",
+   "why": "printed with whih, dtermine and relect (for which, determine and reflect)"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 29,
+ "method": "74540e2ac7bbaeac",
+ "print": {
+  "day": "2026-12-26",
+  "words": "2bfb506cc6f6c7db44e2189188b03bfaeab5baae6d7551511000e54669ae7bcd",
+  "exact": "a67333a48adadf5d305dce5350dc2b8a68fadc8e9955fac3395cb65ee9b1defe",
+  "provisions": 591
+ }
+}

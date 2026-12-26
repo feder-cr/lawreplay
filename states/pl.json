@@ -1,0 +1,17 @@
+{
+ "state": "Poland",
+ "language": "pl",
+ "publisher": "Sejm of the Republic of Poland (ELI API): the unified text of the Chancellery of the Sejm",
+ "site": "https://api.sejm.gov.pl",
+ "laws": "https://api.sejm.gov.pl/eli/acts/DU/2026",
+ "act": "Konstytucja Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r. (Dz.U. 1997 nr 78 poz. 483)",
+ "sample": "https://api.sejm.gov.pl/eli/acts/DU/1997/483/text/U/D19970483Lj.pdf",
+ "has": "Prezes Rady Ministrów składa dymisję Rady Ministrów na pierwszym posiedzeniu nowo wybranego Sejmu.",
+ "past": "none",
+ "official": "Unified text of the Chancellery of the Sejm, with the 2006 and 2009 amendments. The gazette (Dziennik Ustaw) is authentic.",
+ "gazette": {
+  "name": "Dziennik Ustaw Rzeczypospolitej Polskiej",
+  "site": "https://dziennikustaw.gov.pl"
+ },
+ "note": "JSON metadata: https://api.sejm.gov.pl/eli/acts/DU/1997/483 (amending acts DU/2006/1471 and DU/2009/946). The sample is the unified text (type U, dated 2015-01-07). The gazette PDF (type O, .../text.pdf) is the 1997 text without amendments; .../text.html is empty."
+}

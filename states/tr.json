@@ -1,0 +1,17 @@
+{
+ "state": "Turkey",
+ "language": "tr",
+ "publisher": "Mevzuat Bilgi Sistemi (mevzuat.gov.tr)",
+ "site": "https://www.mevzuat.gov.tr",
+ "laws": "https://www.mevzuat.gov.tr",
+ "act": "Türkiye Cumhuriyeti Anayasası (Law No. 2709, accepted 18/10/1982, RG 9/11/1982)",
+ "sample": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2709.pdf",
+ "has": "Devlet Başkanınca seçilmiş bulunanlar, seçildikleri dönem için bu görevlerine devam ederler",
+ "past": "none",
+ "official": "The Mevzuat Bilgi Sistemi holds the current text of each law as a PDF, with the amending laws named in inline notes.",
+ "gazette": {
+  "name": "T.C. Resmî Gazete",
+  "site": "https://www.resmigazete.gov.tr"
+ },
+ "note": "The PDF holds the whole constitution with the transitional provisions; amendments are marked inline (Değişik, Mülga). The HTML page (mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5) draws the text by script."
+}

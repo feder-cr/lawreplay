@@ -1,0 +1,15 @@
+{
+ "state": "Monaco",
+ "language": "fr",
+ "publisher": "Légimonaco (Gouvernement Princier, Principauté de Monaco)",
+ "site": "https://legimonaco.mc",
+ "laws": "https://legimonaco.mc/~~write/explorer/type=legislation/dateDesc",
+ "act": "Constitution du 17 décembre 1962 de la Principauté (révision du 6 avril 2002)",
+ "sample": "https://legimonaco.mc/constitution",
+ "has": "Le pouvoir judiciaire appartient au Prince qui par la présente Constitution, en délègue le plein exercice aux cours et tribunaux.",
+ "official": "Légimonaco, the official legislation service of the Principality, publishes the Constitution with its revision date and its Journal de Monaco publication; a PDF is offered on the same page.",
+ "gazette": {
+  "name": "Journal de Monaco",
+  "site": "https://journaldemonaco.gouv.mc"
+ }
+}

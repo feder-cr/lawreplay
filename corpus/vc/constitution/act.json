@@ -1,0 +1,54 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.gov.vc/images/visitors/1979_constitution.pdf",
+ "title": "The Saint Vincent Constitution Order 1979",
+ "country": "vc",
+ "language": "en",
+ "publisher": "Government of Saint Vincent and the Grenadines",
+ "site": "https://www.gov.vc",
+ "official": "A copy of Statutory Instrument 1979 No. 916 published on gov.vc, marked as last updated on 11 November 2005; the printed instrument is authentic.",
+ "enacted": "1979-07-26",
+ "gaps": [
+  {
+   "why": "The document is the instrument as made in 1979, in a copy marked as last updated in 2005: it does not say whether the text has been amended since."
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "preamble",
+   "why": "the copy prints \"Here Majesty\" for \"Her Majesty\""
+  },
+  {
+   "at": "sched_1__chp_1",
+   "why": "the copy prints \"CHAPTER 1\"; its arrangement of sections has \"CHAPTER I\""
+  },
+  {
+   "at": "sched_1__sec_105",
+   "why": "the copy prints \"Saint Vincent as the Grenadines\" for \"Saint Vincent and the Grenadines\""
+  },
+  {
+   "at": "sched_2__para_10",
+   "why": "the copy prints \"under he authority\" and \"contravention of section the Constitution\""
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "56b898a8fbec359b",
+ "print": {
+  "day": "2026-12-26",
+  "words": "5a7bdfaf62db68ab64fb1cae6928de8196f2429cdac2938fb42952438f278692",
+  "exact": "5fdcd15f2e2d4aca0d0ff30c6bcf22a764954d5427ce964f7d685148529a61e5",
+  "provisions": 145
+ }
+}

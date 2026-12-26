@@ -1,0 +1,16 @@
+{
+ "state": "Democratic Republic of the Congo",
+ "language": "fr",
+ "publisher": "Présidence de la République",
+ "site": "https://www.presidence.cd",
+ "act": "Constitution de la République Démocratique du Congo (18 février 2006, textes coordonnés 2011)",
+ "sample": "https://www.presidence.cd/uploads/files/Constitution%20de%20la%20RDC%20%202011.pdf",
+ "has": "La présente Constitution, adoptée par référendum, entre en vigueur dès sa promulgation par le Président de la République.",
+ "past": "none",
+ "official": "Numéro spécial du Journal officiel du 5 février 2011 (textes coordonnés), a text PDF put online by the Présidence.",
+ "gazette": {
+  "name": "Journal officiel de la République démocratique du Congo",
+  "site": "https://www.journalofficiel.cd"
+ },
+ "note": "journalofficiel.cd is a JavaScript application that gives no address for the constitution."
+}

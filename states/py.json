@@ -1,0 +1,16 @@
+{
+ "state": "Paraguay",
+ "language": "es",
+ "publisher": "Honorable Cámara de Diputados del Paraguay",
+ "site": "https://www.diputados.gov.py",
+ "act": "Constitución de la República del Paraguay de 1992",
+ "sample": "https://www.diputados.gov.py/pdf/ConstitucionNacional_2024.pdf",
+ "has": "cuya custodia será confiada al Poder Legislativo",
+ "past": "none",
+ "official": "Edition of the Chamber of Deputies (2024), with art. 120 as amended on 2011-10-17.",
+ "gazette": {
+  "name": "Gaceta Oficial de la República del Paraguay",
+  "site": "https://www.gacetaoficial.gov.py"
+ },
+ "note": "The Ministry of Justice PDF has art. 120 before the 2011 amendment. bacn.gov.py answers HTTP 522."
+}

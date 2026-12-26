@@ -1,0 +1,57 @@
+{
+ "lawreplay": "0.1",
+ "id": "http://data.finlex.fi/eli/sd/1999/731/ajantasa",
+ "title": "Suomen perustuslaki",
+ "country": "fi",
+ "language": "fi",
+ "publisher": "Oikeusministeriö (Ministry of Justice), Finlex",
+ "site": "https://www.finlex.fi/",
+ "licence": "No copyright in laws and decrees (tekijänoikeuslaki 404/1961, 9 §)",
+ "official": "The Statute Book of Finland (Suomen säädöskokoelma) is the official publication; the consolidated text (ajantasainen lainsäädäntö) is not authoritative.",
+ "same_as": [
+  "731/1999"
+ ],
+ "enacted": "1999-06-11",
+ "published": "1999-06-17",
+ "gaps": [
+  {
+   "from": "2000-03-01",
+   "to": "2018-10-15",
+   "why": "the publisher has the act as first published and the consolidated text of today, none in between: each change is dated by the amending act that the consolidated text names on the provision, with the day that act came into force"
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "sec_56",
+   "why": "the consolidated text prints the two dashes of the oath as en dashes, the act as first published as horizontal bars; no amending act changed 56 §, so the change shown on 15 October 2018 is of typography only"
+  },
+  {
+   "at": "sec_131",
+   "why": "the act as first published prints a word of point 4 of 131 § with the hyphen of a line break (valtio-neuvoston), the consolidated text without it; no amending act changed 131 §, so the change shown on 15 October 2018 is of typography only"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2000-03-01",
+  "to": "2018-10-15",
+  "days": 5
+ },
+ "causes": {
+  "changes": 25,
+  "words": 23,
+  "named": 23
+ },
+ "index": {
+  "listed": 148,
+  "in_force": 148,
+  "gone": 0
+ },
+ "notes": 4,
+ "method": "34fb01c46bc59787",
+ "print": {
+  "day": "2018-10-15",
+  "words": "c792b332cc47b499f9d46886101bac6dab3a2ac1bf6b8ad9a37002713cdb37d2",
+  "exact": "f78b1b2179719f4fba53d981b81f264c6e34cbc49f9073d53aa8a4b644b57fd5",
+  "provisions": 150
+ }
+}

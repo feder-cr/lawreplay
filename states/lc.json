@@ -1,0 +1,15 @@
+{
+ "state": "Saint Lucia",
+ "language": "en",
+ "publisher": "Government of Saint Lucia",
+ "site": "https://www.govt.lc",
+ "laws": "https://attorneygeneralchambers.com/laws-of-saint-lucia",
+ "act": "Constitution of Saint Lucia",
+ "sample": "https://www.govt.lc/media.govt.lc/www/resources/legislation/ConstitutionOfSaintLucia.pdf",
+ "has": "Any action which by virtue of any provision of this Constitution may not be enquired into by any court of law",
+ "official": "PDF of the revised edition of the Laws of Saint Lucia (Cap. 1.01, Law Revision Commissioner), text as at 31 December 2006, on the government's site.",
+ "gazette": {
+  "name": "Saint Lucia Government Gazette"
+ },
+ "note": "Not the text in force: Acts 2 and 7 of 2023 are missing. The Attorney General's Chambers has the 2023 revision only as one web page per section."
+}

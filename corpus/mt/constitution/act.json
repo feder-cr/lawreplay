@@ -1,0 +1,52 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://legislation.mt/eli/const",
+ "title": "Constitution of Malta",
+ "country": "mt",
+ "language": "en",
+ "publisher": "Legislation Unit, Malta (legislation.mt, Laws of Malta)",
+ "site": "https://legislation.mt",
+ "official": "The consolidated Laws of Malta as the Legislation Unit publishes them on legislation.mt, one PDF for each dated version.",
+ "dates": "edition",
+ "gaps": [
+  {
+   "from": "1964-09-21",
+   "to": "2020-11-16",
+   "why": "the publisher gives no dated version before 17 November 2020"
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "art_4",
+   "why": "The PDFs of the versions from 17 November 2020 to 27 June 2025 print ']elwa' for 'Ħelwa'; it is repeated as printed."
+  },
+  {
+   "at": "art_56",
+   "why": "The publisher's PDF sets the letters of a word apart here ('he ld') and in art_101AA ('m a y'); it is repeated as found."
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2020-11-17",
+  "to": "2026-07-28",
+  "days": 10
+ },
+ "causes": {
+  "changes": 19,
+  "words": 17,
+  "named": 17
+ },
+ "index": {
+  "listed": 149,
+  "in_force": 144,
+  "gone": 5
+ },
+ "notes": 110,
+ "method": "cdbcc79fcf906a0a",
+ "print": {
+  "day": "2026-07-28",
+  "words": "808e49ccab9fe1a2abf91ac55732bd9095ede2923e35061833ab1dce9eef2deb",
+  "exact": "c0591fc4e0db336e0578c80148804685485e61cdb702cc773deee27e3f238506",
+  "provisions": 152
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://plovdiv-rs.justice.bg/upload/117696/%D0%9A%D0%9E%D0%9D%D0%A1%D0%A2%D0%98%D0%A2%D0%A3%D0%A6%D0%98%D0%AF%20%D0%9D%D0%90%20%D0%A0%D0%95%D0%9F%D0%A3%D0%91%D0%9B%D0%98%D0%9A%D0%90%20%D0%91%D0%AA%D0%9B%D0%93%D0%90%D0%A0%D0%98%D0%AF.pdf",
+ "title": "Конституция на Република България",
+ "country": "bg",
+ "language": "bg",
+ "publisher": "Районен съд – Пловдив (копие на Конституцията)",
+ "site": "https://plovdiv-rs.justice.bg",
+ "official": "A court's copy of the consolidated Constitution; the State Gazette (Държавен вестник) is authentic.",
+ "published": "1991-07-13",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "beb54992ec476e97",
+ "print": {
+  "day": "2026-12-26",
+  "words": "99509f0e43ade387493656824fd22aa1bd6b004cbae9346a2f354ef87e84d383",
+  "exact": "ad29fced375837521432290d42ffb6c22cf891f90604d01c70e24ffdb863decd",
+  "provisions": 209
+ }
+}

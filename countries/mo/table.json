@@ -1,0 +1,85 @@
+{
+ "country": "mo",
+ "name": "Macau",
+ "language": "pt",
+ "publisher": "Imprensa Oficial da RAEM (Boletim Oficial)",
+ "site": "https://bo.dsaj.gov.mo",
+ "official": "The Official Gazette publishes the Basic Law in Chinese and Portuguese, both official. This is the Portuguese text of the gazette's site, with the revisions of Annexes I and II of 2012 printed after each annex.",
+ "acts": [
+  {
+   "key": "lei-basica",
+   "id": "https://bo.dsaj.gov.mo/bo/i/1999/leibasicapt/",
+   "url": "https://bo.dsaj.gov.mo/bo/i/1999/leibasicapt/",
+   "title": "Lei Básica da Região Administrativa Especial de Macau da República Popular da China",
+   "enacted": "1993-03-31",
+   "has": "as leis anteriormente vigentes em Macau são adoptadas como leis da Região",
+   "gaps": [{"why": "The designs of the regional flag and emblem are pictures: the record has their titles only."}]
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {"name": "td/h3", "re": "^Artigo \\d+\\.º$", "as": "articlehead"},
+   {"name": "td/p", "re": "^Artigo \\d+\\.º$", "as": "articlehead"},
+   {"name": "td/h2", "re": "^CAPÍTULO [IVX]+$", "as": "chapterhead"},
+   {"name": "td/h3", "re": "^SECÇÃO \\d+$", "as": "sectionhead"},
+   {"name": "td/h2", "re": "^ANEXO I+$", "as": "annexhead"},
+   {"name": "td/b", "re": "^———", "as": "amendhead"},
+   {"name": "td/b", "re": "^\\* (Consulte também|Aditado)", "as": "seealso"},
+   {"name": "td/p", "re": "^\\* Aditado", "as": "seealso"},
+   {"name": "td/h3", "re": "^Desenho ", "as": "designhead"},
+   {"group": "body/div/b/div/table/tr/td", "before": "top", "starts": [
+     {"match": "chapterhead", "as": "chapter"},
+     {"match": "sectionhead", "as": "section"},
+     {"match": "articlehead", "as": "article"},
+     {"match": "annexhead", "as": "annex"},
+     {"match": "amendhead", "as": "amendment"},
+     {"match": "designhead[.~=bandeira]", "as": "designs"}
+   ]}
+  ],
+  "provisions": [
+   {"match": "top", "name": "preamble"},
+   {"match": "chapter", "kind": "chp", "id": "chapterhead", "re": "([IVX]+)$"},
+   {"match": "section", "kind": "sec", "id": "sectionhead", "re": "(\\d+)"},
+   {"match": "article", "kind": "art", "id": "articlehead", "re": "Artigo (\\d+)"},
+   {"match": "annex", "kind": "annex", "id": "annexhead", "re": "ANEXO (I+)"},
+   {"match": "amendment", "kind": "amend", "id": "amendhead/h2", "re": "do Anexo (I+) "},
+   {"match": "designs", "name": "designs"}
+  ],
+  "roles": [
+   {"match": "head", "role": "out", "why": "title and scripts of the web page"},
+   {"match": "script", "role": "out", "why": "script of the web page"},
+   {"match": "body/div/div", "role": "out", "why": "header of the web page"},
+   {"match": "body/div/h1", "role": "out", "why": "header of the web page"},
+   {"match": "body/div/p", "role": "out", "why": "breadcrumbs of the web page"},
+   {"match": "body/p", "role": "out", "why": "note of the web page about the program that reads PDF files"},
+   {"match": "h2[.=ÍNDICE]", "role": "out", "why": "table of contents"},
+   {"match": "dl", "role": "out", "why": "table of contents"},
+   {"match": "h1[.~=Vers]", "role": "out", "why": "link to the Chinese version"},
+   {"match": "seealso", "role": "out", "why": "the publisher's references to the notices of the Chief Executive about the text", "keep": true},
+   {"match": "p[.~=^Aviso do Chefe do Executivo]", "role": "out", "why": "the publisher's references to the notices of the Chief Executive about the text", "keep": true},
+   {"match": "amendhead/h3[.~=^———]", "role": "out", "why": "line that separates an annex from its revision"},
+   {"match": "articlehead", "role": "num"},
+   {"match": "chapterhead", "role": "num"},
+   {"match": "sectionhead", "role": "num"},
+   {"match": "annexhead", "role": "num"},
+   {"match": "chapter/h2", "role": "heading"},
+   {"match": "top/h2[.=Preâmbulo]", "role": "heading"},
+   {"match": "section/h3", "role": "heading"},
+   {"match": "annex/h3", "role": "heading"},
+   {"match": "amendhead", "role": "heading"},
+   {"match": "top", "role": "text"},
+   {"match": "article", "role": "text"},
+   {"match": "annex", "role": "text"},
+   {"match": "amendment", "role": "text"},
+   {"match": "designs", "role": "text"},
+   {"match": "chapter", "role": "text"},
+   {"match": "section", "role": "text"}
+  ],
+  "blocks": ["p", "tr", "h1", "h2", "h3"],
+  "spaced": ["td"],
+  "clean": [
+   {"re": "\\*+", "why": "mark that leads to the publisher's note on an addition or a revision"}
+  ]
+ }
+}

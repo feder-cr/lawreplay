@@ -1,0 +1,218 @@
+{
+ "country": "bh",
+ "name": "Bahrain",
+ "language": "en",
+ "publisher": "Legislation and Legal Opinion Commission",
+ "site": "https://www.lloc.gov.bh",
+ "official": "An unofficial English translation: the publisher says that in the event of any conflict or discrepancy between the English and the Arabic text, the Arabic text shall prevail.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.lloc.gov.bh/en/page/The%20Constitution%20of%20the%20Kingdom%20of%20Bahrain",
+   "url": "https://www.lloc.gov.bh/en/page/The%20Constitution%20of%20the%20Kingdom%20of%20Bahrain",
+   "title": "Constitution of the Kingdom of Bahrain",
+   "has": "The amended Constitution shall be published in the Official Gazette and shall be effective from the date of its publication.",
+   "gaps": [
+    {
+     "why": "This is the publisher's unofficial English translation; the Arabic text, which prevails, was not read (the Arabic page answered 401)."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {
+    "name": "div[@class=article]",
+    "as": "law"
+   },
+   {
+    "name": "law//article",
+    "as": "art"
+   },
+   {
+    "group": "law",
+    "before": "front",
+    "starts": [
+     {
+      "match": "p[@class~=LLOCH1]",
+      "as": "chp"
+     },
+     {
+      "match": "p[@class~=LLOCH2]",
+      "as": "sec"
+     },
+     {
+      "match": "p[@class~=LLOCH3][.^=Part ]",
+      "as": "part"
+     },
+     {
+      "match": "p[@class=lright lbold]",
+      "as": "signature"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "front",
+    "name": "preamble"
+   },
+   {
+    "match": "chp",
+    "kind": "chp",
+    "id": "p",
+    "re": "^Chapter ([IVX]+)"
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "p",
+    "re": "^Section (\\d+)"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "p",
+    "re": "^Part (\\w+)"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "header/p",
+    "re": "^Article (\\d+)"
+   },
+   {
+    "match": "signature",
+    "name": "signatures"
+   }
+  ],
+  "roles": [
+   {
+    "match": "art//footer",
+    "role": "out",
+    "why": "publisher's note on the amendment that replaced or added the text",
+    "keep": true
+   },
+   {
+    "match": "front/h1",
+    "role": "out",
+    "why": "heading of the web page, which repeats the title printed below it"
+   },
+   {
+    "match": "chp/p",
+    "role": "head",
+    "split": "^(Chapter [IVX]+:?)\\s*(.*)$"
+   },
+   {
+    "match": "sec/p",
+    "role": "head",
+    "split": "^(Section \\d+)\\s*(.*)$"
+   },
+   {
+    "match": "part/p",
+    "role": "head",
+    "split": "^(Part \\w+)\\s*(.*)$"
+   },
+   {
+    "match": "art/header",
+    "role": "num"
+   },
+   {
+    "match": "front",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "signature",
+    "role": "text"
+   },
+   {
+    "match": "head",
+    "role": "out",
+    "why": "title and scripts of the web page"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script"
+   },
+   {
+    "match": "style",
+    "role": "out",
+    "why": "style sheet"
+   },
+   {
+    "match": "div[@class=pagecontent]/p[.^=This is an unofficial]",
+    "role": "out",
+    "why": "publisher's notice that this is an unofficial translation and that the Arabic text prevails (said in `official`)"
+   },
+   {
+    "match": "div[@class=pagecontent]/p[.^=Last updated]",
+    "role": "out",
+    "why": "day the publisher last updated its web page"
+   },
+   {
+    "match": "div[@id=top]",
+    "role": "out",
+    "why": "menus of the website"
+   },
+   {
+    "match": "div[@id=topBar]",
+    "role": "out",
+    "why": "menus of the website"
+   },
+   {
+    "match": "div[@id=nav]",
+    "role": "out",
+    "why": "menus of the website"
+   },
+   {
+    "match": "div[@class^=cookiebanner]",
+    "role": "out",
+    "why": "cookie notice"
+   },
+   {
+    "match": "div[@class=breadcrumbs]",
+    "role": "out",
+    "why": "path to the page in the website's menus"
+   },
+   {
+    "match": "div[@class=pagemenu]",
+    "role": "out",
+    "why": "menu of related pages"
+   },
+   {
+    "match": "div[@class=footer]",
+    "role": "out",
+    "why": "footer of the website"
+   },
+   {
+    "match": "div[@class=lupdate]",
+    "role": "out",
+    "why": "footer of the website"
+   },
+   {
+    "match": "div[@class=footerlinks]",
+    "role": "out",
+    "why": "footer of the website"
+   },
+   {
+    "match": "div[@class=copyright]",
+    "role": "out",
+    "why": "footer of the website"
+   }
+  ],
+  "blocks": [
+   "p",
+   "br"
+  ],
+  "spaced": [
+   "p",
+   "br"
+  ]
+ }
+}

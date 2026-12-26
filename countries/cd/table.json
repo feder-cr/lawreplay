@@ -1,0 +1,439 @@
+{
+ "country": "cd",
+ "name": "Democratic Republic of the Congo",
+ "language": "fr",
+ "publisher": "Présidence de la République",
+ "site": "https://www.presidence.cd",
+ "official": "Special issue of the Journal Officiel of 5 February 2011 (consolidated text), put online by the Presidency of the Republic.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.presidence.cd/uploads/files/Constitution%20de%20la%20RDC%20%202011.pdf",
+   "url": "https://www.presidence.cd/uploads/files/Constitution%20de%20la%20RDC%20%202011.pdf",
+   "title": "Constitution de la République Démocratique du Congo",
+   "enacted": "2006-02-18",
+   "has": "La présente Constitution, adoptée par référendum, entre en vigueur dès sa promulgation par le Président de la République."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2|3|4)$]/line",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n=5]/line",
+    "as": "contents"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^A P P E N D I C E$",
+    "as": "apphead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^EXPOSE DES MOTIFS DE LA CONSTITUTION",
+    "as": "memohead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^EXPOSE DES MOTIFS DE LA LOI",
+    "as": "lawhead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^TABLE DES MATIERES$",
+    "as": "tochead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Nom du document",
+    "as": "filehead"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "apphead",
+      "as": "apptitle"
+     },
+     {
+      "match": "memohead",
+      "as": "memo"
+     },
+     {
+      "match": "lawhead",
+      "as": "lawmemo"
+     },
+     {
+      "match": "tochead",
+      "as": "toc"
+     },
+     {
+      "match": "filehead",
+      "as": "fileinfo"
+     }
+    ]
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^TITRE [IVX]+",
+    "as": "titlehead"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^Chapitre (Ier|\\d+)",
+    "as": "chaphead"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^Section \\d+",
+    "as": "sechead"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^Paragraphe (Ier|\\d+)",
+    "as": "parhead"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^Articles? \\d+",
+    "as": "arthead"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^Joseph KABILA KABANGE$",
+    "as": "signed"
+   },
+   {
+    "name": "document/line",
+    "re": "^(de la Loi n° 11/002 du 20 janvier 2011 portant|(portant )?révision de certains articles de la Constitution de la( République)?|(République )?Démocratique du Congo\\))$",
+    "as": "amendment"
+   },
+   {
+    "name": "document/line[@gap~=^(17|18|19|(2|3|4|5|6|7|8|9)\\d)$]",
+    "re": "^(?!République, de)[A-ZÀ-Ü«]",
+    "as": "first"
+   },
+   {
+    "name": "document/line",
+    "re": "^(\\d+[.)°]|[-•]|[a-z]\\)) ",
+    "as": "first"
+   },
+   {
+    "name": "memo/line[@gap~=^(17|18|19|(2|3|4|5|6|7|8|9)\\d)$]",
+    "re": "^(?!République, de)[A-ZÀ-Ü«]",
+    "as": "first"
+   },
+   {
+    "name": "memo/line",
+    "re": "^(\\d+[.)°]|[-•]|[a-z]\\)) ",
+    "as": "first"
+   },
+   {
+    "mark": "titlehead",
+    "re": "TITRE [IVX]+(er)?\\.? ?:",
+    "as": "no"
+   },
+   {
+    "mark": "chaphead",
+    "re": "Chapitre (Ier|\\d+(er)?) ?:",
+    "as": "no"
+   },
+   {
+    "mark": "sechead",
+    "re": "Section \\d+(ère)? ?(: ?)?",
+    "as": "no"
+   },
+   {
+    "mark": "parhead",
+    "re": "Paragraphe (Ier|\\d+(er)?) ?(: ?)?",
+    "as": "no"
+   },
+   {
+    "mark": "arthead",
+    "re": "Articles? \\d+(er)?",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "tit"
+     },
+     {
+      "match": "chaphead",
+      "as": "chap"
+     },
+     {
+      "match": "sechead",
+      "as": "sec"
+     },
+     {
+      "match": "parhead",
+      "as": "par"
+     },
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "signed",
+      "as": "signature"
+     },
+     {
+      "match": "apptitle",
+      "as": "back"
+     }
+    ]
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "tit",
+      "as": "title"
+     },
+     {
+      "match": "signature",
+      "as": "end"
+     }
+    ]
+   },
+   {
+    "group": "title",
+    "starts": [
+     {
+      "match": "chap",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "sec",
+      "as": "division"
+     }
+    ]
+   },
+   {
+    "group": "division",
+    "starts": [
+     {
+      "match": "par",
+      "as": "subdivision"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "art",
+     "memo"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "title",
+    "kind": "tit",
+    "id": "tit/titlehead/no",
+    "re": "TITRE ([IVX]+)"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chap/chaphead/no",
+    "re": "Chapitre (I|\\d+)",
+    "nest": true
+   },
+   {
+    "match": "division",
+    "kind": "sec",
+    "id": "sec/sechead/no",
+    "re": "Section (\\d+)",
+    "nest": true
+   },
+   {
+    "match": "subdivision",
+    "kind": "par",
+    "id": "par/parhead/no",
+    "re": "Paragraphe (I|\\d+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "signature",
+    "name": "signature"
+   },
+   {
+    "match": "memo",
+    "name": "memorandum"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "running header and page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "cover and title pages of the gazette issue"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents of the gazette issue"
+   },
+   {
+    "match": "toc",
+    "role": "out",
+    "why": "table of contents at the end of the issue"
+   },
+   {
+    "match": "fileinfo",
+    "role": "out",
+    "why": "file properties left by the publisher's word processor"
+   },
+   {
+    "match": "line[.~=^_+$]",
+    "role": "out",
+    "why": "rule printed as a separator"
+   },
+   {
+    "match": "apptitle",
+    "role": "out",
+    "why": "half-title page of the appendices"
+   },
+   {
+    "match": "lawmemo",
+    "role": "out",
+    "why": "explanatory memorandum of the amending Loi n° 11/002, another act appended by the publisher"
+   },
+   {
+    "match": "amendment",
+    "role": "out",
+    "why": "the publisher's note on the law that amended the article (Loi n° 11/002 of 2011), not part of the constitution"
+   },
+   {
+    "match": "arthead/sup",
+    "role": "out",
+    "why": "the publisher's note on the law that amended the article (Loi n° 11/002 of 2011), not part of the constitution"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "tit/line",
+    "role": "heading"
+   },
+   {
+    "match": "tit/titlehead",
+    "role": "heading"
+   },
+   {
+    "match": "chap/line",
+    "role": "heading"
+   },
+   {
+    "match": "chap/chaphead",
+    "role": "heading"
+   },
+   {
+    "match": "sec/line",
+    "role": "heading"
+   },
+   {
+    "match": "sec/sechead",
+    "role": "heading"
+   },
+   {
+    "match": "par/line",
+    "role": "heading"
+   },
+   {
+    "match": "par/parhead",
+    "role": "heading"
+   },
+   {
+    "match": "arthead",
+    "role": "heading"
+   },
+   {
+    "match": "memohead",
+    "role": "heading"
+   },
+   {
+    "match": "memo/line[@bold]",
+    "role": "text"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "signature",
+    "role": "text"
+   },
+   {
+    "match": "memo",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "apphead"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "titlehead",
+   "chaphead",
+   "sechead",
+   "parhead",
+   "arthead",
+   "memohead",
+   "signed"
+  ],
+  "clean": [
+   {
+    "re": "\\((?:modifié|Révisé) par l’article.*",
+    "why": "the publisher's note on the law that amended the article (Loi n° 11/002 of 2011), not part of the constitution"
+   },
+   {
+    "re": "^\\s*de la Loi n° 11/002 du 20 janvier 2011 portant(?=\\s*$)",
+    "why": "the publisher's note on the law that amended the article (Loi n° 11/002 of 2011), not part of the constitution"
+   }
+  ]
+ }
+}

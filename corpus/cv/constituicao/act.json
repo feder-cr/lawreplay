@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://boe.incv.cv/Bulletins/Download/185",
+ "title": "Constituição da República de Cabo Verde",
+ "country": "cv",
+ "language": "pt",
+ "publisher": "Imprensa Nacional de Cabo Verde",
+ "site": "https://boe.incv.cv",
+ "official": "The gazette itself: Boletim Oficial, I Série, no. 17 of 3 May 2010, published by the Imprensa Nacional.",
+ "published": "2010-05-03",
+ "gaps": [
+  {
+   "why": "Annex 2, the score of the national anthem, is an image in the gazette: its music and the words written on it are not in the text."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "79a06b21ecbdb6af",
+ "print": {
+  "day": "2026-12-26",
+  "words": "c6e7173530f8d5b2834de23a3607cb5d1364d41021aeb9bf2bd87874e51915eb",
+  "exact": "9b80f85112aa80ad4a2ae80be1a6f3dd6a914a07a8bc18fab0940d5e386d6c98",
+  "provisions": 370
+ }
+}

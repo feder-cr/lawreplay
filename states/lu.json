@@ -1,0 +1,17 @@
+{
+ "state": "Luxembourg",
+ "language": "fr",
+ "publisher": "Chambre des Députés du Grand-Duché de Luxembourg",
+ "site": "https://www.chd.lu",
+ "laws": "https://legilux.public.lu",
+ "act": "Constitution du Grand-Duché de Luxembourg",
+ "sample": "https://www.chd.lu/sites/default/files/2023-04/Constitution_en%203%20langues.pdf",
+ "has": "applicables à la descendance de Son Altesse Royale Henri, Grand-Duc de Luxembourg, Duc de Nassau",
+ "official": "The Chamber's brochure of the text of 1 July 2023 in French, Luxembourgish and German. Only the French text, as published in the Journal officiel, is authentic.",
+ "licence": "Unless otherwise indicated, the reproduction of the information contained on this website is authorised for non-commercial purposes, on condition that the source is explicitly mentioned. (chd.lu)",
+ "gazette": {
+  "name": "Journal officiel du Grand-Duché de Luxembourg",
+  "site": "https://legilux.public.lu"
+ },
+ "note": "Lacks the 2026 change of article 15. robots.txt closes the files of Legilux, also on data.legilux.public.lu; its /sparqlendpoint answers and lists a consolidation of 2026-08-29."
+}

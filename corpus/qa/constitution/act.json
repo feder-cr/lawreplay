@@ -1,0 +1,46 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.gco.gov.qa/wp-content/uploads/2025/09/permanent_constitution_state_qatar_en.pdf",
+ "title": "The Permanent Constitution of the State of Qatar",
+ "country": "qa",
+ "language": "en",
+ "publisher": "Government Communications Office, Qatar",
+ "site": "https://www.gco.gov.qa",
+ "official": "The Government Communications Office's English edition (second edition, 2024); the Constitution is in Arabic and this translation is not the authentic text.",
+ "enacted": "2004-06-08",
+ "gaps": [
+  {
+   "why": "the publisher's English edition of 2024 carries the amendments of 2024; an amendment made after it, if any, is not in it. The text before those amendments is not held"
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "art_1",
+   "why": "the publisher's footnote says Article (1) was amended in 2024; its mark carries a stray figure and the note is not hung on the article"
+  },
+  {
+   "at": "part_Three",
+   "why": "the PDF's text of the heading has no space between \"and\" and \"Duties\""
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 16,
+ "method": "74c3828cd2f43653",
+ "print": {
+  "day": "2026-12-26",
+  "words": "44177163ef7256b2cadeac95867a2a5fde73449b707e5911f635df02814cb6a1",
+  "exact": "75d37fb7aa1a9ad2d86e1fed24846e8a1f5b2155d7a87bf452bacbe149790f5a",
+  "provisions": 159
+ }
+}

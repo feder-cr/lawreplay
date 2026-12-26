@@ -1,0 +1,19 @@
+{
+ "state": "Malta",
+ "language": "en",
+ "publisher": "Legislation Unit, Malta (legislation.mt, Laws of Malta, ELI)",
+ "site": "https://legislation.mt",
+ "laws": "https://legislation.mt/eli/const",
+ "act": "Constitution of Malta",
+ "sample": "https://legislation.mt/eli/const/eng/pdf",
+ "has": "No moneys shall be withdrawn from any public fund other than the Consolidated Fund unless the issue of those moneys has been authorised",
+ "past": "some",
+ "then": "https://legislation.mt/eli/const/20201117/eng/pdf",
+ "then_has": "No moneys shall be withdrawn from any public fund other than the Consolidated Fund unless the issue of those moneys has been authorised",
+ "official": "Legislation Unit publishes the Laws of Malta with ELI point-in-time versions, each with its own dated English address; the page lists the versions on a timeline.",
+ "gazette": {
+  "name": "The Malta Government Gazette",
+  "site": "https://www.gov.mt/en/Government/DOI/Government%20Gazette/Pages/default.aspx"
+ },
+ "note": "An act's page (https://legislation.mt/eli/const/eng, /eli/cap/<number>/eng) lists its dated versions in the script variable group1Data; each is at /eli/.../<YYYYMMDD>/eng/pdf (mlt for Maltese). The day is that of the edition, not of effect. Margin notes name the amending Acts."
+}

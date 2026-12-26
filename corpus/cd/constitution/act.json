@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.presidence.cd/uploads/files/Constitution%20de%20la%20RDC%20%202011.pdf",
+ "title": "Constitution de la République Démocratique du Congo",
+ "country": "cd",
+ "language": "fr",
+ "publisher": "Présidence de la République",
+ "site": "https://www.presidence.cd",
+ "official": "Special issue of the Journal Officiel of 5 February 2011 (consolidated text), put online by the Presidency of the Republic.",
+ "enacted": "2006-02-18",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "0aeb30b1bdde157d",
+ "print": {
+  "day": "2026-12-26",
+  "words": "96a8f60bff80f3a3c1e5ce84bdbc3ce28b6dcd37d8638d60e8089112ff789b3f",
+  "exact": "72cc5d57b5d528527bacbab7b3dba5b252761d62930851d51403592eb3d899e8",
+  "provisions": 282
+ }
+}

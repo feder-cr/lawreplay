@@ -1,0 +1,104 @@
+{
+ "country": "mm",
+ "name": "Myanmar",
+ "language": "en",
+ "publisher": "Ministry of Foreign Affairs of Myanmar",
+ "site": "https://www.mofa.gov.mm",
+ "official": "The English translation printed by the state (Printing and Publishing Enterprise, Ministry of Information, September 2008) in the same book as the Burmese text, as the Ministry of Foreign Affairs gives it. By art. 452 and 454 only the Burmese text is conclusive.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.mofa.gov.mm/wp-content/uploads/2018/02/myanmarconstitution2008mm.pdf",
+   "url": "https://www.mofa.gov.mm/wp-content/uploads/2018/02/myanmarconstitution2008mm.pdf",
+   "title": "Constitution of the Republic of the Union of Myanmar (2008)",
+   "enacted": "2008-05-29",
+   "outdated": "The book printed in September 2008 does not show the later amendment: Pyidaungsu Hluttaw Law No. 45 of 22 July 2015 amended some sections and added matters to the Region and State lists of the schedules.",
+   "gaps": [
+    {"why": "The drawings of the State Flag and of the State Seal (art. 437 and 438) are pictures in the book and are not in the text."}
+   ],
+   "has": "The Republic of the Union of Myanmar may sue and be sued in the name of the Republic of the Union of Myanmar."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "columns": [],
+  "arrange": [
+   {"name": "page[@n=2]/line", "as": "cover"},
+   {"name": "page[@n~=(0|2|4|6|8)$]/line", "as": "burmese"},
+   {"name": "page[@n=3]/line", "as": "imprint"},
+   {"name": "page[@n=5]/line", "as": "contents"},
+   {"name": "line[@size=28]", "as": "divider"},
+   {"name": "line[@y~=^13\\d$]", "re": "^\\d{1,3}$", "as": "folio"},
+   {"name": "line[@bold]", "re": "^Preamble$", "as": "preamblehead"},
+   {"name": "line[@bold][@size=14]", "re": "^Chapter [IVX]+$", "as": "chaphead"},
+   {"name": "line[@bold]", "re": "^SCHEDULE (ONE|TWO|THREE|FOUR|FIVE)$", "as": "schhead"},
+   {"name": "line[@bold]", "re": "^(The Pyidaungsu Hluttaw|Pyithu Hluttaw|Amyotha Hluttaw|Region Hluttaw or State Hluttaw|The Union Government|The Union Ministers and the Deputy Ministers|The Region Government or the State Government|Chief Minister of the Region or State|Ministers of the Region or Ministers of the State|Civil Services Personnel|Supreme Court of the Union|High Courts of the Region or High Courts of the State|Courts-Martial|The Constitutional Tribunal of the Union)$", "as": "parthead"},
+   {"name": "line[@bold][@size=16]", "as": "chaptitle"},
+   {"name": "line[@bold][@size=14]", "as": "schname"},
+   {"name": "line[@bold]", "re": "^\\d{1,2}\\. ", "as": "sector"},
+   {"name": "line[@bold]", "re": "^Appointment of the Chief Justice and Judges of the High Court", "as": "bhead"},
+   {"name": "line[@bold][@y~=^(14\\d|15\\d)$]", "as": "bhead"},
+   {"name": "line[@bold][@gap~=^(1\\d|20|21|22|23|24|25|26|27|28)$]", "as": "bcont"},
+   {"name": "line[@bold]", "as": "bhead"},
+   {"name": "line[@x~=^10\\d$]", "re": "^\\d{1,3}\\s*\\.", "as": "lead"},
+   {"name": "line[@x~=^(13\\d|14\\d|15\\d|16\\d|17\\d|18\\d|19\\d|2\\d\\d)$]", "re": "^\\((\\d{1,2}|[a-z]{1,2}|[ivx]+)\\)(\\s|$)", "as": "first"},
+   {"name": "line", "re": "^- ", "as": "first"},
+   {"name": "line[@x=136]", "as": "indent"},
+   {"group": "page", "starts": [{"match": "bhead", "as": "heads"}, {"match": "line", "as": "w"}, {"match": "lead", "as": "w"}, {"match": "first", "as": "w"}, {"match": "indent", "as": "w"}, {"match": "folio", "as": "w"}, {"match": "parthead", "as": "w"}, {"match": "chaptitle", "as": "w"}, {"match": "chaphead", "as": "w"}, {"match": "schhead", "as": "w"}, {"match": "schname", "as": "w"}, {"match": "sector", "as": "w"}]},
+   {"unwrap": "w"},
+   {"unwrap": "page"},
+   {"mark": "chaphead", "re": "Chapter [IVX]+", "as": "no"},
+   {"mark": "schhead", "re": "SCHEDULE [A-Z]+", "as": "no"},
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {"match": "preamblehead", "as": "preamble"},
+     {"match": "chaphead", "as": "chap"},
+     {"match": "schhead", "as": "sched"}
+    ]
+   },
+   {"group": "chap", "starts": [{"match": "parthead", "as": "part"}]},
+   {"group": ["chap", "part"], "starts": [{"match": "heads", "as": "sec"}, {"match": "part", "as": "wrap"}]},
+   {"group": ["chap", "part", "sec"], "starts": [{"match": "lead", "as": "art"}, {"match": "sec", "as": "wrap"}, {"match": "wrap", "as": "wrap"}]},
+   {"unwrap": "wrap"},
+   {"mark": "art/lead", "re": "\\d{1,3}\\s*\\.", "as": "no"},
+   {"group": "preamble", "starts": [{"match": "first", "as": "p"}, {"match": "indent", "as": "p"}]},
+   {"group": "art", "starts": [{"match": "first", "as": "p"}]},
+   {"group": "sched", "starts": [{"match": "first", "as": "p"}, {"match": "lead", "as": "p"}, {"match": "sector", "as": "p"}]}
+  ],
+  "provisions": [
+   {"match": "preamble", "name": "preamble"},
+   {"match": "chap", "kind": "chp", "id": "chaphead/no", "re": "([IVX]+)"},
+   {"match": "part", "kind": "part", "id": "parthead", "re": "^(.+?)\\s*$", "nest": true},
+   {"match": "sec", "kind": "sec", "id": "heads", "re": "^(.+?)\\s*$", "nest": true},
+   {"match": "art", "kind": "art", "id": "lead/no", "re": "(\\d+)"},
+   {"match": "sched", "kind": "schedule", "id": "schhead/no", "re": "SCHEDULE ([A-Z]+)"}
+  ],
+  "roles": [
+   {"match": "cover", "role": "out", "why": "title page of the book, in both languages"},
+   {"match": "burmese", "role": "out", "why": "Burmese text: the file holds it in an old font without Unicode, its letters come out as Latin nonsense"},
+   {"match": "imprint", "role": "out", "why": "printer's note: date, copies and printing house"},
+   {"match": "contents", "role": "out", "why": "table of contents"},
+   {"match": "divider", "role": "out", "why": "title page before a chapter, which repeats its heading"},
+   {"match": "folio", "role": "out", "why": "page number"},
+   {"match": "no", "role": "num"},
+   {"match": "preamblehead", "role": "heading"},
+   {"match": "chaphead", "role": "heading"},
+   {"match": "chaptitle", "role": "heading"},
+   {"match": "parthead", "role": "heading"},
+   {"match": "bhead", "role": "heading"},
+   {"match": "bcont", "role": "heading"},
+   {"match": "schhead", "role": "heading"},
+   {"match": "schname", "role": "heading"},
+   {"match": "preamble", "role": "text"},
+   {"match": "chap", "role": "text"},
+   {"match": "part", "role": "text"},
+   {"match": "sec", "role": "text"},
+   {"match": "art", "role": "text"},
+   {"match": "sched", "role": "text"}
+  ],
+  "blocks": ["p", "sector"],
+  "spaced": ["line", "first", "indent", "lead", "preamblehead", "chaphead", "chaptitle", "parthead", "bhead", "bcont", "schhead", "schname", "sector"]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "state": "Lebanon",
+ "publisher": "Official Gazette (Al-Jarida al-Rasmiyya), Presidency of the Council of Ministers",
+ "site": "https://jo.pcm.gov.lb",
+ "laws": "https://jo.pcm.gov.lb",
+ "official": "The Official Gazette, published weekly by the Presidency of the Council of Ministers, holds legislation, official notices and court rulings.",
+ "licence": "Paid subscription: a prepaid card and an account are needed (the site's terms of use are behind the login).",
+ "gazette": {
+  "name": "الجريدة الرسمية",
+  "site": "http://jo.pcm.gov.lb"
+ },
+ "note": "The texts are behind a paid subscription with a login."
+}

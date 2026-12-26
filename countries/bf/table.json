@@ -1,0 +1,241 @@
+{
+ "country": "bf",
+ "name": "Burkina Faso",
+ "language": "fr",
+ "publisher": "LégiBurkina (Burkina Faso)",
+ "site": "https://legiburkina.gov.bf",
+ "official": "The edition of the Assemblée nationale published on LégiBurkina: the Constitution adopted by referendum on 2 June 1991, revised by laws up to 2015, with footnotes on each amendment.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://legiburkina.gov.bf/documents/b157d74c-23a1-4025-a8d6-0061e83df0c2/visualiser",
+   "url": "https://legiburkina.gov.bf/documents/b157d74c-23a1-4025-a8d6-0061e83df0c2/visualiser",
+   "title": "Constitution du Burkina Faso",
+   "enacted": "1991-06-02",
+   "outdated": "LégiBurkina lists a later revision, Loi n°004-2026/ALT du 20 janvier 2026, published only as a scan; this text stops at the revision of 2015.",
+   "has": "La promulgation de la Constitution doit intervenir dans les délais prévus"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n=1]/line",
+    "as": "cover"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "sup",
+    "re": "^\\d+$",
+    "as": "fnmark"
+   },
+   {
+    "raise": "fnmark"
+   },
+   {
+    "name": "line[@running]",
+    "as": "pagenumber"
+   },
+   {
+    "name": "line[@size~=^(7|10)$]",
+    "as": "footnote"
+   },
+   {
+    "name": "line",
+    "re": "^TITRE [IVXL]+",
+    "as": "titlehead"
+   },
+   {
+    "name": "line",
+    "re": "^Chapitre [IVX]+ ",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line",
+    "re": "^Article (premier|\\d)",
+    "as": "articlehead"
+   },
+   {
+    "name": "line",
+    "re": "^:$",
+    "as": "colon"
+   },
+   {
+    "name": "line",
+    "re": "^- ",
+    "as": "first"
+   },
+   {
+    "mark": "articlehead",
+    "re": "Article (premier|\\d+(\\.\\d+)?)",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "title"
+     }
+    ]
+   },
+   {
+    "group": "title",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": [
+     "title",
+     "chapter"
+    ],
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "article"
+     },
+     {
+      "match": "chapter",
+      "as": "box"
+     }
+    ]
+   },
+   {
+    "name": "top/line",
+    "re": "^(PREAMBULE|Nous, |CONSCIENT |FORT |ENGAGE |REAFFIRMANT |DETERMINE |RECONNAISSANT |RECHERCHANT |SOUSCRIVANT |CONSIDERANT |DESIREUX |APPROUVONS )",
+    "as": "first"
+   },
+   {
+    "name": "article/line[@gap~=^(-|2(1|2|3|4|5|6|7|8|9)|(3|4|5|6|7|8|9)\\d|\\d\\d\\d)]",
+    "re": "^[A-ZÉÈÀÂÎÔ«\"]",
+    "as": "first"
+   },
+   {
+    "group": [
+     "top",
+     "article"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "title",
+    "kind": "ttl",
+    "id": "titlehead",
+    "re": "TITRE ([IVXL]+(?: (?:bis|ter|quater))?)"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead",
+    "re": "Chapitre ([IVXL]+)",
+    "nest": true
+   },
+   {
+    "match": "article[.^=Article premier]",
+    "name": "art_1"
+   },
+   {
+    "match": "article",
+    "kind": "art",
+    "id": "articlehead/no",
+    "re": "Article (\\d+(?:\\.\\d+)?)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "fnmark",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "pagenumber",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "cover of the edition, with its list of revision laws and promulgation decrees"
+   },
+   {
+    "match": "footnote",
+    "role": "out",
+    "why": "footnote of the edition on an amendment"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "colon",
+    "role": "num"
+   },
+   {
+    "match": "titlehead",
+    "role": "num"
+   },
+   {
+    "match": "chapterhead",
+    "role": "head",
+    "split": "^(Chapitre [IVXL]+) ?- ?(.*)$"
+   },
+   {
+    "match": "articlehead",
+    "role": "num"
+   },
+   {
+    "match": "title/line",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/line",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "title",
+    "role": "text"
+   },
+   {
+    "match": "chapter",
+    "role": "text"
+   },
+   {
+    "match": "article",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "titlehead",
+   "chapterhead",
+   "articlehead",
+   "colon"
+  ]
+ }
+}

@@ -1,0 +1,244 @@
+{
+ "country": "eg",
+ "name": "Egypt",
+ "language": "en",
+ "publisher": "State Information Service",
+ "site": "https://sis.gov.eg",
+ "official": "A translation: the authentic text is the Arabic one. This is the English text published by the State Information Service.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://sis.gov.eg/media/67726/dustor-eng.pdf",
+   "url": "https://sis.gov.eg/media/67726/dustor-eng.pdf",
+   "title": "Constitution of the Arab Republic of Egypt",
+   "has": "House of Senates and the Speaker thereof."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "columns": [],
+  "arrange": [
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@running]",
+    "as": "folio"
+   },
+   {
+    "name": "line[@size=19]",
+    "as": "cover"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Table of Contents$",
+    "as": "tochead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Article (\\(\\d+\\)|\\d+ \\(bis\\))$",
+    "as": "arthead"
+   },
+   {
+    "name": "line[@bold][@size=10]",
+    "re": "^Part [IVX]+$",
+    "as": "parthead"
+   },
+   {
+    "name": "line[@bold][@size=10]",
+    "re": "^Chapter \\S+$",
+    "as": "chaphead"
+   },
+   {
+    "name": "line[@bold][@size=10]",
+    "re": "^Branch [IVX]+$",
+    "as": "branchhead"
+   },
+   {
+    "name": "line[@bold][@size=10]",
+    "as": "headname"
+   },
+   {
+    "name": "line",
+    "re": "^(In the Name of Allah|This is Our Constitution|\\(1\\) The rulings)",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^(6(5|6|7|8|9)|7\\d)$]",
+    "as": "first"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "tochead",
+      "as": "toc"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": [
+     "part",
+     "chap"
+    ],
+    "starts": [
+     {
+      "match": "branchhead",
+      "as": "branch"
+     }
+    ]
+   },
+   {
+    "group": [
+     "part",
+     "chap",
+     "branch"
+    ],
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "chap",
+      "as": "stop"
+     },
+     {
+      "match": "branch",
+      "as": "stop"
+     }
+    ]
+   },
+   {
+    "unwrap": "stop"
+   },
+   {
+    "group": [
+     "top",
+     "art"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead",
+    "re": "Part ([IVX]+)"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chaphead",
+    "re": "Chapter (\\S+)",
+    "nest": true
+   },
+   {
+    "match": "branch",
+    "kind": "sec",
+    "id": "branchhead",
+    "re": "Branch ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead",
+    "re": "Article \\(?(\\d+\\)?(?: \\(bis\\))?)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "folio",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "title page of the edition"
+   },
+   {
+    "match": "toc",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "arthead",
+    "role": "num"
+   },
+   {
+    "match": "parthead",
+    "role": "num"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "branchhead",
+    "role": "num"
+   },
+   {
+    "match": "headname",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "chap",
+    "role": "text"
+   },
+   {
+    "match": "branch",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "arthead",
+   "parthead",
+   "chaphead",
+   "branchhead",
+   "headname"
+  ]
+ }
+}

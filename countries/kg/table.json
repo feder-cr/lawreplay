@@ -1,0 +1,62 @@
+{
+ "country": "kg",
+ "name": "Kyrgyzstan",
+ "language": "ru",
+ "publisher": "Кабинет Министров Кыргызской Республики",
+ "site": "https://www.gov.kg",
+ "official": "The Russian text as the site of the Cabinet of Ministers prints it; the page does not say that it is the authentic text, nor up to which amendment it goes. The Kyrgyz language is the state language.",
+ "acts": [
+  {
+   "key": "konstitutsiya",
+   "id": "https://www.gov.kg/ru/p/constitution",
+   "url": "https://www.gov.kg/ru/p/constitution",
+   "title": "Конституция Кыргызской Республики",
+   "has": "Порядок создания судов аксакалов, их полномочия и деятельность определяются законом."
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {"name": "div[@class~=section-content]/p", "re": "^РАЗДЕЛ\\s+\\S+$", "as": "sectionhead"},
+   {"name": "div[@class~=section-content]/p", "re": "^(ГЛАВА\\s+[IVX]+|[IVX]+\\s+ГЛАВА)\\.", "as": "chapterhead"},
+   {"name": "div[@class~=section-content]/p", "re": "^Статья\\s+\\d+$", "as": "arthead"},
+   {"name": "div[@class~=section-content]/p", "re": "^Президент Кыргызской Республики .*Жапаров$", "as": "signedhead"},
+   {"mark": "chapterhead", "re": "(ГЛАВА\\s+[IVX]+|[IVX]+\\s+ГЛАВА)\\.", "as": "no"},
+   {"group": "div[@class~=section-content]", "before": "top", "starts": [{"match": "sectionhead", "as": "sec"}]},
+   {"group": "sec", "starts": [{"match": "chapterhead", "as": "chap"}, {"match": "arthead", "as": "art"}, {"match": "signedhead", "as": "signature"}]},
+   {"group": "chap", "starts": [{"match": "arthead", "as": "art"}]}
+  ],
+  "provisions": [
+   {"match": "top", "name": "preamble"},
+   {"match": "sec[.^=РАЗДЕЛ ПЕРВЫЙ]", "name": "part_1"},
+   {"match": "sec[.^=РАЗДЕЛ ВТОРОЙ]", "name": "part_2"},
+   {"match": "sec[.^=РАЗДЕЛ ТРЕТИЙ]", "name": "part_3"},
+   {"match": "sec[.^=РАЗДЕЛ ЧЕТВЕРТЫЙ]", "name": "part_4"},
+   {"match": "sec[.^=РАЗДЕЛ ПЯТЫЙ]", "name": "part_5"},
+   {"match": "sec", "kind": "part", "id": "sectionhead", "re": "^(\\d+)$"},
+   {"match": "chap", "kind": "chp", "id": "chapterhead/no", "re": "([IVX]+)", "nest": true},
+   {"match": "art", "kind": "art", "id": "arthead", "re": "Статья\\s+(\\d+)"},
+   {"match": "signature", "name": "signature"}
+  ],
+  "roles": [
+   {"match": "head/title", "role": "out", "why": "name of the page"},
+   {"match": "style", "role": "out", "why": "style sheet"},
+   {"match": "script", "role": "out", "why": "script"},
+   {"match": "noscript", "role": "out", "why": "script"},
+   {"match": "aside", "role": "out", "why": "menu of the site"},
+   {"match": "header", "role": "out", "why": "header of the site"},
+   {"match": "nav", "role": "out", "why": "path of the page in the site"},
+   {"match": "footer", "role": "out", "why": "footer of the site"},
+   {"match": "div[@class=section-name]", "role": "out", "why": "name of the page"},
+   {"match": "sectionhead", "role": "num"},
+   {"match": "no", "role": "num"},
+   {"match": "chapterhead", "role": "heading"},
+   {"match": "arthead", "role": "num"},
+   {"match": "sec/p", "role": "heading"},
+   {"match": "top", "role": "text"},
+   {"match": "art", "role": "text"},
+   {"match": "signature", "role": "text"}
+  ],
+  "blocks": ["p", "br", "li", "tr", "sectionhead", "chapterhead", "arthead", "signedhead"]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "state": "Grenada",
+ "language": "en",
+ "publisher": "Parliament of Grenada",
+ "site": "https://grenadaparliament.gd",
+ "laws": "https://laws.gov.gd",
+ "act": "Grenada Constitution Act, Chapter 128A (S.I. 2155 of 1973)",
+ "sample": "https://grenadaparliament.gd/wp-content/uploads/2021/08/Cap128A-GRENADA-CONSTITUTION-ACT.pdf",
+ "has": "In this Appendix, “the Constitution” means the Constitution set out in the Schedule to this Act.",
+ "past": "none",
+ "official": "Chapter 128A of the Laws of Grenada (the Act with the Constitution as its Schedule) as a PDF with a text layer on the Parliament's website; the file also holds subsidiary legislation.",
+ "gazette": {
+  "name": "Grenada Government Gazette"
+ },
+ "note": "The gov.gd web page of the Constitution lacks sections 75-100, the preamble and the appendices. laws.gov.gd answers HTTP 500."
+}

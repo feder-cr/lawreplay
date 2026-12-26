@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.senat.ro/pagini/constitutia/constitutia.htm",
+ "title": "Constituția României",
+ "country": "ro",
+ "language": "ro",
+ "publisher": "Senatul României",
+ "site": "https://www.senat.ro",
+ "official": "Not Monitorul Oficial, whose text is authentic: this is the Senate's web page of the Constitution as republished in Monitorul Oficial no. 767 of 31 October 2003.",
+ "enacted": "1991-11-21",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "c0a1c5c27f3c1908",
+ "print": {
+  "day": "2026-12-26",
+  "words": "3c05f1d85dcb4bcc4e807b3c74207092edc39849760c20810c3ced4ae7a51af0",
+  "exact": "66b18b68a9d5fb1a9969daed6fbfb835d30ab67411a05f03682671fd658f586c",
+  "provisions": 183
+ }
+}

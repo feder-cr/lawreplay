@@ -1,0 +1,30 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.laws.gov.fj/api/retrieve_constitution",
+ "title": "Constitution of the Republic of Fiji",
+ "country": "fj",
+ "language": "en",
+ "publisher": "Laws of Fiji (laws.gov.fj)",
+ "site": "https://www.laws.gov.fj",
+ "official": "The English PDF of the Constitution given by the Laws of Fiji site. The file does not say whether it is the authentic text.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "39cdc9dc5d379fec",
+ "print": {
+  "day": "2026-12-26",
+  "words": "007fce894ad45a6e7414c55d8ed52f2efadb8968e408fad15c1e21e6ffed7c2d",
+  "exact": "6ec2b663375b2d96c861417aa6ef9e27d0a115e6188053144c0b59391d23ae67",
+  "provisions": 207
+ }
+}

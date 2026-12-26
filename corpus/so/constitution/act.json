@@ -1,0 +1,37 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://parliament.gov.so/wp-content/uploads/2024/12/Provisional-Constitution-2012.pdf",
+ "title": "The Federal Republic of Somalia, Provisional Constitution (adopted 1 August 2012)",
+ "country": "so",
+ "language": "en",
+ "publisher": "Federal Parliament of Somalia",
+ "site": "https://parliament.gov.so",
+ "official": "The Parliament's English file of the Provisional Constitution as adopted on 1 August 2012. It is not the text in force, and the file does not say that the English text is authentic.",
+ "enacted": "2012-08-01",
+ "outdated": "The President's official site says that the Constitution of the Federal Republic of Somalia, approved by the Federal Parliament on 4 March 2026 and signed on 8 March 2026, supersedes all prior provisional frameworks (https://villasomalia.gov.so/constitution-2/). This file is the Provisional Constitution of 2012, without the amendments of 2024 and later. No text of the 2026 Constitution was found on the official sites asked.",
+ "gaps": [
+  {
+   "why": "The drawings of the flag and of the emblem in Schedule One (A) and (B) are pictures: the record has their headings only."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "c1929d08f54f3040",
+ "print": {
+  "day": "2026-12-26",
+  "words": "f5104fca1824bcd59f6dcc135296a008c048bfc399482bd56545f5cb3935a851",
+  "exact": "cd3dc866612908466ad9ec0b1c330d9a6b40918b77aec285e0a43fe6a01f2e04",
+  "provisions": 188
+ }
+}

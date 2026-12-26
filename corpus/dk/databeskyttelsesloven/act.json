@@ -1,0 +1,47 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.retsinformation.dk/eli/lta/2018/502",
+ "title": "Lov om supplerende bestemmelser til forordning om beskyttelse af fysiske personer i forbindelse med behandling af personoplysninger og om fri udveksling af sådanne oplysninger (databeskyttelsesloven)",
+ "country": "dk",
+ "language": "da",
+ "publisher": "Retsinformation (Civilstyrelsen)",
+ "site": "https://www.retsinformation.dk",
+ "official": "Retsinformation is the Danish state's legal information system; acts and consolidated acts are announced in Lovtidende.",
+ "same_as": [
+  "https://www.retsinformation.dk/eli/lta/2024/289"
+ ],
+ "enacted": "2018-05-23",
+ "published": "2018-05-24",
+ "gaps": [
+  {
+   "why": "The record has two whole texts of the publisher: the act as announced in 2018 and the consolidation LBK nr 289 of 2024, which takes in every amendment that the publisher names between them. The consolidation does not reprint the royal enacting formula, the seal or the signatures of 2018, so from 2024 the record shows the signatures and the seal as gone and the preamble without the formula: the consolidation omits them, no amending act removed them."
+  },
+  {
+   "why": "The annex reprints the EU General Data Protection Regulation. The act says in its footnote that the reprint is for practical reasons and does not affect the Regulation's direct effect in Denmark."
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2018-05-25",
+  "to": "2024-01-01",
+  "days": 2
+ },
+ "causes": {
+  "changes": 9,
+  "words": 9,
+  "named": 6
+ },
+ "index": {
+  "listed": 61,
+  "in_force": 61,
+  "gone": 0
+ },
+ "notes": 3,
+ "method": "1b1722d1c3b10a4e",
+ "print": {
+  "day": "2024-01-01",
+  "words": "1895d5ac4dbd56b25b122dfaaed0b8c276a9a37582185a7c09c770c0ad9df7a3",
+  "exact": "26d637693d339d229c8820048f5e8ce326dfe517f81b05a1f22485e3e4a1f232",
+  "provisions": 72
+ }
+}

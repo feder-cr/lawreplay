@@ -1,0 +1,46 @@
+{
+ "lawreplay": "0.1",
+ "id": "http://data.finlex.fi/eli/sd/1991/1144/ajantasa",
+ "title": "Självstyrelselag för Åland",
+ "country": "ax",
+ "language": "sv",
+ "publisher": "Justitieministeriet (Ministry of Justice of Finland), Finlex",
+ "site": "https://www.finlex.fi/",
+ "licence": "No copyright in laws and decrees (upphovsrättslagen 404/1961, 9 §)",
+ "official": "The Statute Book of Finland (Finlands författningssamling) is the official publication; the consolidated text (uppdaterad lagstiftning) is not authoritative.",
+ "same_as": [
+  "1144/1991"
+ ],
+ "enacted": "1991-08-16",
+ "gaps": [
+  {
+   "from": "1995-01-01",
+   "to": "2015-09-01",
+   "why": "the publisher has the act as first published and the consolidated versions from 1 September 2015, none in between: each change is dated by the amending act that the consolidated text names on the provision, with the day that act came into force"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1993-01-01",
+  "to": "2021-01-01",
+  "days": 11
+ },
+ "causes": {
+  "changes": 64,
+  "words": 64,
+  "named": 64
+ },
+ "index": {
+  "listed": 109,
+  "in_force": 108,
+  "gone": 1
+ },
+ "notes": 12,
+ "method": "6985e49eb3abd5bb",
+ "print": {
+  "day": "2021-01-01",
+  "words": "d77a631a0d5f4bf9cdd7a8035b8290d03b03410d79d993640deef8190fc3f616",
+  "exact": "8c3e6c0a68b8fdbe9f8ee0c6f8a626ba11acf4a939dc87eac7a7cec111969b03",
+  "provisions": 110
+ }
+}

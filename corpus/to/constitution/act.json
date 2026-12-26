@@ -1,0 +1,42 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://ago.gov.to/cms/images/LEGISLATION/PRINCIPAL/1988/1988-0002/ConstitutionofTonga.pdf_3.pdf",
+ "title": "Constitution of Tonga (Act of Constitution of Tonga)",
+ "country": "to",
+ "language": "en",
+ "publisher": "Attorney General's Office, Tonga",
+ "site": "https://ago.gov.to",
+ "official": "The Attorney General's 2020 Revised Edition of the laws, Chapter 1.01; the file does not say whether this copy is the authentic text.",
+ "enacted": "1875-11-04",
+ "gaps": [
+  {
+   "why": "the publisher's copy is the 2020 Revised Edition: an amendment made after it, if any, is not in it"
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "art_19",
+   "why": "the publisher's PDF prints \"s hall\" for \"shall\""
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 83,
+ "method": "f50c8a4ebd588a3c",
+ "print": {
+  "day": "2026-12-26",
+  "words": "c046a17ffcbe9e950927f4c494d21b457baad5198093ae4b3522511ce18bc770",
+  "exact": "c2750f62c6c0eca12bf9ae0315ab492cd117578e7e28f67168ae39309fdce809",
+  "provisions": 130
+ }
+}

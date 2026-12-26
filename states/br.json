@@ -1,0 +1,16 @@
+{
+ "state": "Brazil",
+ "language": "pt",
+ "publisher": "Congresso Nacional",
+ "site": "https://normas.leg.br/",
+ "laws": "https://normas.leg.br/",
+ "act": "Constituição da República Federativa do Brasil",
+ "sample": "https://normas.leg.br/?urn=urn:lex:br:federal:constituicao:1988-10-05;1988",
+ "past": "every version",
+ "official": "The gazette (Diário Oficial da União) is authentic; the text of this service has no official legal value.",
+ "licence": "CC BY 4.0",
+ "gazette": {
+  "name": "Diário Oficial da União",
+  "site": "https://www.in.gov.br"
+ }
+}

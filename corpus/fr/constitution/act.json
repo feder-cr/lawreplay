@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.conseil-constitutionnel.fr/sites/default/files/2024-03/constitution-1958-vingt-cinquieme-revision.pdf",
+ "title": "Constitution du 4 octobre 1958",
+ "country": "fr",
+ "language": "fr",
+ "publisher": "Conseil constitutionnel",
+ "site": "https://www.conseil-constitutionnel.fr",
+ "official": "The authentic text is the one of the Journal officiel de la République française; this is the Constitutional Council's edition, up to date with the revision of 8 March 2024.",
+ "enacted": "1958-10-04",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "27fbc39d31c41a71",
+ "print": {
+  "day": "2026-12-26",
+  "words": "6955daf7ef91e91f71fe1af3a19acf20b3a2f6e0f25c04901610e34ce2ec5d50",
+  "exact": "5c3e343146577945ceb83ddfcce61bc537c14b5520a2c30f09c0aa7761a76f1b",
+  "provisions": 156
+ }
+}

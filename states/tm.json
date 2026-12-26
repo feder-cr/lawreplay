@@ -1,0 +1,10 @@
+{
+ "state": "Turkmenistan",
+ "language": "tk",
+ "publisher": "Mejlis (Parliament) of Turkmenistan",
+ "site": "https://www.mejlis.gov.tm",
+ "laws": "https://www.mejlis.gov.tm/laws?lang=en",
+ "act": "Constitution of Turkmenistan",
+ "official": "The Mejlis site has a Laws section and a Constitutional Law section; the Constitutional Law page holds only an introduction, no text.",
+ "note": "No address with the full Constitution is known. minjust.gov.tm (Ministry of Justice) is a JavaScript app with no text in its HTML."
+}

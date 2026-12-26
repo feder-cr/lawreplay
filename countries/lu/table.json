@@ -1,0 +1,274 @@
+{
+ "country": "lu",
+ "name": "Luxembourg",
+ "language": "fr",
+ "publisher": "Chambre des Députés du Grand-Duché de Luxembourg",
+ "site": "https://www.chd.lu",
+ "licence": "Unless otherwise indicated, the reproduction of the information contained on this website is authorised for non-commercial purposes, on condition that the source is explicitly mentioned. (legal notice of www.chd.lu)",
+ "official": "The Chamber's brochure in French, Luxembourgish and German. Only the French text, as published in the Journal officiel, is authentic; the other two are free translations and are not here.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.chd.lu/sites/default/files/2023-04/Constitution_en%203%20langues.pdf",
+   "url": "https://www.chd.lu/sites/default/files/2023-04/Constitution_en%203%20langues.pdf",
+   "title": "Constitution du Grand-Duché de Luxembourg",
+   "enacted": "1868-10-17",
+   "outdated": "This is the Chamber's brochure of the text of 1 July 2023. The Chamber adopted on 16 June 2026, in second vote, a new paragraph of article 15 on the freedom to end a pregnancy, and the state's database lists a consolidated version of 29 August 2026: neither is in this text.",
+   "has": "applicables à la descendance de Son Altesse Royale Henri, Grand-Duc de Luxembourg, Duc de Nassau"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "letters": {
+   "\u001d": "ff",
+   "\u001f": "ffi",
+   "\u0019": "fl"
+  },
+  "word_gap": 0.12,
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2)$]/line",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n=3]/line",
+    "as": "notice"
+   },
+   {
+    "name": "page[@n=4]/line",
+    "as": "letter"
+   },
+   {
+    "name": "page[@n~=^(18|19|2\\d|30|31|32)$]/line",
+    "as": "luxembourgish"
+   },
+   {
+    "name": "page[@n~=^(33|34|35|36|37|38|39|4\\d)$]/line",
+    "as": "german"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@size=8]",
+    "re": "^\\d+ CONSTITUTION DU GRAND-DUCHÉ DE LUXEMBOURG$",
+    "as": "runninghead"
+   },
+   {
+    "name": "line[@size=8]",
+    "re": "^FRANÇAIS$",
+    "as": "tab"
+   },
+   {
+    "name": "line[@size=7]",
+    "as": "caption"
+   },
+   {
+    "name": "line[@size=25]",
+    "as": "acttitle"
+   },
+   {
+    "name": "line[@bold][@size=12]",
+    "re": "^CHAPITRE [IVXL]+",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line[@bold][@size=10.5]",
+    "re": "^Section \\d+",
+    "as": "sectionhead"
+   },
+   {
+    "name": "line[@bold][@size=9.5]",
+    "re": "^Art\\. \\d+",
+    "as": "articlehead"
+   },
+   {
+    "name": "line[@size=9]",
+    "re": "^(\\(\\d+\\)|\\d+°|[a-z]\\)) ",
+    "as": "first"
+   },
+   {
+    "name": "line[@size=9][@gap~=^(17|18|19|20|21|22|23)$]",
+    "as": "first"
+   },
+   {
+    "name": "line[@size=9]",
+    "re": "^(Chaque enfant peut|Dans le respect de ses compétences|Le texte adopté en première lecture)",
+    "as": "first"
+   },
+   {
+    "mark": "chapterhead",
+    "re": "CHAPITRE [IVXL]+(?:ER)?\\.( [-–])?",
+    "as": "no"
+   },
+   {
+    "mark": "sectionhead",
+    "re": "Section \\d+(?:re)?\\.( [-–])?",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": "chap",
+    "starts": [
+     {
+      "match": "sectionhead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chap",
+     "sec"
+    ],
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": "art",
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chapterhead/no",
+    "re": "CHAPITRE ([IVXL]+?)(?:ER)?\\b"
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "sectionhead/no",
+    "re": "Section (\\d+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "articlehead",
+    "re": "Art\\. (\\d+)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "cover of the brochure, in three languages"
+   },
+   {
+    "match": "notice",
+    "role": "out",
+    "why": "the Chamber's note on the brochure and its languages"
+   },
+   {
+    "match": "letter",
+    "role": "out",
+    "why": "letter of the President of the Chamber, with a photo caption"
+   },
+   {
+    "match": "luxembourgish",
+    "role": "out",
+    "why": "Luxembourgish translation: only the French text is authentic"
+   },
+   {
+    "match": "german",
+    "role": "out",
+    "why": "German translation: only the French text is authentic"
+   },
+   {
+    "match": "runninghead",
+    "role": "out",
+    "why": "running head of the brochure"
+   },
+   {
+    "match": "tab",
+    "role": "out",
+    "why": "side tab that names the language"
+   },
+   {
+    "match": "caption",
+    "role": "out",
+    "why": "caption of a picture"
+   },
+   {
+    "match": "acttitle",
+    "role": "out",
+    "why": "title of the act set over its first page, which the file gives after that page's text; it is the act's title"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "articlehead",
+    "role": "num"
+   },
+   {
+    "match": "chapterhead",
+    "role": "heading"
+   },
+   {
+    "match": "sectionhead",
+    "role": "heading"
+   },
+   {
+    "match": "line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "chap",
+    "role": "text"
+   },
+   {
+    "match": "sec",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "chapterhead",
+   "sectionhead",
+   "articlehead"
+  ]
+ }
+}

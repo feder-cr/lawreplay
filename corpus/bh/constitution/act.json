@@ -1,0 +1,35 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.lloc.gov.bh/en/page/The%20Constitution%20of%20the%20Kingdom%20of%20Bahrain",
+ "title": "Constitution of the Kingdom of Bahrain",
+ "country": "bh",
+ "language": "en",
+ "publisher": "Legislation and Legal Opinion Commission",
+ "site": "https://www.lloc.gov.bh",
+ "official": "An unofficial English translation: the publisher says that in the event of any conflict or discrepancy between the English and the Arabic text, the Arabic text shall prevail.",
+ "gaps": [
+  {
+   "why": "This is the publisher's unofficial English translation; the Arabic text, which prevails, was not read (the Arabic page answered 401)."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 20,
+ "method": "83ca4036ff78dd79",
+ "print": {
+  "day": "2026-12-26",
+  "words": "3fd2bbab3b279abf79c82d5b53e82bec6656f88b2823f6a7fff57d5bf6f01199",
+  "exact": "6ca67283be995abc589b9b6dd054b56d31d356c67a46cfe3dd5c20e19d54b8ea",
+  "provisions": 141
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://e-tar.lt/portal/lt/legalAct/TAR.47BB952431DA",
+ "title": "Lietuvos Respublikos Konstitucija",
+ "country": "lt",
+ "language": "lt",
+ "publisher": "Lietuvos Respublikos Seimo kanceliarija (Teisės aktų registras)",
+ "site": "https://data.gov.lt/datasets/2613/",
+ "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+ "official": "Open data of the Register of Legal Acts, given by the Chancellery of the Seimas. These are its consolidated versions; this record has not checked them against the acts as officially published.",
+ "same_as": [
+  "TAR.47BB952431DA"
+ ],
+ "enacted": "1992-10-25",
+ "gaps": [
+  {
+   "why": "Article 150 names constitutional acts and a law that are constituent parts of the Constitution. The register holds them as separate acts, and they are not in this record."
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "preamble",
+   "why": "The versions in force from 2003-04-21 to 2013-11-15 print the last word of the preamble as \"KONSTITUCIJA\"; the version as adopted and every other version print \"KONSTITUCIJĄ\"."
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1992-11-02",
+  "to": "2022-05-22",
+  "days": 11
+ },
+ "causes": {
+  "changes": 21,
+  "words": 19,
+  "named": 19
+ },
+ "index": null,
+ "notes": 21,
+ "method": "85b05bb1c1f7b3f9",
+ "print": {
+  "day": "2022-05-22",
+  "words": "addabd982c1466a0016bd5ef0f7ef43efea924142a2fc9050a8ac15211c2c8b2",
+  "exact": "75d233330b08cb49a0c8119cae4f0f6f79d39ca79f47a644d47b631a7e1d4e48",
+  "provisions": 172
+ }
+}

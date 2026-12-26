@@ -1,0 +1,17 @@
+{
+ "state": "Mexico",
+ "language": "es",
+ "publisher": "Secretaría de Gobernación, Orden Jurídico Nacional; the Diario Oficial de la Federación holds the authentic acts",
+ "site": "https://www.ordenjuridico.gob.mx",
+ "laws": "https://www.ordenjuridico.gob.mx/constitucion.php",
+ "act": "Constitución Política de los Estados Unidos Mexicanos (1917)",
+ "sample": "https://www.ordenjuridico.gob.mx/Constitucion/cn16.pdf",
+ "has": "Secretaria de Gobernación.- Rúbrica.",
+ "past": "none",
+ "official": "PDF with a text layer, consolidated to the reform of 15 Nov 2024, with reform notes and the decrees' transitory provisions. Not current: SCJN lists reforms up to 7 Oct 2026.",
+ "gazette": {
+  "name": "Diario Oficial de la Federación",
+  "site": "https://www.dof.gob.mx"
+ },
+ "note": "The index links a newer Word text, of 15-04-2025. scjn.gob.mx has history pages per article only. diputados.gob.mx does not answer and dof.gob.mx fails on SSL."
+}

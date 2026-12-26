@@ -1,0 +1,242 @@
+{
+ "country": "tj",
+ "name": "Tajikistan",
+ "language": "tg",
+ "publisher": "Маркази миллии қонунгузории назди Президенти Ҷумҳурии Тоҷикистон",
+ "site": "https://mmk.tj",
+ "official": "The National Centre of Legislation under the President publishes the Constitution in Tajik, the state language, and marks it in force; the page does not say that this copy is the authentic text.",
+ "acts": [
+  {
+   "key": "konstitutsiya",
+   "id": "https://mmk.tj/content/конститутсияи-ҷумҳурии-тоҷикистон",
+   "url": "https://mmk.tj/content/конститутсияи-ҷумҳурии-тоҷикистон",
+   "title": "Конститутсияи Ҷумҳурии Тоҷикистон",
+   "enacted": "1994-11-06",
+   "has": "дунявӣ ва иҷтимоии давлат тағйирнопазиранд."
+  }
+ ],
+ "read": {
+  "format": "html",
+  "list_numbers": true,
+  "arrange": [
+   {
+    "name": "div[@class^=field field-name-body]//div[@class=field-item even]/p",
+    "re": "^Боби\\s+\\S+$",
+    "as": "chaphead"
+   },
+   {
+    "name": "div[@class^=field field-name-body]//div[@class=field-item even]/p",
+    "re": "^Моддаи\\s+\\d+\\.?$",
+    "as": "arthead"
+   },
+   {
+    "name": "div[@class^=field field-name-body]//div[@class=field-item even]/p",
+    "re": "^Муқаррароти интиқолӣ$",
+    "as": "transhead"
+   },
+   {
+    "group": "div[@class^=field field-name-body]//div[@class=field-item even]",
+    "before": "top",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chapter"
+     },
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "transhead",
+      "as": "transitional"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "chapter[.~=^Боби\\s+якум]",
+    "name": "chp_1"
+   },
+   {
+    "match": "chapter[.~=^Боби\\s+дуюм]",
+    "name": "chp_2"
+   },
+   {
+    "match": "chapter[.~=^Боби\\s+сеюм]",
+    "name": "chp_3"
+   },
+   {
+    "match": "chapter[.~=^Боби\\s+чаҳорум]",
+    "name": "chp_4"
+   },
+   {
+    "match": "chapter[.~=^Боби\\s+панҷум]",
+    "name": "chp_5"
+   },
+   {
+    "match": "chapter[.~=^Боби\\s+шашум]",
+    "name": "chp_6"
+   },
+   {
+    "match": "chapter[.~=^Боби\\s+ҳафтум]",
+    "name": "chp_7"
+   },
+   {
+    "match": "chapter[.~=^Боби\\s+ҳаштум]",
+    "name": "chp_8"
+   },
+   {
+    "match": "chapter[.~=^Боби\\s+нуҳум]",
+    "name": "chp_9"
+   },
+   {
+    "match": "chapter[.~=^Боби\\s+даҳум]",
+    "name": "chp_10"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "transitional",
+    "name": "transitional"
+   }
+  ],
+  "roles": [
+   {
+    "match": "head",
+    "role": "out",
+    "why": "head of the web page: window title and scripts"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "scripts of the web page"
+   },
+   {
+    "match": "style",
+    "role": "out",
+    "why": "style sheet of the web page"
+   },
+   {
+    "match": "div[@id=skip-link]",
+    "role": "out",
+    "why": "link of the web page to skip to the content"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "header and menu of the web site"
+   },
+   {
+    "match": "div[@class=region region-menu-bar]",
+    "role": "out",
+    "why": "menu of the web site"
+   },
+   {
+    "match": "div[@class=region region-news-ticker]",
+    "role": "out",
+    "why": "running list of new documents of the web site"
+   },
+   {
+    "match": "div[@id=triptych-wrapper]",
+    "role": "out",
+    "why": "news of the web site"
+   },
+   {
+    "match": "div[@id^=footer-wrap]",
+    "role": "out",
+    "why": "footer of the web site"
+   },
+   {
+    "match": "div[@id^=sidebar-]",
+    "role": "out",
+    "why": "side columns of the web site"
+   },
+   {
+    "match": "div[@id=highlighted]",
+    "role": "out",
+    "why": "guide of the web site and its database, shown above the document"
+   },
+   {
+    "match": "h1[@id=page-title]",
+    "role": "out",
+    "why": "heading of the web page, above the act"
+   },
+   {
+    "match": "div[@id=block-text-resize-0]",
+    "role": "out",
+    "why": "buttons of the web page for the size of letters"
+   },
+   {
+    "match": "footer",
+    "role": "out",
+    "why": "line of the web page on who put it there and when"
+   },
+   {
+    "match": "div[@class=link-wrapper]",
+    "role": "out",
+    "why": "links of the web page to other languages"
+   },
+   {
+    "match": "div[@class^=form-item]",
+    "role": "out",
+    "why": "data card of the act on the web page"
+   },
+   {
+    "match": "div[@class^=field field-name-field-]",
+    "role": "out",
+    "why": "data card of the act on the web page"
+   },
+   {
+    "match": "top/p[.~=^Конститутсияи Ҷумҳурии Тоҷикистон 6 ноябри]",
+    "role": "out",
+    "why": "note of the publisher on when the text was adopted and amended",
+    "keep": true
+   },
+   {
+    "match": "arthead",
+    "role": "num"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "chapter/p",
+    "role": "heading"
+   },
+   {
+    "match": "transhead",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "transitional",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "br",
+   "li",
+   "arthead",
+   "chaphead",
+   "transhead"
+  ]
+ }
+}

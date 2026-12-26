@@ -1,0 +1,16 @@
+{
+ "state": "Romania",
+ "language": "ro",
+ "publisher": "Senatul României",
+ "site": "https://www.senat.ro",
+ "laws": "https://legislatie.just.ro",
+ "act": "Constituția României",
+ "sample": "https://www.senat.ro/pagini/constitutia/constitutia.htm",
+ "past": "none",
+ "official": "The Senate's web page of the Constitution as republished in Monitorul Oficial no. 767 of 31 October 2003.",
+ "gazette": {
+  "name": "Monitorul Oficial al României",
+  "site": "https://monitoruloficial.ro"
+ },
+ "note": "The Ministry of Justice's portal of the laws (legislatie.just.ro), which has every version, closes itself to AI agents in robots.txt."
+}

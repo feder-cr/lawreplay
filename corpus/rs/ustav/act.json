@@ -1,0 +1,38 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.ustavni.sud.rs/ustav-rs-i-propisi/ustav-republike-srbije?lang_type=lat",
+ "title": "Ustav Republike Srbije",
+ "country": "rs",
+ "language": "sr",
+ "publisher": "Ustavni sud Republike Srbije",
+ "site": "https://www.ustavni.sud.rs",
+ "official": "The Constitutional Court's copy of the consolidated text (Službeni glasnik RS 98/2006 and 115/2021, amendments I to XXIX); the authentic text is the gazette's.",
+ "gaps": [
+  {
+   "why": "The Court's page has no heading '4. Državna uprava' above Article 136 (the text of 2006 printed by the Electoral Commission has it)."
+  },
+  {
+   "why": "The Court's page prints 'Cudska vlast' in Article 142, where 'Sudska vlast' is meant: kept as printed."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 31,
+ "method": "9d1ff8a861106096",
+ "print": {
+  "day": "2026-12-26",
+  "words": "17822d0062f900bd453ee50b1a5e1051ecf6b8d2dc6088a49a5c5666f3277d0c",
+  "exact": "674de4045afdcde25fd01c363a04f22e8418037aa7c6327b0ecb7b8893fd8808",
+  "provisions": 233
+ }
+}

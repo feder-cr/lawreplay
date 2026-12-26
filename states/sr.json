@@ -1,0 +1,15 @@
+{
+ "state": "Suriname",
+ "language": "nl",
+ "publisher": "Republiek Suriname, gov.sr",
+ "site": "https://gov.sr",
+ "act": "Grondwet van de Republiek Suriname (S.B. 1987 no. 116)",
+ "sample": "https://gov.sr/wp-content/uploads/2023/09/grondwet_suriname.pdf",
+ "has": "het beoordelen van de verenigbaarheid van besluiten van overheidsorganen",
+ "past": "none",
+ "official": "Text as amended by S.B. 1992 no. 38, as printed in the government PDF.",
+ "gazette": {
+  "name": "Staatsblad van de Republiek Suriname"
+ },
+ "note": "Lacks S.B. 2023 no. 157 (arts 60, 61, 161, 163), which dna.sr has only as a scan: https://www.dna.sr/media/o4jhmh2z/sb_2023___157.pdf"
+}

@@ -1,0 +1,15 @@
+{
+ "state": "Morocco",
+ "language": "ar",
+ "publisher": "Secrétariat général du gouvernement",
+ "site": "https://www.sgg.gov.ma",
+ "laws": "https://www.sgg.gov.ma/arabe/textesconsolides.aspx",
+ "act": "Constitution 2011",
+ "sample": "https://www.sgg.gov.ma/Portals/1/lois/constitution_2011_Ar.pdf",
+ "past": "none",
+ "gazette": {
+  "name": "Bulletin officiel du Royaume du Maroc",
+  "site": "https://www.sgg.gov.ma"
+ },
+ "note": "Scanned PDF, no text layer (11 MB). Gazette archive: sgg.gov.ma/arabe/BulletinOfficiel.aspx."
+}

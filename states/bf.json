@@ -1,0 +1,15 @@
+{
+ "state": "Burkina Faso",
+ "language": "fr",
+ "publisher": "LégiBurkina (Burkina Faso)",
+ "site": "https://legiburkina.gov.bf",
+ "act": "Constitution du Burkina Faso (1991, révisée en 2015)",
+ "sample": "https://legiburkina.gov.bf/documents/b157d74c-23a1-4025-a8d6-0061e83df0c2/visualiser",
+ "has": "Aux mêmes fins, les lois ordinaires et les traités soumis à la procédure de ratification, peuvent être déférés au Conseil constitutionnel",
+ "official": "PDF of the Constitution as adopted by referendum on 2 June 1991, with later amendments noted in the text.",
+ "gazette": {
+  "name": "Journal officiel du Faso",
+  "site": "https://www.legiburkina.bf"
+ },
+ "note": "The list of documents is embedded as JSON in the source of the home page. The PDF has a text layer."
+}

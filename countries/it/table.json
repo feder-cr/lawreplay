@@ -1,0 +1,52 @@
+{
+ "country": "it", "name": "Italy", "language": "it",
+ "publisher": "Normattiva, Istituto Poligrafico e Zecca dello Stato", "site": "https://dati.normattiva.it/", "licence": "CC BY 4.0",
+ "official": "The gazette (Gazzetta Ufficiale) is authentic; this text is not.",
+ "programs": {"api.normattiva.it": "the guide \"API Normattiva\", on dati.normattiva.it, gives this address to programs"},
+ "acts": [
+  {"key": "costituzione", "id": "urn:nir:stato:costituzione:1947-12-27", "same_as": ["047U0001"], "title": "Costituzione della Repubblica Italiana", "enacted": "1947-12-27",
+   "ask": {"filtriMap": {"codice_tipo_provvedimento": "COS"}}},
+  {"key": "legge-241-1990", "id": "urn:nir:stato:legge:1990-08-07;241", "same_as": ["090G0294"], "title": "Nuove norme in materia di procedimento amministrativo e di diritto di accesso ai documenti amministrativi", "enacted": "1990-08-07",
+   "ask": {"filtriMap": {"codice_tipo_provvedimento": "PLE"}, "numeroProvvedimento": 241, "annoProvvedimento": 1990}},
+  {"key": "codice-penale", "id": "urn:nir:stato:regio.decreto:1930-10-19;1398", "same_as": ["030U1398"], "title": "Codice penale", "enacted": "1930-10-19",
+   "ask": {"filtriMap": {"codice_tipo_provvedimento": "PRD"}, "numeroProvvedimento": 1398, "annoProvvedimento": 1930}}
+ ],
+ "read": {
+  "format": "xml", "newline_is_break": true,
+  "blocks": ["p", "paragraph", "point", "list", "tr", "br"], "spaced": ["td", "th", "num"],
+  "provisions": [
+   {"match": "body//article", "id": "@eId"},
+   {"match": "attachment/doc", "kind": "att", "id": "@name", "re": "^Allegato-(.+)$"},
+   {"match": "attachment/doc", "kind": "att__art", "id": "@name", "re": "-art\\. ?(.+)$"},
+   {"match": "attachment/doc", "kind": "att", "id": "@name"},
+   {"match": "body//chapter", "id": "@eId"}, {"match": "body//title", "id": "@eId"}, {"match": "body//part", "id": "@eId"},
+   {"match": "body//section[@eId]", "id": "@eId"}, {"match": "body//book", "id": "@eId"},
+   {"match": "act/preface", "name": "preface"},
+   {"match": "act/preamble", "name": "preamble"},
+   {"match": "act/conclusions", "name": "conclusions"}
+  ],
+  "roles": [
+   {"match": "meta", "role": "out", "why": "metadata"},
+   {"match": "authorialNote", "role": "out", "why": "editorial note", "keep": true},
+   {"match": "paragraph[.~=^-{5,} ?AGGIORNAMENTO]", "role": "out", "why": "editorial note", "keep": true},
+   {"match": "paragraph[.~=^(\\s|\\()*ARTICOLO (INTERAMENTE )?ABROGATO]", "role": "gone", "why": "repeal notice"},
+   {"match": "attachment/doc//paragraph[.~=^(.{0,60} )?Art\\. ?\\S+( \\w{2,12})?\\.? \\(*ARTICOLO (INTERAMENTE |DA RITENERSI )?(ABROGATO|SOPPRESSO)]", "role": "gone", "why": "repeal notice"},
+   {"match": "article/num", "role": "num"}, {"match": "article/heading", "role": "heading"},
+   {"match": "chapter/num", "role": "num"}, {"match": "chapter/heading", "role": "heading"},
+   {"match": "title/num", "role": "num"}, {"match": "title/heading", "role": "heading"},
+   {"match": "part/num", "role": "num"}, {"match": "part/heading", "role": "heading"},
+   {"match": "section/num", "role": "num"}, {"match": "section/heading", "role": "heading"},
+   {"match": "book/num", "role": "num"}, {"match": "book/heading", "role": "heading"},
+   {"match": "docTitle", "role": "heading"},
+   {"match": "preface", "role": "num"},
+   {"match": "preamble", "role": "text"}, {"match": "conclusions", "role": "text"},
+   {"match": "article", "role": "text"}, {"match": "attachment/doc/mainBody", "role": "text"}
+  ],
+  "clean": [
+   {"re": "(?m)^\\s*-{5,}\\s*\\n\\s*AGGIORNAMENTO \\(", "rest": true, "why": "editorial note", "keep": true},
+   {"re": "\\(\\(\\d+[a-z]?\\)\\)", "why": "note reference"},
+   {"re": "(?m)(?:(?<=[.;:])|^)[ \\t]*(?:\\(\\d{1,3}[a-z]?\\)[ \\t]*)+$", "why": "note reference"},
+   {"re": "\\(\\(|\\)\\)", "why": "editorial mark"}
+  ]
+ }
+}

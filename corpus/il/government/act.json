@@ -1,0 +1,35 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawTheGovernment.pdf",
+ "title": "Basic-Law: The Government",
+ "country": "il",
+ "language": "en",
+ "publisher": "The Knesset",
+ "site": "https://main.knesset.gov.il",
+ "official": "The Knesset's own English translations, which call themselves unofficial (\"This unofficial English translation of the basic law\"); the law in force is the Hebrew one, published in the official gazette (Reshumot). Israel has no single constitution but Basic Laws.",
+ "gaps": [
+  {
+   "why": "the publisher's English translation includes the amendments adopted through August 15, 2023: a later amendment is not in it"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 30,
+ "method": "315754194abacbb9",
+ "print": {
+  "day": "2026-12-26",
+  "words": "d8dc43c9532003418748dc81dca3c3f397d667d1912a91de53391bf443043d8b",
+  "exact": "e6c93f03e13ec1d19138d2875e9a805bbb51b6d5eac0953828bbaff8a24803a1",
+  "provisions": 60
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "state": "Vatican City",
+ "language": "it",
+ "publisher": "Governatorato dello Stato della Città del Vaticano",
+ "site": "https://www.vaticanstate.va",
+ "laws": "https://www.vaticanstate.va/it/stato-e-governo/legislazione-e-normativa.html",
+ "act": "Legge Fondamentale dello Stato della Città del Vaticano del 31 luglio 2026",
+ "sample": "https://www.vaticanstate.va/it/stato-e-governo/legislazione-e-normativa/leggi-fondamentali-dello-stato.html?download=315:legge-fondamentale-dello-stato-della-citta-del-vaticano-del-31-luglio-2026",
+ "has": "La Legge fondamentale entra in vigore immediatamente.",
+ "official": "The Vatican State's own legislation service publishes the Fundamental Law as a PDF with text.",
+ "gazette": {
+  "name": "Acta Apostolicae Sedis",
+  "site": "https://www.vatican.va/archive/aas/index_it.htm"
+ },
+ "note": "The PDF holds all 25 articles; annexes A-C (flag, arms, seal) are not in it. Earlier laws of 2000 and 2023 are on the same page: download=5 and download=248."
+}

@@ -1,0 +1,16 @@
+{
+ "state": "Laos",
+ "language": "en",
+ "publisher": "Official Gazette of the Lao PDR (Laogazette), under the Office of the President, National Assembly and government agencies",
+ "site": "https://www.laoofficialgazette.gov.la",
+ "laws": "https://www.laoofficialgazette.gov.la/index.php?r=site/list&legaltype=13&old=0",
+ "act": "Constitution of the Lao People's Democratic Republic",
+ "sample": "https://www.laoofficialgazette.gov.la/kcfinder/upload/files/Constitution%20of%20Lao%20PDR.pdf",
+ "past": "some",
+ "official": "The Gazette has a current list of the constitution and an old list (old=1) with the 1991 text and an English PDF. Most of its documents are unofficial English translations.",
+ "gazette": {
+  "name": "ຈົດໝາຍເຫດທາງລັດຖະການ",
+  "site": "https://laoofficialgazette.gov.la"
+ },
+ "note": "The English constitution PDF is a scan with no text layer. The current list (legaltype=13&old=0) has no PDF links in its HTML, and no file of the 2015 constitution is known. Old list: https://www.laoofficialgazette.gov.la/index.php?r=site/list&legaltype=13&old=1"
+}

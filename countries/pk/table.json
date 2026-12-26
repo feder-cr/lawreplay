@@ -1,0 +1,368 @@
+{
+ "country": "pk",
+ "name": "Pakistan",
+ "language": "en",
+ "publisher": "Ministry of Law and Justice (Pakistan Code)",
+ "site": "https://pakistancode.gov.pk",
+ "official": "The Gazette of Pakistan is the original source; the Pakistan Code says its content is for information only and under review.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf",
+   "url": "https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf",
+   "title": "The Constitution of the Islamic Republic of Pakistan",
+   "enacted": "1973-04-12",
+   "has": "All taxes and fees levied under any law in force immediately before the commencing day shall continue to be levied"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16)$]/line",
+    "as": "contents"
+   },
+   {
+    "name": "line[@size=5][@x~=^(6|7)\\d$]",
+    "as": "footstart"
+   },
+   {
+    "name": "line[@size=8][@x~=^(6\\d|7\\d)$]",
+    "re": "^(\\d{1,2}|\\*{1,3})\\s*[A-Za-z\\[]",
+    "as": "footstart"
+   },
+   {
+    "group": "page",
+    "starts": [
+     {
+      "match": "footstart",
+      "as": "footnotes"
+     }
+    ]
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "mark": "sup",
+    "re": "(\\d{1,2}|\\*)(?=\\s*$)",
+    "as": "fn"
+   },
+   {
+    "name": "line[@size~=^(5|7|7\\.5|8)$]",
+    "re": "^[\\d*]{1,2}$",
+    "as": "mark"
+   },
+   {
+    "name": "line",
+    "re": "^\\W*PART [IVX]+\\b",
+    "as": "parthead"
+   },
+   {
+    "name": "line",
+    "re": "^\\W*CHAPTER \\d+A?\\b",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line",
+    "re": "^\\W*ANNEX\\b",
+    "as": "annexhead"
+   },
+   {
+    "name": "line",
+    "re": "^\\W*(FIRST|SECOND|THIRD|FOURTH|FIFTH) SCHEDULE|^(Sixth|Seventh) Schedule",
+    "as": "schedhead"
+   },
+   {
+    "name": "line[@x~=^(9\\d|1\\d\\d|2\\d\\d)$]",
+    "re": "^(\\d{0,2}[\\[{])?\\s*\\d{1,3}[A-Z]{0,2}\\s*(?:\\.|,(?=\\s*[A-Z][a-z]))",
+    "as": "articlehead"
+   },
+   {
+    "group": "document",
+    "before": "main",
+    "starts": [
+     {
+      "match": "annexhead",
+      "as": "annex"
+     },
+     {
+      "match": "schedhead",
+      "as": "schedule"
+     }
+    ]
+   },
+   {
+    "group": "main",
+    "before": "top",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "article"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "article"
+     },
+     {
+      "match": "chapter",
+      "as": "div"
+     }
+    ]
+   },
+   {
+    "mark": "article",
+    "re": "(?:\\d{0,2}[\\[{])?\\s*\\d{1,3}[A-Z]{0,2}\\s*(?:\\.|,(?=\\s*[A-Z][a-z]))\\s*[\\s\\S]*?(?:\\.(?=\\s*(?:__|[—–-]))|\\.(?=\\s+(?:\\d{1,2}\\s+)?[“\\\"\\[\\](*]*(?:[A-Z]|\\d\\)))|(?=__)|\\.(?=\\s*$)|(?=\\s*$))",
+    "as": "title"
+   },
+   {
+    "mark": "title",
+    "re": "(?:\\d{0,2}[\\[{])?\\s*\\d{1,3}[A-Z]{0,2}\\s*(?:\\.|,(?=\\s*[A-Z][a-z]))",
+    "as": "no"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^[^a-z]*[A-Z][^a-z]*$",
+    "as": "caps"
+   },
+   {
+    "name": "line[@x~=^(105|106|107|108|109|110|111|112|113|114|115|116)$]",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^(13\\d|14\\d|15\\d|16\\d)$]",
+    "re": "^\\W{0,2}\\(([a-z]{1,4}|[A-Z])\\)\\s",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^(17\\d|18\\d|19\\d|2\\d\\d)$]",
+    "re": "^\\W{0,2}\\((i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)\\)\\s",
+    "as": "first"
+   },
+   {
+    "name": "schedule/line",
+    "re": "^\\W{0,2}\\d{1,3}\\.\\s",
+    "as": "first"
+   },
+   {
+    "group": [
+     "top",
+     "article",
+     "annex",
+     "schedule"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead",
+    "re": "PART ([IVX]+)"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead",
+    "re": "CHAPTER (\\d+A?)",
+    "nest": true
+   },
+   {
+    "match": "article",
+    "kind": "art",
+    "id": "title/no",
+    "re": "(\\d+[A-Z]*)\\s*[.,]\\s*$"
+   },
+   {
+    "match": "annex",
+    "name": "annex"
+   },
+   {
+    "match": "schedule[.~=^\\W*FIRST]",
+    "name": "sched_1"
+   },
+   {
+    "match": "schedule[.~=^\\W*SECOND]",
+    "name": "sched_2"
+   },
+   {
+    "match": "schedule[.~=^\\W*THIRD]",
+    "name": "sched_3"
+   },
+   {
+    "match": "schedule[.~=^\\W*FOURTH]",
+    "name": "sched_4"
+   },
+   {
+    "match": "schedule[.~=^\\W*FIFTH]",
+    "name": "sched_5"
+   },
+   {
+    "match": "schedule[.~=^Sixth]",
+    "name": "sched_6"
+   },
+   {
+    "match": "schedule[.~=^Seventh]",
+    "name": "sched_7"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number header"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "title and table of contents at the front of the file"
+   },
+   {
+    "match": "footnotes",
+    "role": "out",
+    "why": "footnote on the amendment that changed the text",
+    "keep": true
+   },
+   {
+    "match": "mark",
+    "role": "out",
+    "why": "footnote number"
+   },
+   {
+    "match": "fn",
+    "role": "out",
+    "why": "footnote number"
+   },
+   {
+    "match": "line[.~=^RGN Date]",
+    "role": "out",
+    "why": "date stamp of the publisher's file"
+   },
+   {
+    "match": "article[.~=^\\d*\\W*\\d+\\w*\\.\\W*(\\d+\\W+)?\\*\\W*\\*]",
+    "role": "gone"
+   },
+   {
+    "match": "article[.~=^\\d*\\W*\\d+\\w*\\.\\W*(\\d+\\W+)?\\x5bOmitted]",
+    "role": "gone"
+   },
+   {
+    "match": "article[.~=^\\d*\\W*\\d+\\w*\\.\\W*\\x5b.{0,120}?\\x5d\\W*(Omitted by|Repealed by|It cease)]",
+    "role": "gone"
+   },
+   {
+    "match": "schedule[.~=^(Sixth|Seventh) Schedule]",
+    "role": "gone"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "title",
+    "role": "heading"
+   },
+   {
+    "match": "part/parthead",
+    "role": "num"
+   },
+   {
+    "match": "chapterhead",
+    "role": "head",
+    "split": "^(\\W*CHAPTER \\w+)[\\W_]*(.*)$"
+   },
+   {
+    "match": "annexhead",
+    "role": "heading"
+   },
+   {
+    "match": "schedhead",
+    "role": "heading"
+   },
+   {
+    "match": "part/caps",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/caps",
+    "role": "heading"
+   },
+   {
+    "match": "main",
+    "role": "text"
+   },
+   {
+    "match": "annex",
+    "role": "text"
+   },
+   {
+    "match": "schedule",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "annexhead",
+   "schedhead"
+  ],
+  "spaced": [
+   "line",
+   "caps",
+   "first",
+   "articlehead",
+   "parthead",
+   "chapterhead"
+  ],
+  "clean": [
+   {
+    "re": "(?<=__)\\s*\\d{1,2}",
+    "why": "footnote number"
+   },
+   {
+    "re": "\\d{1,2}(?=[\\[{])",
+    "why": "footnote number"
+   },
+   {
+    "re": "(?<!\\*)\\*(?=[A-Za-z])",
+    "why": "footnote mark"
+   },
+   {
+    "re": "[\\[\\]{]",
+    "why": "square bracket that marks an amended passage"
+   }
+  ]
+ }
+}

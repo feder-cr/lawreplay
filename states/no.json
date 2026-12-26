@@ -1,0 +1,17 @@
+{
+ "state": "Norway",
+ "language": "no",
+ "publisher": "Stortinget (the Storting)",
+ "site": "https://www.stortinget.no",
+ "laws": "https://lovdata.no",
+ "act": "Kongeriket Norges Grunnlov (Constitution of 17 May 1814)",
+ "sample": "https://www.stortinget.no/globalassets/pdf/forretningsorden/fo-bokmal-2026.pdf",
+ "has": "Viser erfaring at noen del av denne kongeriket Norges Grunnlov bør forandres",
+ "past": "none",
+ "official": "The Storting's own print of the Grunnlov in force (last decision 3 November 2026), Bokmål and Nynorsk in two columns, inside its booklet of rules of procedure.",
+ "gazette": {
+  "name": "Norsk Lovtidend",
+  "site": "https://lovdata.no/register/lovtidend"
+ },
+ "note": "Constitution: PDF pages 73 to 116. The booklet's file name holds the year. grunnloven.pdf and grunnloven_mai_2016.pdf on the same site are old texts. Lovdata is closed to programs."
+}

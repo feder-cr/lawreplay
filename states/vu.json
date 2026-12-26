@@ -1,0 +1,15 @@
+{
+ "state": "Vanuatu",
+ "language": "en",
+ "publisher": "Parliament of the Republic of Vanuatu",
+ "site": "https://parliament.gov.vu",
+ "laws": "https://parliament.gov.vu/constitution",
+ "act": "Constitution of the Republic of Vanuatu",
+ "sample": "https://parliament.gov.vu/documents/Constitution_of_Vanuatu.pdf",
+ "has": "The candidate who obtains the support of two-thirds of the members of the electoral college",
+ "official": "Parliament's PDF of the Laws of the Republic of Vanuatu, Consolidated Edition 2020 (commenced 29 April 2020); Parliament's page says it lacks the 2024 amendments.",
+ "gazette": {
+  "name": "Republic of Vanuatu Official Gazette"
+ },
+ "note": "The PDF is clean. The HTML text of https://parliament.gov.vu/constitution has words broken by spaces. The French and Bislama texts there are older."
+}

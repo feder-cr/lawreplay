@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf",
+ "title": "The Constitution of India",
+ "country": "in",
+ "language": "en",
+ "publisher": "Legislative Department, Ministry of Law and Justice (Government of India)",
+ "site": "https://www.legislative.gov.in",
+ "official": "Legislative Department's edition of the Constitution as on 1st May 2026, Hindi and English in one PDF.",
+ "enacted": "1949-11-26",
+ "outdated": "The edition is as on 1st May 2026. The Constitution (One Hundred and Seventh Amendment) Act, 2026, assented to on 12 December 2026, amends articles 54, 55, 81, 82, 170, 330, 332 and 334A: it is not in this text.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 158,
+ "method": "4d0814e3fdc923d2",
+ "print": {
+  "day": "2026-12-26",
+  "words": "400d9b482294d3995d0d30c8e71884b562e298176486626fb38b9861c52b7cfa",
+  "exact": "d9d47901699d2b2c31675e1be291f8ae133f01bfd571eaf806eac2de2113b0e5",
+  "provisions": 530
+ }
+}

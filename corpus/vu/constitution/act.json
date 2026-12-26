@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://parliament.gov.vu/documents/Constitution_of_Vanuatu.pdf",
+ "title": "Constitution of the Republic of Vanuatu",
+ "country": "vu",
+ "language": "en",
+ "publisher": "Parliament of the Republic of Vanuatu",
+ "site": "https://parliament.gov.vu",
+ "official": "Parliament's PDF of the Laws of the Republic of Vanuatu, Consolidated Edition 2020.",
+ "outdated": "This is the Consolidated Edition 2020, which does not contain later amendments, among them Articles 17A and 17B on members' political parties, approved by referendum on 29 May 2024.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "d6916b773cfd0f59",
+ "print": {
+  "day": "2026-12-26",
+  "words": "ecc5d452d1d57eb124c10bec48b3496f34070d8cdf85d3ea2c4d2706a48ec2c7",
+  "exact": "3f467b176caf8e191a8ab98a8c455160fe803f155359c59833a45d31ab515b2f",
+  "provisions": 117
+ }
+}

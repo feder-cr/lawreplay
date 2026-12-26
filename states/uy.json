@@ -1,0 +1,17 @@
+{
+ "state": "Uruguay",
+ "language": "es",
+ "publisher": "IMPO, Centro de Información Oficial",
+ "site": "https://www.impo.com.uy",
+ "laws": "https://www.impo.com.uy/registro-de-leyes-y-decretos/",
+ "act": "Constitución de la República Oriental del Uruguay",
+ "sample": "https://www.impo.com.uy/bases/constitucion/1967-1967",
+ "has": "no dejarán de aplicarse por falta de la reglamentación respectiva, sino que ésta será suplida",
+ "past": "none",
+ "official": "IMPO's updated text (documento actualizado); publication date 02/02/1967.",
+ "gazette": {
+  "name": "Diario Oficial",
+  "site": "https://www.impo.com.uy/diariooficial"
+ },
+ "note": "The HTML pages say UTF-8 and are sent in latin-1. The transitory provisions are another page (bases/disposiciones-transitorias-especiales-constitucion/1967-1967). JSON: ?json=true."
+}

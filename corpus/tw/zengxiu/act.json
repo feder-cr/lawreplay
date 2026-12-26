@@ -1,0 +1,30 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.president.gov.tw/Page/95",
+ "title": "中華民國憲法增修條文",
+ "country": "tw",
+ "language": "zh",
+ "publisher": "中華民國總統府",
+ "site": "https://www.president.gov.tw",
+ "official": "The Office of the President gives the constitution as first enacted and, on a page of its own, the Additional Articles that amend it and set some of its provisions aside; the two are read together.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "0b42d9526ae87b10",
+ "print": {
+  "day": "2026-12-26",
+  "words": "dd313205cc4e3c3f3aba11f1ac90898c4e6343845566d6490a6e55be6bbf1457",
+  "exact": "ccec87bb39068bdf188d41192eabf359d7d7dbf1b897fcacd5447bcd8f6978e0",
+  "provisions": 13
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://kuvendiwebfiles.blob.core.windows.net/webfiles/kushtetuta.pdf",
+ "title": "Kushtetuta e Republikës së Shqipërisë",
+ "country": "al",
+ "language": "sq",
+ "publisher": "Kuvendi i Republikës së Shqipërisë",
+ "site": "https://www.parlament.al",
+ "official": "The consolidated text in the file store of the Assembly; it lists the amending laws and prints notes on them. The Official Gazette (Fletorja Zyrtare) is authentic.",
+ "enacted": "1998-10-21",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 58,
+ "method": "d1fc58c7970aaeb4",
+ "print": {
+  "day": "2026-12-26",
+  "words": "30b8f3bbac9fcc83d9bc5744b4bb9bc5194c8309198220fd0f07c5a75cc2e83a",
+  "exact": "0fee87421cec993ee76bf0569af4f5600f117e1a7463b24226305a0243cffcc2",
+  "provisions": 246
+ }
+}

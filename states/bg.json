@@ -1,0 +1,16 @@
+{
+ "state": "Bulgaria",
+ "language": "bg",
+ "publisher": "District Court of Plovdiv (Районен съд – Пловдив), copy of the constitution; the State Gazette (Държавен вестник) holds the act",
+ "site": "https://plovdiv-rs.justice.bg",
+ "laws": "https://dv.parliament.bg/DVWeb/index.faces",
+ "act": "Конституция на Република България (1991)",
+ "sample": "https://plovdiv-rs.justice.bg/upload/117696/%D0%9A%D0%9E%D0%9D%D0%A1%D0%A2%D0%98%D0%A2%D0%A3%D0%A6%D0%98%D0%AF%20%D0%9D%D0%90%20%D0%A0%D0%95%D0%9F%D0%A3%D0%91%D0%9B%D0%98%D0%9A%D0%90%20%D0%91%D0%AA%D0%9B%D0%93%D0%90%D0%A0%D0%98%D0%AF.pdf",
+ "has": "правомощията по чл. 130б, ал. 2, т. 2 и ал. 3, т. 2.",
+ "official": "A court's copy of the consolidated text, up to SG 106/2023 and Constitutional Court Decision 13/2024; the authentic text is in the State Gazette.",
+ "gazette": {
+  "name": "Държавен вестник",
+  "site": "https://dv.parliament.bg"
+ },
+ "note": "parliament.bg/bg/const answers an empty page. The gazette archive is a form that needs a POST."
+}

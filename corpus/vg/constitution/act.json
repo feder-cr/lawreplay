@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://laws.gov.vg/sites/default/files/2023-07/The%20Virgin%20Islands%20Constitution%20Order%2C%202007.pdf",
+ "title": "The Virgin Islands Constitution Order 2007",
+ "country": "vg",
+ "language": "en",
+ "publisher": "Attorney General's Chambers, Virgin Islands Laws Online",
+ "site": "https://laws.gov.vg",
+ "official": "The instrument as made (S.I. 2007 No. 1678), as published on laws.gov.vg; the site says it is a work in progress and official sources should be checked.",
+ "enacted": "2007-06-13",
+ "outdated": "This is the Order as made in 2007, not today's whole text: the Virgin Islands Constitution (Amendment) Order 2015 (S.I. 2015/1767), in force on 5 November 2015, inserts section 52A after section 52, and the publisher prints no consolidated text.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 6,
+ "method": "1743d1b518016df9",
+ "print": {
+  "day": "2026-12-26",
+  "words": "2666ad27c6f4f46666e6de0b564ed2b988a180f2401e729e964bbbfffb6441bb",
+  "exact": "50ddfc5134cced9d61da5b6303007b76d989d7608c2080caa23188975f796473",
+  "provisions": 143
+ }
+}

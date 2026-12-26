@@ -1,0 +1,281 @@
+{
+ "country": "hn",
+ "name": "Honduras",
+ "language": "es",
+ "publisher": "Tribunal Superior de Cuentas (copy of a compilation); La Gaceta holds the authentic acts",
+ "site": "https://www.tsc.gob.hn",
+ "official": "Compilation of the Constitution with the reforms up to 2004 and footnotes; La Gaceta is authentic.",
+ "acts": [
+  {
+   "key": "constitucion",
+   "id": "https://www.tsc.gob.hn/web/leyes/Constitucion_de_la_republica.pdf",
+   "url": "https://www.tsc.gob.hn/web/leyes/Constitucion_de_la_republica.pdf",
+   "title": "Constitución de la República de Honduras",
+   "enacted": "1982-01-11",
+   "has": "Esta Constitución será jurada en sesión pública y solemne y entrará en vigencia el veinte de enero de mil novecientos ochenta y dos.",
+   "outdated": "The edition is consolidated with the reforms from 1982 to 2004 only. Later reforms (the publisher lists decrees of 2010 to 2016) are not in this text."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@size=10]",
+    "as": "note"
+   },
+   {
+    "name": "line[@size~=^(6\\.5|8)$]",
+    "as": "notemark"
+   },
+   {
+    "name": "line",
+    "re": "^_{5,}$",
+    "as": "rulemark"
+   },
+   {
+    "name": "line[@size=14]",
+    "re": "^Constitución de la República de Honduras, 1982, con las reformas",
+    "as": "edtitle"
+   },
+   {
+    "name": "line[@size=14]",
+    "re": "^1982 hasta 2004\\.$",
+    "as": "edtitle"
+   },
+   {
+    "name": "line",
+    "re": "^PREÁMBULO$",
+    "as": "prehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^TITULO [IVX]+$",
+    "as": "titlehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^CAPITULO [IVX]+$",
+    "as": "chaphead"
+   },
+   {
+    "name": "line[@size=12]",
+    "re": "^ARTICULO \\d+",
+    "as": "arthead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^(D[AE]L?|Y) [A-ZÁÉÍÓÚÑ ,]+$",
+    "as": "subhead"
+   },
+   {
+    "name": "line",
+    "re": "^Dado en el Salón de Sesiones",
+    "as": "closing"
+   },
+   {
+    "name": "line[@gap~=^(2(2|3|4|5|6|7|8|9)|(3|4|5|6|7|8|9)\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "re": "^(\\d{1,2}\\)|\\d{1,2}\\. |[a-zA-Z]\\) )",
+    "as": "first"
+   },
+   {
+    "name": "line[@y~=^(73|74|87)$]",
+    "re": "^(Honduras proclama como ineludi|Deberán poseer título universi|Los ministros de las diversas |Los libros y comprobantes de l|No se reconocen calificaciones|Tendrá derecho a crecer y desa|Los tribunales que dejaren de |Este recurso se interpondrá an|En el cumplimiento de su funci|De las resoluciones tomadas en|Previa la emisión de leyes rel|A efecto de garantizar el libr|Los Magistrados serán electos |La reforestación del país y la|La Reforma Agraria se ejecutar|Serán juzgados, según esta mis)",
+    "as": "first"
+   },
+   {
+    "mark": "arthead",
+    "re": "ARTICULO \\d+\\.?-?",
+    "as": "artno"
+   },
+   {
+    "mark": "titlehead",
+    "re": "TITULO [IVX]+",
+    "as": "no"
+   },
+   {
+    "mark": "chaphead",
+    "re": "CAPITULO [IVX]+",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "preamble",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "tit"
+     },
+     {
+      "match": "closing",
+      "as": "final"
+     }
+    ]
+   },
+   {
+    "group": "tit",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": [
+     "tit",
+     "chap"
+    ],
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "chap",
+      "as": "chapwrap"
+     }
+    ]
+   },
+   {
+    "group": "art",
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   },
+   {
+    "group": "preamble",
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "tit",
+    "kind": "tit",
+    "id": "titlehead/no",
+    "re": "TITULO ([IVX]+)"
+   },
+   {
+    "match": "chap[.~=^CAPITULO IV DE LA HACIENDA]",
+    "name": "chp_IV-hacienda",
+    "nest": true
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chaphead/no",
+    "re": "CAPITULO ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead/artno",
+    "re": "ARTICULO (\\d+)"
+   },
+   {
+    "match": "final",
+    "name": "closing"
+   }
+  ],
+  "roles": [
+   {
+    "match": "sup",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "notemark",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "rulemark",
+    "role": "out",
+    "why": "printed rule above a footnote"
+   },
+   {
+    "match": "edtitle",
+    "role": "out",
+    "why": "title the compiler gave the edition"
+   },
+   {
+    "match": "note",
+    "role": "out",
+    "why": "compiler's footnote on reforms and interpretations",
+    "keep": true
+   },
+   {
+    "match": "art[.~=^ARTICULO (225|232|234)\\. ?\\d* ?Derogado]",
+    "role": "gone",
+    "why": "repealed, and the number still printed"
+   },
+   {
+    "match": "art[.~=^ARTICULO 370\\. ?DEROGADO]",
+    "role": "gone",
+    "why": "repealed, and the number still printed"
+   },
+   {
+    "match": "artno",
+    "role": "num"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "prehead",
+    "role": "heading"
+   },
+   {
+    "match": "subhead",
+    "role": "heading"
+   },
+   {
+    "match": "preamble",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "final",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "subhead",
+   "prehead",
+   "titlehead",
+   "chaphead"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "artno",
+   "no",
+   "arthead",
+   "closing"
+  ]
+ }
+}

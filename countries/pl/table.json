@@ -1,0 +1,55 @@
+{
+ "country": "pl",
+ "name": "Poland",
+ "language": "pl",
+ "publisher": "Kancelaria Sejmu (tekst ujednolicony), ELI API",
+ "site": "https://api.sejm.gov.pl",
+ "official": "The Dziennik Ustaw is authentic; this is the unified text with the 2006 and 2009 amendments, prepared by the Chancellery of the Sejm.",
+ "acts": [
+  {
+   "key": "konstytucja",
+   "id": "https://api.sejm.gov.pl/eli/acts/DU/1997/483",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/1997/483/text/U/D19970483Lj.pdf",
+   "title": "Konstytucja Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r.",
+   "enacted": "1997-04-02",
+   "has": "Konstytucja Rzeczypospolitej Polskiej wchodzi w życie po upływie 3 miesięcy od dnia jej ogłoszenia."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {"unwrap": "page"},
+   {"name": "line[@x~=^49\\d$]", "as": "margin"},
+   {"name": "line", "re": "^Rozdział [IVX]+$", "as": "chapterhead"},
+   {"name": "line[@bold]", "re": "^Art\\. \\d+[a-z]?\\.", "as": "articlehead"},
+   {"name": "line[@bold]", "re": "[a-ząćęłńóśźż]", "as": "subhead"},
+   {"name": "line", "re": "^(\\d+\\.|\\d+\\)) ", "as": "first"},
+   {"mark": "chapterhead", "re": "Rozdział [IVX]+", "as": "no"},
+   {"mark": "articlehead", "re": "Art\\. \\d+[a-z]?\\.", "as": "no"},
+   {"group": "document", "before": "top", "starts": [
+     {"match": "chapterhead", "as": "chapter"},
+     {"match": "subhead", "as": "section"},
+     {"match": "articlehead", "as": "article"}
+   ]},
+   {"group": "article", "starts": [{"match": "first", "as": "p"}]}
+  ],
+  "provisions": [
+   {"match": "top", "name": "preamble"},
+   {"match": "chapter", "kind": "chp", "id": "chapterhead/no", "re": "Rozdział ([IVX]+)"},
+   {"match": "section", "kind": "subchp", "id": "subhead", "re": "(.+)"},
+   {"match": "article", "kind": "art", "id": "articlehead/no", "re": "Art\\. (\\d+[a-z]?)"}
+  ],
+  "roles": [
+   {"match": "line[@running]", "role": "out", "why": "page header of the Chancellery of the Sejm and date of the edition"},
+   {"match": "margin", "role": "out", "why": "publisher's note in the margin: the gazette numbers the unified text was compiled from", "keep": true},
+   {"match": "no", "role": "num"},
+   {"match": "chapter/line[@bold]", "role": "heading"},
+   {"match": "section/subhead", "role": "heading"},
+   {"match": "top", "role": "text"},
+   {"match": "chapter", "role": "text"},
+   {"match": "article", "role": "text"}
+  ],
+  "blocks": ["p"],
+  "spaced": ["line", "first", "articlehead", "chapterhead", "subhead"]
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "http://bdlaws.minlaw.gov.bd/act-print-957.html",
+ "title": "গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান",
+ "country": "bd",
+ "language": "bn",
+ "publisher": "আইন, বিচার ও সংসদ বিষয়ক মন্ত্রণালয় (Laws of Bangladesh)",
+ "site": "http://bdlaws.minlaw.gov.bd",
+ "official": "The ministry's website of the laws, in Bengali; article 153 says the Bengali text prevails over the English one. The publisher's web copy, not the Gazette.",
+ "enacted": "1972-11-04",
+ "gaps": [
+  {
+   "why": "The publisher's page of the act ends at article 153: the seven schedules of the constitution are not printed."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 71,
+ "method": "bc93a808d2203ae7",
+ "print": {
+  "day": "2026-12-26",
+  "words": "c3ab2b84b1be8dadca5b41e2d9cc33fe69a26cdf464d09d7ceea8ba97085b3c4",
+  "exact": "1672137fae126bc5fe4cbfc55b872251f83eefec727497798a5cdabecea42ebb",
+  "provisions": 192
+ }
+}

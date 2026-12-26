@@ -1,0 +1,18 @@
+{
+ "state": "Singapore",
+ "language": "en",
+ "publisher": "Legislation Division of the Attorney-General's Chambers of Singapore",
+ "site": "https://sso.agc.gov.sg",
+ "laws": "https://sso.agc.gov.sg/Browse/Act/Current/All?SortBy=Title&SortOrder=ASC",
+ "act": "Constitution of the Republic of Singapore",
+ "sample": "https://sso.agc.gov.sg/Act/CONS1963",
+ "has": "“Supreme Court Judge” means the Chief Justice, a Justice of the Court of Appeal, a Judge of the Appellate Division or a Judge of the High Court",
+ "past": "some",
+ "then": "https://sso.agc.gov.sg/Act/CONS1963?ValidDate=20240601",
+ "official": "Consolidated text of the Constitution as it stands at a date shown on the page (\"Current version as at\"), with a timeline of amendments.",
+ "gazette": {
+  "name": "Government Gazette, Electronic Edition",
+  "site": "https://www.egazette.gov.sg"
+ },
+ "note": "The act is one HTML page. Versions: ?ValidDate=YYYYMMDD and /Act/CONS1963/Historical/YYYYMMDD. Historical pages come back empty to programs. The site says pre-1998 material may be incomplete."
+}

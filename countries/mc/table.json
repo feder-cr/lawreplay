@@ -1,0 +1,52 @@
+{
+ "country": "mc",
+ "name": "Monaco",
+ "language": "fr",
+ "publisher": "Légimonaco (Gouvernement Princier, Principauté de Monaco)",
+ "site": "https://legimonaco.mc",
+ "official": "Légimonaco, the official legislation service of the Principality, gives the Constitution with its last revision (6 April 2002) and its publication in the Journal de Monaco of 24 December 1962.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://legimonaco.mc/constitution",
+   "url": "https://legimonaco.mc/constitution",
+   "title": "Constitution du 17 décembre 1962 de la Principauté",
+   "enacted": "1962-12-17",
+   "published": "1962-12-24",
+   "has": "Ils doivent, le cas échéant, être mis en harmonie, aussitôt que possible, avec cette dernière."
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [],
+  "provisions": [
+   {"match": "section[@class^=block]", "name": "preamble"},
+   {"match": "section[@data-code^=leg]", "kind": "title", "id": "h2", "re": "^Titre\\s+([IVXL]+)\\b"},
+   {"match": "section[@class~=\\bart\\b]", "kind": "art", "id": "h3", "re": "^Article\\s*(\\d+)"}
+  ],
+  "roles": [
+   {"match": "head", "role": "out", "why": "head of the web page"},
+   {"match": "script", "role": "out", "why": "script of the web page"},
+   {"match": "main//header", "role": "out", "why": "heading of the web page: title, buttons and information on the act"},
+   {"match": "header", "role": "out", "why": "menu of the web page"},
+   {"match": "footer", "role": "out", "why": "footer of the web page"},
+   {"match": "nav", "role": "out", "why": "navigation of the web page"},
+   {"match": "button", "role": "out", "why": "link and copy buttons of the web page"},
+   {"match": "a[@class~=sectionAnchor]", "role": "out", "why": "link and copy buttons of the web page"},
+   {"match": "p[@class=histoLink]", "role": "out", "why": "link of the web page to the consolidation history"},
+   {"match": "aside[@class~=histo]", "role": "out", "why": "note of the publisher naming the law that amended the article", "keep": true},
+   {"match": "span[@class=refNotes]", "role": "out", "why": "mark of a note of the publisher"},
+   {"match": "aside", "role": "out", "why": "editorial notes of the publisher"},
+   {"match": "body/div/div", "role": "out", "why": "pop-up window of the web page: associated documents"},
+   {"match": "main/div/div/div", "role": "out", "why": "side panels of the web page: documents, links and table of contents"},
+   {"match": "h2/span/span/span[@class^=seperator]", "role": "out", "why": "dash added by the page between number and heading"},
+   {"match": "h2/span/span/span[@class^=prefix]", "role": "num"},
+   {"match": "h2/span/span/span[@class^=title]", "role": "heading"},
+   {"match": "h3", "role": "num"},
+   {"match": "section[@class^=block]", "role": "text"},
+   {"match": "section[@class~=\\bart\\b]", "role": "text"}
+  ],
+  "blocks": ["p", "li", "ul", "ol", "br", "aside"],
+  "spaced": []
+ }
+}

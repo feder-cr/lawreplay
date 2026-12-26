@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.mingob.gob.pa/wp-content/uploads/2025/10/Constitucion-Politica-de-la-Republica-de-Panama.pdf",
+ "title": "Constitución Política de la República de Panamá",
+ "country": "pa",
+ "language": "es",
+ "publisher": "Ministerio de Gobierno de Panamá",
+ "site": "https://www.mingob.gob.pa",
+ "official": "The Ministry's PDF of the constitution with the reforms of 2004; the authentic publication is the Gaceta Oficial (N° 25176 of 15 November 2004).",
+ "enacted": "1972-10-11",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "90d84d07a6a9ef03",
+ "print": {
+  "day": "2026-12-26",
+  "words": "fc60151d1b4549d5909eaf5b4099ca2fbf3f0e3ec063fbb31268f566c7f32dcb",
+  "exact": "3d80dc0a1d8545b2baa4e7825607e23c416f9d7ac49219f34a8cfee72f60fecb",
+  "provisions": 377
+ }
+}

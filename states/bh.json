@@ -1,0 +1,16 @@
+{
+ "state": "Bahrain",
+ "language": "en",
+ "publisher": "Legislation and Legal Opinion Commission",
+ "site": "https://www.lloc.gov.bh",
+ "laws": "https://www.lloc.gov.bh",
+ "act": "Constitution of the Kingdom of Bahrain",
+ "sample": "https://www.lloc.gov.bh/en/page/The%20Constitution%20of%20the%20Kingdom%20of%20Bahrain",
+ "has": "The amended Constitution shall be published in the Official Gazette and shall be effective from the date of its publication.",
+ "past": "none",
+ "gazette": {
+  "name": "الجريدة الرسمية",
+  "site": "https://www.lloc.gov.bh"
+ },
+ "note": "Arabic constitution page returns 401. English page is HTML, about 59,700 letters, with amendment notes."
+}

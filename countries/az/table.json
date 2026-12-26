@@ -1,0 +1,76 @@
+{
+ "country": "az",
+ "name": "Azerbaijan",
+ "language": "az",
+ "publisher": "e-qanun.az, Azərbaycan Respublikasının Ədliyyə Nazirliyi",
+ "site": "https://e-qanun.az",
+ "official": "The consolidated text of e-qanun, the Ministry of Justice database, with the referendum changes of 2002, 2009 and 2016; the page does not say which text is authentic.",
+ "acts": [
+  {
+   "key": "konstitusiya",
+   "id": "https://frameworks.e-qanun.az/0/f_897.html",
+   "url": "https://frameworks.e-qanun.az/0/f_897.html",
+   "title": "Azərbaycan Respublikasının Konstitusiyası",
+   "enacted": "1995-11-12",
+   "has": "Azərbaycan Respublikası Konstitusiyasına əlavələr təklif edilə bilməz.",
+   "gaps": [{"why": "Article 156 V makes constitutional laws part of the Constitution. The page prints Constitutional Law 7-IIIKQD of 13 December 2005, which adds matters to Article 95, only in an endnote: it is a note of art_95, not a provision."}]
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {"name": "div[@class=WordSection1]/h2", "re": "(BÖLMƏ|bölmə)\\.?$", "as": "sectionhead"},
+   {"name": "div[@class=WordSection1]/p[@class=Madde]", "re": "^[IVXL]+ fəsil$", "as": "chapterhead"},
+   {"name": "div[@class=WordSection1]/h4", "re": "^Maddə \\d", "as": "arthead"},
+   {"name": "div[@class=WordSection1]/p", "re": "^Maddə \\d+\\. ", "as": "arthead"},
+   {"name": "div[@class=WordSection1]/p", "re": "^Keçİd müddəaları$", "as": "transhead"},
+   {"name": "div[@class=WordSection1]/p", "re": "^12 noyabr 1995-ci il$", "as": "closehead"},
+   {"name": "div[@class=WordSection1]/p", "re": "^İSTİFADƏ OLUNMUŞ MƏNBƏ", "as": "sourceshead"},
+   {"raise": "sup"},
+   {"mark": "arthead", "re": "Maddə\\s+\\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*\\.", "as": "no"},
+   {"group": "div[@class=WordSection1]", "before": "top", "starts": [
+     {"match": "sectionhead", "as": "sec"},
+     {"match": "chapterhead", "as": "chap"},
+     {"match": "arthead", "as": "art"},
+     {"match": "transhead", "as": "trans"},
+     {"match": "closehead", "as": "closing"},
+     {"match": "sourceshead", "as": "sources"}
+   ]}
+  ],
+  "footnotes": [{"mark": "a[@href~=^#_edn\\d]", "to": "@href", "note": "div[@id~=^edn\\d]", "id": "p//a/@name", "drop": "^\\[\\d+\\] "}],
+  "provisions": [
+   {"match": "top", "name": "preamble"},
+   {"match": "sec[.^=Bİrİncİ BÖLMƏ]", "name": "part_1"},
+   {"match": "sec[.^=İkİncİ BÖLMƏ]", "name": "part_2"},
+   {"match": "sec[.^=Üçüncü bölmə]", "name": "part_3"},
+   {"match": "sec[.^=Dördüncü BÖLMƏ]", "name": "part_4"},
+   {"match": "sec[.^=Beşİncİ BÖLMƏ]", "name": "part_5"},
+   {"match": "sec", "kind": "part", "id": "sectionhead", "re": "^(\\d+)$"},
+   {"match": "chap", "kind": "chp", "id": "chapterhead", "re": "^([IVXL]+) fəsil"},
+   {"match": "art", "kind": "art", "id": "arthead/no", "re": "^\\s*Maddə\\s+(\\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*)\\."},
+   {"match": "trans", "name": "transitional"},
+   {"match": "closing", "name": "closing"}
+  ],
+  "roles": [
+   {"match": "head/style", "role": "out", "why": "style sheet"},
+   {"match": "head/title", "role": "out", "why": "name of the page"},
+   {"match": "div[@style~=endnote-list]", "role": "out", "why": "list of endnotes: what the publisher says about amendments"},
+   {"match": "a[@href~=^#_edn\\d]", "role": "out", "why": "number of an endnote"},
+   {"match": "sources", "role": "out", "why": "the publisher's list of the sources it used, and the heading of its list of amendments"},
+   {"match": "top/p[.~=^(Azərbaycan Respublikasının Prezidenti Heydər|1995-ci il noyabrın 27|2002-ci il avqustun 24|2009-cu il martın 18|2016-cı il sentyabrın 26)]", "role": "out", "why": "the publisher's note on who drafted and adopted it and which referendums amended it", "keep": true},
+   {"match": "no", "role": "num"},
+   {"match": "sectionhead", "role": "num"},
+   {"match": "sec/h2", "role": "heading"},
+   {"match": "chapterhead", "role": "num"},
+   {"match": "chap/p", "role": "heading"},
+   {"match": "arthead", "role": "heading"},
+   {"match": "transhead", "role": "heading"},
+   {"match": "top", "role": "text"},
+   {"match": "art", "role": "text"},
+   {"match": "trans", "role": "text"},
+   {"match": "closing", "role": "text"}
+  ],
+  "blocks": ["p", "h2", "h4", "br", "tr"],
+  "spaced": ["td"]
+ }
+}

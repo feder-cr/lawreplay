@@ -1,0 +1,780 @@
+{
+ "country": "ng",
+ "name": "Nigeria",
+ "language": "en",
+ "publisher": "Federal Ministry of Justice (Nigeria)",
+ "site": "https://justice.gov.ng",
+ "official": "The Federal Ministry of Justice's file of the Constitution; the Official Gazette is authentic.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf",
+   "url": "https://justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf",
+   "title": "Constitution of the Federal Republic of Nigeria, 1999",
+   "enacted": "1999-05-05",
+   "known_errors": [
+    {
+     "at": "schedule_3__part_I__div_J",
+     "why": "printed with the letter I, which the body before it has too"
+    },
+    {
+     "at": "schedule_5__part_II__par_1",
+     "why": "printed with the number l. (a small L) for 1."
+    },
+    {
+     "at": "sec_281",
+     "why": "printed with the number 285: it is s. 281 in the arrangement of sections, between ss. 280 and 282, and s. 285 comes later"
+    },
+    {
+     "at": "sec_219",
+     "why": "printed with whih, dtermine and relect (for which, determine and reflect)"
+    }
+   ],
+   "has": "The provisions of this Constitution shall come into force on 29th day",
+   "outdated": "Although the cover says it has the First, Second and Third Alterations, the Constitution in this file is the text of 1999 (for example s. 145 has no subsection (2), s. 285 has no time limits, ss. 254A to 254F are not there). The three Alteration Acts of 2010 are only printed after it, and the Fourth and Fifth Alterations are not in the file.",
+   "gaps": [
+    {
+     "why": "One line of the First Schedule, Part II, is out of order: the file says 'project a line along parallel 8° 27½' N Latitude to Ahinza village 7° 6' E (on the Kanama River)', and the reader puts the words after the fraction, which the page sets three points higher, before the words in front of it (page 141 of the file)."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "columns": [],
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2)$]/line",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n~=^(3|4)$]/line",
+    "as": "foreword"
+   },
+   {
+    "name": "page[@n~=^(5|6)$]/line",
+    "as": "promulgation"
+   },
+   {
+    "name": "page[@n~=^(7|8|9|10|11|12)$]/line",
+    "as": "contents"
+   },
+   {
+    "name": "page[@n~=^(17(3|4|5|6|7|8|9)|18\\d|19\\d|20\\d)$]/line",
+    "as": "alteration"
+   },
+   {
+    "name": "line[@y~=^(168|169|170)$]",
+    "re": "^(\\d+ )?Constitution of the Federal Republic of Nigeria( \\d+)?$",
+    "as": "header"
+   },
+   {
+    "name": "page[@n~=^(138|139|140|141)$]/line[@y~=^(18\\d|20\\d)$]",
+    "re": "^(STATES OF THE FEDERATION—continued|State Local Government Areas Capital City)$",
+    "as": "header"
+   },
+   {
+    "name": "page[@n~=^137$]/line[@y=759]",
+    "as": "header"
+   },
+   {
+    "name": "line[@size=8][@x~=^(102|103|104|443|444|445)$]",
+    "as": "side"
+   },
+   {
+    "name": "side",
+    "re": "^(Part (I|II) First|Part I and II|Parts I and II|Part (I|II) Second|Part III Third|Part I,?|Part II|Item D, Part|II Second|Second|Third|Fourth|Fifth|Sixth|Seventh|(First |Second )?Schedule\\.?|Cap\\. \\d+( LFN\\.)?|LFN\\.|199\\d No\\. \\d+\\.|Sections \\d.*|[\\d(][\\d a-z(),]*\\.?,?( and)?)$",
+    "as": "ref"
+   },
+   {
+    "name": "line/sup[.=Appeals]",
+    "as": "sidesup"
+   },
+   {
+    "name": "page[@n~=^(145|146|147|148|149|150)$]/line[@size=8][@x~=^(120|163|164)$]",
+    "as": "side"
+   },
+   {
+    "name": "page[@n=145]/line[@y=631]",
+    "as": "side"
+   },
+   {
+    "name": "page[@n=145]/line[@y=608]",
+    "as": "parline1"
+   },
+   {
+    "name": "page[@n=107]/side[@y=423]",
+    "as": "early"
+   },
+   {
+    "name": "page[@n=107]/line[@y=437]",
+    "as": "secline2"
+   },
+   {
+    "name": "page[@n=39]/side[@y=415]",
+    "as": "early"
+   },
+   {
+    "name": "page[@n=39]/line[@y=419]",
+    "as": "secline2"
+   },
+   {
+    "name": "page[@n=117]/line[@y=302]",
+    "re": "^285\\.—\\(1\\)",
+    "as": "misprint"
+   },
+   {
+    "name": "page[@n~=^(13|14|15|16|17|18|19|(2|3|4|5|6|7|8|9)\\d|1(0|1|2)\\d|13(0|1|2|3|4|5|6))$]/line",
+    "re": "^CHAPTER [IVX]+$",
+    "as": "chaphead"
+   },
+   {
+    "name": "page[@n~=^(13|14|15|16|17|18|19|(2|3|4|5|6|7|8|9)\\d|1(0|1|2)\\d|13(0|1|2|3|4|5|6))$]/line",
+    "re": "^(PART|Part) [IVX]+$",
+    "as": "parthead"
+   },
+   {
+    "name": "page[@n~=^(39|4\\d|5\\d|6\\d|7\\d|8\\d|9\\d|10\\d|11\\d)$]/line[@size=10]",
+    "re": "^[A-F]\\.?—[A-Z]",
+    "as": "divhead"
+   },
+   {
+    "name": "page[@n~=^(13|14|15|16|17|18|19|(2|3|4|5|6|7|8|9)\\d|1(0|1|2)\\d|13(0|1|2|3|4|5|6))$]/line",
+    "re": "^\\d{1,3}\\.(?!\\d)",
+    "as": "secline"
+   },
+   {
+    "name": "page[@n~=^(137|138|139|14\\d|15\\d|16\\d|170|171|172)$]/line",
+    "re": "^SCHEDULES$",
+    "as": "sch1head"
+   },
+   {
+    "name": "page[@n~=^(137|138|139|14\\d|15\\d|16\\d|170|171|172)$]/line",
+    "re": "^SECOND SCHEDULE$",
+    "as": "sch2head"
+   },
+   {
+    "name": "page[@n~=^(137|138|139|14\\d|15\\d|16\\d|170|171|172)$]/line",
+    "re": "^THIRD SCHEDULE$",
+    "as": "sch3head"
+   },
+   {
+    "name": "page[@n~=^(137|138|139|14\\d|15\\d|16\\d|170|171|172)$]/line",
+    "re": "^FOURTH SCHEDULE$",
+    "as": "sch4head"
+   },
+   {
+    "name": "page[@n~=^(137|138|139|14\\d|15\\d|16\\d|170|171|172)$]/line",
+    "re": "^FIFTH SCHEDULE$",
+    "as": "sch5head"
+   },
+   {
+    "name": "page[@n~=^(137|138|139|14\\d|15\\d|16\\d|170|171|172)$]/line",
+    "re": "^SIXTH SCHEDULE$",
+    "as": "sch6head"
+   },
+   {
+    "name": "page[@n~=^(137|138|139|14\\d|15\\d|16\\d|170|171|172)$]/line",
+    "re": "^SEVENTH SCHEDULE$",
+    "as": "sch7head"
+   },
+   {
+    "name": "page[@n~=^(137|138|139|14\\d|15\\d|16\\d|170|171|172)$]/line",
+    "re": "^(PART (I|II|III)|Part II)$",
+    "as": "sparthead"
+   },
+   {
+    "name": "page[@n~=^(137|138|139|14\\d|15\\d|16\\d|170|171|172)$]/line",
+    "re": "^(FIRST SCHEDULE—Section 3|STATES OF THE FEDERATION|LEGISLATIVE POWERS|EXCLUSIVE LEGISLATIVE LIST|CONCURRENT LEGISLATIVE LIST|SUPPLEMENTAL AND INTERPRETATION|FEDERAL EXECUTIVE BODIES|\\(ESTABLISHED BY SECTION \\d+\\)|STATES EXECUTIVE BODIES|FEDERAL CAPITAL TERRITORY, ABUJA EXECUTIVE BODY|\\(ESTABLISHED UNDER SECTION 304\\)|FUNCTIONS OF A LOCAL GOVERNMENT COUNCIL|CODE OF CONDUCT FOR PUBLIC OFFICERS|PUBLIC OFFICERS FOR THE PURPOSES OF THE CODE OF CONDUCT|ELECTION TRIBUNALS|OATHS)$",
+    "as": "shead"
+   },
+   {
+    "name": "page[@n=158]/line[@y=194]",
+    "re": "^I—National Population",
+    "as": "sdivj"
+   },
+   {
+    "name": "page[@n~=^(151|152|153|154|155|156|157|158|159|160|161|169)$]/line",
+    "re": "^[A-N]\\.?—[A-Z]",
+    "as": "sdivhead"
+   },
+   {
+    "name": "page[@n~=^(137|138|139|14\\d|15\\d|16\\d|170|171|172)$]/line",
+    "re": "^\\d{1,2}\\.",
+    "as": "parline"
+   },
+   {
+    "name": "page[@n~=^168$]/line",
+    "re": "^l\\. ",
+    "as": "parl"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "mark": "chaphead",
+    "re": "CHAPTER [IVX]+",
+    "as": "no"
+   },
+   {
+    "mark": "parthead",
+    "re": "(PART|Part) [IVX]+",
+    "as": "no"
+   },
+   {
+    "mark": "sparthead",
+    "re": "(PART|Part) [IVX]+",
+    "as": "no"
+   },
+   {
+    "mark": "divhead",
+    "re": "[A-F]\\.?—",
+    "as": "no"
+   },
+   {
+    "mark": "sdivhead",
+    "re": "[A-N]\\.?—",
+    "as": "no"
+   },
+   {
+    "mark": "sdivj",
+    "re": "I—",
+    "as": "no"
+   },
+   {
+    "mark": "parline",
+    "re": "\\d{1,2}\\.",
+    "as": "no"
+   },
+   {
+    "mark": "parline1",
+    "re": "A—Allocation 1\\.",
+    "as": "no"
+   },
+   {
+    "mark": "parl",
+    "re": "l\\.",
+    "as": "no"
+   },
+   {
+    "mark": "secline",
+    "re": "\\d{1,3}\\.",
+    "as": "no"
+   },
+   {
+    "mark": "secline2",
+    "re": "\\d{1,3}\\.",
+    "as": "no"
+   },
+   {
+    "mark": "misprint",
+    "re": "\\d{1,3}\\.",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chapter"
+     },
+     {
+      "match": "sch1head",
+      "as": "sch1"
+     },
+     {
+      "match": "sch2head",
+      "as": "sch2"
+     },
+     {
+      "match": "sch3head",
+      "as": "sch3"
+     },
+     {
+      "match": "sch4head",
+      "as": "sch4"
+     },
+     {
+      "match": "sch5head",
+      "as": "sch5"
+     },
+     {
+      "match": "sch6head",
+      "as": "sch6"
+     },
+     {
+      "match": "sch7head",
+      "as": "sch7"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     }
+    ]
+   },
+   {
+    "group": [
+     "sch1",
+     "sch2",
+     "sch3",
+     "sch4",
+     "sch5",
+     "sch6",
+     "sch7"
+    ],
+    "starts": [
+     {
+      "match": "sparthead",
+      "as": "spart"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chapter",
+     "part"
+    ],
+    "starts": [
+     {
+      "match": "divhead",
+      "as": "div"
+     }
+    ]
+   },
+   {
+    "group": [
+     "sch3",
+     "sch6",
+     "spart"
+    ],
+    "starts": [
+     {
+      "match": "sdivhead",
+      "as": "sdiv"
+     },
+     {
+      "match": "sdivj",
+      "as": "sdiv10"
+     }
+    ]
+   },
+   {
+    "group": [
+     "sch1",
+     "sch2",
+     "sch3",
+     "sch4",
+     "sch5",
+     "sch6",
+     "sch7",
+     "spart",
+     "sdiv",
+     "sdiv10"
+    ],
+    "starts": [
+     {
+      "match": "parline",
+      "as": "par"
+     },
+     {
+      "match": "parline1",
+      "as": "par"
+     },
+     {
+      "match": "parl",
+      "as": "par1"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chapter",
+     "part",
+     "div"
+    ],
+    "starts": [
+     {
+      "match": "early",
+      "as": "sec"
+     },
+     {
+      "match": "secline",
+      "as": "sec"
+     },
+     {
+      "match": "misprint",
+      "as": "sec281"
+     }
+    ]
+   },
+   {
+    "name": "line",
+    "re": "^(\\(\\w{1,4} ?\\)(?! ?(\\(\\w{1,4}\\) ?)?of (this|that) )|\\d{1,3}\\. |Provided)",
+    "as": "first"
+   },
+   {
+    "group": [
+     "sec",
+     "secline",
+     "secline2",
+     "sec281",
+     "misprint",
+     "par",
+     "par1",
+     "sdiv",
+     "sdiv10",
+     "sch1",
+     "sch2",
+     "sch3",
+     "sch4",
+     "sch5",
+     "sch6",
+     "sch7",
+     "spart"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chaphead/no",
+    "re": "([IVX]+)"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "nest": true,
+    "id": "parthead/no",
+    "re": "([IVX]+)$"
+   },
+   {
+    "match": "div",
+    "kind": "div",
+    "nest": true,
+    "id": "divhead/no",
+    "re": "([A-F])"
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "*/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "sec281",
+    "name": "sec_281"
+   },
+   {
+    "match": "sdiv",
+    "kind": "div",
+    "nest": true,
+    "id": "sdivhead/no",
+    "re": "([A-N])"
+   },
+   {
+    "match": "sdiv10",
+    "name": "schedule_3__part_I__div_J"
+   },
+   {
+    "match": "par",
+    "kind": "par",
+    "nest": true,
+    "id": "*/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "par1",
+    "name": "schedule_5__part_II__par_1"
+   },
+   {
+    "match": "sch1",
+    "name": "schedule_1"
+   },
+   {
+    "match": "sch2",
+    "name": "schedule_2"
+   },
+   {
+    "match": "sch3",
+    "name": "schedule_3"
+   },
+   {
+    "match": "sch4",
+    "name": "schedule_4"
+   },
+   {
+    "match": "sch5",
+    "name": "schedule_5"
+   },
+   {
+    "match": "sch6",
+    "name": "schedule_6"
+   },
+   {
+    "match": "sch7",
+    "name": "schedule_7"
+   },
+   {
+    "match": "spart",
+    "kind": "part",
+    "nest": true,
+    "id": "sparthead/no",
+    "re": "([IVX]+)$"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "title pages of the Ministry's edition"
+   },
+   {
+    "match": "foreword",
+    "role": "out",
+    "why": "foreword of the Attorney-General to the edition"
+   },
+   {
+    "match": "promulgation",
+    "role": "out",
+    "why": "another document of the same file: the Act that promulgated the Constitution (5 May 1999), printed before it"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents (arrangement of sections)"
+   },
+   {
+    "match": "alteration",
+    "role": "out",
+    "why": "other documents of the same file: the gazette copies of the First, Second and Third Alteration Acts of 2010, printed after the Constitution"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "running head and page number, or the head of the table printed again on the next page"
+   },
+   {
+    "match": "ref",
+    "role": "out",
+    "why": "note in the margin naming the schedule or law a subsection refers to",
+    "keep": true
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "sdivhead",
+    "role": "heading"
+   },
+   {
+    "match": "sdiv/line",
+    "role": "heading"
+   },
+   {
+    "match": "side",
+    "role": "heading"
+   },
+   {
+    "match": "early",
+    "role": "heading"
+   },
+   {
+    "match": "sidesup",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/chaphead",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/line",
+    "role": "heading"
+   },
+   {
+    "match": "part/parthead",
+    "role": "heading"
+   },
+   {
+    "match": "part/line",
+    "role": "heading"
+   },
+   {
+    "match": "div/divhead",
+    "role": "heading"
+   },
+   {
+    "match": "div/line",
+    "role": "heading"
+   },
+   {
+    "match": "sch1head",
+    "role": "heading"
+   },
+   {
+    "match": "sch2head",
+    "role": "heading"
+   },
+   {
+    "match": "sch3head",
+    "role": "heading"
+   },
+   {
+    "match": "sch4head",
+    "role": "heading"
+   },
+   {
+    "match": "sch5head",
+    "role": "heading"
+   },
+   {
+    "match": "sch6head",
+    "role": "heading"
+   },
+   {
+    "match": "sch7head",
+    "role": "heading"
+   },
+   {
+    "match": "sparthead",
+    "role": "heading"
+   },
+   {
+    "match": "shead",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "sec",
+    "role": "text"
+   },
+   {
+    "match": "sec281",
+    "role": "text"
+   },
+   {
+    "match": "par",
+    "role": "text"
+   },
+   {
+    "match": "par1",
+    "role": "text"
+   },
+   {
+    "match": "sdiv",
+    "role": "text"
+   },
+   {
+    "match": "sdiv10",
+    "role": "text"
+   },
+   {
+    "match": "sdivj",
+    "role": "heading"
+   },
+   {
+    "match": "sdiv10/line",
+    "role": "heading"
+   },
+   {
+    "match": "spart",
+    "role": "text"
+   },
+   {
+    "match": "sch1",
+    "role": "text"
+   },
+   {
+    "match": "sch2",
+    "role": "text"
+   },
+   {
+    "match": "sch3",
+    "role": "text"
+   },
+   {
+    "match": "sch4",
+    "role": "text"
+   },
+   {
+    "match": "sch5",
+    "role": "text"
+   },
+   {
+    "match": "sch6",
+    "role": "text"
+   },
+   {
+    "match": "sch7",
+    "role": "text"
+   }
+  ],
+  "clean": [
+   {
+    "re": "(A—Allocation (?=1\\.)|of revenue (?=Assembly may by an Act))",
+    "why": "words of the side heading of item 1, which the PDF puts inside its first lines",
+    "keep": true
+   }
+  ],
+  "blocks": [
+   "p",
+   "chaphead",
+   "parthead",
+   "sparthead",
+   "shead",
+   "sdivhead",
+   "sdivj"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "secline",
+   "secline2",
+   "misprint",
+   "parline",
+   "parline1",
+   "parl",
+   "sdivhead",
+   "sdivj",
+   "side",
+   "early",
+   "chaphead",
+   "parthead",
+   "divhead",
+   "sparthead",
+   "shead",
+   "sch1head",
+   "sch2head",
+   "sch3head",
+   "sch4head",
+   "sch5head",
+   "sch6head",
+   "sch7head"
+  ]
+ }
+}

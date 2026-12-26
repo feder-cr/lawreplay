@@ -1,0 +1,39 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.arlis.am/hy/acts/67136",
+ "title": "Հավաքների ազատության մասին ՀՀ օրենք",
+ "country": "am",
+ "language": "hy",
+ "publisher": "Հայաստանի իրավական տեղեկատվական համակարգ (ARLIS)",
+ "site": "https://www.arlis.am/",
+ "official": "The state's single site for publishing normative acts. It says an edition marked Պաշտոնական ինկորպորացիա (official incorporation) has the status of the official source.",
+ "same_as": [
+  "ՀՕ-72-Ն"
+ ],
+ "enacted": "2011-04-14",
+ "published": "2011-04-22",
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2011-05-02",
+  "to": "2024-11-14",
+  "days": 5
+ },
+ "causes": {
+  "changes": 16,
+  "words": 16,
+  "named": 16
+ },
+ "index": {
+  "listed": 4,
+  "in_force": 4,
+  "gone": 0
+ },
+ "notes": 17,
+ "method": "5475bad6ebcdded9",
+ "print": {
+  "day": "2024-11-14",
+  "words": "fdf8d201d00bc5042eda487dc3ed926380790e7c4cd17292cf3da740bfa8bcb3",
+  "exact": "140af10420a90064be86c4e6593cde27f43b0640b812f8f33c0d89e2579247c8",
+  "provisions": 41
+ }
+}

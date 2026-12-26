@@ -1,0 +1,47 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://matsne.gov.ge/ka/document/view/2339687",
+ "title": "საქართველოს კანონი დისკრიმინაციის ყველა ფორმის აღმოფხვრის შესახებ",
+ "country": "ge",
+ "language": "ka",
+ "publisher": "სსიპ საქართველოს საკანონმდებლო მაცნე",
+ "site": "https://matsne.gov.ge",
+ "official": "The Legislative Herald is the state's publisher of normative acts; these are its consolidated versions, each listed by the day it was published.",
+ "same_as": [
+  "2339687"
+ ],
+ "enacted": "2014-05-02",
+ "published": "2014-05-07",
+ "dates": "published",
+ "gaps": [
+  {
+   "from": "2020-07-28",
+   "to": "2021-01-01",
+   "why": "The version published on 28 July 2020 prints paragraph 3³ of Article 2 as the law, while the version before it says that it takes effect on 1 January 2021: the record shows it from 28 July 2020."
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2014-05-07",
+  "to": "2025-04-04",
+  "days": 5
+ },
+ "causes": {
+  "changes": 8,
+  "words": 6,
+  "named": 5
+ },
+ "index": {
+  "listed": 13,
+  "in_force": 13,
+  "gone": 0
+ },
+ "notes": 6,
+ "method": "0c6432d8533c540e",
+ "print": {
+  "day": "2025-04-04",
+  "words": "14db2ffd5785c1bd3940646172770545491cb7b4334e470390f44db5c6f8d99e",
+  "exact": "5a62a2e0950694243ad68814f2474af9eac29bf003be50a32e95d0db119cab0d",
+  "provisions": 15
+ }
+}

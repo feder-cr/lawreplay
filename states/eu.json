@@ -1,0 +1,17 @@
+{
+ "state": "European Union",
+ "language": "en",
+ "publisher": "Publications Office of the European Union (Cellar), Official Journal of the EU",
+ "site": "https://publications.europa.eu",
+ "laws": "https://eur-lex.europa.eu/",
+ "act": "Treaty on European Union (consolidated versions since 25 December 2015)",
+ "sample": "https://publications.europa.eu/resource/cellar/ae7ef4be-146a-11f0-b1a3-01aa75ed71a1.0006.02/DOC_1",
+ "has": "Once the Republic of Croatia has become bound by this Protocol pursuant to Article 2 of the Act concerning the conditions of accession",
+ "past": "some",
+ "official": "Cellar, the Publications Office store of the EU. The consolidated Treaty is a documentation tool with no legal effect; the authentic texts are those in the Official Journal.",
+ "gazette": {
+  "name": "Official Journal of the European Union",
+  "site": "https://eur-lex.europa.eu/oj/direct-access.html"
+ },
+ "note": "Cellar SPARQL lists the versions (CELEX 02016M/TXT-YYYYMMDD), see countries/eu/source.py. Second act: the Charter (12016P/TXT). EUR-Lex pages answer 202 with an empty body."
+}

@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.ag.gov.ws/wp-content/uploads/2024/02/Constitution-of-the-Independent-State-of-Samoa-1960.pdf",
+ "title": "Constitution of the Independent State of Samoa 1960",
+ "country": "ws",
+ "language": "en",
+ "publisher": "Office of the Attorney General, Samoa",
+ "site": "https://www.ag.gov.ws",
+ "official": "The publisher calls this \"the official version of the Constitution as at 31 December 2023\", revised by the Legislative Drafting Division under the Revision and Publication of Laws Act 2008. By Article 112 the Samoan and the English texts are both authoritative; this is the English one.",
+ "enacted": "1960-10-28",
+ "gaps": [
+  {
+   "why": "the publisher's copy is the official revision as at 31 December 2023: an amendment made after that day, if any, is not in it"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 8,
+ "method": "75f903fd676d106e",
+ "print": {
+  "day": "2026-12-26",
+  "words": "959dbff2ae7f84b2e376be386698dcf27ef0ba1940a0a8b20c71fb15f2732e26",
+  "exact": "85ecf6db86c830a348622b8628f4eab34872b4aaed225802d23b897762f45d5d",
+  "provisions": 159
+ }
+}

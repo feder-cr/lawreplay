@@ -1,0 +1,11 @@
+{
+ "state": "Togo",
+ "language": "fr",
+ "publisher": "Journal officiel de la République togolaise",
+ "site": "https://jo.gouv.tg",
+ "gazette": {
+  "name": "Journal officiel de la République togolaise",
+  "site": "https://jo.gouv.tg"
+ },
+ "note": "robots.txt closes jo.gouv.tg to programs. No other official online source is known."
+}

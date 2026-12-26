@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.agc.gov.bn/wp-content/uploads/2026/07/CONST.-I-2022-ED-CONSTITUTION-OF-BRUNEI-DARUSSALAM.pdf",
+ "title": "Constitution of Brunei Darussalam",
+ "country": "bn",
+ "language": "en",
+ "publisher": "Attorney General's Chambers, Brunei Darussalam",
+ "site": "https://www.agc.gov.bn",
+ "official": "Revised Edition 2022 of the Laws of Brunei, published by the Attorney General's Chambers.",
+ "enacted": "1959-09-29",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 10,
+ "method": "d0bfc96af3b7350b",
+ "print": {
+  "day": "2026-12-26",
+  "words": "3c699b34d42f968ba9229a0d7718a895cbf3e5a889ac72266da2191239aedebb",
+  "exact": "942119d2696748ac0f7762405f58af6e563dff98a27b9cd9bc77f84582b6bd63",
+  "provisions": 118
+ }
+}

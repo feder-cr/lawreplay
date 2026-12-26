@@ -1,0 +1,15 @@
+{
+ "state": "Netherlands",
+ "language": "nl",
+ "publisher": "KOOP, Basiswettenbestand (BWB)",
+ "site": "https://repository.officiele-overheidspublicaties.nl/bwb/",
+ "laws": "https://wetten.overheid.nl/",
+ "act": "Grondwet voor het Koninkrijk der Nederlanden",
+ "sample": "https://wetten.overheid.nl/BWBR0001840",
+ "past": "every version",
+ "official": "The gazette (Staatsblad) is authentic; the consolidated text is for information.",
+ "gazette": {
+  "name": "Staatsblad van het Koninkrijk der Nederlanden",
+  "site": "https://www.officielebekendmakingen.nl"
+ }
+}

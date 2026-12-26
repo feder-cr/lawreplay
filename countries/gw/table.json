@@ -1,0 +1,228 @@
+{
+ "country": "gw",
+ "name": "Guinea-Bissau",
+ "language": "pt",
+ "publisher": "Assembleia Nacional Popular",
+ "site": "https://www.parlamento.gw",
+ "official": "Web page of the National People's Assembly with the text approved on 27 November 1996.",
+ "acts": [
+  {
+   "key": "constituicao",
+   "id": "https://www.parlamento.gw/leis/constituicao/constituicao-da-republica",
+   "url": "https://www.parlamento.gw/leis/constituicao/constituicao-da-republica",
+   "title": "Constituição da República da Guiné-Bissau",
+   "enacted": "1996-11-27",
+   "has": "Os órgãos de Estado instituídos pela Constituição de República da Guiné-Bissau de 16 de Maio de 1984 mantêm-se em",
+   "outdated": "This is the constitution of 1996. A new constitution was approved in 2026 (by referendum on 30 August 2026, as the press reports); no official copy of it was found online.",
+   "known_errors": [
+    {
+     "at": "art_118",
+     "why": "the publisher's page breaks off at \"nos termos definidos\", without saying by what"
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {
+    "unwrap": "div[@id^=parent-fieldname-text]"
+   },
+   {
+    "unwrap": "div[@id=content-core]"
+   },
+   {
+    "name": "div[@id=content]/p",
+    "as": "titno",
+    "re": "^(T ?[IÍ] ?T ?U ?L ?O ?S?|TITIULO) [IVX]+$"
+   },
+   {
+    "name": "div[@id=content]/p",
+    "as": "chapno",
+    "re": "^CAP[IÍ]TULO [IVX]+$"
+   },
+   {
+    "name": "div[@id=content]/p",
+    "as": "artno",
+    "re": "^ARTIGO \\d+ ?\\.? ?(º|ª|°)?$"
+   },
+   {
+    "name": "div[@id=content]/p",
+    "as": "attest",
+    "re": "^Aprovada em "
+   },
+   {
+    "group": "div[@id=content]",
+    "before": "top",
+    "starts": [
+     {
+      "match": "titno",
+      "as": "tit"
+     },
+     {
+      "match": "attest",
+      "as": "signature"
+     }
+    ]
+   },
+   {
+    "group": "tit",
+    "starts": [
+     {
+      "match": "chapno",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": [
+     "tit",
+     "chap"
+    ],
+    "starts": [
+     {
+      "match": "artno",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": [
+     "tit",
+     "chap"
+    ],
+    "starts": [
+     {
+      "match": "titno",
+      "as": "hdg"
+     },
+     {
+      "match": "chapno",
+      "as": "hdg"
+     },
+     {
+      "match": "art",
+      "as": "arts"
+     },
+     {
+      "match": "chap",
+      "as": "sub"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "tit",
+    "kind": "tit",
+    "id": "hdg/titno",
+    "re": "([IVX]+)$"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "hdg/chapno",
+    "re": "([IVX]+)$",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "artno",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "signature",
+    "name": "signature"
+   }
+  ],
+  "roles": [
+   {
+    "match": "html/head",
+    "role": "out",
+    "why": "head of the web page: title, scripts and style sheets"
+   },
+   {
+    "match": "body/p",
+    "role": "out",
+    "why": "skip links and hidden labels of the website"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "banner, search and menu of the website"
+   },
+   {
+    "match": "div[@id=portal-breadcrumbs]",
+    "role": "out",
+    "why": "breadcrumbs of the website"
+   },
+   {
+    "match": "aside",
+    "role": "out",
+    "why": "side menus and boxes of the website (menu, social media, calendar, radio, poll, newsletter)"
+   },
+   {
+    "match": "footer",
+    "role": "out",
+    "why": "footer of the website"
+   },
+   {
+    "match": "dl[@id=kssPortalMessage]",
+    "role": "out",
+    "why": "hidden notice box of the website"
+   },
+   {
+    "match": "div[@id=viewlet-social-like]",
+    "role": "out",
+    "why": "share button of the website"
+   },
+   {
+    "match": "div[@id=plone-document-byline]",
+    "role": "out",
+    "why": "byline of the web page: author and dates on the site"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script of the web page"
+   },
+   {
+    "match": "top/h1",
+    "role": "heading"
+   },
+   {
+    "match": "titno",
+    "role": "num"
+   },
+   {
+    "match": "chapno",
+    "role": "num"
+   },
+   {
+    "match": "artno",
+    "role": "num"
+   },
+   {
+    "match": "hdg",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "signature",
+    "role": "text"
+   }
+  ]
+ }
+}

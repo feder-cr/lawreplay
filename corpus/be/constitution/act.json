@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.lachambre.be/pdf_sections/publications/constitution/2026-0485_-_sjd_constitution_fr_202607_webversie_drukversie.pdf",
+ "title": "La Constitution belge",
+ "country": "be",
+ "language": "fr",
+ "publisher": "Service juridique de la Chambre des représentants",
+ "site": "https://www.lachambre.be",
+ "official": "The Moniteur belge is where the revisions are published; this is the coordinated text of the Chamber's Legal Service (version July 2026).",
+ "enacted": "1994-02-17",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "91f290f419bfa760",
+ "print": {
+  "day": "2026-12-26",
+  "words": "0ddbea904f56f6312728b9aadcf49881328979f7afdd81c1562a154f9faf48e0",
+  "exact": "7e98882cb787995487ed313407ab3ab263a807beb5ef65126a33aaf2b5af83e1",
+  "provisions": 239
+ }
+}

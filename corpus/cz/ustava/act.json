@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.psp.cz/docs/laws/constitution.html",
+ "title": "Ústava České republiky",
+ "country": "cz",
+ "language": "cs",
+ "publisher": "Poslanecká sněmovna Parlamentu České republiky",
+ "site": "https://www.psp.cz",
+ "official": "Web page of the Chamber of Deputies. The authentic text is the one of the Collection of Laws (e-Sbírka).",
+ "enacted": "1992-12-16",
+ "outdated": "The Chamber's page stops at constitutional act 98/2013 Sb. It lacks constitutional act 87/2024 Sb., in force since 1 January 2026, which changed Article 16(2), Article 17(1) and 17(3), and Article 102(2) and 102(3).",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "00abc415b8b0faef",
+ "print": {
+  "day": "2026-12-26",
+  "words": "f06e769ecc61e92acf032fa73a70e53f4548b3583088890034d59dc1e2b7f31a",
+  "exact": "ad4a76c744e2df207d52386f1c2f7ca95eba236ae6ad8857b70a42959cf5c82b",
+  "provisions": 124
+ }
+}

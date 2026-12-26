@@ -1,0 +1,16 @@
+{
+ "state": "Cabo Verde",
+ "language": "pt",
+ "publisher": "Imprensa Nacional de Cabo Verde (Boletim Oficial)",
+ "site": "https://boe.incv.cv",
+ "laws": "https://boe.incv.cv/Bulletins/Table",
+ "act": "Constituição da República de Cabo Verde (republicada em 2010)",
+ "sample": "https://boe.incv.cv/Bulletins/Download/185",
+ "has": "Direito e que preencham os demais requisitos estabelecidos por lei.",
+ "official": "Boletim Oficial, I Série, the gazette. Each act and issue has its own page. Issues are text PDFs.",
+ "gazette": {
+  "name": "Boletim Oficial da República de Cabo Verde",
+  "site": "https://boe.incv.cv"
+ },
+ "note": "Download/185 is BO I Série 17 of 3 May 2010: the amending law and, as its annex, the whole constitution. The anthem's score is an image."
+}

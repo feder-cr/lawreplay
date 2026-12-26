@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://tuvalu-legislation.tv/cms/images/LEGISLATION/PRINCIPAL/1986/1986-0001/1986-0001_3.pdf",
+ "title": "Constitution of Tuvalu",
+ "country": "tv",
+ "language": "en",
+ "publisher": "Tuvalu Legislation On-line",
+ "site": "https://tuvalu-legislation.tv",
+ "official": "The 2023 Revised Edition of the Laws of Tuvalu, as published on Tuvalu Legislation On-line.",
+ "known_errors": [
+  {
+   "at": "sec_140",
+   "why": "the copy prints a double low line (U+2017) as the opening quotation mark before \"Falekaupule\""
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "b3fd6b7e7c5bb5ff",
+ "print": {
+  "day": "2026-12-26",
+  "words": "ac21a010b85ff680575ead05f9349fe80e8844b36a63a4cca8282bbdb02d899e",
+  "exact": "4b2ca9b0c55c0f6bdd014cb44db686f35ce14ca96089620a144540b6853d6bcc",
+  "provisions": 294
+ }
+}

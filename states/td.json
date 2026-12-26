@@ -1,0 +1,17 @@
+{
+ "state": "Chad",
+ "language": "fr",
+ "publisher": "Présidence de la République du Tchad",
+ "site": "https://presidence.td",
+ "laws": "https://journalofficiel.td",
+ "act": "Constitution de la République du Tchad (2023)",
+ "sample": "https://presidence.td/wp-content/uploads/2024/06/Constitution.pdf",
+ "has": "la présente Constitution abroge dès sa promulgation la Charte de transition",
+ "past": "none",
+ "official": "The Presidency's PDF of the constitution approved on 17 December 2023, with a text layer; it is not the revised text of 8 October 2025.",
+ "gazette": {
+  "name": "Journal officiel de la République du Tchad",
+  "site": "https://journalofficiel.td"
+ },
+ "note": "journalofficiel.td, the gazette launched in May 2026, blocks AI agents in robots.txt."
+}

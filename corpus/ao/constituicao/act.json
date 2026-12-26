@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://tribunalconstitucional.ao/media/d11gvf0z/edicao-especial-actualizada-2022.pdf",
+ "title": "Constituição da República de Angola",
+ "country": "ao",
+ "language": "pt",
+ "publisher": "Tribunal Constitucional (Edição Especial Actualizada 2022)",
+ "site": "https://tribunalconstitucional.ao",
+ "official": "The Diário da República is the official gazette; this is the Constitutional Court's special updated edition of the 2010 Constitution, with the amendments of Lei n.º 18/21.",
+ "enacted": "2010-02-03",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "464fcb02c7ce5f51",
+ "print": {
+  "day": "2026-12-26",
+  "words": "552bb0ff4051842a24ab4b2aed069ffa128c76d3ef0b9479549d10319cb24d24",
+  "exact": "4551f7817f82953d0fa11559988e358b54d2c00a62b7958d9c2cb1528e1eab6f",
+  "provisions": 302
+ }
+}

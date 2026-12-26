@@ -1,0 +1,17 @@
+{
+ "state": "France",
+ "language": "fr",
+ "publisher": "Conseil constitutionnel",
+ "site": "https://www.conseil-constitutionnel.fr",
+ "laws": "https://www.legifrance.gouv.fr",
+ "act": "Constitution du 4 octobre 1958",
+ "sample": "https://www.conseil-constitutionnel.fr/sites/default/files/2024-03/constitution-1958-vingt-cinquieme-revision.pdf",
+ "has": "ARTICLE 88-3. Sous réserve de réciprocité et selon les modalités prévues par le Traité sur l'Union européenne",
+ "past": "none",
+ "official": "The Constitutional Council publishes the full text of the Constitution of 4 October 1958 in force, updated to the constitutional revision of 8 March 2024, as HTML and as a PDF with text.",
+ "gazette": {
+  "name": "Journal officiel de la République française",
+  "site": "https://www.legifrance.gouv.fr/jorf/jo"
+ },
+ "note": "Legifrance, with article versions, answers HTTP 403 to programs. DILA open data at echanges.dila.gouv.fr/OPENDATA/ (LEGI, CONSTIT) gives tar.gz archives of XML. HTML of the act: https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur"
+}

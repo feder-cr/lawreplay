@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.mola.gov.gy/laws/Volume%201%20Cap.%201.01%20-%203.041785162884.pdf",
+ "title": "Constitution of the Co-operative Republic of Guyana Act, Cap. 1:01",
+ "country": "gy",
+ "language": "en",
+ "publisher": "Ministry of Legal Affairs, Laws of Guyana (revised edition)",
+ "site": "https://www.mola.gov.gy",
+ "official": "Laws of Guyana, revised edition, L.R.O. 1/2022, published by the Ministry of Legal Affairs.",
+ "enacted": "1980-02-20",
+ "gaps": [
+  {
+   "why": "The text is that of the revised edition L.R.O. 1/2022; amendments made after it are not in it."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 149,
+ "method": "55dc8f0f833feb0d",
+ "print": {
+  "day": "2026-12-26",
+  "words": "b137782a046c97d52f319a73b0f2a35aa73b6d220082feec880064a680a29b25",
+  "exact": "acc77e91ed2cdb902e697a6df3df77b60edc7a1264bf3724407f71175ff6a92c",
+  "provisions": 360
+ }
+}

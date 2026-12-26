@@ -1,0 +1,245 @@
+{
+ "country": "by",
+ "name": "Belarus",
+ "language": "be",
+ "publisher": "Нацыянальны прававы Інтэрнэт-партал Рэспублікі Беларусь (pravo.by)",
+ "site": "https://pravo.by",
+ "official": "The state legal information portal; the page gives the Constitution in Belarusian as amended to the referendum of 27 February 2022.",
+ "acts": [
+  {
+   "key": "kanstytutsyia",
+   "id": "https://pravo.by/pravovaya-informatsiya/pomniki-gistoryi-prava-belarusi/kanstytutsyynae-prava-belarusi/kanstytutsyi-belarusi/kanstytutsyya-1994-goda-sa-zmyanennyami-i-dapa-nennyami2022/",
+   "url": "https://pravo.by/pravovaya-informatsiya/pomniki-gistoryi-prava-belarusi/kanstytutsyynae-prava-belarusi/kanstytutsyi-belarusi/kanstytutsyya-1994-goda-sa-zmyanennyami-i-dapa-nennyami2022/",
+   "title": "Канстытуцыя Рэспублікі Беларусь",
+   "has": "Частка пятая артыкула 116"
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {
+    "raise": "sup"
+   },
+   {
+    "name": "div[@class=usercontent]/div[@align=center]",
+    "as": "signed"
+   },
+   {
+    "name": "div[@class=usercontent]/h2",
+    "re": "^РАЗДЗЕЛ\\s",
+    "as": "sectionhead"
+   },
+   {
+    "name": "div[@class=usercontent]/h2",
+    "re": "^ГЛАВА\\s",
+    "as": "chapterhead"
+   },
+   {
+    "name": "div[@class=usercontent]/p",
+    "re": "^Артыкул\\s\\d",
+    "as": "first"
+   },
+   {
+    "mark": "sectionhead",
+    "re": "РАЗДЗЕЛ\\s[ІХIVX]+",
+    "as": "no"
+   },
+   {
+    "mark": "chapterhead",
+    "re": "ГЛАВА\\s\\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*",
+    "as": "no"
+   },
+   {
+    "mark": "first",
+    "re": "Артыкул\\s\\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*\\.?",
+    "as": "no"
+   },
+   {
+    "group": "div[@class=usercontent]",
+    "before": "top",
+    "starts": [
+     {
+      "match": "sectionhead",
+      "as": "section"
+     },
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     },
+     {
+      "match": "first",
+      "as": "article"
+     },
+     {
+      "match": "signed",
+      "as": "signatures"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "section[.~=^РАЗДЗЕЛ\\s(І|I)\\s]",
+    "name": "part_I"
+   },
+   {
+    "match": "section[.~=^РАЗДЗЕЛ\\s(І|I)(І|I)\\s]",
+    "name": "part_II"
+   },
+   {
+    "match": "section[.~=^РАЗДЗЕЛ\\s(І|I)(І|I)(І|I)\\s]",
+    "name": "part_III"
+   },
+   {
+    "match": "section[.~=^РАЗДЗЕЛ\\s(І|I)V\\s]",
+    "name": "part_IV"
+   },
+   {
+    "match": "section[.~=^РАЗДЗЕЛ\\sV\\s]",
+    "name": "part_V"
+   },
+   {
+    "match": "section[.~=^РАЗДЗЕЛ\\sV(І|I)\\s]",
+    "name": "part_VI"
+   },
+   {
+    "match": "section[.~=^РАЗДЗЕЛ\\sV(І|I)(І|I)\\s]",
+    "name": "part_VII"
+   },
+   {
+    "match": "section[.~=^РАЗДЗЕЛ\\sV(І|I)(І|I)(І|I)\\s]",
+    "name": "part_VIII"
+   },
+   {
+    "match": "section[.~=^РАЗДЗЕЛ\\s(І|I)(Х|X)\\s]",
+    "name": "part_IX"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead/no",
+    "re": "(\\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*)"
+   },
+   {
+    "match": "article",
+    "kind": "art",
+    "id": "first/no",
+    "re": "(\\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*)"
+   },
+   {
+    "match": "signatures",
+    "name": "signatures"
+   }
+  ],
+  "roles": [
+   {
+    "match": "head",
+    "role": "out",
+    "why": "head of the web page: window title and scripts"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "scripts of the web page"
+   },
+   {
+    "match": "style",
+    "role": "out",
+    "why": "style sheet of the web page"
+   },
+   {
+    "match": "div[@class=cookie-container]",
+    "role": "out",
+    "why": "cookie notice of the web site"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "header and menu of the web site"
+   },
+   {
+    "match": "footer",
+    "role": "out",
+    "why": "footer of the web site"
+   },
+   {
+    "match": "aside",
+    "role": "out",
+    "why": "side menus and news of the web site"
+   },
+   {
+    "match": "div[@class=b-print]",
+    "role": "out",
+    "why": "printing link of the web page"
+   },
+   {
+    "match": "div[@class=backnav]",
+    "role": "out",
+    "why": "path of the page in the web site"
+   },
+   {
+    "match": "div[@class=l-main__header]",
+    "role": "out",
+    "why": "heading of the web page, above the act"
+   },
+   {
+    "match": "top/p[.~=^(Конституция|Канстытуцыя) \\d{4} года]",
+    "role": "out",
+    "why": "links of the web page to the other constitutions and editions, and its own label"
+   },
+   {
+    "match": "top/p[.~=^Змяненні і дапаўненні:$]",
+    "role": "out",
+    "why": "note of the publisher naming the law that changed the text",
+    "keep": true
+   },
+   {
+    "match": "top/p[.~=<H\\d+>$]",
+    "role": "out",
+    "why": "note of the publisher naming the law that changed the text",
+    "keep": true
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "sectionhead",
+    "role": "heading"
+   },
+   {
+    "match": "chapterhead",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "article",
+    "role": "text"
+   },
+   {
+    "match": "signatures",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "h2",
+   "br",
+   "tr",
+   "sectionhead",
+   "chapterhead",
+   "first",
+   "signed"
+  ],
+  "spaced": [
+   "td"
+  ]
+ }
+}

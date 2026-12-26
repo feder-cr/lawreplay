@@ -1,0 +1,15 @@
+{
+ "state": "Jamaica",
+ "language": "en",
+ "publisher": "Legal Information Portal of Jamaica (lipj.gov.jm)",
+ "site": "https://lipj.gov.jm",
+ "act": "The Jamaica (Constitution) Order in Council 1962, updated to 2024",
+ "sample": "https://lipj.gov.jm/cms/uploads/The_Jamaica_Constitution_Order_in_Council_1962_updated_to_2024_clean_v_2024_1f54c9c5d4.pdf",
+ "has": "The offices to which this section applies are the offices of any Ambassador, High Commissioner or other principal representative of Jamaica",
+ "past": "none",
+ "official": "Constitution text updated to 2024, PDF with text.",
+ "gazette": {
+  "name": "The Jamaica Gazette"
+ },
+ "note": "laws.moj.gov.jm gives an SSL certificate verification error (CERTIFICATE_VERIFY_FAILED)."
+}

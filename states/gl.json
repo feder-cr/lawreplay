@@ -1,0 +1,17 @@
+{
+ "state": "Greenland",
+ "language": "da",
+ "publisher": "Retsinformation (Civilstyrelsen)",
+ "site": "https://www.retsinformation.dk",
+ "laws": "https://nalunaarutit.gl",
+ "act": "Lov nr. 473 af 12. juni 2009 om Grønlands Selvstyre (Self-Government Act)",
+ "sample": "https://www.retsinformation.dk/eli/lta/2009/473/xml",
+ "has": "Selvstændighed for Grønland indebærer, at Grønland overtager højhedsretten over Grønland.",
+ "past": "none",
+ "official": "The Danish state's legal information system. The XML is the act as announced in Lovtidende A, marked valid.",
+ "gazette": {
+  "name": "Nalunaarutit",
+  "site": "https://nalunaarutit.gl"
+ },
+ "note": "nalunaarutit.gl, the Greenland legislation database, lists orders as pages, without past versions."
+}

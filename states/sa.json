@@ -1,0 +1,12 @@
+{
+ "state": "Saudi Arabia",
+ "publisher": "Bureau of Experts at the Council of Ministers",
+ "site": "https://laws.boe.gov.sa",
+ "laws": "https://laws.boe.gov.sa",
+ "act": "Basic Law of Governance",
+ "gazette": {
+  "name": "أم القرى",
+  "site": "https://uqn.gov.sa"
+ },
+ "note": "laws.boe.gov.sa times out. shura.gov.sa refuses programs in its robots.txt."
+}

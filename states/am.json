@@ -1,0 +1,19 @@
+{
+ "state": "Armenia",
+ "language": "hy",
+ "publisher": "ARLIS, Legal Information System of the Republic of Armenia",
+ "site": "https://www.arlis.am",
+ "laws": "https://www.arlis.am/hy/acts",
+ "act": "Constitution of the Republic of Armenia",
+ "sample": "https://www.arlis.am/hy/acts/143723/latest",
+ "has": "Կենտրոնական բանկի հիմնական նպատակներն են գների և ֆինանսական կայունության ապահովումը:",
+ "past": "every version",
+ "then": "https://www.arlis.am/hy/acts/102510",
+ "then_has": "Հայաստանի Հանրապետությունն ինքնիշխան, ժողովրդավարական, սոցիալական, իրավական պետություն է:",
+ "official": "ARLIS keeps the official incorporation (consolidated text) of the Constitution with its amendments, and each earlier edition is listed by its date.",
+ "gazette": {
+  "name": "Հայաստանի Հանրապետության պաշտոնական տեղեկագիր",
+  "site": "https://www.arlis.am"
+ },
+ "note": "One HTML page per act id, with the full act in Armenian. Each act page lists its versions (links to /hy/acts/<id>)."
+}

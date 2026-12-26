@@ -1,0 +1,34 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://data.riksdagen.se/dokument/sfs-1974-152",
+ "title": "Kungörelse (1974:152) om beslutad ny regeringsform",
+ "country": "se",
+ "language": "sv",
+ "publisher": "Sveriges riksdag (öppna data), Svensk författningssamling; text från Regeringskansliet",
+ "site": "https://data.riksdagen.se",
+ "official": "The printed Svensk författningssamling (svenskforfattningssamling.se) is authentic. This is the consolidated text that the Riksdag's open data gives, with the text of the Government Offices; it is for information.",
+ "same_as": [
+  "SFS 1974:152"
+ ],
+ "enacted": "1974-02-28",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 201,
+ "method": "01c5a17e91f12c63",
+ "print": {
+  "day": "2026-12-26",
+  "words": "d204ceac17a57e9328d99646473331ea7606e518f5c915fa28bd91dae5c8cac1",
+  "exact": "e19b21422db561ac1c6527d7484a6346735dba1a05cebc43aafc3e2b8dbec367",
+  "provisions": 324
+ }
+}

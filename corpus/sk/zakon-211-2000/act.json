@@ -1,0 +1,45 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://static.slov-lex.sk/static/SK/ZZ/2000/211/",
+ "title": "Zákon č. 211/2000 Z. z. o slobodnom prístupe k informáciám a o zmene a doplnení niektorých zákonov (zákon o slobode informácií)",
+ "country": "sk",
+ "language": "sk",
+ "publisher": "Ministerstvo spravodlivosti Slovenskej republiky, Slov-Lex (Zbierka zákonov Slovenskej republiky)",
+ "site": "https://static.slov-lex.sk/",
+ "official": "The page is for information; the publisher says the PDF version of the act is the legally binding one.",
+ "same_as": [
+  "211/2000 Z. z."
+ ],
+ "enacted": "2000-05-17",
+ "published": "2000-07-13",
+ "known_errors": [
+  {
+   "at": "footnote_6b",
+   "why": "the web page prints footnote 6b, which no provision refers to and which the publisher's own binding PDF of the version of 4 February 2026 does not have"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2001-01-01",
+  "to": "2026-02-04",
+  "days": 25
+ },
+ "causes": {
+  "changes": 224,
+  "words": 224,
+  "named": 224
+ },
+ "index": {
+  "listed": 47,
+  "in_force": 47,
+  "gone": 0
+ },
+ "notes": 0,
+ "method": "acd9df45827a00e2",
+ "print": {
+  "day": "2026-02-04",
+  "words": "6fea80dfe78d37ac2b69900065a611af7ee9cc6cf09c48fc1ed427f1201c6322",
+  "exact": "dbfda0c6a7c9a00394fd073c306a90823740ff24661d88204667f81814446e99",
+  "provisions": 156
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "country": "jp", "name": "Japan", "language": "ja",
+ "publisher": "Digital Agency, e-Gov", "site": "https://laws.e-gov.go.jp/",
+ "official": "The gazette (Kanpō) is authentic; this text is not.",
+ "acts": [
+  {"key": "national-holidays-act", "id": "https://laws.e-gov.go.jp/law/323AC1000000178", "title": "国民の祝日に関する法律", "enacted": "1948-07-20",
+   "gaps": [{"from": "1948-07-20", "to": "2016-01-01", "why": "the publisher's dated versions start in the 2010s"}]},
+  {"key": "constitution", "id": "https://laws.e-gov.go.jp/law/321CONSTITUTION", "title": "日本国憲法", "enacted": "1946-11-03"}
+ ],
+ "read": {
+  "format": "json",
+  "blocks": ["Paragraph", "Item", "Subitem1", "Subitem2", "TableRow", "SupplProvisionLabel", "Preamble", "EnactStatement", "ParagraphCaption"],
+  "spaced": ["ParagraphNum", "ItemTitle", "Subitem1Title", "Subitem2Title", "TableColumn", "ArticleTitle", "ArticleCaption", "Column"],
+  "provisions": [
+   {"match": "MainProvision//Article", "kind": "art", "id": "@Num"},
+   {"match": "MainProvision/Chapter", "kind": "chp", "id": "@Num"},
+   {"match": "MainProvision", "name": "main"},
+   {"match": "SupplProvision[@AmendLawNum]", "kind": "suppl", "id": "@AmendLawNum"},
+   {"match": "SupplProvision", "name": "suppl"},
+   {"match": "Law", "name": "preface"}
+  ],
+  "roles": [
+   {"match": "attached_files_info", "role": "out", "why": "metadata"},
+   {"match": "law_info", "role": "out", "why": "metadata"},
+   {"match": "revision_info", "role": "out", "why": "metadata"},
+   {"match": "LawBody/TOC", "role": "out", "why": "table of contents"},
+   {"match": "Law/LawNum", "role": "num"},
+   {"match": "LawBody/LawTitle", "role": "heading"},
+   {"match": "MainProvision//Article/ArticleTitle", "role": "num"},
+   {"match": "MainProvision//Article/ArticleCaption", "role": "heading"},
+   {"match": "Chapter/ChapterTitle", "role": "heading"},
+   {"match": "LawBody", "role": "text"}
+  ]
+ }
+}

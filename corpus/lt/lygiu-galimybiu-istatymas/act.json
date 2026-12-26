@@ -1,0 +1,41 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://e-tar.lt/portal/lt/legalAct/TAR.0CC6CB2A9E42",
+ "title": "Lietuvos Respublikos lygių galimybių įstatymas",
+ "country": "lt",
+ "language": "lt",
+ "publisher": "Lietuvos Respublikos Seimo kanceliarija (Teisės aktų registras)",
+ "site": "https://data.gov.lt/datasets/2613/",
+ "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+ "official": "Open data of the Register of Legal Acts, given by the Chancellery of the Seimas. These are its consolidated versions; this record has not checked them against the acts as officially published.",
+ "same_as": [
+  "TAR.0CC6CB2A9E42"
+ ],
+ "enacted": "2003-11-18",
+ "known_errors": [
+  {
+   "at": "art_15-1",
+   "why": "The open data text prints the number of article 15-1 as \"151\": the raised figure is lost. The register's list of amending acts, at the end of the same text, says that act XIII-1760 added article 15-1."
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2005-01-01",
+  "to": "2027-01-01",
+  "days": 15
+ },
+ "causes": {
+  "changes": 155,
+  "words": 154,
+  "named": 154
+ },
+ "index": null,
+ "notes": 73,
+ "method": "85b05bb1c1f7b3f9",
+ "print": {
+  "day": "2027-01-01",
+  "words": "2a9ad04a5d6c36c0a5fa46356c466dae79ec76264ac503d6db89a3adf06cab1c",
+  "exact": "1f3cb2b5fa80bf15226696fc26128950580161b90900a7c9d1a20c6ac05b4a79",
+  "provisions": 42
+ }
+}

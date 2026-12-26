@@ -1,0 +1,38 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.boe.es/eli/es/l/2013/12/09/19",
+ "title": "Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno",
+ "country": "es",
+ "language": "es",
+ "publisher": "Agencia Estatal Boletín Oficial del Estado",
+ "site": "https://www.boe.es/datosabiertos/",
+ "official": "The gazette (BOE) is authentic; the consolidated text is for information.",
+ "same_as": [
+  "BOE-A-2013-12887"
+ ],
+ "enacted": "2013-12-09",
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2013-12-11",
+  "to": "2022-07-29",
+  "days": 5
+ },
+ "causes": {
+  "changes": 64,
+  "words": 64,
+  "named": 64
+ },
+ "index": {
+  "listed": 70,
+  "in_force": 70,
+  "gone": 0
+ },
+ "notes": 4,
+ "method": "2372b42e530898ed",
+ "print": {
+  "day": "2022-07-29",
+  "words": "74cb9cf6bf90e893c01f8c839d847e8716256d6eec51a82e80e3a018fb9f6637",
+  "exact": "217797525dc7bfdd20c8e63971de6c8f12b37d8c1978acb60bae0f36874892d4",
+  "provisions": 70
+ }
+}

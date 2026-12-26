@@ -1,0 +1,332 @@
+{
+ "country": "dz",
+ "name": "Algeria",
+ "language": "fr",
+ "publisher": "Cour constitutionnelle",
+ "site": "https://cour-constitutionnelle.dz",
+ "official": "The Constitutional Court's French web page of the constitution as amended by law 26-04. The authentic text is the one of the Journal officiel (joradp.dz).",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://cour-constitutionnelle.dz/2026/03/28/constitution-revisee-en-2026/",
+   "url": "https://cour-constitutionnelle.dz/2026/03/28/constitution-revisee-en-2026/",
+   "title": "Constitution de la République algérienne démocratique et populaire",
+   "has": "de préserver le secret des délibérations et de m’interdire de prendre une position publique sur toute question relevant de la compétence de la Cour constitutionnelle",
+   "known_errors": [
+    {
+     "at": "art_47",
+     "why": "The Court's web page lacks the last sentence, 'La loi punit toute violation des droits sus-mentionnés.': it prints it at the end of Article 48. The Court's PDF of the same text and the 2020 gazette end Article 47 with it."
+    },
+    {
+     "at": "art_122",
+     "why": "The Court's web page lacks the last sentence, 'Nul ne peut exercer plus de deux mandats parlementaires consécutifs ou séparés.': it prints it at the end of Article 123. The Court's PDF and the 2020 gazette end Article 122 with it."
+    },
+    {
+     "at": "art_81",
+     "why": "The Court's page and PDF read 'à l'intimité' where the 2020 gazette reads 'à la vie privée'; law 26-04 did not amend this article. Smaller differences of one or two words from the gazette were also seen in Articles 34, 46, 127, 152, 156, 183, 190 and 205."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "html",
+  "list_numbers": true,
+  "arrange": [
+   {
+    "unwrap": "article//div"
+   },
+   {
+    "unwrap": "article//h4//span"
+   },
+   {
+    "unwrap": "article//h4/a"
+   },
+   {
+    "name": "article/h5",
+    "re": "^TITRE ",
+    "as": "titlehead"
+   },
+   {
+    "name": "article/h4",
+    "re": "^(?:Chapitre|CHAPITRE) ",
+    "as": "chaphead"
+   },
+   {
+    "name": "article/h4",
+    "re": "^(?:LES SITUATIONS |De la Haute Cour |LE HAUT |LE CONSEIL |L.OBSERVATOIRE |L.ACADEMIE )",
+    "as": "subhead"
+   },
+   {
+    "name": "article/h4",
+    "re": "^TITRE (?:IV|VI) ",
+    "as": "bar"
+   },
+   {
+    "name": "article/h4",
+    "re": "^Préambule$",
+    "as": "prehead"
+   },
+   {
+    "name": "article/h4",
+    "re": "^DISPOSITIONS TRANSITOIRES$",
+    "as": "transhead"
+   },
+   {
+    "name": "article/h4",
+    "re": "^Traduction ",
+    "as": "annexhead"
+   },
+   {
+    "name": "article/p",
+    "re": "^Art(?:icle|\\.) \\d+",
+    "as": "artp"
+   },
+   {
+    "mark": "article/artp",
+    "re": "Art(?:icle|\\.)\\s*\\d+\\s*[.:]*",
+    "as": "num"
+   },
+   {
+    "group": "article",
+    "before": "front",
+    "starts": [
+     {
+      "match": "prehead",
+      "as": "pre"
+     },
+     {
+      "match": "titlehead",
+      "as": "tit"
+     },
+     {
+      "match": "transhead",
+      "as": "trans"
+     },
+     {
+      "match": "annexhead",
+      "as": "annex"
+     }
+    ]
+   },
+   {
+    "group": "article/tit",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": "article/tit/chap",
+    "starts": [
+     {
+      "match": "subhead",
+      "as": "sub"
+     }
+    ]
+   },
+   {
+    "group": "article/tit",
+    "starts": [
+     {
+      "match": "subhead",
+      "as": "sub"
+     }
+    ]
+   },
+   {
+    "group": [
+     "article/tit",
+     "article/tit/chap",
+     "article/tit/sub",
+     "article/tit/chap/sub",
+     "article/trans"
+    ],
+    "starts": [
+     {
+      "match": "artp",
+      "as": "art"
+     },
+     {
+      "match": "chap",
+      "as": "wrap"
+     },
+     {
+      "match": "sub",
+      "as": "wrap"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "pre",
+    "name": "preamble"
+   },
+   {
+    "match": "tit",
+    "kind": "tit",
+    "id": "titlehead",
+    "re": "^TITRE ([IVX]+)"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chaphead",
+    "re": "^(?:Chapitre|CHAPITRE) ([IVX]+|\\d+)",
+    "nest": true
+   },
+   {
+    "match": "sub",
+    "kind": "sec",
+    "id": "subhead",
+    "re": "^(.+?)\\s*$",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "artp/num",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "trans",
+    "name": "dispositions_transitoires"
+   },
+   {
+    "match": "annex[.~=article 90 ]",
+    "name": "annex_serment_90"
+   },
+   {
+    "match": "annex[.~=article 186 ]",
+    "name": "annex_serment_186"
+   }
+  ],
+  "roles": [
+   {
+    "match": "head",
+    "role": "out",
+    "why": "head of the web page: its title, styles and programs"
+   },
+   {
+    "match": "body//div//ul//span",
+    "role": "out",
+    "why": "language switcher of the website"
+   },
+   {
+    "match": "body/header",
+    "role": "out",
+    "why": "banner of the website"
+   },
+   {
+    "match": "body/nav",
+    "role": "out",
+    "why": "menu of the website"
+   },
+   {
+    "match": "main//section",
+    "role": "out",
+    "why": "breadcrumbs, search box and the website's list of older constitutions"
+   },
+   {
+    "match": "body/section",
+    "role": "out",
+    "why": "videos and partner links below the page"
+   },
+   {
+    "match": "body/footer",
+    "role": "out",
+    "why": "footer of the website"
+   },
+   {
+    "match": "body/script",
+    "role": "out",
+    "why": "programs of the web page"
+   },
+   {
+    "match": "article/header",
+    "role": "out",
+    "why": "title of the web page"
+   },
+   {
+    "match": "article/front",
+    "role": "out",
+    "why": "the Court's line saying which law amended the text, and its link to the PDF",
+    "keep": true
+   },
+   {
+    "match": "bar",
+    "role": "out",
+    "why": "folding bar of the website that repeats the title above it"
+   },
+   {
+    "match": "titlehead",
+    "role": "head",
+    "split": "^(TITRE [IVX]+) ?:? ?(.*)$"
+   },
+   {
+    "match": "chaphead",
+    "role": "head",
+    "split": "^((?:Chapitre|CHAPITRE) (?:[IVX]+|\\d+)) ?:? ?(.*)$"
+   },
+   {
+    "match": "subhead",
+    "role": "heading"
+   },
+   {
+    "match": "prehead",
+    "role": "heading"
+   },
+   {
+    "match": "transhead",
+    "role": "heading"
+   },
+   {
+    "match": "annexhead",
+    "role": "heading"
+   },
+   {
+    "match": "artp/num",
+    "role": "num"
+   },
+   {
+    "match": "pre",
+    "role": "text"
+   },
+   {
+    "match": "tit",
+    "role": "text"
+   },
+   {
+    "match": "chap",
+    "role": "text"
+   },
+   {
+    "match": "sub",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "trans",
+    "role": "text"
+   },
+   {
+    "match": "annex",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "br",
+   "p",
+   "h4",
+   "h5",
+   "li",
+   "ol",
+   "ul"
+  ]
+ }
+}

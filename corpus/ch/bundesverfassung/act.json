@@ -1,0 +1,46 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://fedlex.data.admin.ch/eli/cc/1999/404",
+ "title": "Bundesverfassung der Schweizerischen Eidgenossenschaft",
+ "country": "ch",
+ "language": "de",
+ "publisher": "Federal Chancellery, Fedlex",
+ "site": "https://www.fedlex.admin.ch/",
+ "licence": "No copyright (art. 5 Copyright Act); reuse is free under the conditions of art. 49 Publications Ordinance (SR 170.512.1)",
+ "official": "This is not an official publication. Only the publication by the Federal Chancellery is authoritative.",
+ "same_as": [
+  "SR 101"
+ ],
+ "enacted": "1999-04-18",
+ "gaps": [
+  {
+   "from": "2000-01-01",
+   "to": "2021-01-01",
+   "why": "the publisher has no XML for the versions before 1 January 2021 (only PDF and Word): what changed in them appears as the text of that day"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2021-01-01",
+  "to": "2029-01-01",
+  "days": 8
+ },
+ "causes": {
+  "changes": 35,
+  "words": 13,
+  "named": 13
+ },
+ "index": {
+  "listed": 233,
+  "in_force": 232,
+  "gone": 1
+ },
+ "notes": 185,
+ "method": "ff039e14ad404190",
+ "print": {
+  "day": "2029-01-01",
+  "words": "cc14b36530aaf4f001e481a775f610561d80a1ab42a781b4cc02504553326796",
+  "exact": "6f76ad6a95f0dd62cd98e58c89d0fb212460f1d0a8ae37533fc076b65e358038",
+  "provisions": 273
+ }
+}

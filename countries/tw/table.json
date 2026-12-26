@@ -1,0 +1,66 @@
+{
+ "country": "tw",
+ "name": "Taiwan",
+ "language": "zh",
+ "publisher": "中華民國總統府",
+ "site": "https://www.president.gov.tw",
+ "official": "The Office of the President gives the constitution as first enacted and, on a page of its own, the Additional Articles that amend it and set some of its provisions aside; the two are read together.",
+ "acts": [
+  {
+   "key": "xianfa",
+   "id": "https://www.president.gov.tw/Page/94",
+   "url": "https://www.president.gov.tw/Page/94",
+   "title": "中華民國憲法",
+   "enacted": "1946-12-25",
+   "has": "本憲法施行之準備程序由制定憲法之國民大會議定之。"
+  },
+  {
+   "key": "zengxiu",
+   "id": "https://www.president.gov.tw/Page/95",
+   "url": "https://www.president.gov.tw/Page/95",
+   "title": "中華民國憲法增修條文",
+   "has": "憲法之修改，須經立法院立法委員四分之一之提議"
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {"name": "tbody/tr", "re": "^第(一|二|三|四|五|六|七|八|九|十|百|零)+條", "as": "artrow"},
+   {"name": "tbody/tr", "re": "^第(一|二|三|四|五|六)節", "as": "sectionrow"},
+   {"name": "div[@class^=qaI]", "re": "^第(一|二|三|四|五|六|七|八|九|十)+章", "as": "chapter"},
+   {"name": "div[@class=qaCWrap]", "re": "^中華民國35年", "as": "preamble"},
+   {"name": "div/p", "re": "^為因應", "as": "preamble"}
+  ],
+  "provisions": [
+   {"match": "preamble", "name": "preamble"},
+   {"match": "chapter", "kind": "chp", "id": "div//strong", "re": "第(.+?)章"},
+   {"match": "sectionrow", "kind": "sec", "id": "td", "re": "第(.+?)節", "nest": true},
+   {"match": "artrow", "kind": "art", "id": "td", "re": "第(.+?)條"}
+  ],
+  "roles": [
+   {"match": "head", "role": "out", "why": "title and scripts of the web page"},
+   {"match": "script", "role": "out", "why": "script of the web page"},
+   {"match": "noscript", "role": "out", "why": "notice of the web page for a browser without scripts"},
+   {"match": "header", "role": "out", "why": "menus of the web page"},
+   {"match": "footer", "role": "out", "why": "footer of the web page"},
+   {"match": "body/section", "role": "out", "why": "link of the web page to the note on its design"},
+   {"match": "body/a", "role": "out", "why": "link of the web page back to its top"},
+   {"match": "nav", "role": "out", "why": "breadcrumbs of the web page"},
+   {"match": "a[@class=a11yBrick]", "role": "out", "why": "keyboard anchor of the web page"},
+   {"match": "a[@class=btn5]", "role": "out", "why": "link to the English page"},
+   {"match": "h2", "role": "out", "why": "title of the web page's section"},
+   {"match": "h3", "role": "out", "why": "title of the web page"},
+   {"match": "div/ul", "role": "out", "why": "side menu and share links of the web page"},
+   {"match": "div[@class=title]", "role": "out", "why": "title of the web page's side menu"},
+   {"match": "button[.=憲法本文]", "role": "out", "why": "label of the folding box of the web page"},
+   {"match": "artrow/td[@class^=text-center]", "role": "num"},
+   {"match": "sectionrow", "role": "head", "split": "^(第.+?節)\\s*(.*)$"},
+   {"match": "chapter/div/button/strong", "role": "head", "split": "^(第.+?章)\\s*(.*)$"},
+   {"match": "preamble", "role": "text"},
+   {"match": "artrow", "role": "text"},
+   {"match": "chapter", "role": "text"}
+  ],
+  "blocks": ["p", "li", "br"],
+  "spaced": ["td"]
+ }
+}

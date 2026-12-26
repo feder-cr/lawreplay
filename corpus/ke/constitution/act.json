@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "http://www.parliament.go.ke/sites/default/files/2023-03/The_Constitution_of_Kenya_2010.pdf",
+ "title": "The Constitution of Kenya, 2010",
+ "country": "ke",
+ "language": "en",
+ "publisher": "Parliament of Kenya",
+ "site": "http://www.parliament.go.ke",
+ "official": "Edition of the National Council for Law Reporting, published with the authority of the Attorney-General, as given by Parliament's site. The Kenya Gazette holds the act.",
+ "enacted": "2010-08-27",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "764435011c8641f5",
+ "print": {
+  "day": "2026-12-26",
+  "words": "c4c2766e9be54490da2a87a66a1a14d90ee44d8f55861a15e72c97a5aa7858c1",
+  "exact": "46b01f1945097b9b112347f61253d4cb8245d04681456728e6142d26bc34655f",
+  "provisions": 378
+ }
+}

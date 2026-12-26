@@ -1,0 +1,79 @@
+{
+ "country": "vn",
+ "name": "Vietnam",
+ "language": "vi",
+ "publisher": "Cổng Thông tin điện tử Chính phủ",
+ "site": "https://chinhphu.vn",
+ "licence": "The Government's portal sites allow copies if the source is named (\"Ghi rõ nguồn ... khi phát hành lại thông tin từ các nguồn này\").",
+ "official": "The consolidated text of the Constitution (văn bản hợp nhất 52/VBHN-VPQH, 2025) made by the Office of the National Assembly, with the amendments of June 2025, from the Government portal's file server.",
+ "acts": [
+  {
+   "key": "hien-phap",
+   "id": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/52-vbhn-vpqh.pdf",
+   "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/52-vbhn-vpqh.pdf",
+   "title": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam",
+   "enacted": "2013-11-28",
+   "gaps": [
+    {"why": "The note printed after art. 120 on how to carry out the Constitution (Resolution 64/2013/QH13 and art. 2 of Resolution 203/2025/QH15, transitional rules) is not held: the last page of the file is a scan with misread letters."}
+   ],
+   "has": "Thời hạn công bố, thời điểm có hiệu lực của Hiến pháp do Quốc hội quyết định."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {"name": "page[@n=33]/line", "as": "scan"},
+   {"name": "page/line[@running]", "as": "folio"},
+   {"name": "page/line[@size=12]", "re": "^\\d (Điều|Khoản) này được sửa đổi", "as": "fnfirst"},
+   {"raise": "sup"},
+   {"name": "fnfirst/sup", "as": "fnno"},
+   {"group": "page", "starts": [{"match": "fnfirst", "as": "footnote"}]},
+   {"name": "page[@n=1]/line[@bold]", "re": "^(CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM|Độc lập - Tự do - Hạnh phúc|HIẾN PHÁP|NƯỚC CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM)$", "as": "masthead"},
+   {"name": "page[@n=1]/line[@y~=^(1|2)\\d\\d$]", "as": "intro"},
+   {"unwrap": "page"},
+   {"name": "line", "re": "^-{10,}$", "as": "rule"},
+   {"name": "line", "re": "^Quy định về việc thi hành:$", "as": "apphead"},
+   {"name": "line[@size=12]", "re": "^CHƯƠNG [IVX]+$", "as": "chaphead"},
+   {"name": "line[@bold]", "re": "^Điều \\d+", "as": "arthead"},
+   {"name": "line[@bold]", "re": "^LỜI NÓI ĐẦU$", "as": "preamblehead"},
+   {"name": "line[@bold]", "as": "chaptitle"},
+   {"name": "line[@x~=^11\\d$]", "as": "first"},
+   {"mark": "chaphead", "re": "CHƯƠNG [IVX]+", "as": "no"},
+   {"mark": "arthead", "re": "Điều \\d+", "as": "no"},
+   {
+    "group": "document",
+    "before": "preamble",
+    "starts": [
+     {"match": "chaphead", "as": "chap"},
+     {"match": "arthead", "as": "art"},
+     {"match": "apphead", "as": "appendix"}
+    ]
+   },
+   {"group": ["preamble", "art"], "starts": [{"match": "first", "as": "p"}]}
+  ],
+  "provisions": [
+   {"match": "preamble", "name": "preamble"},
+   {"match": "chap", "kind": "chp", "id": "chaphead/no", "re": "CHƯƠNG ([IVX]+)"},
+   {"match": "art", "kind": "art", "id": "arthead/no", "re": "(\\d+)"}
+  ],
+  "roles": [
+   {"match": "appendix", "role": "out", "why": "the consolidation's note after art. 120 on how to carry out the Constitution and its 2025 amendment, which ends on the scanned page"},
+   {"match": "folio", "role": "out", "why": "page number"},
+   {"match": "footnote", "role": "out", "why": "footnote on the amendment of 2025, hung from its mark as a note"},
+   {"match": "masthead", "role": "out", "why": "national motto and title printed over the text"},
+   {"match": "intro", "role": "out", "why": "the consolidation's statement of when the Constitution was adopted and amended", "keep": true},
+   {"match": "rule", "role": "out", "why": "rule drawn after the last article"},
+   {"match": "sup", "role": "out", "why": "footnote mark"},
+   {"match": "no", "role": "num"},
+   {"match": "preamblehead", "role": "heading"},
+   {"match": "chaphead", "role": "heading"},
+   {"match": "chaptitle", "role": "heading"},
+   {"match": "preamble", "role": "text"},
+   {"match": "chap", "role": "text"},
+   {"match": "art", "role": "text"}
+  ],
+  "footnotes": [{"mark": "sup", "to": ".", "note": "footnote", "id": "fnfirst/fnno", "drop": "^[¹²³⁴⁵⁶⁷⁸⁹⁰]+\\s*"}],
+  "blocks": ["p"],
+  "spaced": ["line", "first", "preamblehead", "chaphead", "chaptitle", "arthead"]
+ }
+}

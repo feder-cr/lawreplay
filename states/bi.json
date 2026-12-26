@@ -1,0 +1,15 @@
+{
+ "state": "Burundi",
+ "language": "fr",
+ "publisher": "Présidence de la République du Burundi",
+ "site": "https://presidence.gov.bi",
+ "laws": "https://presidence.gov.bi/category/lois-promulguees/",
+ "act": "Constitution de la République du Burundi (promulguée le 7 juin 2018)",
+ "sample": "http://www.presidence.gov.bi/wp-content/uploads/2018/07/constitution-promulguee-le-7-juin-2018.pdf",
+ "past": "none",
+ "official": "Constitution page of the Presidency, which embeds the PDF of the text promulgated on 7 June 2018.",
+ "gazette": {
+  "name": "Bulletin officiel du Burundi"
+ },
+ "note": "The PDF is a scanned image with no text layer."
+}

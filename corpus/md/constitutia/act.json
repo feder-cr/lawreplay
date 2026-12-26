@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://presedinte.md/app/webroot/Constitutia_RM/Constitutia_2024_ro.pdf",
+ "title": "Constituția Republicii Moldova",
+ "country": "md",
+ "language": "ro",
+ "publisher": "Președinția Republicii Moldova",
+ "site": "https://presedinte.md",
+ "official": "The President's edition of the republished Constitution (Moldpres, 2024); Monitorul Oficial is authentic.",
+ "enacted": "1994-07-29",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "c397febd52065e74",
+ "print": {
+  "day": "2026-12-26",
+  "words": "2650b4f6567b54e8dabbc69e8adcdae1dbd0084deb9ba45b25ce9778aa9b4376",
+  "exact": "2981f58b8a0a0a122b83e0c337633e94079101310478fd285c9099c0adeea27a",
+  "provisions": 180
+ }
+}

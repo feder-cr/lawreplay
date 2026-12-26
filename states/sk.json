@@ -1,0 +1,19 @@
+{
+ "state": "Slovakia",
+ "language": "sk",
+ "publisher": "Slov-Lex, portal of the Collection of Laws of the Slovak Republic (Zbierka zákonov)",
+ "site": "https://static.slov-lex.sk",
+ "laws": "https://static.slov-lex.sk/static/SK/ZZ/",
+ "act": "Ústava Slovenskej republiky (460/1992 Zb.)",
+ "sample": "https://static.slov-lex.sk/static/SK/ZZ/1992/460/20251101.html",
+ "has": "Člen vlády je za výkon svojej funkcie zodpovedný Národnej rade Slovenskej republiky.",
+ "past": "every version",
+ "then": "https://static.slov-lex.sk/static/SK/ZZ/1992/460/20010701.html",
+ "then_has": "Člen vlády je za výkon svojej funkcie zodpovedný Národnej rade Slovenskej republiky.",
+ "official": "Slov-Lex holds the Collection of Laws with dated versions of each act; each version names the amending act (Zbierka zákonov number). The web page says it is for information and that the PDF version is the legally binding one.",
+ "gazette": {
+  "name": "Zbierka zákonov Slovenskej republiky",
+  "site": "https://www.slov-lex.sk"
+ },
+ "note": "Versions are listed at https://static.slov-lex.sk/static/SK/ZZ/1992/460/, named by start day (20251101.html: in force from 1 November 2025); the last is current. www.slov-lex.sk is empty without JavaScript. Binding PDF: https://static.slov-lex.sk/pdf/SK/ZZ/1992/460/ZZ_1992_460_20251101.pdf. The /static/pdf/ link on the page answers 404."
+}

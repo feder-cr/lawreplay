@@ -1,0 +1,18 @@
+{
+ "state": "Lithuania",
+ "language": "lt",
+ "publisher": "Lietuvos Respublikos Seimo kanceliarija (Teisės aktų registras)",
+ "site": "https://data.gov.lt/datasets/2613/",
+ "laws": "https://get.data.gov.lt/datasets/gov/lrsk/teises_aktai/:ns",
+ "act": "Lietuvos Respublikos Konstitucija",
+ "sample": "https://get.data.gov.lt/datasets/gov/lrsk/teises_aktai/Dokumentas/:format/json?dokumento_id=%22TAR.47BB952431DA%22",
+ "has": "Lietuvos valstybė yra nepriklausoma demokratinė respublika",
+ "past": "every version",
+ "official": "Open data of the Register of Legal Acts, with every consolidated version of an act.",
+ "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+ "gazette": {
+  "name": "Teisės aktų registras",
+  "site": "https://www.e-tar.lt"
+ },
+ "note": "Models Dokumentas (the record of an act, with its days), Suvestine (its consolidated versions) and Priedas (annexes), queried one act at a time. e-tar.lt and lrs.lt answer HTTP 403, and robots.txt of e-seimas.lrs.lt closes its acts to programs."
+}

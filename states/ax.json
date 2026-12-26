@@ -1,0 +1,17 @@
+{
+ "state": "Åland Islands",
+ "language": "sv",
+ "publisher": "Finlex (Ministry of Justice of Finland), for the Act on the Autonomy of Åland; the Government of Åland publishes its own collection",
+ "site": "https://www.finlex.fi",
+ "laws": "https://www.finlex.fi/sv/lagstiftning",
+ "act": "Självstyrelselag för Åland 1144/1991 (Act on the Autonomy of Åland)",
+ "sample": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/1991/1144/swe%4020200911",
+ "has": "Om landskapet inte tillhandahåller områden, är staten oförhindrad att utan landskapets medverkan förvärva behövlig mark.",
+ "past": "some",
+ "official": "Finlex gives the act in Swedish as Akoma Ntoso XML, as first published and as consolidated versions (from 2015). The Statute Book is authentic; the consolidated text is not.",
+ "gazette": {
+  "name": "Ålands författningssamling",
+  "site": "https://www.regeringen.ax"
+ },
+ "note": "Consolidated Swedish text: statute-consolidated/1991/1144/swe@<amending act>; the list endpoint gives the versions. Web page: /sv/lagstiftning/1991/1144. Åland's own collection of basic laws is a PDF on regeringen.ax."
+}

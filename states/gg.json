@@ -1,0 +1,10 @@
+{
+ "state": "Guernsey",
+ "publisher": "Guernsey Legal Resources (Laws of Guernsey), States of Guernsey",
+ "site": "https://www.guernseylegalresources.gg",
+ "laws": "https://www.guernseylegalresources.gg",
+ "gazette": {
+  "name": "La Gazette Officielle"
+ },
+ "note": "guernseylegalresources.gg answers HTTP 403 to programs. gov.gg lists new Bills and Ordinances as PDFs, not the consolidated laws."
+}

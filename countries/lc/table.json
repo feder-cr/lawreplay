@@ -1,0 +1,312 @@
+{
+ "country": "lc",
+ "name": "Saint Lucia",
+ "language": "en",
+ "publisher": "Government of Saint Lucia",
+ "site": "https://www.govt.lc",
+ "official": "Revised Edition of the Laws of Saint Lucia (Cap. 1.01), prepared by the Law Revision Commissioner, as published on the government's site.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.govt.lc/media.govt.lc/www/resources/legislation/ConstitutionOfSaintLucia.pdf",
+   "url": "https://www.govt.lc/media.govt.lc/www/resources/legislation/ConstitutionOfSaintLucia.pdf",
+   "title": "Constitution of Saint Lucia",
+   "enacted": "1978-12-20",
+   "has": "Any action which by virtue of any provision of this Constitution may not be enquired into by any court of law",
+   "outdated": "This revised edition shows the law as at 31 December 2006. Act 2 of 2023 (in force on 9 March 2023: appeals to the Caribbean Court of Justice) and Act 7 of 2023 are not in it."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2)$]/line",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n~=^(3|4|5|6|7|8)$]/line",
+    "as": "contents"
+   },
+   {
+    "name": "page[@n~=^(13(3|4|5|6|7|8|9)|1(4|5|6|7|8|9)\\d|(2|3|4|5|6|7|8|9)\\d\\d)$]/line",
+    "as": "other"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@size=14]",
+    "re": "^CHAPTER 1\\.01$",
+    "as": "editorial"
+   },
+   {
+    "name": "line",
+    "re": "^\\(Statutory Instrument 1978 No\\. 1901 \\(U\\.K\\.\\) Schedule 1 and Act 17 of 1980\\)$",
+    "as": "editorial"
+   },
+   {
+    "name": "line",
+    "re": "^(Editor’s note: This Constitution is Schedule 1|Constitution Order 1978 of the United Kingdom$)",
+    "as": "editorial"
+   },
+   {
+    "name": "line[@size=14]",
+    "re": "^CHAPTER [IVX]+$",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line[@size=14]",
+    "re": "^PART \\d+$",
+    "as": "parthead"
+   },
+   {
+    "name": "line[@size=14]",
+    "re": "^PART [IVX]+$",
+    "as": "schedulepartnum"
+   },
+   {
+    "name": "line[@size=14]",
+    "re": "^SCHEDULE \\d+ TO THE CONSTITUTION$",
+    "as": "schedulehead"
+   },
+   {
+    "name": "line[@size=11]",
+    "re": "^\\d+\\. ",
+    "as": "sechead"
+   },
+   {
+    "name": "line[@x~=^(71|137)$]",
+    "re": "^\\(\\d+\\) ",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^(99|100|101|164|165|166)$]",
+    "re": "^“",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "re": "^(\\([a-z]{1,4}\\) |\\d+\\. |Provided that|AND WHEREAS|NOW, THEREFORE)",
+    "as": "first"
+   },
+   {
+    "mark": "chapterhead",
+    "re": "CHAPTER [IVX]+",
+    "as": "no"
+   },
+   {
+    "mark": "parthead",
+    "re": "PART \\d+",
+    "as": "no"
+   },
+   {
+    "mark": "schedulehead",
+    "re": "SCHEDULE \\d+",
+    "as": "no"
+   },
+   {
+    "mark": "sechead",
+    "re": "\\d+\\.",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     },
+     {
+      "match": "schedulehead",
+      "as": "schedule"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chapter",
+     "part"
+    ],
+    "starts": [
+     {
+      "match": "sechead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": "schedule",
+    "starts": [
+     {
+      "match": "schedulepartnum",
+      "as": "schedulepart"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "sec",
+     "schedule",
+     "schedulepart"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead/no",
+    "re": "([IVX]+)"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead/no",
+    "re": "(\\d+)",
+    "nest": true
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "sechead/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "schedule",
+    "kind": "sch",
+    "id": "schedulehead/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "schedulepart",
+    "kind": "part",
+    "id": "schedulepartnum",
+    "re": "PART ([IVX]+)",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "running header and revision date printed at the top of each page"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "title pages of the revised edition: cover and list of the laws the volume consolidates"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "arrangement of sections (table of contents)"
+   },
+   {
+    "match": "other",
+    "role": "out",
+    "why": "other instruments bound in the same volume, not part of the Constitution: the constituency boundaries orders, the Public Service Board of Appeal Regulations, the Saint Lucia Constitution Order 1978 and the Letters Patent on honours"
+   },
+   {
+    "match": "editorial",
+    "role": "out",
+    "why": "added by the Law Revision Commissioner: chapter number of the revised laws, source of the text and editor's note"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "schedulepartnum",
+    "role": "num"
+   },
+   {
+    "match": "chapterhead",
+    "role": "heading"
+   },
+   {
+    "match": "parthead",
+    "role": "heading"
+   },
+   {
+    "match": "schedulehead",
+    "role": "heading"
+   },
+   {
+    "match": "sechead",
+    "role": "heading"
+   },
+   {
+    "match": "sec/line[@size=11]",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/line",
+    "role": "heading"
+   },
+   {
+    "match": "part/line",
+    "role": "heading"
+   },
+   {
+    "match": "schedule/line[.~=^(ALTERATION OF CONSTITUTION AND SUPREME COURT ORDER|RULES CONCERNING CONSTITUENCIES|MATTERS NOT SUBJECT TO INVESTIGATION BY|PARLIAMENTARY COMMISSIONER)$]",
+    "role": "heading"
+   },
+   {
+    "match": "schedulepart/line[.~=^(PROVISIONS OF |41\\(2\\)$|TO IN SECTION 41\\(2\\)$)]",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "sec",
+    "role": "text"
+   },
+   {
+    "match": "schedule",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "sechead",
+   "chapterhead",
+   "parthead",
+   "schedulehead",
+   "schedulepartnum"
+  ],
+  "clean": [
+   {
+    "re": "\\(Amended by Act 17 of 1980\\)",
+    "why": "note of the revision on the amendment that changed the text",
+    "keep": true
+   }
+  ]
+ }
+}

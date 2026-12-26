@@ -1,0 +1,239 @@
+{
+ "country": "sn",
+ "name": "Senegal",
+ "language": "fr",
+ "publisher": "Primature (Gouvernement du Sénégal)",
+ "site": "https://primature.sn",
+ "official": "Consolidation of the Constitution made by the Conseil constitutionnel, published on the site of the Primature. The authentic text is that of the Journal officiel.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://primature.sn/publications/lois-et-reglements/loi-ndeg-2001-03-du-22-janvier-2001-portant-constitution-modifiee",
+   "url": "https://primature.sn/publications/lois-et-reglements/loi-ndeg-2001-03-du-22-janvier-2001-portant-constitution-modifiee",
+   "title": "Loi n° 2001-03 du 22 janvier 2001 portant Constitution, modifiée",
+   "enacted": "2001-01-22",
+   "has": "La révision est définitive après avoir été approuvée par référendum.",
+   "outdated": "The publisher's consolidation goes up to loi constitutionnelle n° 2018-14 of 11 May 2018 (its page 'Mises à jour de la constitution' lists the laws taken in). Later revisions, among them loi constitutionnelle n° 2021-41 of 20 December 2021, are not in it."
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {
+    "name": "article//div[@class~=field--name-body]/p",
+    "re": "^\\(JORS",
+    "as": "jors"
+   },
+   {
+    "name": "article//div[@class~=field--name-body]/p",
+    "re": "^NB ?:",
+    "as": "nb"
+   },
+   {
+    "name": "article//div[@class~=field--name-body]/ul/li",
+    "re": "^un troisième tiret",
+    "as": "amend"
+   },
+   {
+    "mark": "article//div[@class~=field--name-body]/p",
+    "re": "Article\\s+(?:unique|premier|\\d+)\\s+de\\s+la\\s+loi\\s*constitutionnelle[\\s\\S]*?(?:de\\s*la\\s*Constitution\\.|cet\\s*article\\s*unique\\.|l[’']article\\s?\\d+(?:-\\d+)?\\.|alinéa\\s*premier\\.|alinéas\\.|avant\\s*45\\.|(?:les|aux)\\s*mots\\s*«[^»]*»\\s*\\.|par\\s*«[^»]*»\\s*\\.|p\\.\\s?\\d+\\)\\.|du\\s*12\\s*février\\s*2007\\.|du\\s*19\\s*juin\\s*2003\\.|du\\s*titre\\s*XI\\.|ECONOMIQUES\\s*ET\\s*SOCIALES\\s*»)|[»–]?\\s*Dernier\\s+alinéa\\s+abrogé[\\s\\S]*",
+    "as": "amend"
+   },
+   {
+    "name": "article//div[@class~=field--name-body]/p",
+    "re": "^(« )?Article (premier|\\d+(-\\d+)?)$",
+    "as": "artnum"
+   },
+   {
+    "name": "article//div[@class~=field--name-body]/p",
+    "re": "^(« )?TITRE (PREMIER|(I|V|X)+)\\b",
+    "as": "titlehead"
+   },
+   {
+    "name": "article//div[@class~=field--name-body]/p",
+    "re": "^(MARIAGE ET FAMILLE|EDUCATION|RELIGIONS ET COMMUNAUTES RELIGIEUSES|TRAVAIL)$",
+    "as": "subhead"
+   },
+   {
+    "group": "article//div[@class~=field--name-body]",
+    "before": "preambule",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "titre"
+     },
+     {
+      "match": "subhead",
+      "as": "intertitre"
+     },
+     {
+      "match": "artnum",
+      "as": "artcl"
+     }
+    ]
+   },
+   {
+    "mark": "titlehead",
+    "re": "(«\\s*)?TITRE\\s+(PREMIER|(I|V|X)+)(\\s+BIS|-\\d+)?",
+    "as": "no"
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preambule",
+    "name": "preamble"
+   },
+   {
+    "match": "titre[.~=TITRE PREMIER]",
+    "name": "title_I"
+   },
+   {
+    "match": "titre",
+    "kind": "title",
+    "id": "titlehead/no",
+    "re": "TITRE (.+)$"
+   },
+   {
+    "match": "intertitre",
+    "kind": "sec",
+    "id": "subhead",
+    "re": "(.+)"
+   },
+   {
+    "match": "artcl[.~=^Article premier]",
+    "name": "art_1"
+   },
+   {
+    "match": "artcl",
+    "kind": "art",
+    "id": "artnum",
+    "re": "Article (\\d+(?:-\\d+)?)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "head",
+    "role": "out",
+    "why": "head of the web page"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script of the web page"
+   },
+   {
+    "match": "style",
+    "role": "out",
+    "why": "style of the web page"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "menu and banner of the web page"
+   },
+   {
+    "match": "footer",
+    "role": "out",
+    "why": "footer of the web page"
+   },
+   {
+    "match": "h1",
+    "role": "out",
+    "why": "heading of the web page"
+   },
+   {
+    "match": "ol",
+    "role": "out",
+    "why": "breadcrumb of the web page"
+   },
+   {
+    "match": "a[@class~=skip]",
+    "role": "out",
+    "why": "skip link of the web page"
+   },
+   {
+    "match": "jors",
+    "role": "out",
+    "why": "reference of the publisher to the Journal officiel",
+    "keep": true
+   },
+   {
+    "match": "nb",
+    "role": "out",
+    "why": "editorial note (NB) of the publisher",
+    "keep": true
+   },
+   {
+    "match": "amend",
+    "role": "out",
+    "why": "note of the publisher naming the law that amended the text",
+    "keep": true
+   },
+   {
+    "match": "em[.~=^.?référence à supprimer]",
+    "role": "out",
+    "why": "editorial note inside the article",
+    "keep": true
+   },
+   {
+    "match": "em[.~=^.?lire elle]",
+    "role": "out",
+    "why": "editorial note inside the article",
+    "keep": true
+   },
+   {
+    "match": "artnum",
+    "role": "num"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "titre",
+    "role": "heading"
+   },
+   {
+    "match": "intertitre",
+    "role": "heading"
+   },
+   {
+    "match": "preambule/p[.=PREAMBULE]",
+    "role": "heading"
+   },
+   {
+    "match": "preambule",
+    "role": "text"
+   },
+   {
+    "match": "artcl",
+    "role": "text"
+   }
+  ],
+  "clean": [
+   {
+    "re": "«(?!\\s*Un Peuple)\\s*|(?<!Foi)(?<!Foi\\s)\\s*»",
+    "why": "quotation mark the publisher puts around amended words"
+   },
+   {
+    "re": "\\(\\s*$",
+    "why": "opening bracket of an editorial note"
+   }
+  ],
+  "blocks": [
+   "p",
+   "li",
+   "ul",
+   "br",
+   "amend",
+   "nb",
+   "jors",
+   "artnum",
+   "titlehead",
+   "subhead"
+  ],
+  "spaced": [
+   "no"
+  ]
+ }
+}

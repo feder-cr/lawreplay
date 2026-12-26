@@ -1,0 +1,46 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.gesetze.li/konso/1996.076",
+ "title": "Gemeindegesetz (GemG) vom 20. März 1996",
+ "country": "li",
+ "language": "de",
+ "publisher": "Landesverwaltung des Fürstentums Liechtenstein (Lilex, konsolidiertes Recht)",
+ "site": "https://www.gesetze.li/konso",
+ "official": "Lilex says its consolidated texts are for information only and have no legal effect; the Landesgesetzblatt is the gazette.",
+ "same_as": [
+  "LR 141.0",
+  "LGBl. 1996 Nr. 76"
+ ],
+ "enacted": "1996-03-20",
+ "gaps": [
+  {
+   "from": "1996-03-20",
+   "to": "2009-10-01",
+   "why": "the publisher's versions start on 1 October 2009: what already read the same then is dated that day"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2009-10-01",
+  "to": "2020-04-29",
+  "days": 13
+ },
+ "causes": {
+  "changes": 83,
+  "words": 83,
+  "named": 48
+ },
+ "index": {
+  "listed": 109,
+  "in_force": 108,
+  "gone": 1
+ },
+ "notes": 65,
+ "method": "c528cfab6a5b37d5",
+ "print": {
+  "day": "2020-04-29",
+  "words": "9da30754fd9a62c2a6bc618fc571b1793517b4f9d9be0e1c13f5679791f37e14",
+  "exact": "64e35c763ff1b52f831ff2a618be1188ca744a402504d8c185e4f285497194cd",
+  "provisions": 155
+ }
+}

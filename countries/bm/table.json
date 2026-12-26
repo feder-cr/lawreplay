@@ -1,0 +1,498 @@
+{
+ "country": "bm",
+ "name": "Bermuda",
+ "language": "en",
+ "publisher": "Attorney-General's Chambers, Government of Bermuda (Bermuda Laws Online)",
+ "site": "https://www.bermudalaws.bm",
+ "licence": "Crown copyright, the Government of Bermuda, all rights reserved (disclaimer of the site)",
+ "official": "Consolidated law as amended, on Bermuda Laws Online, the Government's own site.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.bermudalaws.bm/Laws/Consolidated%20Law/1968/Bermuda%20Constitution%20Order%201968",
+   "url": "https://www.bermudalaws.bm/Laws/Consolidated%20Law/1968/Bermuda%20Constitution%20Order%201968",
+   "title": "Bermuda Constitution Order 1968",
+   "has": "Ireland Island North and Cross Island"
+  }
+ ],
+ "read": {
+  "format": "xml",
+  "arrange": [
+   {
+    "name": "page[@n~=^1$]/line[@size~=^6(\\.5)?$]",
+    "as": "emblem"
+   },
+   {
+    "name": "page[@n~=^1$]/line",
+    "re": "^BERMUDA$",
+    "as": "emblem"
+   },
+   {
+    "name": "page[@n~=^1$]/line[@y~=^(3(6|7|8|9)\\d|4\\d\\d|5\\d\\d|6\\d\\d)$]",
+    "as": "contents"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@running]",
+    "as": "running"
+   },
+   {
+    "name": "line[@size=10]",
+    "re": "^BERMUDA CONSTITUTION ORDER 1968$",
+    "as": "title"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^SCHEDULE 1 TO THE ORDER$",
+    "as": "sched1head"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^SCHEDULE 2 TO THE ORDER$",
+    "as": "sched2head"
+   },
+   {
+    "name": "line",
+    "re": "^ARRANGEMENT OF SECTIONS$",
+    "as": "arrhead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^CHAPTER I$",
+    "as": "firstchapter"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "arrhead",
+      "as": "contents"
+     },
+     {
+      "match": "firstchapter",
+      "as": "body"
+     }
+    ]
+   },
+   {
+    "unwrap": "body"
+   },
+   {
+    "name": "document/firstchapter",
+    "as": "chapterhead"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^CHAPTER [IVX]+A?$",
+    "as": "chapterhead"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^FIRST SCHEDULE$",
+    "as": "csched1head"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^SECOND SCHEDULE TO THE CONSTITUTION OF BERMUDA$",
+    "as": "csched2head"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^Constituency \\d+ ",
+    "as": "conshead"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^(Composition|Powers and Procedure|Constituencies and the Franchise|The Supreme Court|The Court of Appeal|General|Particular Offices|Pensions)$",
+    "as": "subhead"
+   },
+   {
+    "name": "document/line[@bold][@gap~=^1(0|1|2|3)$][@x~=^10(7|8|9)$]",
+    "as": "titlecont"
+   },
+   {
+    "name": "document/line[@bold][@x~=^10(7|8|9)$]",
+    "re": "^(?!\\[)",
+    "as": "sectitle"
+   },
+   {
+    "name": "document/line[@x~=^1(07|08|09|10|11)$]",
+    "re": "^\\d{1,3}[A-Z]?( \\(1\\))?$",
+    "as": "numline"
+   },
+   {
+    "name": "document/line[@bold]",
+    "re": "^[A-Z][A-Z ,’'\\-—.()]*$",
+    "as": "captitle"
+   },
+   {
+    "name": "document/line[@size=8]",
+    "re": "^\\[Sections ",
+    "as": "captitle"
+   },
+   {
+    "name": "line[@x~=^1(3|4|5|6|7|8|9)\\d$]",
+    "re": "^\\((\\d{1,2}[A-Z]?|[a-z]{1,2}|[ivx]+)\\)$",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^14\\d$]",
+    "re": "^“",
+    "as": "first"
+   },
+   {
+    "name": "line[@gap~=^(1(5|6|7|8|9)|2\\d|3\\d)$]",
+    "as": "first"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "sched1head",
+      "as": "sched1"
+     },
+     {
+      "match": "sched2head",
+      "as": "sched2"
+     }
+    ]
+   },
+   {
+    "name": "top/line[@bold]",
+    "as": "captitle"
+   },
+   {
+    "group": "top",
+    "starts": [
+     {
+      "match": "sectitle",
+      "as": "ordsec"
+     }
+    ]
+   },
+   {
+    "group": "sched2",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     },
+     {
+      "match": "csched1head",
+      "as": "csched1"
+     },
+     {
+      "match": "csched2head",
+      "as": "csched2"
+     }
+    ]
+   },
+   {
+    "name": "chapter/numline",
+    "re": "^85$",
+    "as": "lonenum"
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "subhead",
+      "as": "subpart"
+     }
+    ]
+   },
+   {
+    "group": "subpart",
+    "starts": [
+     {
+      "match": "sectitle",
+      "as": "sec"
+     },
+     {
+      "match": "lonenum",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "sectitle",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "name": "sec/lonenum",
+    "as": "numline"
+   },
+   {
+    "group": "csched1",
+    "starts": [
+     {
+      "match": "numline",
+      "as": "para"
+     }
+    ]
+   },
+   {
+    "group": "csched2",
+    "starts": [
+     {
+      "match": "conshead",
+      "as": "cons"
+     }
+    ]
+   },
+   {
+    "mark": "numline",
+    "re": "\\d{1,3}[A-Z]?",
+    "as": "no"
+   },
+   {
+    "name": "sec",
+    "re": "\\[Deleted by UK SI",
+    "as": "gonesec"
+   },
+   {
+    "name": "ordsec",
+    "re": "\\[omitted\\]",
+    "as": "goneordsec"
+   },
+   {
+    "name": "cons/first",
+    "re": "^[a-z]",
+    "as": "line"
+   },
+   {
+    "group": [
+     "top",
+     "ordsec",
+     "goneordsec",
+     "sched1",
+     "sec",
+     "gonesec",
+     "para",
+     "cons"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "ordsec",
+    "kind": "sec",
+    "id": "numline/no",
+    "re": "(\\w+)"
+   },
+   {
+    "match": "goneordsec",
+    "kind": "sec",
+    "id": "numline/no",
+    "re": "(\\w+)"
+   },
+   {
+    "match": "sched1",
+    "name": "sched_1"
+   },
+   {
+    "match": "sched2",
+    "name": "sched_2"
+   },
+   {
+    "match": "chapter",
+    "kind": "sched_2__chp",
+    "id": "chapterhead",
+    "re": "CHAPTER (\\w+)"
+   },
+   {
+    "match": "subpart",
+    "kind": "part",
+    "id": "subhead",
+    "re": "(.+)",
+    "nest": true
+   },
+   {
+    "match": "sec",
+    "kind": "sched_2__sec",
+    "id": "numline/no",
+    "re": "(\\w+)"
+   },
+   {
+    "match": "gonesec",
+    "kind": "sched_2__sec",
+    "id": "numline/no",
+    "re": "(\\w+)"
+   },
+   {
+    "match": "csched1",
+    "name": "sched_2__sched_1"
+   },
+   {
+    "match": "csched2",
+    "name": "sched_2__sched_2"
+   },
+   {
+    "match": "para",
+    "kind": "para",
+    "id": "numline/no",
+    "re": "(\\d)",
+    "nest": true
+   },
+   {
+    "match": "cons",
+    "kind": "para",
+    "id": "conshead",
+    "re": "Constituency (\\d+)",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "running",
+    "role": "out",
+    "why": "running head and page number"
+   },
+   {
+    "match": "emblem",
+    "role": "out",
+    "why": "coat of arms of the publisher, with its motto"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents and arrangement of sections"
+   },
+   {
+    "match": "note",
+    "role": "out",
+    "why": "note of the consolidation on the text and its amendments",
+    "keep": true
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "chapterhead",
+    "role": "num"
+   },
+   {
+    "match": "sched1head",
+    "role": "num"
+   },
+   {
+    "match": "sched2head",
+    "role": "num"
+   },
+   {
+    "match": "csched1head",
+    "role": "num"
+   },
+   {
+    "match": "csched2head",
+    "role": "num"
+   },
+   {
+    "match": "title",
+    "role": "heading"
+   },
+   {
+    "match": "sectitle",
+    "role": "heading"
+   },
+   {
+    "match": "titlecont",
+    "role": "heading"
+   },
+   {
+    "match": "subhead",
+    "role": "heading"
+   },
+   {
+    "match": "captitle",
+    "role": "heading"
+   },
+   {
+    "match": "conshead",
+    "role": "heading"
+   },
+   {
+    "match": "para/line[@y][@x~=^14\\d$][.~=^(Oath|Affirmation|Judicial)]",
+    "role": "heading"
+   },
+   {
+    "match": "para/line[.~=^(Junior )?Minister\\.$]",
+    "role": "heading"
+   },
+   {
+    "match": "gonesec",
+    "role": "gone"
+   },
+   {
+    "match": "goneordsec",
+    "role": "gone"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "sched1",
+    "role": "text"
+   },
+   {
+    "match": "sched2",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "sched2head",
+   "note"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "numline",
+   "title",
+   "sectitle",
+   "titlecont",
+   "subhead",
+   "captitle",
+   "conshead",
+   "chapterhead",
+   "sched1head",
+   "sched2head",
+   "csched1head",
+   "csched2head",
+   "arrhead",
+   "firstchapter"
+  ],
+  "clean": [
+   {
+    "re": "\\s*\\[NOTE the Interpretation Act 1889.*?Interpretation(?=\\s*$)|^\\s*Act 1978 \\[title 1 item 1A\\]\\]",
+    "why": "note of the consolidation inside the text",
+    "keep": true
+   },
+   {
+    "re": "\\s*\\[(2\\s+June\\s+1968|title \\d+ item \\w+|Police Act 1974 title 10 item 21|1914 c\\.17|1948 c\\.56|Rev\\.III, p\\. 119|S\\.I\\. 19\\d\\d I+, p\\.\\s?\\d+)\\]|\\s*\\[2(?=\\s*$)|^June 1968\\](?=\\s)",
+    "why": "date or citation added by the consolidation",
+    "keep": true
+   }
+  ]
+ }
+}

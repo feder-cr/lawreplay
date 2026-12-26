@@ -1,0 +1,611 @@
+{
+ "country": "mn",
+ "name": "Mongolia",
+ "language": "mn",
+ "publisher": "Эрх зүйн мэдээллийн нэгдсэн систем (legalinfo.mn)",
+ "site": "https://legalinfo.mn",
+ "official": "The consolidated text of the Unified Legal Information System, with the amendments of 1999, 2000, 2019, 2022 and 2023; the page does not say whether this database is the authentic text.",
+ "acts": [
+  {
+   "key": "undsen-khuuli",
+   "id": "https://legalinfo.mn/mn/detail/367",
+   "url": "https://legalinfo.mn/mn/detail/367",
+   "title": "Монгол Улсын Үндсэн Хууль",
+   "enacted": "1992-01-13",
+   "has": "Үндсэн хуульд хууль, зарлиг, төрийн байгууллагын бусад шийдвэр, нийт байгууллага, иргэний үйл ажиллагаа бүрнээ нийцсэн байвал зохино.",
+   "gaps": [
+    {
+     "why": "Part 2 of article 19.1 applies from 1 January 2028, says the publisher's note; it is printed, so it is in the text."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {
+    "unwrap": "div[@id=bordered-tab1]//div[@class^=nom-header]//div"
+   },
+   {
+    "name": "div[@id=bordered-tab1]//div[@class^=nom-header]/p",
+    "re": "^[А-ЯӨҮЁ]+ БҮЛЭГ$",
+    "as": "chapterhead"
+   },
+   {
+    "name": "div[@id=bordered-tab1]//div[@class^=nom-header]/p",
+    "re": "^(НЭГ|ХОЁР|ГУРАВ|ДӨРӨВ)\\.",
+    "as": "sectionhead"
+   },
+   {
+    "name": "div[@id=bordered-tab1]//div[@class^=nom-header]/p",
+    "re": "зүйл\\.$",
+    "as": "arthead"
+   },
+   {
+    "name": "div[@id=bordered-tab1]//div[@class^=nom-header]/p",
+    "re": "^Мэдэгтүн, сахигтун!$",
+    "as": "closehead"
+   },
+   {
+    "name": "div[@id=bordered-tab1]//div[@class^=nom-header]/p",
+    "re": "^/Энэ .*/$",
+    "as": "amendnote"
+   },
+   {
+    "group": "div[@id=bordered-tab1]//div[@class^=nom-header]",
+    "before": "top",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": "chap",
+    "starts": [
+     {
+      "match": "sectionhead",
+      "as": "sec"
+     },
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "closehead",
+      "as": "closing"
+     }
+    ]
+   },
+   {
+    "group": "sec",
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "closehead",
+      "as": "closing"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "chap[.^=НЭГДҮГЭЭР БҮЛЭГ]",
+    "name": "chp_1"
+   },
+   {
+    "match": "chap[.^=ХОЁРДУГААР БҮЛЭГ]",
+    "name": "chp_2"
+   },
+   {
+    "match": "chap[.^=ГУРАВДУГААР БҮЛЭГ]",
+    "name": "chp_3"
+   },
+   {
+    "match": "chap[.^=ДӨРӨВДҮГЭЭР БҮЛЭГ]",
+    "name": "chp_4"
+   },
+   {
+    "match": "chap[.^=ТАВДУГААР БҮЛЭГ]",
+    "name": "chp_5"
+   },
+   {
+    "match": "chap[.^=ЗУРГАДУГААР БҮЛЭГ]",
+    "name": "chp_6"
+   },
+   {
+    "match": "sec[.^=НЭГ.]",
+    "name": "sec_1",
+    "nest": true
+   },
+   {
+    "match": "sec[.^=ХОЁР.]",
+    "name": "sec_2",
+    "nest": true
+   },
+   {
+    "match": "sec[.^=ГУРАВ.]",
+    "name": "sec_3",
+    "nest": true
+   },
+   {
+    "match": "sec[.^=ДӨРӨВ.]",
+    "name": "sec_4",
+    "nest": true
+   },
+   {
+    "match": "art[.^=Арван ес1 дүгээр зүйл]",
+    "name": "art_19-1"
+   },
+   {
+    "match": "art[.^=Нэгдүгээр зүйл]",
+    "name": "art_1"
+   },
+   {
+    "match": "art[.^=Хоёрдугаар зүйл]",
+    "name": "art_2"
+   },
+   {
+    "match": "art[.^=Гуравдугаар зүйл]",
+    "name": "art_3"
+   },
+   {
+    "match": "art[.^=Дөрөвдүгээр зүйл]",
+    "name": "art_4"
+   },
+   {
+    "match": "art[.^=Тавдугаар зүйл]",
+    "name": "art_5"
+   },
+   {
+    "match": "art[.^=Зургадугаар зүйл]",
+    "name": "art_6"
+   },
+   {
+    "match": "art[.^=Долдугаар зүйл]",
+    "name": "art_7"
+   },
+   {
+    "match": "art[.^=Наймдугаар зүйл]",
+    "name": "art_8"
+   },
+   {
+    "match": "art[.^=Есдүгээр зүйл]",
+    "name": "art_9"
+   },
+   {
+    "match": "art[.^=Аравдугаар зүйл]",
+    "name": "art_10"
+   },
+   {
+    "match": "art[.^=Арван нэгдүгээр зүйл]",
+    "name": "art_11"
+   },
+   {
+    "match": "art[.^=Арван хоёрдугаар зүйл]",
+    "name": "art_12"
+   },
+   {
+    "match": "art[.^=Арван гуравдугаар зүйл]",
+    "name": "art_13"
+   },
+   {
+    "match": "art[.^=Арван дөрөвдүгээр зүйл]",
+    "name": "art_14"
+   },
+   {
+    "match": "art[.^=Арван тавдугаар зүйл]",
+    "name": "art_15"
+   },
+   {
+    "match": "art[.^=Арван зургадугаар зүйл]",
+    "name": "art_16"
+   },
+   {
+    "match": "art[.^=Арван долдугаар зүйл]",
+    "name": "art_17"
+   },
+   {
+    "match": "art[.^=Арван наймдугаар зүйл]",
+    "name": "art_18"
+   },
+   {
+    "match": "art[.^=Арван есдүгээр зүйл]",
+    "name": "art_19"
+   },
+   {
+    "match": "art[.^=Хорьдугаар зүйл]",
+    "name": "art_20"
+   },
+   {
+    "match": "art[.^=Хорин нэгдүгээр зүйл]",
+    "name": "art_21"
+   },
+   {
+    "match": "art[.^=Хорин хоёрдугаар зүйл]",
+    "name": "art_22"
+   },
+   {
+    "match": "art[.^=Хорин гуравдугаар зүйл]",
+    "name": "art_23"
+   },
+   {
+    "match": "art[.^=Хорин дөрөвдүгээр зүйл]",
+    "name": "art_24"
+   },
+   {
+    "match": "art[.^=Хорин тавдугаар зүйл]",
+    "name": "art_25"
+   },
+   {
+    "match": "art[.^=Хорин зургадугаар зүйл]",
+    "name": "art_26"
+   },
+   {
+    "match": "art[.^=Хорин долдугаар зүйл]",
+    "name": "art_27"
+   },
+   {
+    "match": "art[.^=Хорин наймдугаар зүйл]",
+    "name": "art_28"
+   },
+   {
+    "match": "art[.^=Хорин есдүгээр зүйл]",
+    "name": "art_29"
+   },
+   {
+    "match": "art[.^=Гучдугаар зүйл]",
+    "name": "art_30"
+   },
+   {
+    "match": "art[.^=Гучин нэгдүгээр зүйл]",
+    "name": "art_31"
+   },
+   {
+    "match": "art[.^=Гучин хоёрдугаар зүйл]",
+    "name": "art_32"
+   },
+   {
+    "match": "art[.^=Гучин гуравдугаар зүйл]",
+    "name": "art_33"
+   },
+   {
+    "match": "art[.^=Гучин дөрөвдүгээр зүйл]",
+    "name": "art_34"
+   },
+   {
+    "match": "art[.^=Гучин тавдугаар зүйл]",
+    "name": "art_35"
+   },
+   {
+    "match": "art[.^=Гучин зургадугаар зүйл]",
+    "name": "art_36"
+   },
+   {
+    "match": "art[.^=Гучин долдугаар зүйл]",
+    "name": "art_37"
+   },
+   {
+    "match": "art[.^=Гучин наймдугаар зүйл]",
+    "name": "art_38"
+   },
+   {
+    "match": "art[.^=Гучин есдүгээр зүйл]",
+    "name": "art_39"
+   },
+   {
+    "match": "art[.^=Дөчдүгээр зүйл]",
+    "name": "art_40"
+   },
+   {
+    "match": "art[.^=Дөчин нэгдүгээр зүйл]",
+    "name": "art_41"
+   },
+   {
+    "match": "art[.^=Дөчин хоёрдугаар зүйл]",
+    "name": "art_42"
+   },
+   {
+    "match": "art[.^=Дөчин гуравдугаар зүйл]",
+    "name": "art_43"
+   },
+   {
+    "match": "art[.^=Дөчин дөрөвдүгээр зүйл]",
+    "name": "art_44"
+   },
+   {
+    "match": "art[.^=Дөчин тавдугаар зүйл]",
+    "name": "art_45"
+   },
+   {
+    "match": "art[.^=Дөчин зургадугаар зүйл]",
+    "name": "art_46"
+   },
+   {
+    "match": "art[.^=Дөчин долдугаар зүйл]",
+    "name": "art_47"
+   },
+   {
+    "match": "art[.^=Дөчин наймдугаар зүйл]",
+    "name": "art_48"
+   },
+   {
+    "match": "art[.^=Дөчин есдүгээр зүйл]",
+    "name": "art_49"
+   },
+   {
+    "match": "art[.^=Тавьдугаар зүйл]",
+    "name": "art_50"
+   },
+   {
+    "match": "art[.^=Тавин нэгдүгээр зүйл]",
+    "name": "art_51"
+   },
+   {
+    "match": "art[.^=Тавин хоёрдугаар зүйл]",
+    "name": "art_52"
+   },
+   {
+    "match": "art[.^=Тавин гуравдугаар зүйл]",
+    "name": "art_53"
+   },
+   {
+    "match": "art[.^=Тавин дөрөвдүгээр зүйл]",
+    "name": "art_54"
+   },
+   {
+    "match": "art[.^=Тавин тавдугаар зүйл]",
+    "name": "art_55"
+   },
+   {
+    "match": "art[.^=Тавин зургадугаар зүйл]",
+    "name": "art_56"
+   },
+   {
+    "match": "art[.^=Тавин долдугаар зүйл]",
+    "name": "art_57"
+   },
+   {
+    "match": "art[.^=Тавин наймдугаар зүйл]",
+    "name": "art_58"
+   },
+   {
+    "match": "art[.^=Тавин есдүгээр зүйл]",
+    "name": "art_59"
+   },
+   {
+    "match": "art[.^=Жардугаар зүйл]",
+    "name": "art_60"
+   },
+   {
+    "match": "art[.^=Жаран нэгдүгээр зүйл]",
+    "name": "art_61"
+   },
+   {
+    "match": "art[.^=Жаран хоёрдугаар зүйл]",
+    "name": "art_62"
+   },
+   {
+    "match": "art[.^=Жаран гуравдугаар зүйл]",
+    "name": "art_63"
+   },
+   {
+    "match": "art[.^=Жаран дөрөвдүгээр зүйл]",
+    "name": "art_64"
+   },
+   {
+    "match": "art[.^=Жаран тавдугаар зүйл]",
+    "name": "art_65"
+   },
+   {
+    "match": "art[.^=Жаран зургадугаар зүйл]",
+    "name": "art_66"
+   },
+   {
+    "match": "art[.^=Жаран долдугаар зүйл]",
+    "name": "art_67"
+   },
+   {
+    "match": "art[.^=Жаран наймдугаар зүйл]",
+    "name": "art_68"
+   },
+   {
+    "match": "art[.^=Жаран есдүгээр зүйл]",
+    "name": "art_69"
+   },
+   {
+    "match": "art[.^=Далдугаар зүйл]",
+    "name": "art_70"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chapterhead",
+    "re": "^(\\d+)$"
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "sectionhead",
+    "re": "^(\\d+)$"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead",
+    "re": "^(\\d+)$"
+   },
+   {
+    "match": "closing",
+    "name": "closing"
+   }
+  ],
+  "roles": [
+   {
+    "match": "head/title",
+    "role": "out",
+    "why": "name of the page"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script"
+   },
+   {
+    "match": "style",
+    "role": "out",
+    "why": "style sheet"
+   },
+   {
+    "match": "section[@class~=tw-topbar]",
+    "role": "out",
+    "why": "top bar of the site"
+   },
+   {
+    "match": "section[@class~=tw-search-logo]",
+    "role": "out",
+    "why": "menu of the site"
+   },
+   {
+    "match": "div[@id=login]",
+    "role": "out",
+    "why": "login box"
+   },
+   {
+    "match": "ul[@class~=uk-breadcrumb]",
+    "role": "out",
+    "why": "path of the page in the site"
+   },
+   {
+    "match": "div[@class=widget]",
+    "role": "out",
+    "why": "filters and lists of related acts"
+   },
+   {
+    "match": "ul[@class~=nav-tabs]",
+    "role": "out",
+    "why": "names of the tabs"
+   },
+   {
+    "match": "div[@class~=nom-more-header]",
+    "role": "out",
+    "why": "buttons to hear, download, print and share"
+   },
+   {
+    "match": "div[@id=bordered-tab2]",
+    "role": "out",
+    "why": "tab of annexes: only buttons, no text"
+   },
+   {
+    "match": "div[@id=active-tab-11]",
+    "role": "out",
+    "why": "tab of the unofficial English translation"
+   },
+   {
+    "match": "div[@id=active-tab-10]",
+    "role": "out",
+    "why": "tab of the text as first adopted in 1992, not the text in force"
+   },
+   {
+    "match": "div[@class~=tw-fixed]",
+    "role": "out",
+    "why": "reading-aloud box"
+   },
+   {
+    "match": "footer",
+    "role": "out",
+    "why": "footer of the site"
+   },
+   {
+    "match": "span[@class~=print-zuil]",
+    "role": "out",
+    "why": "print button next to each article heading"
+   },
+   {
+    "match": "div[@id=feedback-container-id]",
+    "role": "out",
+    "why": "feedback form of the site"
+   },
+   {
+    "match": "div[@class=uk-flex-top]",
+    "role": "out",
+    "why": "pop-up of the site"
+   },
+   {
+    "match": "amendnote",
+    "role": "out",
+    "why": "publisher's note on an amendment",
+    "keep": true
+   },
+   {
+    "match": "em[.~=^/Энэ]",
+    "role": "out",
+    "why": "publisher's note on an amendment",
+    "keep": true
+   },
+   {
+    "match": "u[.~=^/Энэ]",
+    "role": "out",
+    "why": "publisher's note on an amendment",
+    "keep": true
+   },
+   {
+    "match": "s",
+    "role": "out",
+    "why": "struck through by the publisher as repealed, and still printed",
+    "keep": true
+   },
+   {
+    "match": "chapterhead",
+    "role": "num"
+   },
+   {
+    "match": "sectionhead",
+    "role": "heading"
+   },
+   {
+    "match": "arthead",
+    "role": "num"
+   },
+   {
+    "match": "chap/p",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "closing",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "br",
+   "li",
+   "tr",
+   "chapterhead",
+   "sectionhead",
+   "arthead",
+   "closehead",
+   "amendnote"
+  ],
+  "spaced": [
+   "sup",
+   "td"
+  ]
+ }
+}

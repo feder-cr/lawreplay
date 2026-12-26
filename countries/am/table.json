@@ -1,0 +1,54 @@
+{
+ "country": "am", "name": "Armenia", "language": "hy",
+ "publisher": "Հայաստանի իրավական տեղեկատվական համակարգ (ARLIS)", "site": "https://www.arlis.am/",
+ "official": "The state's single site for publishing normative acts. It says an edition marked Պաշտոնական ինկորպորացիա (official incorporation) has the status of the official source.",
+ "acts": [
+  {"key": "constitution", "id": "https://www.arlis.am/hy/acts/102510", "title": "Հայաստանի Հանրապետության Սահմանադրություն", "enacted": "2015-12-06", "published": "2015-12-21",
+   "gaps": [{"to": "2015-12-22", "why": "this is the wording adopted on 6 December 2015, which ARLIS keeps as an act of its own: the 1995 Constitution and its 2005 amendments are other records there (https://www.arlis.am/hy/acts/75780), with the articles numbered anew"},
+            {"why": "the publisher dates the whole edition 22 December 2015, but article 209 brings much of it (among it chapters 4 to 8 and 11 to 15) into force later, between 2016 and the day the new President takes office: the record does not date those apart"}]},
+  {"key": "freedom-of-assembly-law", "id": "https://www.arlis.am/hy/acts/67136", "same_as": ["ՀՕ-72-Ն"], "title": "Հավաքների ազատության մասին ՀՀ օրենք", "enacted": "2011-04-14", "published": "2011-04-22"}
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {"unwrap": "font"},
+   {"unwrap": "div[@class=a4]/strong"},
+   {"unwrap": "div[@class=a4]/strong"},
+   {"name": "p", "re": "^Հոդված 1\\. 1995 թվականի", "as": "intro"},
+   {"name": "p", "re": "^Հոդված 2\\. Սույն Սահմանադրության փոփոխություններն ուժի մեջ", "as": "final"},
+   {"name": "p", "re": "^«Հայ ժողովուրդը, ", "as": "opening"},
+   {"name": "p", "re": "^Գ ?Լ ?ՈՒ ?Խ ?\\d+$", "as": "chline"},
+   {"name": "p", "re": "^Հոդված \\d+(\\.\\d+)*\\.", "as": "first"},
+   {"name": "p", "re": "^Հայաստանի Հանրապետության ?Նախագահ ?Ս\\. ?Սարգսյան", "as": "sign"},
+   {"mark": "first", "re": "Հոդված\\s+\\d+(\\.\\d+)*\\.", "as": "no"},
+   {"group": "div[@class=a4]", "before": "top", "starts": [
+     {"match": "opening", "as": "preamble"}, {"match": "chline", "as": "chapter"}, {"match": "first", "as": "article"},
+     {"match": "final", "as": "end"}, {"match": "sign", "as": "end"}]}
+  ],
+  "blocks": ["p", "tr", "br", "intro", "final", "opening", "chline", "first", "sign"],
+  "spaced": ["td"],
+  "provisions": [
+   {"match": "top", "name": "preface"},
+   {"match": "preamble", "name": "preamble"},
+   {"match": "chapter", "kind": "chp", "id": "chline", "re": "(\\d+)$"},
+   {"match": "article", "kind": "art", "id": "first/no", "re": "(\\d+(\\.\\d+)*)\\.$"},
+   {"match": "end", "name": "conclusions"}
+  ],
+  "roles": [
+   {"match": "head", "role": "out", "why": "head of the web page: window title and style sheet"},
+   {"match": "script", "role": "out", "why": "script of the print view"},
+   {"match": "top/h3", "role": "out", "why": "heading the site puts above the print view, not part of the act"},
+   {"match": "div[@class^=act-info]", "role": "out", "why": "data sheet of the database about the act"},
+   {"match": "p[.~=^\\((\\d+-(ին|րդ) )?(հոդվածը|վերնագիրը) (խմբ|փոփ|լրաց)\\..*\\d\\d\\.\\d\\d\\.\\d\\d .*\\)$]", "role": "out", "why": "publisher's note on which act amended the article", "keep": true},
+   {"match": "p[.~=^\\(հոդվածը \\d\\d\\.\\d\\d\\.\\d\\d .* ուժի մեջ կմտնի .*\\)$]", "role": "out", "why": "publisher's note on an amendment not yet in force", "keep": true},
+   {"match": "no", "role": "num"},
+   {"match": "chline", "role": "num"},
+   {"match": "chapter/p", "role": "heading"},
+   {"match": "article/first/table", "role": "heading"},
+   {"match": "top", "role": "text"},
+   {"match": "preamble", "role": "text"},
+   {"match": "article", "role": "text"},
+   {"match": "end", "role": "text"}
+  ]
+ }
+}

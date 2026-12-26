@@ -1,0 +1,37 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://mj.gov.tl/jornal/public/docs/ConstituicaoRDTL_Portugues.pdf",
+ "title": "Constituição da República Democrática de Timor-Leste",
+ "country": "tl",
+ "language": "pt",
+ "publisher": "Jornal da República",
+ "site": "https://mj.gov.tl/jornal/",
+ "official": "The PDF of the Constitution on the site of the Jornal da República, the official gazette.",
+ "enacted": "2002-03-22",
+ "known_errors": [
+  {
+   "at": "part_II__tit_II__art_34",
+   "why": "the publisher's PDF spreads the letters of one line of paragraph 4 apart, and those words read here with a space between the letters"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "7e27a4b4707faf1a",
+ "print": {
+  "day": "2026-12-26",
+  "words": "4ae2d6606ae4bef44b6bbbed9b341a3b26263548ebc4432023d1fb552fb55198",
+  "exact": "c575c54c0268c458cebd962bede72e8fe25f243dc6ba76ad6aac2d41d5b88fd9",
+  "provisions": 204
+ }
+}

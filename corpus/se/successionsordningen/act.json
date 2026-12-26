@@ -1,0 +1,34 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://data.riksdagen.se/dokument/sfs-1810-0926",
+ "title": "Successionsordning (1810:0926)",
+ "country": "se",
+ "language": "sv",
+ "publisher": "Sveriges riksdag (öppna data), Svensk författningssamling; text från Regeringskansliet",
+ "site": "https://data.riksdagen.se",
+ "official": "The printed Svensk författningssamling (svenskforfattningssamling.se) is authentic. This is the consolidated text that the Riksdag's open data gives, with the text of the Government Offices; it is for information.",
+ "same_as": [
+  "SFS 1810:0926"
+ ],
+ "enacted": "1810-09-26",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 6,
+ "method": "01c5a17e91f12c63",
+ "print": {
+  "day": "2026-12-26",
+  "words": "e5ad31d73fa961f2a715e9138d83be4339f591d193aa80a70c4143efedbc2204",
+  "exact": "e24c94cfb080a106c553d8a03c248aaafd0a0642b8320c8259c7bd1243cb105b",
+  "provisions": 9
+ }
+}

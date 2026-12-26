@@ -1,0 +1,53 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://legislation.mt/eli/cap/217",
+ "title": "Immigration Act (Cap. 217)",
+ "country": "mt",
+ "language": "en",
+ "publisher": "Legislation Unit, Malta (legislation.mt, Laws of Malta)",
+ "site": "https://legislation.mt",
+ "official": "The consolidated Laws of Malta as the Legislation Unit publishes them on legislation.mt, one PDF for each dated version.",
+ "enacted": "1970-09-21",
+ "dates": "edition",
+ "gaps": [
+  {
+   "from": "1970-09-21",
+   "to": "2016-08-01",
+   "why": "the publisher gives no dated version before 2 August 2016"
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "part_V",
+   "why": "The text heads the part 'GENERAL' with 'PART IV' a second time; the arrangement of the act calls it Part V, and the record names it so. The number is kept as printed."
+  },
+  {
+   "at": "art_2",
+   "why": "The publisher's PDF of 17 October 2023 sets the letters of 'Agreement' apart ('Agre ement'); it is repeated as found."
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2016-08-02",
+  "to": "2023-10-17",
+  "days": 4
+ },
+ "causes": {
+  "changes": 5,
+  "words": 4,
+  "named": 4
+ },
+ "index": {
+  "listed": 5,
+  "in_force": 5,
+  "gone": 0
+ },
+ "notes": 44,
+ "method": "cdbcc79fcf906a0a",
+ "print": {
+  "day": "2023-10-17",
+  "words": "b55575cda057bb6e43620a70eb9216c4f556950f8ea4cc104b20f808f52fc683",
+  "exact": "c3f5b4841780924d3f77324318a2653a1c4889befe9628419bbfbccffcb6d2eb",
+  "provisions": 46
+ }
+}

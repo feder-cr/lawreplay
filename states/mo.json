@@ -1,0 +1,17 @@
+{
+ "state": "Macau",
+ "language": "pt",
+ "publisher": "Imprensa Oficial da RAEM (Boletim Oficial, Official Gazette of the Macao Special Administrative Region), run by the Legal Affairs Bureau (DSAJ)",
+ "site": "https://bo.dsaj.gov.mo",
+ "laws": "https://bo.dsaj.gov.mo/",
+ "act": "Lei Básica da Região Administrativa Especial de Macau da República Popular da China (Basic Law of the Macao Special Administrative Region)",
+ "sample": "https://bo.dsaj.gov.mo/bo/i/1999/leibasicapt/",
+ "has": "as leis anteriormente vigentes em Macau são adoptadas como leis da Região",
+ "past": "none",
+ "official": "The Official Gazette publishes the Basic Law in Chinese and Portuguese, both official. The Portuguese page prints the 2012 revisions of Annexes I and II and the laws added to Annex III.",
+ "gazette": {
+  "name": "Boletim Oficial da Região Administrativa Especial de Macau",
+  "site": "https://bo.dsaj.gov.mo"
+ },
+ "note": "Chinese text: https://bo.dsaj.gov.mo/bo/i/1999/leibasicacn/. The English page /bo/i/1999/leibasica/index_uk.asp is unofficial and has only the 1993 annexes. The old address bo.io.gov.mo does not resolve."
+}

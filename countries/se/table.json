@@ -1,0 +1,97 @@
+{
+ "country": "se",
+ "name": "Sweden",
+ "language": "sv",
+ "publisher": "Sveriges riksdag (öppna data), Svensk författningssamling; text från Regeringskansliet",
+ "site": "https://data.riksdagen.se",
+ "official": "The printed Svensk författningssamling (svenskforfattningssamling.se) is authentic. This is the consolidated text that the Riksdag's open data gives, with the text of the Government Offices; it is for information.",
+ "acts": [
+  {
+   "key": "regeringsformen",
+   "id": "https://data.riksdagen.se/dokument/sfs-1974-152",
+   "same_as": ["SFS 1974:152"],
+   "url": "https://data.riksdagen.se/dokument/sfs-1974-152.html",
+   "title": "Kungörelse (1974:152) om beslutad ny regeringsform",
+   "enacted": "1974-02-28",
+   "has": "Ett sådant beslut ska fattas så snart det inte längre råder en allvarlig fredstida krissituation eller befogenheterna inte längre behövs."
+  },
+  {
+   "key": "successionsordningen",
+   "id": "https://data.riksdagen.se/dokument/sfs-1810-0926",
+   "same_as": ["SFS 1810:0926"],
+   "url": "https://data.riksdagen.se/dokument/sfs-1810-0926.html",
+   "title": "Successionsordning (1810:0926)",
+   "enacted": "1810-09-26",
+   "has": "den tjugosjätte dagen i september månad, året efter Vår Herres och Frälsares Jesu Kristi börd"
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {"name": "div[@class=sfstoc]", "as": "toc"},
+   {"group": "document", "starts": [{"match": "h2", "as": "top"}, {"match": "b[.=SFS nr]", "as": "sheet"}, {"match": "hr", "as": "flat"}, {"match": "toc", "as": "tocbox"}, {"match": "div", "as": "body"}]},
+   {"group": "body/div", "before": "head", "starts": [{"match": "h3[@name=K1]", "as": "copy"}]},
+   {"name": "copy[.~=/Omtryck träder i kraft I:]", "as": "now"},
+   {"unwrap": "now"},
+   {"name": "i[.~=^/Rubriken träder i kraft I:]", "as": "newrubr"},
+   {"group": "body/div", "starts": [{"match": "newrubr", "as": "notyet"}, {"match": "h3", "as": "tmp"}, {"match": "a[@class=paragraf]", "as": "tmp"}, {"match": "copy", "as": "tmp"}]},
+   {"unwrap": "tmp"},
+   {"group": "body/div", "starts": [{"match": "h3[@name~=^K\\d+$]", "as": "chap"}, {"match": "h3[@name=overgang]", "as": "trans"}, {"match": "copy", "as": "later"}]},
+   {"group": "chap", "starts": [{"match": "h4", "as": "rubr"}, {"match": "a[@class=paragraf]", "as": "sec"}]},
+   {"name": "sec[.~=^\\d+ § /Träder i kraft I:]", "as": "futuresec"},
+   {"lines": "trans"},
+   {"name": "line[.~=^2\\. /Träder i kraft I:]", "as": "futureitem"},
+   {"name": "line[.~=^\\d+\\. Har upphävts genom lag]", "as": "repealed"},
+   {"group": ["sec", "trans/line"], "starts": [{"match": "i[.~=^Lag \\(\\d{4}:\\d+\\)$]", "as": "lawno"}, {"match": "p", "as": "gap"}, {"match": "br", "as": "gap"}]},
+   {"name": "i[.~=^/Upphör att gälla U:]", "as": "until"},
+   {"group": "document", "starts": [{"match": "h2", "as": "top"}, {"match": "hr", "as": "body"}]},
+   {"group": "flat", "starts": [{"match": "a[@class=paragraf]", "as": "mark"}, {"match": "p", "as": "para"}]},
+   {"name": "para[.~=^Till yttermera visso]", "as": "closing"},
+   {"group": "flat", "before": "pre", "starts": [{"match": "mark", "as": "sec"}, {"match": "closing", "as": "end"}]},
+   {"unwrap": "mark"},
+   {"group": "flat/sec", "starts": [{"match": "i[.~=^Lag \\(\\d{4}:\\d+\\)$]", "as": "lawno"}, {"match": "p", "as": "gap"}, {"match": "br", "as": "gap"}]}
+  ],
+  "provisions": [
+   {"match": "top", "name": "preface"},
+   {"match": "chap", "kind": "chp", "id": "h3/@name", "re": "^K(\\d+)$"},
+   {"match": "flat/sec", "kind": "sec", "id": "a/b", "re": "^§ (\\d+)\\."},
+   {"match": "sec", "kind": "sec", "id": "a/b", "re": "^(\\d+(?: [a-z])?) §", "nest": true},
+   {"match": "rubr", "kind": "rubr", "id": "h4/@name", "nest": true},
+   {"match": "trans", "name": "transitional"},
+   {"match": "pre", "name": "preamble"},
+   {"match": "end", "name": "closing"}
+  ],
+  "roles": [
+   {"match": "style", "role": "out", "why": "style sheet of the page"},
+   {"match": "sheet", "role": "out", "why": "publisher's data sheet about the act (number, ministry, dates, amendments, sources)"},
+   {"match": "tocbox", "role": "out", "why": "table of contents"},
+   {"match": "head[.~=^/Ersätts genom omtryck U:\\d{4}-\\d\\d-\\d\\d$]", "role": "out", "why": "publisher's mark: the act in force is to be replaced by a reprint of the whole act on the day the mark gives", "keep": true},
+   {"match": "later", "role": "out", "why": "the reprint of the whole act that the publisher marks as not yet in force, printed after the wording in force"},
+   {"match": "futuresec", "role": "out", "why": "wording not yet in force (marked Träder i kraft with its day), printed by the publisher beside the wording in force"},
+   {"match": "futureitem", "role": "out", "why": "wording not yet in force (marked Träder i kraft with its day), printed by the publisher beside the wording in force"},
+   {"match": "notyet", "role": "out", "why": "subheading not yet in force, with its mark"},
+   {"match": "until", "role": "out", "why": "publisher's mark: this wording is replaced on the day the mark gives", "keep": true},
+   {"match": "lawno[.~=^Lag \\(\\d{4}:\\d+\\)\\.$]", "role": "out", "why": "number of the act that last changed the paragraph, added by the publisher", "keep": true},
+   {"match": "repealed", "role": "out", "why": "notice printed by the publisher in the place of a repealed item", "keep": true},
+   {"match": "flat/sec[.~=^§ \\d+\\. upphävd genom lag]", "role": "gone", "why": "repeal notice"},
+   {"match": "a[@class=paragraf]", "role": "num"},
+   {"match": "top/h2", "role": "heading"},
+   {"match": "chap/h3", "role": "head", "split": "^(\\d+ kap\\.)\\s*(.*)$"},
+   {"match": "trans/line/h3", "role": "heading"},
+   {"match": "rubr/h4", "role": "heading"},
+   {"match": "top", "role": "text"},
+   {"match": "chap", "role": "text"},
+   {"match": "sec", "role": "text"},
+   {"match": "rubr", "role": "text"},
+   {"match": "trans", "role": "text"},
+   {"match": "pre", "role": "text"},
+   {"match": "end", "role": "text"}
+  ],
+  "blocks": ["p", "br", "line"],
+  "clean": [
+   {"re": "\\s*\\bLag\\s+\\(\\d{4}:\\d+\\)\\.(?=\\s*$)", "why": "number of the act that last changed the paragraph, added by the publisher", "keep": true},
+   {"re": "\\s*\\(Lag\\s+\\d{4}:\\d+\\)\\.(?=\\s*$)", "why": "number of the act that last changed the paragraph, added by the publisher", "keep": true},
+   {"re": "/Omtryck träder i kraft I:\\d{4}-\\d\\d-\\d\\d", "why": "publisher's mark before the reprint that follows"}
+  ]
+ }
+}

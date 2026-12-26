@@ -1,0 +1,38 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://laws.e-gov.go.jp/law/323AC1000000178",
+ "title": "国民の祝日に関する法律",
+ "country": "jp",
+ "language": "ja",
+ "publisher": "Digital Agency, e-Gov",
+ "site": "https://laws.e-gov.go.jp/",
+ "official": "The gazette (Kanpō) is authentic; this text is not.",
+ "enacted": "1948-07-20",
+ "gaps": [
+  {
+   "from": "1948-07-20",
+   "to": "2016-01-01",
+   "why": "the publisher's dated versions start in the 2010s"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2016-01-01",
+  "to": "2020-01-01",
+  "days": 3
+ },
+ "causes": {
+  "changes": 4,
+  "words": 4,
+  "named": 4
+ },
+ "index": null,
+ "notes": 0,
+ "method": "8c39729ba3719266",
+ "print": {
+  "day": "2020-01-01",
+  "words": "09fe2968b8c73875a4713c484670d50186558761785bfa126625307aefb41347",
+  "exact": "f849e464bd7e2edc1dba5661d2776ee71f8f9fa3a734597b38f9b5fda8b7a3c5",
+  "provisions": 16
+ }
+}

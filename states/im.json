@@ -1,0 +1,7 @@
+{
+ "state": "Isle of Man",
+ "publisher": "Attorney General's Chambers, Isle of Man Government (Isle of Man Legislation)",
+ "site": "https://legislation.gov.im",
+ "laws": "https://legislation.gov.im/cms/",
+ "note": "legislation.gov.im redirects to /cms/, which answers HTTP 202 with an empty body to programs. tynwald.org.im is open, but no list of Acts is known there."
+}

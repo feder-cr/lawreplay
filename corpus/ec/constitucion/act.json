@@ -1,0 +1,40 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.asambleanacional.gob.ec/sites/default/files/constituciondelarepublicadelecuador-incluyereformas-consultapopular7demayo.pdf",
+ "title": "Constitución de la República del Ecuador",
+ "country": "ec",
+ "language": "es",
+ "publisher": "Asamblea Nacional del Ecuador",
+ "site": "https://www.asambleanacional.gob.ec",
+ "official": "Not the Registro Oficial: the National Assembly's own edition with the reforms of the referendum of 7 May 2011.",
+ "published": "2008-10-20",
+ "outdated": "The National Assembly's edition stops at the referendum of 7 May 2011 and lacks the later amendments (referendum of February 2018, amendment of January 2021, and those of April and May 2024), which changed among others arts. 79, 86, 138, 158 and 272.",
+ "gaps": [
+  {
+   "why": "The publisher's file joins pieces of nine headings to a line of the other column, where they cannot be moved: they are kept as notes, so a title, two chapters and three sections have no number, two sections have no name and the transition regime has no heading."
+  },
+  {
+   "why": "The text layer of the publisher's file reads 'EI' (capital i) where 'El' is meant, about twenty times."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 16,
+ "method": "9b1299f8202e09fa",
+ "print": {
+  "day": "2026-12-26",
+  "words": "7cf497260351aaceaf49644182f3eaf0653a63a4a48939848a4de171db476cb6",
+  "exact": "e05bdb26f274ea68b170e8f4665b3338ea27dae331e2323a34bfbc3e00f4ec0b",
+  "provisions": 656
+ }
+}

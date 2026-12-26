@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.president.gov.tw/Page/94",
+ "title": "中華民國憲法",
+ "country": "tw",
+ "language": "zh",
+ "publisher": "中華民國總統府",
+ "site": "https://www.president.gov.tw",
+ "official": "The Office of the President gives the constitution as first enacted and, on a page of its own, the Additional Articles that amend it and set some of its provisions aside; the two are read together.",
+ "enacted": "1946-12-25",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "0b42d9526ae87b10",
+ "print": {
+  "day": "2026-12-26",
+  "words": "6dbb9892bca4c0ccceab81a8b124d7f346815da43829f3116571085ce71f9af7",
+  "exact": "561660277a26d9ae25bfae4d83598313c5b86636601c3897e3fe0c3b3ee6bf97",
+  "provisions": 198
+ }
+}

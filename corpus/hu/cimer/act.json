@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://njt.jog.gov.hu/jogszabaly/2011-202-00-00",
+ "title": "2011. évi CCII. törvény Magyarország címerének és zászlajának használatáról, valamint állami kitüntetéseiről",
+ "country": "hu",
+ "language": "hu",
+ "publisher": "Nemzeti Jogszabálytár (Magyar Közlönykiadó és Igazságügyi Fordítóközpont Zrt.)",
+ "site": "https://njt.jog.gov.hu",
+ "official": "The consolidated text of the national law database; the Magyar Közlöny, the official gazette, holds the authentic text of each act.",
+ "enacted": "2011-12-23",
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2011-12-31",
+  "to": "2026-07-29",
+  "days": 17
+ },
+ "causes": {
+  "changes": 119,
+  "words": 119,
+  "named": 69
+ },
+ "index": null,
+ "notes": 202,
+ "method": "f3cf106ca280f348",
+ "print": {
+  "day": "2026-07-29",
+  "words": "a3e01231624dc91fe3e3aaf4fc023de57bdfcd779ce2775b6ae680326676f753",
+  "exact": "4b1968c1bd01220ca6f4811f63b169f46001b62b6136beeffef45c743b085d2e",
+  "provisions": 82
+ }
+}

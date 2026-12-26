@@ -1,0 +1,30 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.shora-gc.ir/fa/news/4707",
+ "title": "قانون اساسی جمهوری اسلامی ایران",
+ "country": "ir",
+ "language": "fa",
+ "publisher": "پژوهشکده و پایگاه اطلاع‌رسانی شورای نگهبان (Guardian Council)",
+ "site": "https://www.shora-gc.ir",
+ "official": "The Guardian Council's own site, in Persian; the Council is the body that interprets the constitution. The web copy, not the Official Gazette.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "c5c18272339181e7",
+ "print": {
+  "day": "2026-12-26",
+  "words": "326e2917624ffcd0d99431a99049f052a0f7f4ed86a1d03f844f010245b092fd",
+  "exact": "05d40a073577458a1e25acaf728275b26f8691c8f3d21093e60a72ce713829c3",
+  "provisions": 196
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://storage.googleapis.com/presidency.gov.mv/Documents/ConstitutionOfMaldives.pdf",
+ "title": "Constitution of the Republic of Maldives (2008)",
+ "country": "mv",
+ "language": "en",
+ "publisher": "The President's Office, Maldives",
+ "site": "https://presidency.gov.mv",
+ "official": "A functional translation into English (2008), done at the request of the Ministry of Legal Reform, Information and Arts; the Constitution is in Dhivehi and this translation is not the authentic text.",
+ "outdated": "The publisher offers only the functional translation of the Constitution as adopted in 2008, and no later amendment is in it. The People's Majlis lists a consolidated text of 25 November 2025 on a page that refused this program",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "be102c1ad9b06e87",
+ "print": {
+  "day": "2026-12-26",
+  "words": "da4f45f366a26b65137319ef7eba7abf89eb1d738c0dab570110769ee18b4052",
+  "exact": "9deb41fb2b4d1a25187a7f2e90248af1a136bfd20562ee062f61d67952a112ed",
+  "provisions": 325
+ }
+}

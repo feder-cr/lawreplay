@@ -1,0 +1,17 @@
+{
+ "state": "Chile",
+ "language": "es",
+ "publisher": "Biblioteca del Congreso Nacional de Chile (Ley Chile)",
+ "site": "https://www.bcn.cl/leychile",
+ "laws": "https://www.bcn.cl/leychile",
+ "act": "Constitución Política de la República de Chile",
+ "sample": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=242302",
+ "has": "por una sola vez y de forma voluntaria, adelantar el pago de",
+ "past": "none",
+ "official": "Consolidated text (texto refundido, coordinado y sistematizado) fixed by Decreto 100 (Diario Oficial of 17 Sep 2005, no. 38268).",
+ "gazette": {
+  "name": "Diario Oficial de la República de Chile",
+  "site": "https://www.diariooficial.interior.gob.cl"
+ },
+ "note": "Text as XML: leychile.cl/Consulta/obtxml?opt=7&idNorma=<n>. With &fechaVersion=AAAA-MM-DD the service answers HTTP 401."
+}

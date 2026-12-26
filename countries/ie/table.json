@@ -1,0 +1,77 @@
+{
+ "country": "ie",
+ "name": "Ireland",
+ "language": "en",
+ "publisher": "Office of the Attorney General (electronic Irish Statute Book)",
+ "site": "https://www.irishstatutebook.ie",
+ "licence": "PSI licence of the Houses of the Oireachtas",
+ "official": "The signed copy enrolled in the office of the Registrar of the Supreme Court is authentic; this is the English text of the electronic Irish Statute Book (edition of January 2020). As required by their own terms, the Transitory Provisions (Articles 34A and 51 to 64) are not printed.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.irishstatutebook.ie/eli/cons/en/html",
+   "url": "https://www.irishstatutebook.ie/eli/cons/en/html",
+   "title": "Constitution of Ireland",
+   "enacted": "1937-07-01",
+   "has": "the laws in force in Saorstát Éireann immediately prior to the date of the coming into operation of this"
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {"name": "div/table/*", "re": "^(a name=.*> ?)?ARTICLE \\d+A?$", "as": "articlehead"},
+   {"name": "div/table/h2", "re": "^CONTENTS$", "as": "contentshead"},
+   {"name": "div/table/h2", "re": "^CONSTITUTION OF IRELAND$", "as": "titlehead"},
+   {"name": "div/table/h2", "re": "^INDEX$", "as": "indexhead"},
+   {"name": "div/table/p", "re": "^Dochum Glóire Dé", "as": "closinghead"},
+   {"name": "div/table/p", "re": "^THE FAMILY$", "as": "subhead"},
+   {"name": "div/table/h3", "as": "parthead"},
+   {"name": "div/table/h4", "as": "subhead"},
+   {"name": "div/table/h5", "as": "subhead"},
+   {"name": "div/table/h6", "as": "subhead"},
+   {"group": "div/table", "before": "amendinglist", "starts": [
+     {"match": "contentshead", "as": "contents"},
+     {"match": "titlehead", "as": "top"},
+     {"match": "parthead", "as": "part"},
+     {"match": "subhead", "as": "chapter"},
+     {"match": "articlehead", "as": "article"},
+     {"match": "closinghead", "as": "closing"},
+     {"match": "indexhead", "as": "index"}
+   ]}
+  ],
+  "provisions": [
+   {"match": "top", "name": "preamble"},
+   {"match": "part", "kind": "part", "id": "parthead", "re": "(.+)"},
+   {"match": "chapter", "kind": "chp", "id": "subhead", "re": "(.+)"},
+   {"match": "article", "kind": "art", "id": "articlehead", "re": "ARTICLE (\\d+A?)"},
+   {"match": "closing", "name": "closing"}
+  ],
+  "roles": [
+   {"match": "head", "role": "out", "why": "title and scripts of the web page"},
+   {"match": "script", "role": "out", "why": "script of the web page"},
+   {"match": "header", "role": "out", "why": "menus and search form of the web page"},
+   {"match": "footer", "role": "out", "why": "footer of the web page"},
+   {"match": "main/div", "role": "out", "why": "breadcrumbs and download link of the web page"},
+   {"match": "section/div/div/div/ol", "role": "out", "why": "breadcrumbs of the web page"},
+   {"match": "section/div/div/div/h2", "role": "out", "why": "heading of the publisher's list of amending Acts"},
+   {"match": "section/div/h1", "role": "out", "why": "title of the web page"},
+   {"match": "amendinglist", "role": "out", "why": "the publisher's note on the edition and its list of the amending Acts"},
+   {"match": "contents", "role": "out", "why": "table of contents"},
+   {"match": "index", "role": "out", "why": "index compiled by the publisher"},
+   {"match": "articlehead", "role": "num"},
+   {"match": "parthead", "role": "heading"},
+   {"match": "subhead", "role": "heading"},
+   {"match": "top", "role": "text"},
+   {"match": "article", "role": "text"},
+   {"match": "closing", "role": "text"},
+   {"match": "part", "role": "text"},
+   {"match": "chapter", "role": "text"}
+  ],
+  "blocks": ["p", "tr", "titlehead", "subhead", "closinghead"],
+  "spaced": ["td"],
+  "clean": [
+   {"re": "a name=\"article19\" id=\"article19\">", "why": "broken markup of the web page"},
+   {"re": "H5>", "why": "broken markup of the web page"}
+  ]
+ }
+}

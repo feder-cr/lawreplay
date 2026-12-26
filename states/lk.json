@@ -1,0 +1,15 @@
+{
+ "state": "Sri Lanka",
+ "language": "en",
+ "publisher": "Parliament of Sri Lanka (Parliament Secretariat)",
+ "site": "https://www.parliament.lk",
+ "act": "The Constitution of the Democratic Socialist Republic of Sri Lanka",
+ "sample": "https://www.parliament.lk/files/pdf/constitution.pdf",
+ "has": "Prevention of the extension from one Province to another of infectious or contagious diseases",
+ "official": "Revised Edition 2023, as amended up to 31st October 2022, published by the Parliament Secretariat; the file calls itself an unofficial edition.",
+ "gazette": {
+  "name": "The Gazette of the Democratic Socialist Republic of Sri Lanka",
+  "site": "http://documents.gov.lk"
+ },
+ "note": "Not the text in force: the Twenty Second Amendment, certified 25 September 2026 (Articles 107(5), 137) is missing: https://www.parliament.lk/uploads/acts/gbills/english/6433.pdf. Older editions are separate PDFs (upto-18th, upto-17th, 1978 without amendments). LawNet: HTTPS hostname mismatch, HTTP a default page. documents.gov.lk has no list of acts."
+}

@@ -1,0 +1,16 @@
+{
+ "state": "Antigua and Barbuda",
+ "language": "en",
+ "publisher": "Laws of Antigua and Barbuda (laws.gov.ag)",
+ "site": "https://laws.gov.ag",
+ "laws": "https://laws.gov.ag/laws/alphabetical/",
+ "act": "The Antigua and Barbuda Constitution Order 1981 (Cap. 23)",
+ "sample": "https://laws.gov.ag/wp-content/uploads/2018/08/cap-23.pdf",
+ "has": "Provisions of the Barbuda Local Government Act, 1976",
+ "past": "none",
+ "official": "Laws of Antigua and Barbuda, Cap. 23, PDF with text.",
+ "gazette": {
+  "name": "Antigua and Barbuda Official Gazette"
+ },
+ "note": "cap-23.pdf is a scan with lossy OCR, not usable. The HTML on ab.gov.ag (detail_template.php?page=aboutAB/our_constitution) lacks s.72, transitional paragraphs 3-11 and the printed subsection numbers."
+}

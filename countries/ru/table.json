@@ -1,0 +1,64 @@
+{
+ "country": "ru",
+ "name": "Russia",
+ "language": "ru",
+ "publisher": "Президент России (kremlin.ru)",
+ "site": "http://kremlin.ru",
+ "licence": "CC BY 4.0",
+ "official": "The text as the President's site prints it, with the amendments approved on 1 July 2020 and the names of the subjects in article 65; the page does not say it is the authentic text. Official publication is on pravo.gov.ru.",
+ "acts": [
+  {
+   "key": "konstitutsiya",
+   "id": "http://kremlin.ru/acts/constitution/item",
+   "url": "http://kremlin.ru/acts/constitution/item",
+   "title": "Конституция Российской Федерации",
+   "enacted": "1993-12-12",
+   "has": "Депутаты Совета Федерации первого созыва осуществляют свои полномочия на непостоянной основе."
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {"name": "div[@class~=read__top]", "re": "\\S", "as": "top"},
+   {"name": "div[@class~=entry-content]/h2", "re": "^Раздел ", "as": "sectionhead"},
+   {"name": "div[@class~=entry-content]/h2", "re": "^Глава \\d", "as": "chapterhead"},
+   {"name": "div[@class~=entry-content]/h3", "re": "^Статья \\d", "as": "arthead"},
+   {"raise": "sup"},
+   {"group": "div[@class~=entry-content]", "starts": [{"match": "sectionhead", "as": "sec"}]},
+   {"group": "sec", "starts": [{"match": "chapterhead", "as": "chap"}]},
+   {"group": ["chap", "sec"], "starts": [{"match": "arthead", "as": "art"}]}
+  ],
+  "footnotes": [{"mark": "a[@class=reference]", "to": "@href", "note": "div[@class=reference_block]/div", "id": "a/@id"}],
+  "provisions": [
+   {"match": "top", "name": "preamble"},
+   {"match": "sec[.^=Раздел первый]", "name": "part_1"},
+   {"match": "sec[.^=Раздел второй]", "name": "part_2"},
+   {"match": "sec", "kind": "part", "id": "sectionhead", "re": "^(\\d+)$"},
+   {"match": "chap", "kind": "chp", "id": "chapterhead", "re": "Глава\\s+(\\d+)\\."},
+   {"match": "art", "kind": "art", "id": "arthead", "re": "Статья\\s+(\\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*)"}
+  ],
+  "roles": [
+   {"match": "head/title", "role": "out", "why": "name of the page"},
+   {"match": "script", "role": "out", "why": "script"},
+   {"match": "style", "role": "out", "why": "style sheet"},
+   {"match": "noscript", "role": "out", "why": "script"},
+   {"match": "div[@class=header]", "role": "out", "why": "header, menu and search of the site"},
+   {"match": "div[@class=main-wrapper]", "role": "out", "why": "footer of the site"},
+   {"match": "div[@class~=read__tabs]", "role": "out", "why": "table of contents and share buttons of the page"},
+   {"match": "div[@class=sidebar]", "role": "out", "why": "side menu of the site"},
+   {"match": "span[@class=footnote]", "role": "out", "why": "the publisher's line on when the text was adopted and amended", "keep": true},
+   {"match": "div[@class=reference_block]/div[.~=Забайкальский край]", "role": "out", "why": "publisher's footnote on a new name, whose anchor the page gives to another footnote too", "keep": true},
+   {"match": "div[@class=reference_block]/div[.~=в отношении Президента Российской Федерации, избранного]", "role": "out", "why": "publisher's footnote on article 81 that no mark in the text leads to", "keep": true},
+   {"match": "div[@class=reference_block]/div", "role": "out", "why": "publisher's footnote on an amendment or a new name"},
+   {"match": "art[.~=^Статья 127 Исключена]", "role": "gone", "why": "repealed in 2014, and still printed"},
+   {"match": "sectionhead", "role": "num"},
+   {"match": "chapterhead", "role": "heading"},
+   {"match": "arthead", "role": "num"},
+   {"match": "sec/h3", "role": "heading"},
+   {"match": "top", "role": "text"},
+   {"match": "sec", "role": "text"}
+  ],
+  "blocks": ["p", "h1", "h3", "br", "li", "tr", "sectionhead", "chapterhead", "arthead"],
+  "clean": [{"re": "\\*i?", "why": "publisher's mark of an article amended in 2020"}]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf",
+ "title": "The Constitution of the Islamic Republic of Pakistan",
+ "country": "pk",
+ "language": "en",
+ "publisher": "Ministry of Law and Justice (Pakistan Code)",
+ "site": "https://pakistancode.gov.pk",
+ "official": "The Gazette of Pakistan is the original source; the Pakistan Code says its content is for information only and under review.",
+ "enacted": "1973-04-12",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 107,
+ "method": "2646130f8f349f08",
+ "print": {
+  "day": "2026-12-26",
+  "words": "928cf3b2654cbf1bb58344eb1a9f90a495038bacd4680b88e86867be91ab588a",
+  "exact": "20b3200f94d6eb9c1ad710571e402985976f8cba493669c5d0063cb45eaef69c",
+  "provisions": 360
+ }
+}

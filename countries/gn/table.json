@@ -1,0 +1,502 @@
+{
+ "country": "gn",
+ "name": "Guinea",
+ "language": "fr",
+ "publisher": "Secrétariat Général du Gouvernement (Journal officiel de la République de Guinée)",
+ "site": "https://journal-officiel.sgg.gov.gn",
+ "official": "The gazette itself: special issue of the Journal officiel, September 2025.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://journal-officiel.sgg.gov.gn/JO/2025/guinee-jo-2025-12-sp-3.pdf",
+   "url": "https://journal-officiel.sgg.gov.gn/JO/2025/guinee-jo-2025-12-sp-3.pdf",
+   "title": "Constitution de la République de Guinée (2025)",
+   "enacted": "2025-09-26",
+   "has": "La présente Constitution, approuvée par référendum, entre en vigueur à compter de sa date de promulgation",
+   "gaps": [
+    {
+     "why": "the PDF marks no paragraphs: one is taken to end where a printed line ends in . ; : ! or ?"
+    }
+   ],
+   "known_errors": [
+    {
+     "at": "preamble",
+     "why": "the gazette prints « la libelle qui a détermine »"
+    },
+    {
+     "at": "art_1",
+     "why": "the gazette prints a full stop in « par la loi. tous les citoyens »"
+    },
+    {
+     "at": "part_2",
+     "why": "the gazette prints « DEUXIÈME PARUE » for « PARTIE »"
+    },
+    {
+     "at": "art_61",
+     "why": "the gazette prints the heading « Article 61. » at the end of the last line of article 60"
+    },
+    {
+     "at": "art_118",
+     "why": "the gazette prints « [‘Administration »"
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "line[@running]",
+    "as": "header"
+   },
+   {
+    "name": "page[@n~=^(1|20)$]/line",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n=2]/line[@x~=^(\\d\\d|(1|2)\\d\\d)$]",
+    "as": "contents"
+   },
+   {
+    "name": "page[@n=2]/line[@y~=^(\\d\\d|(1|2|3)\\d\\d|4(0|1|2|3|4|5|6)\\d)$]",
+    "as": "contents"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "mark": "document",
+    "re": "[\\s\\S]*?(?=Constitution JOURNAL OFFICIEL DE LA REPUBLIQUE 03)",
+    "as": "piece"
+   },
+   {
+    "unwrap": "piece"
+   },
+   {
+    "mark": "document",
+    "re": "[\\s\\S]*?(?=Constitution JOURNAL OFFICIEL DE LA REPUBLIQUE 06)",
+    "as": "piece"
+   },
+   {
+    "unwrap": "piece"
+   },
+   {
+    "mark": "document",
+    "re": "[\\s\\S]*?(?=Article 61\\. *\\n)",
+    "as": "piece"
+   },
+   {
+    "unwrap": "piece"
+   },
+   {
+    "name": "line",
+    "re": "^Constitution JOURNAL OFFICIEL DE LA REPUBLIQUE \\d\\d$",
+    "as": "header"
+   },
+   {
+    "name": "line",
+    "re": "^CONSTITUTION$",
+    "as": "titlehead"
+   },
+   {
+    "name": "line",
+    "re": "^PRÉAMBULE$",
+    "as": "preamblehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^(PREMIÈRE|DEUXIÈME|TROISIEME) (PARTIE|PARUE) ?:",
+    "as": "parthead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^TITRE [IVX]+ ?:",
+    "as": "tithead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^SOUS-TITRE [IVX]+ ?:",
+    "as": "sechead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^CHAPITRE [IVX]+ ?:",
+    "as": "chaphead"
+   },
+   {
+    "name": "line",
+    "re": "^Article \\d+(?:er)? *[:.]",
+    "as": "arthead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Conakry, le 26 septembre 2025$",
+    "as": "closing"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Conakry, le 26 Septembre 2025$",
+    "as": "signed"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^DECRET$",
+    "as": "decreehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^(DECRET D/|CONSTITUTION DE LA REPUBLIQUE DE GUINEE$)",
+    "as": "decreetitle"
+   },
+   {
+    "name": "line",
+    "re": "^(?!Nous, Peuple de Guinée,$|LE PRESIDENT DE LA REPUBLIQUE,$|\\d\\. Les Institutions ).*[^.;:!?»… ]$",
+    "as": "cont"
+   },
+   {
+    "name": "arthead",
+    "re": "^(?!Nous, Peuple de Guinée,$|LE PRESIDENT DE LA REPUBLIQUE,$|\\d\\. Les Institutions ).*[^.;:!?»… ]$",
+    "as": "arthead0"
+   },
+   {
+    "mark": "cont",
+    "re": "[^\\n]*[^.;:!?»…\\s](?= *(?:\\n|$))",
+    "as": "t"
+   },
+   {
+    "mark": "arthead0",
+    "re": "[^\\n]*[^.;:!?»…\\s](?= *(?:\\n|$))",
+    "as": "t"
+   },
+   {
+    "mark": "arthead",
+    "re": "Article \\d+(?:er)? *[:.]",
+    "as": "no"
+   },
+   {
+    "mark": "arthead0/t",
+    "re": "Article \\d+(?:er)? *[:.]",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "front",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "preface"
+     },
+     {
+      "match": "preamblehead",
+      "as": "preamble"
+     },
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "closing",
+      "as": "conclusions"
+     },
+     {
+      "match": "decreehead",
+      "as": "decree"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "before": "lead",
+    "starts": [
+     {
+      "match": "tithead",
+      "as": "tit"
+     }
+    ]
+   },
+   {
+    "group": "tit",
+    "before": "lead",
+    "starts": [
+     {
+      "match": "sechead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": "sec",
+    "before": "lead",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": [
+     "lead",
+     "chap"
+    ],
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "arthead0",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": "decree",
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "arthead0",
+      "as": "art"
+     },
+     {
+      "match": "signed",
+      "as": "signature"
+     }
+    ]
+   }
+  ],
+  "newline_is_break": true,
+  "provisions": [
+   {
+    "match": "preface",
+    "name": "preface"
+   },
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "part[.~=^PREMIÈRE]",
+    "name": "part_1"
+   },
+   {
+    "match": "part[.~=^DEUXIÈME]",
+    "name": "part_2"
+   },
+   {
+    "match": "part[.~=^TROISIEME]",
+    "name": "part_3"
+   },
+   {
+    "match": "tit",
+    "kind": "tit",
+    "id": ".",
+    "re": "^\\s*(?:SOUS-TITRE|TITRE|CHAPITRE) ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": ".",
+    "re": "^\\s*(?:SOUS-TITRE|TITRE|CHAPITRE) ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": ".",
+    "re": "^\\s*(?:SOUS-TITRE|TITRE|CHAPITRE) ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "decree/art",
+    "kind": "art",
+    "id": ".",
+    "re": "^\\s*Article (\\d+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": ".",
+    "re": "^\\s*Article (\\d+)"
+   },
+   {
+    "match": "decree/signature",
+    "name": "conclusions",
+    "nest": true
+   },
+   {
+    "match": "conclusions",
+    "name": "conclusions"
+   },
+   {
+    "match": "decree",
+    "name": "decree_D-2025-176"
+   }
+  ],
+  "roles": [
+   {
+    "match": "header",
+    "role": "out",
+    "why": "running header of the gazette, with the page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "front and back pages of the gazette issue: masthead, address, subscription and advertising prices, printer"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents of the issue"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "parthead",
+    "role": "head",
+    "split": "^((?:PREMIÈRE|DEUXIÈME|TROISIEME) (?:PARTIE|PARUE)) ?: ?(.*)$"
+   },
+   {
+    "match": "tithead",
+    "role": "head",
+    "split": "^(TITRE [IVX]+) ?: ?(.*)$"
+   },
+   {
+    "match": "sechead",
+    "role": "head",
+    "split": "^(SOUS-TITRE [IVX]+) ?: ?(.*)$"
+   },
+   {
+    "match": "chaphead",
+    "role": "head",
+    "split": "^(CHAPITRE [IVX]+) ?: ?(.*)$"
+   },
+   {
+    "match": "part/cont/t",
+    "role": "heading"
+   },
+   {
+    "match": "part/cont",
+    "role": "heading"
+   },
+   {
+    "match": "part/line",
+    "role": "heading"
+   },
+   {
+    "match": "tit/cont/t",
+    "role": "heading"
+   },
+   {
+    "match": "tit/cont",
+    "role": "heading"
+   },
+   {
+    "match": "tit/line",
+    "role": "heading"
+   },
+   {
+    "match": "sec/cont/t",
+    "role": "heading"
+   },
+   {
+    "match": "sec/cont",
+    "role": "heading"
+   },
+   {
+    "match": "sec/line",
+    "role": "heading"
+   },
+   {
+    "match": "chap/cont/t",
+    "role": "heading"
+   },
+   {
+    "match": "chap/cont",
+    "role": "heading"
+   },
+   {
+    "match": "chap/line",
+    "role": "heading"
+   },
+   {
+    "match": "lead/cont/t",
+    "role": "heading"
+   },
+   {
+    "match": "lead/cont",
+    "role": "heading"
+   },
+   {
+    "match": "lead/line",
+    "role": "heading"
+   },
+   {
+    "match": "titlehead",
+    "role": "heading"
+   },
+   {
+    "match": "preamblehead",
+    "role": "heading"
+   },
+   {
+    "match": "decreehead",
+    "role": "out",
+    "why": "section label of the gazette above the decree"
+   },
+   {
+    "match": "decreetitle",
+    "role": "heading"
+   },
+   {
+    "match": "cont/t",
+    "role": "text"
+   },
+   {
+    "match": "arthead0/t",
+    "role": "text"
+   },
+   {
+    "match": "cont",
+    "role": "heading"
+   },
+   {
+    "match": "arthead0",
+    "role": "heading"
+   },
+   {
+    "match": "arthead",
+    "role": "text"
+   },
+   {
+    "match": "closing",
+    "role": "text"
+   },
+   {
+    "match": "signed",
+    "role": "text"
+   },
+   {
+    "match": "line",
+    "role": "text"
+   }
+  ],
+  "clean": [
+   {
+    "re": "(?<=[^\\W\\d_])(?<!cinquante)(?<!Sous)- +(?=[^\\W\\d_])",
+    "why": "hyphen of a word cut at the end of a printed line, left in the text by the PDF"
+   },
+   {
+    "re": "(?<=cinquante-) +|(?<=Sous-) +",
+    "why": "space inside a compound word cut at the end of a printed line"
+   }
+  ]
+ }
+}

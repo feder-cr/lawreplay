@@ -1,0 +1,17 @@
+{
+ "state": "Mali",
+ "language": "fr",
+ "publisher": "Secrétariat Général du Gouvernement (Journal officiel de la République du Mali)",
+ "site": "https://sgg-mali.ml",
+ "laws": "https://sgg-mali.ml/fr/journal-officiel/le-journal-officiel.html",
+ "act": "Constitution de la République du Mali (2023)",
+ "sample": "https://sgg-mali.ml/JO/2023/mali-jo-2023-13-sp-2.pdf",
+ "has": "La présente Constitution sera soumise au référendum. Au cas où elle recueille la majorité des suffrages exprimés",
+ "past": "none",
+ "official": "Special issue of the Journal officiel of 22 July 2023, with the decree promulgating the Constitution and its full text.",
+ "gazette": {
+  "name": "Journal officiel de la République du Mali",
+  "site": "https://sgg-mali.ml"
+ },
+ "note": "PDF with a text layer: the Constitution of 2023 as published. No consolidated version of it is known on the site."
+}

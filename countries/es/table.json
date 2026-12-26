@@ -1,0 +1,25 @@
+{
+ "country": "es", "name": "Spain", "language": "es",
+ "publisher": "Agencia Estatal Boletín Oficial del Estado", "site": "https://www.boe.es/datosabiertos/",
+ "official": "The gazette (BOE) is authentic; the consolidated text is for information.",
+ "acts": [
+  {"key": "constitucion", "id": "https://www.boe.es/eli/es/c/1978/12/27/(1)", "same_as": ["BOE-A-1978-31229"], "title": "Constitución Española", "enacted": "1978-12-27"},
+  {"key": "ley-19-2013-transparencia", "id": "https://www.boe.es/eli/es/l/2013/12/09/19", "same_as": ["BOE-A-2013-12887"], "title": "Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno", "enacted": "2013-12-09"}
+ ],
+ "read": {
+  "format": "xml",
+  "blocks": ["p", "tr", "li"], "spaced": ["td", "th"],
+  "provisions": [
+   {"match": "bloque[@tipo=precepto]", "kind": "art", "id": "@titulo", "re": "^Art[ií]culo ([^.]+)"},
+   {"match": "bloque", "id": "@id"}
+  ],
+  "versions": [{"match": "bloque/version", "from": "@fecha_vigencia", "published": "@fecha_publicacion", "by": "@id_norma"}],
+  "roles": [
+   {"match": "response/status", "role": "out", "why": "service message"},
+   {"match": "p[@class=articulo]", "role": "head", "split": "^(Art[ií]culo [^.]+\\.?)\\s*(.*)$"},
+   {"match": "p[@class^=nota_pie]", "role": "out", "why": "editorial note", "keep": true},
+   {"match": "blockquote[@class=soloTexto]", "role": "out", "why": "editorial note", "keep": true},
+   {"match": "version", "role": "text"}
+  ]
+ }
+}

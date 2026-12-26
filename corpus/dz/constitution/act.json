@@ -1,0 +1,44 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://cour-constitutionnelle.dz/2026/03/28/constitution-revisee-en-2026/",
+ "title": "Constitution de la République algérienne démocratique et populaire",
+ "country": "dz",
+ "language": "fr",
+ "publisher": "Cour constitutionnelle",
+ "site": "https://cour-constitutionnelle.dz",
+ "official": "The Constitutional Court's French web page of the constitution as amended by law 26-04. The authentic text is the one of the Journal officiel (joradp.dz).",
+ "known_errors": [
+  {
+   "at": "art_47",
+   "why": "The Court's web page lacks the last sentence, 'La loi punit toute violation des droits sus-mentionnés.': it prints it at the end of Article 48. The Court's PDF of the same text and the 2020 gazette end Article 47 with it."
+  },
+  {
+   "at": "art_122",
+   "why": "The Court's web page lacks the last sentence, 'Nul ne peut exercer plus de deux mandats parlementaires consécutifs ou séparés.': it prints it at the end of Article 123. The Court's PDF and the 2020 gazette end Article 122 with it."
+  },
+  {
+   "at": "art_81",
+   "why": "The Court's page and PDF read 'à l'intimité' where the 2020 gazette reads 'à la vie privée'; law 26-04 did not amend this article. Smaller differences of one or two words from the gazette were also seen in Articles 34, 46, 127, 152, 156, 183, 190 and 205."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "f21718362647a426",
+ "print": {
+  "day": "2026-12-26",
+  "words": "c82b5a82f21a5095a64f037ae10b7b796d75f96bb02ea35205b316de498e22ec",
+  "exact": "86e910fb6706d735fac4933e4eb698b54d6716f7a5d9c459d016d2ceddae8d40",
+  "provisions": 259
+ }
+}

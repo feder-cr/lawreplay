@@ -1,0 +1,17 @@
+{
+ "state": "Serbia",
+ "language": "sr",
+ "publisher": "Constitutional Court of the Republic of Serbia (Ustavni sud)",
+ "site": "https://www.ustavni.sud.rs",
+ "laws": "https://www.pravno-informacioni-sistem.rs",
+ "act": "Ustav Republike Srbije (Službeni glasnik RS, br. 98/2006 i 115/2021)",
+ "sample": "https://www.ustavni.sud.rs/ustav-rs-i-propisi/ustav-republike-srbije?lang_type=lat",
+ "has": "Ovaj ustav stupa na snagu danom proglašenja u Narodnoj skupštini.",
+ "past": "some",
+ "official": "The Court's HTML page of the consolidated text with amendments I to XXIX (2022); the authentic text is the one in Službeni glasnik RS.",
+ "gazette": {
+  "name": "Službeni glasnik Republike Srbije",
+  "site": "https://www.pravno-informacioni-sistem.rs"
+ },
+ "note": "HTML, open to programs; robots.txt closes the Court's PDF. The Electoral Commission's PDF on parlament.gov.rs is the 2006 text, without the 2022 amendments."
+}

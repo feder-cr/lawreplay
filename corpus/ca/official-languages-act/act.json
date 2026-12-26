@@ -1,0 +1,55 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://laws-lois.justice.gc.ca/eng/acts/O-3.01/",
+ "title": "Official Languages Act",
+ "country": "ca",
+ "language": "en",
+ "publisher": "Department of Justice Canada",
+ "site": "https://github.com/justicecanada/laws-lois-xml",
+ "licence": "Open Government Licence - Canada (LICENSE.md of the publisher's repository)",
+ "official": "A consolidated act published by the Minister of Justice is evidence of the act and of its contents; where it differs from the original act or an amendment, the original prevails (Legislation Revision and Consolidation Act, s. 31).",
+ "same_as": [
+  "R.S.C., 1985, c. 31 (4th Supp.)"
+ ],
+ "enacted": "1988-07-28",
+ "dates": "A change made after the first version read starts, for a section or a schedule, on the day the publisher says it was last amended (the day the amendment came into force) and, for a heading, on the day its present form came into force. Everything else starts on the day to which the version that first says it is current, not on its day of effect.",
+ "gaps": [
+  {
+   "why": "sections that only amended or repealed other acts (94 to 103 among them) are not reprinted: the publisher prints [Amendments], [Amendment] or [Repeal] in their place"
+  },
+  {
+   "from": "1988-09-15",
+   "to": "2019-06-21",
+   "why": "the publisher's repository starts with the text current to 21 June 2019: earlier changes appear there"
+  },
+  {
+   "from": "2019-06-21",
+   "to": "2026-11-29",
+   "why": "only the eight past versions that the repository has: a text that was changed twice between two of them shows the second change only"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2019-06-21",
+  "to": "2026-11-19",
+  "days": 7
+ },
+ "causes": {
+  "changes": 79,
+  "words": 79,
+  "named": 75
+ },
+ "index": {
+  "listed": 129,
+  "in_force": 127,
+  "gone": 2
+ },
+ "notes": 103,
+ "method": "1085a947ceada78c",
+ "print": {
+  "day": "2026-11-19",
+  "words": "4c4a2b771079b63b25468cc9a691109c67b792983815560f1fe3de35b6732eb1",
+  "exact": "30aa4e094bf322c43adb1cb9a6862552df7b6b53f0c7d0f1b77dab1670d0d879",
+  "provisions": 161
+ }
+}

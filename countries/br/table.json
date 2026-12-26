@@ -1,0 +1,84 @@
+{
+ "country": "br", "name": "Brazil", "language": "pt",
+ "publisher": "Congresso Nacional", "site": "https://normas.leg.br/", "licence": "CC BY 4.0",
+ "official": "The gazette (Diário Oficial da União) is authentic; the text of this service has no official legal value.",
+ "acts": [
+  {"key": "constituicao", "id": "urn:lex:br:federal:constituicao:1988-10-05;1988", "same_as": ["https://normas.leg.br/?urn=urn:lex:br:federal:constituicao:1988-10-05;1988"], "title": "Constituição da República Federativa do Brasil", "enacted": "1988-10-05", "published": "1988-10-05", "dates": "enacted",
+   "gaps": [{"why": "the transitional provisions (ADCT) are a separate document of the publisher, urn:lex:br:federal:ato.disposicoes.constitucionais.transitorias:1988-10-05;1988, and are not in this record"}],
+   "known_errors": [{"at": "art100_par1", "why": "the publisher's data has no version for Emenda Constitucional 136/2025, so the record still reads `2 de abril` where the amendment, and the publisher's own current text, read `1º de fevereiro`"}]},
+  {"key": "lei-13709-2018", "id": "urn:lex:br:federal:lei:2018-08-14;13709", "same_as": ["https://normas.leg.br/?urn=urn:lex:br:federal:lei:2018-08-14;13709"], "title": "Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais)", "enacted": "2018-08-14", "published": "2018-08-15", "dates": "enacted",
+   "known_errors": [{"at": "art55-3_cpt_inc5-2mpv-1317-2025-09-17", "why": "art. 55-C V-B is in force twice: the publisher does not close the one inserted by MP 1.317/2025 when Lei 15.352/2026 inserts it again"}]}
+ ],
+ "read": {
+  "format": "json",
+  "blocks": ["lx:p"],
+  "provisions": [
+   {"match": "hasPart", "id": "legislationIdentifier", "re": "!(.+)$", "maybe": true}
+  ],
+  "versions": [
+   {"match": "hasPart/workExample", "from": "legislationDate", "by": "@by"}
+  ],
+  "roles": [
+   {"match": "hasPart/workExample/legislationType[.~=(^|, )(Repeal|Suppression|Suppression_By_Moviment)_Version]", "role": "gone", "why": "repeal notice"},
+   {"match": "hasPart/workExample/text[.~=^\\((Revogad|Suprimid|Reposicionad)(o|a)\\)$]", "role": "gone", "why": "repeal notice"},
+   {"match": "hasPart/workExample/name", "role": "num"},
+   {"match": "hasPart[@kind~=^(titulo|capitulo|secao|subsecao)$]/workExample/text", "role": "heading"},
+   {"match": "hasPart/workExample/text", "role": "text"},
+
+   {"match": "hasPart/workExample/publisherNote", "role": "out", "why": "editorial note", "keep": true},
+   {"match": "hasPart/workExample/@reverse", "role": "out", "why": "links to other acts"},
+   {"match": "hasPart/workExample/legislationConsolidates", "role": "out", "why": "name of the amending act, read as `by`"},
+   {"match": "hasPart/workExample/additionalType", "role": "out", "why": "metadata"},
+   {"match": "hasPart/workExample/@id", "role": "out", "why": "metadata"},
+   {"match": "hasPart/workExample/@type", "role": "out", "why": "metadata"},
+   {"match": "hasPart/workExample/legislationType", "role": "out", "why": "metadata"},
+   {"match": "hasPart/workExample/legislationIdentifier", "role": "out", "why": "metadata"},
+   {"match": "hasPart/workExample/legislationDate", "role": "out", "why": "metadata"},
+   {"match": "hasPart/workExample/legislationLegalForce", "role": "out", "why": "metadata"},
+   {"match": "hasPart/workExample/temporalCoverage", "role": "out", "why": "metadata"},
+
+   {"match": "hasPart/@reverse", "role": "out", "why": "links to other acts"},
+   {"match": "hasPart/citation", "role": "out", "why": "links to other acts"},
+   {"match": "hasPart/mentions", "role": "out", "why": "links to other acts"},
+   {"match": "hasPart/@id", "role": "out", "why": "metadata"},
+   {"match": "hasPart/@type", "role": "out", "why": "metadata"},
+   {"match": "hasPart/legislationType", "role": "out", "why": "metadata"},
+   {"match": "hasPart/legislationIdentifier", "role": "out", "why": "metadata"},
+   {"match": "hasPart/legislationDate", "role": "out", "why": "metadata"},
+   {"match": "hasPart/legislationLegalForce", "role": "out", "why": "metadata"},
+   {"match": "hasPart/temporalCoverage", "role": "out", "why": "metadata"},
+
+   {"match": "json/@context", "role": "out", "why": "metadata"},
+   {"match": "json/@id", "role": "out", "why": "metadata"},
+   {"match": "json/@type", "role": "out", "why": "metadata"},
+   {"match": "json/@reverse", "role": "out", "why": "links to other acts"},
+   {"match": "json/legislationAmends", "role": "out", "why": "links to other acts"},
+   {"match": "json/legislationRepeals", "role": "out", "why": "links to other acts"},
+   {"match": "json/legislationSucceeds", "role": "out", "why": "links to other acts"},
+   {"match": "json/legislationSourceProcess", "role": "out", "why": "the bill the act comes from"},
+   {"match": "json/mentions", "role": "out", "why": "links to other acts"},
+   {"match": "json/sameAs", "role": "out", "why": "links to other copies"},
+   {"match": "json/encoding", "role": "out", "why": "list of other copies"},
+   {"match": "json/name", "role": "out", "why": "the publisher's label for the act"},
+   {"match": "json/headline", "role": "out", "why": "the publisher's label for the act"},
+   {"match": "json/alternateName", "role": "out", "why": "the publisher's label for the act"},
+   {"match": "json/abstract", "role": "out", "why": "the publisher's summary"},
+   {"match": "json/about", "role": "out", "why": "subject index"},
+   {"match": "json/keywords", "role": "out", "why": "subject index"},
+   {"match": "json/inLanguage", "role": "out", "why": "metadata"},
+   {"match": "json/license", "role": "out", "why": "metadata"},
+   {"match": "json/sdLicense", "role": "out", "why": "metadata"},
+   {"match": "json/sdPublisher", "role": "out", "why": "metadata"},
+   {"match": "json/sdDatePublished", "role": "out", "why": "metadata"},
+   {"match": "json/publisher", "role": "out", "why": "metadata"},
+   {"match": "json/legislationPassedBy", "role": "out", "why": "metadata"},
+   {"match": "json/legislationJurisdiction", "role": "out", "why": "metadata"},
+   {"match": "json/spatialCoverage", "role": "out", "why": "metadata"},
+   {"match": "json/legislationType", "role": "out", "why": "metadata"},
+   {"match": "json/legislationIdentifier", "role": "out", "why": "metadata"},
+   {"match": "json/legislationDate", "role": "out", "why": "metadata"},
+   {"match": "json/datePublished", "role": "out", "why": "metadata"},
+   {"match": "json/dateModified", "role": "out", "why": "metadata"}
+  ]
+ }
+}

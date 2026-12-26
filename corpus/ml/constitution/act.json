@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://sgg-mali.ml/JO/2023/mali-jo-2023-13-sp-2.pdf",
+ "title": "Constitution de la République du Mali",
+ "country": "ml",
+ "language": "fr",
+ "publisher": "Secrétariat Général du Gouvernement (Journal officiel de la République du Mali)",
+ "site": "https://sgg-mali.ml",
+ "official": "Special issue of the Journal officiel of 22 July 2023, with the decree that promulgates the Constitution and its full text.",
+ "enacted": "2023-07-22",
+ "published": "2023-07-22",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "f7a992e1e4d98609",
+ "print": {
+  "day": "2026-12-26",
+  "words": "680dfd2e446493ef3ed852cd6ea33be7e607b46cb951e43e261db35b47d8e513",
+  "exact": "b00d49a62972fb9964208a9c45c2dad3cf0ca37b459e6aff7df40ecd65b3d751",
+  "provisions": 224
+ }
+}

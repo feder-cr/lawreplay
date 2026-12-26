@@ -1,0 +1,438 @@
+{
+ "country": "gt",
+ "name": "Guatemala",
+ "language": "es",
+ "publisher": "Secretaría Técnica del Consejo Nacional de Seguridad",
+ "site": "https://stcns.gob.gt",
+ "official": "Not the Diario de Centro América: a state body's edition of the Constitution of 1985 with the reforms approved on 17 November 1993 in the text.",
+ "acts": [
+  {
+   "key": "constitucion",
+   "id": "https://stcns.gob.gt/wp-content/uploads/2025/10/Constitucion-Politica-Guatemala.pdf",
+   "url": "https://stcns.gob.gt/wp-content/uploads/2025/10/Constitucion-Politica-Guatemala.pdf",
+   "title": "Constitución Política de la República de Guatemala",
+   "enacted": "1985-05-31",
+   "published": "1985-06-03",
+   "has": "Publicado en el Diario Oficial de fecha 3 de junio de 1985, en Tomo 226, Diario 41, página 897."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page/line[@running]",
+    "as": "running"
+   },
+   {
+    "name": "page/line[@size=7]",
+    "as": "header"
+   },
+   {
+    "name": "page[@n=1]/line",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n~=^(2|3)$]/line",
+    "as": "toc"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line",
+    "as": "artline",
+    "re": "^Artículo \\d+[o°]?\\."
+   },
+   {
+    "name": "line[@size=12][@bold]",
+    "as": "titlehead",
+    "re": "^TÍTULO [IVXL]+$"
+   },
+   {
+    "name": "line[@size=12][@bold]",
+    "as": "transhead",
+    "re": "^TITULO VIII$"
+   },
+   {
+    "name": "line[@size=12][@bold]",
+    "as": "chapterhead",
+    "re": "^CAPÍTULO ([IVXL]+|ÚNICO)$"
+   },
+   {
+    "name": "line[@size=12][@bold]",
+    "as": "sectionhead",
+    "re": "^SECCIÓN \\S+$"
+   },
+   {
+    "name": "line[@size=12][@bold]",
+    "as": "headline"
+   },
+   {
+    "name": "line",
+    "as": "signhead",
+    "re": "^DADO EN EL SALÓN"
+   },
+   {
+    "name": "line[@x~=^(174|175)$]",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "as": "first",
+    "re": "^([a-zñ]( bis)?\\)|\\d+\\))"
+   },
+   {
+    "name": "line[@x~=^(197|198|199|200|201)$][@gap~=^(17|18|19|(2|3)\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "line[@x~=^(197|198|199|200|201)$][@gap~=^-]",
+    "as": "first",
+    "re": "^[A-ZÁÉÍÓÚ]"
+   },
+   {
+    "name": "line[@size~=^(12|16)$]",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "as": "first",
+    "re": "^([A-ZÁÉÍÓÚÑ\\- ]+,$|Presidente|Diputado|Primer|Segundo|Tercer|Cuarto|Quinto|Sexto|Publicado en el Diario Oficial)"
+   },
+   {
+    "mark": "line[.~=–$]",
+    "re": "[\\s\\S]*",
+    "as": "cutall"
+   },
+   {
+    "mark": "line[.~=–$]",
+    "re": "[\\s\\S]*\\w(?=–\\n$)",
+    "as": "stem"
+   },
+   {
+    "mark": "artline[.~=–$]",
+    "re": "[\\s\\S]*",
+    "as": "cutall"
+   },
+   {
+    "mark": "artline[.~=–$]",
+    "re": "[\\s\\S]*\\w(?=–\\n$)",
+    "as": "stem"
+   },
+   {
+    "mark": "first[.~=–$]",
+    "re": "[\\s\\S]*",
+    "as": "cutall"
+   },
+   {
+    "mark": "first[.~=–$]",
+    "re": "[\\s\\S]*\\w(?=–\\n$)",
+    "as": "stem"
+   },
+   {
+    "name": "stem/cutall",
+    "as": "part"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "title"
+     },
+     {
+      "match": "transhead",
+      "as": "trans"
+     },
+     {
+      "match": "signhead",
+      "as": "signatures"
+     }
+    ]
+   },
+   {
+    "group": [
+     "title",
+     "trans"
+    ],
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "sectionhead",
+      "as": "section"
+     }
+    ]
+   },
+   {
+    "group": [
+     "title",
+     "trans",
+     "chapter",
+     "section"
+    ],
+    "starts": [
+     {
+      "match": "artline",
+      "as": "art"
+     },
+     {
+      "match": "chapter",
+      "as": "stop"
+     },
+     {
+      "match": "section",
+      "as": "stop"
+     }
+    ]
+   },
+   {
+    "unwrap": "stop"
+   },
+   {
+    "group": [
+     "top",
+     "art",
+     "signatures"
+    ],
+    "starts": [
+     {
+      "match": "artline",
+      "as": "p"
+     },
+     {
+      "match": "first",
+      "as": "p"
+     },
+     {
+      "match": "headline",
+      "as": "p"
+     }
+    ]
+   },
+   {
+    "mark": "art",
+    "re": "Artículo 256\\.[\\s\\S]*?\\)\\.",
+    "as": "repealed"
+   },
+   {
+    "mark": "art",
+    "re": "Artículo \\d+[o°]?\\.",
+    "as": "no"
+   },
+   {
+    "mark": "art",
+    "re": "Artículo 192\\. Falta del Vicepresidente",
+    "as": "headpart"
+   },
+   {
+    "mark": "art",
+    "re": "Artículo 195\\. Consejo de Ministros y su responsabilidad",
+    "as": "headpart"
+   },
+   {
+    "mark": "art",
+    "re": "Artículo (?!192\\.|195\\.|256\\.|2(3|4)\\. Para la adecuación|25\\. Las disposiciones contenidas|26\\. A más tardar|27\\. Con el objeto)\\d+[o°]?\\.\\s*[^.]+\\.",
+    "as": "headpart"
+   },
+   {
+    "mark": "titlehead",
+    "re": "TÍTULO [IVXL]+",
+    "as": "no"
+   },
+   {
+    "mark": "transhead",
+    "re": "TITULO [IVXL]+",
+    "as": "no"
+   },
+   {
+    "mark": "chapterhead",
+    "re": "CAPÍTULO ([IVXL]+|ÚNICO)",
+    "as": "no"
+   },
+   {
+    "mark": "sectionhead",
+    "re": "SECCIÓN \\S+",
+    "as": "no"
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "title",
+    "kind": "tit",
+    "id": "titlehead/no",
+    "re": "([IVXL]+)$"
+   },
+   {
+    "match": "trans",
+    "kind": "tit",
+    "id": "transhead/no",
+    "re": "([IVXL]+)$"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead/no",
+    "re": "([IVXL]+|ÚNICO)$",
+    "nest": true
+   },
+   {
+    "match": "section",
+    "kind": "sec",
+    "id": "sectionhead/no",
+    "re": "(\\S+)$",
+    "nest": true
+   },
+   {
+    "match": "trans//art",
+    "kind": "art",
+    "id": "headpart/no",
+    "re": "(\\d+)",
+    "nest": true,
+    "maybe": true
+   },
+   {
+    "match": "trans//art",
+    "kind": "art",
+    "id": "no",
+    "re": "(\\d+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "headpart/no",
+    "re": "(\\d+)",
+    "maybe": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "signatures",
+    "name": "signatures"
+   }
+  ],
+  "roles": [
+   {
+    "match": "running",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "running head of the edition: the act's title at the top of each page"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "cover of the edition"
+   },
+   {
+    "match": "toc",
+    "role": "out",
+    "why": "table of contents of the edition"
+   },
+   {
+    "match": "cutall",
+    "role": "out",
+    "why": "dash the edition prints where it cuts a word at the end of a line"
+   },
+   {
+    "match": "no/repealed",
+    "role": "num"
+   },
+   {
+    "match": "repealed",
+    "role": "gone"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "headpart",
+    "role": "heading"
+   },
+   {
+    "match": "titlehead",
+    "role": "heading"
+   },
+   {
+    "match": "chapterhead",
+    "role": "heading"
+   },
+   {
+    "match": "sectionhead",
+    "role": "heading"
+   },
+   {
+    "match": "transhead",
+    "role": "heading"
+   },
+   {
+    "match": "title/headline",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/headline",
+    "role": "heading"
+   },
+   {
+    "match": "section/headline",
+    "role": "heading"
+   },
+   {
+    "match": "trans/headline",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "title",
+    "role": "text"
+   },
+   {
+    "match": "chapter",
+    "role": "text"
+   },
+   {
+    "match": "section",
+    "role": "text"
+   },
+   {
+    "match": "trans",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "signatures",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ]
+ }
+}

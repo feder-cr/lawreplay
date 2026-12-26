@@ -1,0 +1,233 @@
+{
+ "country": "kh",
+ "name": "Cambodia",
+ "language": "en",
+ "publisher": "Secretariat General of the Senate",
+ "site": "https://lib.ncdd.gov.kh",
+ "official": "The English translation of the Secretariat General of the Senate (2008 edition), in the library of the government's committee for sub-national development. Only the Khmer text is authentic.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://lib.ncdd.gov.kh/storage/app/public/library_backend/CAT_1241_1/2008-Cambodia-Constitution-EN.pdf",
+   "url": "https://lib.ncdd.gov.kh/storage/app/public/library_backend/CAT_1241_1/2008-Cambodia-Constitution-EN.pdf",
+   "title": "Constitution of the Kingdom of Cambodia",
+   "enacted": "1993-09-21",
+   "has": "shall come into force from the beginning of this current legislature and onward",
+   "outdated": "This is an English translation that stops at the amendment of February 2008: later amendments, among them that of article 33 of July 2025, are not in it.",
+   "gaps": [
+    {
+     "why": "The annexes that the constitution names (in articles 6 and 82, on the flag, the anthem, the coat of arms and the oaths) are not printed."
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2|3)$]/line",
+    "as": "cover"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^CHAPTER [IVXL]+$",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^(?:New )?Article \\d+",
+    "as": "articlehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Additional Provisions to the Constitution$",
+    "as": "annexhead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^This law is adopted by the National",
+    "as": "closing"
+   },
+   {
+    "name": "line[@gap~=^(17|18|19|2\\d|3\\d|4\\d|5\\d|6\\d)$]",
+    "re": "^(?!Cambodia\\.$)[A-Z(\"\\-]",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "re": "^(If the President of the Senate cannot|Marriage shall be conducted|The Members may be re-elected)",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "re": "^WE, THE PEOPLE OF CAMBODIA",
+    "as": "first"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "annexhead",
+      "as": "annex"
+     }
+    ]
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     },
+     {
+      "match": "articlehead",
+      "as": "art"
+     },
+     {
+      "match": "annex",
+      "as": "tail"
+     }
+    ]
+   },
+   {
+    "group": "annex",
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "art"
+     },
+     {
+      "match": "closing",
+      "as": "end"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "art",
+     "end"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead",
+    "re": "([IVXL]+)$"
+   },
+   {
+    "match": "annex/art",
+    "kind": "art",
+    "nest": true,
+    "id": "articlehead",
+    "re": "Article (\\d+)"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "articlehead",
+    "re": "Article (\\d+)"
+   },
+   {
+    "match": "annex",
+    "name": "annex"
+   }
+  ],
+  "roles": [
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "cover and foreword of the Senate's edition"
+   },
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "line[.~=^\\*+$]",
+    "role": "out",
+    "why": "ornament"
+   },
+   {
+    "match": "articlehead",
+    "role": "num"
+   },
+   {
+    "match": "chapterhead",
+    "role": "num"
+   },
+   {
+    "match": "chapter/*[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "top//*[@bold][.~=^(CONSTITUTION|OF|THE KINGDOM OF CAMBODIA)]",
+    "role": "heading"
+   },
+   {
+    "match": "annex/annexhead",
+    "role": "heading"
+   },
+   {
+    "match": "annex/*[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "end",
+    "role": "text"
+   },
+   {
+    "match": "annex",
+    "role": "text"
+   },
+   {
+    "match": "chapter",
+    "role": "text"
+   }
+  ],
+  "clean": [
+   {
+    "re": "(?i)\\s*\\((?:as amended|previously)[^)]*\\)+",
+    "why": "the Senate's note on the amendment or the former number of the article",
+    "keep": true
+   }
+  ],
+  "blocks": [
+   "p",
+   "end"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "articlehead",
+   "chapterhead",
+   "annexhead",
+   "closing"
+  ]
+ }
+}

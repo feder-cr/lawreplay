@@ -1,0 +1,16 @@
+{
+ "state": "Cameroon",
+ "language": "fr",
+ "publisher": "Conseil constitutionnel du Cameroun",
+ "site": "https://conseilconstitutionnel.cm",
+ "laws": "https://www.prc.cm/fr/actualites/actes/lois",
+ "act": "Constitution de la République du Cameroun",
+ "sample": "https://conseilconstitutionnel.cm/constitution/",
+ "has": "La présente loi sera enregistrée et publiée au Journal officiel de la République du Cameroun en français et en anglais.",
+ "past": "none",
+ "official": "The Constitutional Council's web page of the Constitution.",
+ "gazette": {
+  "name": "Journal officiel de la République du Cameroun"
+ },
+ "note": "The Presidency publishes the constitutional laws of 1996 and 2008 only as scans."
+}

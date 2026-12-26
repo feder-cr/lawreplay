@@ -1,0 +1,14 @@
+{
+ "state": "New Zealand",
+ "language": "en",
+ "publisher": "Parliamentary Counsel Office (legislation.govt.nz)",
+ "site": "https://www.legislation.govt.nz",
+ "laws": "https://www.legislation.govt.nz/",
+ "act": "Constitution Act 1986",
+ "official": "The official legislation site of New Zealand.",
+ "gazette": {
+  "name": "New Zealand Gazette",
+  "site": "https://gazette.govt.nz"
+ },
+ "note": "Pages, /developer-api included, answer HTTP 202 with an empty body to programs. Constitution Act: /act/public/1986/114/en/latest/"
+}

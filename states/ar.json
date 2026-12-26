@@ -1,0 +1,17 @@
+{
+ "state": "Argentina",
+ "language": "es",
+ "publisher": "Infoleg, Información Legislativa (Argentine government)",
+ "site": "https://www.argentina.gob.ar/normativa",
+ "laws": "https://www.argentina.gob.ar/normativa",
+ "act": "Constitución de la Nación Argentina",
+ "sample": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/804/norma.htm",
+ "has": "administrando justicia bien y legalmente, y en conformidad a lo que",
+ "past": "none",
+ "official": "Official text of the National Constitution, published by Law 24.430 (Infoleg).",
+ "gazette": {
+  "name": "Boletín Oficial de la República Argentina",
+  "site": "https://www.boletinoficial.gob.ar"
+ },
+ "note": "Each norm has a page at argentina.gob.ar/normativa/nacional/norma-<n>."
+}

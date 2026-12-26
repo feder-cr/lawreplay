@@ -1,0 +1,35 @@
+{
+ "lawreplay": "0.1",
+ "id": "http://www.legislation.gov.uk/id/ukpga/1998/42",
+ "title": "Human Rights Act 1998",
+ "country": "gb",
+ "language": "en",
+ "publisher": "The National Archives",
+ "site": "https://www.legislation.gov.uk/",
+ "official": "The revised text is the government's own, but the text as enacted prevails.",
+ "enacted": "1998-11-09",
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1998-11-09",
+  "to": "2026-11-17",
+  "days": 24
+ },
+ "causes": {
+  "changes": 81,
+  "words": 81,
+  "named": 40
+ },
+ "index": {
+  "listed": 25,
+  "in_force": 25,
+  "gone": 0
+ },
+ "notes": 0,
+ "method": "778b415ff7c179ad",
+ "print": {
+  "day": "2026-11-17",
+  "words": "440a7919c2ad98e0d748c26410d3e997f18053ef4b7a1ced2cff00f42f4f28b3",
+  "exact": "81c046d182d5ef750f1233ff304d141891da653ba0c78398f6ebe88f700fff6c",
+  "provisions": 49
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "state": "Comoros",
+ "publisher": "Ministry of Justice, Islamic Affairs and Public Service of the Comoros (Législation et textes officiels)",
+ "site": "https://justice.gouv.km",
+ "laws": "https://justice.gouv.km/legislation-et-textes-officiels/",
+ "past": "none",
+ "gazette": {
+  "name": "Journal officiel de l'Union des Comores"
+ },
+ "note": "Each text has a page under /texte/ and a PDF under /wp-content/uploads/. The site search for 'constitution' returns nothing."
+}

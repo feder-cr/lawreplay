@@ -1,0 +1,19 @@
+{
+ "state": "Liechtenstein",
+ "language": "de",
+ "publisher": "Landesverwaltung des Fürstentums Liechtenstein (Lilex, konsolidiertes Recht)",
+ "site": "https://www.gesetze.li",
+ "laws": "https://www.gesetze.li/konso",
+ "act": "Verfassung des Fürstentums Liechtenstein vom 5. Oktober 1921 (LR 101)",
+ "sample": "https://www.gesetze.li/konso/html/1921015000?version=45&search_text=&search_loc=",
+ "has": "Mit der Durchführung dieser Verfassung ist Meine Regierung betraut.",
+ "past": "some",
+ "then": "https://www.gesetze.li/konso/html/1921015000?version=44&search_text=&search_loc=",
+ "then_has": "Das Fürstentum Liechtenstein ist ein Staatsverband von zwei Landschaften mit elf Gemeinden.",
+ "official": "Consolidated texts (Lilex) serve information only and have no legal effect; the Landesgesetzblatt is the gazette.",
+ "gazette": {
+  "name": "Liechtensteinisches Landesgesetzblatt",
+  "site": "https://www.gesetze.li"
+ },
+ "note": "Version list: https://www.gesetze.li/konso/1921015000; /konso/1921015000/meta lists the LGBl of each version. Whole text: /konso/html/1921015000?version=N, PDF: /konso/pdf/1921015000?version=N. Dated versions go back to 1921 for the constitution, to October 2009 for the Gemeindegesetz of 1996."
+}

@@ -1,0 +1,15 @@
+{
+ "state": "Fiji",
+ "language": "en",
+ "publisher": "Laws of Fiji (laws.gov.fj)",
+ "site": "https://www.laws.gov.fj",
+ "laws": "https://www.laws.gov.fj/consolidated-law",
+ "act": "Constitution of the Republic of Fiji",
+ "sample": "https://www.laws.gov.fj/api/retrieve_constitution",
+ "has": "accept, hear or determine any proceeding which had been terminated under the Administration of Justice Decree 2009",
+ "official": "Laws of Fiji site; its constitution page offers the Constitution as PDF in English, iTaukei and Hindi.",
+ "gazette": {
+  "name": "Government of Fiji Gazette"
+ },
+ "note": "sample is JSON: English_PDFFile holds the English PDF as base64, and `has` is a phrase of that PDF. The site is a JavaScript app; API base https://www.laws.gov.fj/api."
+}

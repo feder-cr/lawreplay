@@ -1,0 +1,38 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.parlamento.gw/leis/constituicao/constituicao-da-republica",
+ "title": "Constituição da República da Guiné-Bissau",
+ "country": "gw",
+ "language": "pt",
+ "publisher": "Assembleia Nacional Popular",
+ "site": "https://www.parlamento.gw",
+ "official": "Web page of the National People's Assembly with the text approved on 27 November 1996.",
+ "enacted": "1996-11-27",
+ "outdated": "This is the constitution of 1996. A new constitution was approved in 2026 (by referendum on 30 August 2026, as the press reports); no official copy of it was found online.",
+ "known_errors": [
+  {
+   "at": "art_118",
+   "why": "the publisher's page breaks off at \"nos termos definidos\", without saying by what"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "be1fb1fda6d6b799",
+ "print": {
+  "day": "2026-12-26",
+  "words": "3e044cf00dc15b937fbc693396e4e39a756caa58383a1c54f8f0e2bc3e94b587",
+  "exact": "dcfa0411536cabf91b4cfb2114d1c920f51568367c022d375dde1041bd239ddf",
+  "provisions": 149
+ }
+}

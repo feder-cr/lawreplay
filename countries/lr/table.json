@@ -1,0 +1,376 @@
+{
+ "country": "lr",
+ "name": "Liberia",
+ "language": "en",
+ "publisher": "Senate of the Republic of Liberia",
+ "site": "https://senate.gov.lr",
+ "official": "The Senate's printing of the Constitution, in one file with its Standing Rules; not the official gazette.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://senate.gov.lr/wp-content/uploads/2024/11/The-Constitution-of-Liberian-And-The-Senate-Standing-Rules-55th-Adoption.pdf",
+   "url": "https://senate.gov.lr/wp-content/uploads/2024/11/The-Constitution-of-Liberian-And-The-Senate-Standing-Rules-55th-Adoption.pdf",
+   "title": "Constitution of the Republic of Liberia (1986)",
+   "has": "No court or other tribunal shall entertain any action whatsoever instituted against the Government of Liberia",
+   "known_errors": [
+    {
+     "at": "chp_VI",
+     "why": "printed as CHAPTER IV: it is chapter VI (the Executive), after chapter V"
+    },
+    {
+     "at": "art_20",
+     "why": "the printed page itself lacks the letters fi: it says ling for filing"
+    },
+    {
+     "at": "art_79",
+     "why": "the printed page itself lacks the letters fi: it says ling for filing"
+    },
+    {
+     "at": "art_82",
+     "why": "the printed page itself lacks the letters fi: it says led for filed"
+    },
+    {
+     "at": "art_83",
+     "why": "the printed page itself lacks the letters fi: it says le, led, ling for file, filed, filing"
+    }
+   ],
+   "outdated": "Art. 83(b) is printed as of 1986 (an absolute majority for all elections): the amendment approved in the referendum of 2011, which the Supreme Court declared passed on 20 September 2011 (simple majority for all but presidential elections), is not in this text."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2)$]/line",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n~=^3$]/line",
+    "as": "contents"
+   },
+   {
+    "name": "page[@n~=^(4|5|6|7|8|6\\d|7\\d|8\\d|9\\d|1\\d\\d)$]/line",
+    "as": "rules"
+   },
+   {
+    "name": "page[@n=4]/rules",
+    "as": "rules"
+   },
+   {
+    "name": "page[@n=31]/line",
+    "re": "^CHAPTER IV:?$",
+    "as": "chapter6head"
+   },
+   {
+    "name": "page[@n~=^(9|1\\d|2\\d|3\\d|4\\d|5\\d|60)$]/line",
+    "re": "^CHAPTER [IVX]+:?$",
+    "as": "chaphead"
+   },
+   {
+    "name": "page[@n~=^(9|1\\d|2\\d|3\\d|4\\d|5\\d|60)$]/line",
+    "re": "^Article \\d+$",
+    "as": "arthead"
+   },
+   {
+    "name": "page[@n~=^9$]/line",
+    "re": "^PREAMBLE$",
+    "as": "preamblehead"
+   },
+   {
+    "name": "page[@n~=^57$]/line",
+    "re": "^SCHEDULE$",
+    "as": "schedhead"
+   },
+   {
+    "name": "page[@n~=^58$]/line",
+    "re": "^NATIONAL CONSTITUTION COMMISSION$",
+    "as": "annex1head"
+   },
+   {
+    "name": "page[@n~=^59$]/line",
+    "re": "^CONSTITUTIONAL ADVISORY ASSEMBLY$",
+    "as": "annex2head"
+   },
+   {
+    "name": "page[@n=57]/line",
+    "re": "^\\d\\. ",
+    "as": "parline"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "mark": "parline",
+    "re": "\\d\\.",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chapter"
+     },
+     {
+      "match": "chapter6head",
+      "as": "chapter6"
+     },
+     {
+      "match": "schedhead",
+      "as": "schedule"
+     },
+     {
+      "match": "annex1head",
+      "as": "annex1"
+     },
+     {
+      "match": "annex2head",
+      "as": "annex2"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chapter",
+     "chapter6"
+    ],
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "article"
+     }
+    ]
+   },
+   {
+    "group": "schedule",
+    "starts": [
+     {
+      "match": "parline",
+      "as": "par"
+     }
+    ]
+   },
+   {
+    "name": "top/line[@gap~=^(2\\d|3\\d|4\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "top/line",
+    "re": "^([a-z]\\)|i{1,3}\\.|iv\\.|v\\.|\\d{1,2}\\.? )",
+    "as": "first"
+   },
+   {
+    "name": "article/line[@gap~=^(2\\d|3\\d|4\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "article/line",
+    "re": "^([a-z]\\)|i{1,3}\\.|iv\\.|v\\.|\\d{1,2}\\.? )",
+    "as": "first"
+   },
+   {
+    "name": "par/line[@gap~=^(2\\d|3\\d|4\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "par/line",
+    "re": "^([a-z]\\)|i{1,3}\\.|iv\\.|v\\.|\\d{1,2}\\.? )",
+    "as": "first"
+   },
+   {
+    "name": "schedule/line[@gap~=^(2\\d|3\\d|4\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "schedule/line",
+    "re": "^([a-z]\\)|i{1,3}\\.|iv\\.|v\\.|\\d{1,2}\\.? )",
+    "as": "first"
+   },
+   {
+    "name": "annex1/line[@gap~=^(2\\d|3\\d|4\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "annex1/line",
+    "re": "^([a-z]\\)|i{1,3}\\.|iv\\.|v\\.|\\d{1,2}\\.? )",
+    "as": "first"
+   },
+   {
+    "name": "annex2/line[@gap~=^(2\\d|3\\d|4\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "annex2/line",
+    "re": "^([a-z]\\)|i{1,3}\\.|iv\\.|v\\.|\\d{1,2}\\.? )",
+    "as": "first"
+   },
+   {
+    "group": [
+     "top",
+     "article",
+     "par",
+     "schedule",
+     "annex1",
+     "annex2"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chaphead",
+    "re": "CHAPTER ([IVX]+)"
+   },
+   {
+    "match": "chapter6",
+    "name": "chp_VI"
+   },
+   {
+    "match": "article",
+    "kind": "art",
+    "id": "arthead",
+    "re": "Article (\\d+)"
+   },
+   {
+    "match": "schedule",
+    "name": "schedule"
+   },
+   {
+    "match": "par",
+    "kind": "par",
+    "nest": true,
+    "id": "parline/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "annex1",
+    "name": "annex_1"
+   },
+   {
+    "match": "annex2",
+    "name": "annex_2"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "running head with the page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "cover of the Senate's edition and its legislative timetable"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents of the Constitution"
+   },
+   {
+    "match": "rules",
+    "role": "out",
+    "why": "another document of the same file: the Standing Rules of the Senate, with their tables of contents"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "chapter6head",
+    "role": "num"
+   },
+   {
+    "match": "arthead",
+    "role": "num"
+   },
+   {
+    "match": "preamblehead",
+    "role": "heading"
+   },
+   {
+    "match": "schedhead",
+    "role": "heading"
+   },
+   {
+    "match": "annex1head",
+    "role": "heading"
+   },
+   {
+    "match": "annex2head",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/line",
+    "role": "heading"
+   },
+   {
+    "match": "chapter6/line",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "article",
+    "role": "text"
+   },
+   {
+    "match": "schedule",
+    "role": "text"
+   },
+   {
+    "match": "par",
+    "role": "text"
+   },
+   {
+    "match": "annex1",
+    "role": "text"
+   },
+   {
+    "match": "annex2",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "preamblehead",
+   "chaphead",
+   "chapter6head",
+   "arthead",
+   "schedhead",
+   "annex1head",
+   "annex2head",
+   "parline"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "preamblehead",
+   "chaphead",
+   "chapter6head",
+   "arthead",
+   "schedhead",
+   "annex1head",
+   "annex2head",
+   "parline"
+  ]
+ }
+}

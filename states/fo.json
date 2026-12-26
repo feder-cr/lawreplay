@@ -1,0 +1,17 @@
+{
+ "state": "Faroe Islands",
+ "language": "en",
+ "publisher": "The Government of the Faroe Islands (Løgmansskrivstovan)",
+ "site": "https://www.government.fo",
+ "laws": "https://www.logir.fo",
+ "act": "Act No. 11 of 31 March 1948 on the Home Government of the Faroe Islands (Home Rule Act)",
+ "sample": "https://www.government.fo/en/foreign-relations/the-home-rule-act",
+ "has": "This Act comes into force on 1 April 1948.",
+ "past": "none",
+ "official": "English translation of the Home Rule Act, published on the government's website.",
+ "gazette": {
+  "name": "Kunngerðablaðið",
+  "site": "https://www.logir.fo"
+ },
+ "note": "The Faroese legislation database Lógasavn (logir.fo) is server-rendered HTML."
+}

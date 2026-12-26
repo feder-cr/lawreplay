@@ -1,0 +1,17 @@
+{
+ "state": "Denmark",
+ "language": "da",
+ "publisher": "Civilstyrelsen (Retsinformation)",
+ "site": "https://www.retsinformation.dk",
+ "laws": "https://www.retsinformation.dk",
+ "act": "Databeskyttelsesloven (LOV nr 502 af 23/05/2018), with its consolidation LBK nr 289 af 08/03/2024",
+ "sample": "https://www.retsinformation.dk/eli/lta/2024/289/xml",
+ "has": "Europa-Parlamentets, Rådets og Kommissionens dokumenter (EFT L 145 af 31.5.2001, s. 43).",
+ "past": "some",
+ "official": "Retsinformation is the Danish state's legal information system (Civilstyrelsen); acts and consolidated acts are announced in Lovtidende.",
+ "gazette": {
+  "name": "Lovtidende",
+  "site": "https://www.lovtidende.dk"
+ },
+ "note": "Text as XML at /eli/lta/<year>/<no>/xml. Some acts from 2005 and before have metadata only. The Constitution of 1953 has no text there (XML empty, PDF 404). ft.dk answers HTTP 403."
+}

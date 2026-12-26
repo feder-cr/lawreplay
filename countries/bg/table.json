@@ -1,0 +1,282 @@
+{
+ "country": "bg",
+ "name": "Bulgaria",
+ "language": "bg",
+ "publisher": "Районен съд – Пловдив (копие на Конституцията)",
+ "site": "https://plovdiv-rs.justice.bg",
+ "official": "A court's copy of the consolidated Constitution; the State Gazette (Държавен вестник) is authentic.",
+ "acts": [
+  {
+   "key": "konstitutsiya",
+   "id": "https://plovdiv-rs.justice.bg/upload/117696/%D0%9A%D0%9E%D0%9D%D0%A1%D0%A2%D0%98%D0%A2%D0%A3%D0%A6%D0%98%D0%AF%20%D0%9D%D0%90%20%D0%A0%D0%95%D0%9F%D0%A3%D0%91%D0%9B%D0%98%D0%9A%D0%90%20%D0%91%D0%AA%D0%9B%D0%93%D0%90%D0%A0%D0%98%D0%AF.pdf",
+   "url": "https://plovdiv-rs.justice.bg/upload/117696/%D0%9A%D0%9E%D0%9D%D0%A1%D0%A2%D0%98%D0%A2%D0%A3%D0%A6%D0%98%D0%AF%20%D0%9D%D0%90%20%D0%A0%D0%95%D0%9F%D0%A3%D0%91%D0%9B%D0%98%D0%9A%D0%90%20%D0%91%D0%AA%D0%9B%D0%93%D0%90%D0%A0%D0%98%D0%AF.pdf",
+   "title": "Конституция на Република България",
+   "published": "1991-07-13",
+   "has": "правомощията по чл. 130б, ал. 2, т. 2 и ал. 3, т. 2."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "unwrap": "page"
+   },
+   {
+    "mark": "line",
+    "re": "[^()]*?(?:2024 г\\.\\)|бр\\. 78 от 2006 г\\.\\)|международни договори\\))(?=[ \\t]*\\S)",
+    "as": "tail"
+   },
+   {
+    "name": "line",
+    "re": "^КС на РБ - бр\\. 78 от 2006 г\\.; доп\\.",
+    "as": "notemid"
+   },
+   {
+    "name": "line",
+    "re": "^Обн\\., ДВ",
+    "as": "obn"
+   },
+   {
+    "name": "line",
+    "re": "^Ние, народните представители",
+    "as": "first"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Глава ",
+    "as": "chaphead"
+   },
+   {
+    "name": "line",
+    "re": "^(ПРЕХОДНИ И )?ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ$",
+    "as": "transhead"
+   },
+   {
+    "name": "line",
+    "re": "^\\(ДВ, бр\\. \\d+ от \\d{4} г\\.\\)$",
+    "as": "gazette"
+   },
+   {
+    "name": "line[@x~=^10(6|7)$]",
+    "re": "^Чл\\. \\d+[а-я]?\\.",
+    "as": "arthead"
+   },
+   {
+    "name": "line[@x~=^10(6|7)$]",
+    "re": "^§ \\d+\\.",
+    "as": "parhead"
+   },
+   {
+    "mark": "arthead",
+    "re": "Чл\\. \\d+[а-я]?\\.",
+    "as": "no"
+   },
+   {
+    "mark": "parhead",
+    "re": "§ \\d+\\.",
+    "as": "no"
+   },
+   {
+    "name": "line",
+    "re": "^(\\(\\d+\\)|\\d+\\.|[а-я]\\)) |^[^()]*\\) \\(1\\) ",
+    "as": "first"
+   },
+   {
+    "name": "line[@gap~=^(3(5|6|7|8|9)|4\\d)$]",
+    "as": "first"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chap"
+     },
+     {
+      "match": "transhead",
+      "as": "trans"
+     }
+    ]
+   },
+   {
+    "name": "top/line",
+    "re": "^(като |прогласяваме |КОНСТИТУЦИЯ$)",
+    "as": "first"
+   },
+   {
+    "group": "top",
+    "starts": [
+     {
+      "match": "obn",
+      "as": "pubnote"
+     },
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   },
+   {
+    "group": "chap",
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": "trans",
+    "starts": [
+     {
+      "match": "parhead",
+      "as": "par"
+     }
+    ]
+   },
+   {
+    "group": [
+     "art",
+     "par"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chaphead",
+    "re": "Глава (\\S+)"
+   },
+   {
+    "match": "trans[.~=^ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ § ]",
+    "name": "transitional"
+   },
+   {
+    "match": "trans",
+    "kind": "transitional",
+    "id": "gazette",
+    "re": "от (\\d{4})"
+   },
+   {
+    "match": "par",
+    "kind": "par",
+    "id": "parhead/no",
+    "re": "(\\d+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead/no",
+    "re": "(\\d+[а-я]?)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "pubnote",
+    "role": "out",
+    "why": "note of the copy: where the act and its amendments were published, and the editor's note on Decision No 13 of 2024 of the Constitutional Court",
+    "keep": true
+   },
+   {
+    "match": "tail",
+    "role": "out",
+    "why": "note of the publisher on the amendment"
+   },
+   {
+    "match": "notemid",
+    "role": "out",
+    "why": "note of the publisher on the amendment"
+   },
+   {
+    "match": "art[.~=^Чл\\. (131\\. \\(Изм|91б\\. \\(Нов)]",
+    "role": "gone"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "chap/line",
+    "role": "heading"
+   },
+   {
+    "match": "transhead",
+    "role": "heading"
+   },
+   {
+    "match": "gazette",
+    "role": "heading"
+   },
+   {
+    "match": "trans/line",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "chap",
+    "role": "text"
+   },
+   {
+    "match": "trans",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "par",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "arthead",
+   "parhead",
+   "chaphead",
+   "transhead",
+   "gazette",
+   "notemid",
+   "obn"
+  ],
+  "clean": [
+   {
+    "re": "\\((?:Нова?|нова?|Изм|изм|Доп|доп|Предиш\\w+|предиш\\w+)\\b(?![^()]*(\\b[Оо]тм\\.|обявен))[^()]*\\)",
+    "why": "note of the publisher on the amendment"
+   },
+   {
+    "re": "\\((?:Нова?|нова?|Изм|изм|Доп|доп|Предиш\\w+|предиш\\w+)\\b(?![^()]*обявен)[^()]*$",
+    "why": "note of the publisher on the amendment"
+   }
+  ]
+ }
+}

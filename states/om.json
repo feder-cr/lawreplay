@@ -1,0 +1,11 @@
+{
+ "state": "Oman",
+ "publisher": "Ministry of Legal Affairs",
+ "site": "https://www.mjla.gov.om",
+ "laws": "https://www.mjla.gov.om/legislation/1",
+ "act": "Basic Statute of the State (Royal Decree 6/2021)",
+ "gazette": {
+  "name": "الجريدة الرسمية"
+ },
+ "note": "The English decree page (Id=1296) answers HTTP 404. The Arabic site has a download link."
+}

@@ -1,0 +1,37 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.parliament.gov.zm/sites/default/files/documents/amendment_act/Constitution%20of%20Zambia%20%20%28Amendment%29%2C%202016-Act%20No.%202_0.pdf",
+ "title": "Constitution of Zambia (as set out in the Constitution of Zambia (Amendment) Act, 2016)",
+ "country": "zm",
+ "language": "en",
+ "publisher": "National Assembly of Zambia (Parliament of Zambia)",
+ "site": "https://www.parliament.gov.zm",
+ "official": "The National Assembly's copy of Act No. 2 of 2016, which prints the Parts and Articles that the Act puts into the Constitution. It is not a consolidation.",
+ "enacted": "2016-01-05",
+ "outdated": "Not the whole Constitution: the Act prints only what it replaced, so Part III, the Bill of Rights (Articles 11 to 32), and Article 79, which it left as they were, are not in it.",
+ "gaps": [
+  {
+   "why": "Not the text in force today: the Constitution of Zambia (Amendment) Act No. 13 of 2025, assented to on 18 December 2025, is not applied. No official consolidation was found."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "bc6c3c564b38521d",
+ "print": {
+  "day": "2026-12-26",
+  "words": "56364cc3b2b71bfd0a0fb94823c47be8a3dd519a85b5da93aea86c818be7dd2b",
+  "exact": "061fe0c28c0e48dabede813f895d028569f31f1a6e8aa68518770d5ad0acecb2",
+  "provisions": 273
+ }
+}

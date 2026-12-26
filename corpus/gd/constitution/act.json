@@ -1,0 +1,35 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://grenadaparliament.gd/wp-content/uploads/2021/08/Cap128A-GRENADA-CONSTITUTION-ACT.pdf",
+ "title": "Grenada Constitution",
+ "country": "gd",
+ "language": "en",
+ "publisher": "Parliament of Grenada",
+ "site": "https://grenadaparliament.gd",
+ "official": "Chapter 128A of the Laws of Grenada (Grenada Constitution Act, S.I. 2155 of 1973) as published on the Parliament's website.",
+ "gaps": [
+  {
+   "why": "The file does not say up to which day it is up to date (it was put on the Parliament's website in August 2021); a later amendment would not show."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "fbf00bb45dbc1d22",
+ "print": {
+  "day": "2026-12-26",
+  "words": "453c4611e975932afc67cbb07f625c89bcf5ff4e4048ecf5eb1a7c3a870b7964",
+  "exact": "0d43077f6f08bb55be93c7949af062b0ed9ba77b6d02e9577ae718f5d50aa57b",
+  "provisions": 132
+ }
+}

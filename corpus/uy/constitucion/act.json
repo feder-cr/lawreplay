@@ -1,0 +1,30 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.impo.com.uy/bases/constitucion/1967-1967",
+ "title": "Constitución de la República Oriental del Uruguay",
+ "country": "uy",
+ "language": "es",
+ "publisher": "IMPO, Centro de Información Oficial",
+ "site": "https://www.impo.com.uy",
+ "official": "IMPO's updated text; the authentic text is the one of the Diario Oficial.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 292,
+ "method": "4dafe9c0515bd331",
+ "print": {
+  "day": "2026-12-26",
+  "words": "17676cd6e299cafb46304e3ae9b42c182bd2981c7fc88fdb0c8d8a51d080f6e6",
+  "exact": "1e413e9ed5fb9806b63fa9d8747d5ebff47be6e225a58903acad3591b18f6a05",
+  "provisions": 426
+ }
+}

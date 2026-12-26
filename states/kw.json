@@ -1,0 +1,16 @@
+{
+ "state": "Kuwait",
+ "language": "ar",
+ "publisher": "Ministry of Justice",
+ "site": "https://www.moj.gov.kw",
+ "laws": "https://www.moj.gov.kw/AR/Pages/MojLaws.aspx",
+ "act": "Constitution of Kuwait",
+ "sample": "https://www.moj.gov.kw/AR/Documents/MojDocs/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%20%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA.pdf",
+ "has": "W ö s d √ t UO b « «–≈ t UUB « lOL w fOzd « q fOzd « VzU",
+ "past": "none",
+ "gazette": {
+  "name": "الكويت اليوم",
+  "site": "https://kuwaitalyawm.media.gov.kw"
+ },
+ "note": "PDF with text, about 187,000 letters. The laws list has about 270 PDFs, not consolidated."
+}

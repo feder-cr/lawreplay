@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://likumi.lv/ta/id/57980",
+ "title": "Latvijas Republikas Satversme",
+ "country": "lv",
+ "language": "lv",
+ "publisher": "Likumi.lv (Latvijas Vēstnesis)",
+ "site": "https://likumi.lv",
+ "official": "The consolidated text of the official publisher, Latvijas Vēstnesis. The site says consolidated acts are for information: in case of conflict the official publication prevails.",
+ "enacted": "1922-02-15",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 32,
+ "method": "df688550fdb5b9a5",
+ "print": {
+  "day": "2026-12-26",
+  "words": "3d4736b852c712e5b03bc5cd7593451ea09c9d42432248052dc789620266b56b",
+  "exact": "3b6d0903e985e40880f8a068ffa9f08392f1cf06b050d4d7f5e65f2f32fcb2c2",
+  "provisions": 125
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://pisrs.si/api/datoteke/integracije/590962073",
+ "title": "Ustava Republike Slovenije",
+ "country": "si",
+ "language": "sl",
+ "publisher": "PISRS, Pravno-informacijski sistem Republike Slovenije",
+ "site": "https://pisrs.si",
+ "official": "Unofficial consolidated text (neuradno prečiščeno besedilo št. 12) of PISRS; the publisher gives it for information and no guarantee. The Uradni list RS is authentic.",
+ "published": "1991-12-28",
+ "gaps": [
+  {
+   "why": "The preamble of the constitution (Izhajajoč iz Temeljne ustavne listine o samostojnosti in neodvisnosti Republike Slovenije ...) is not printed in the consolidated text of PISRS, which begins at chapter I."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "32e8c03d5a8b6274",
+ "print": {
+  "day": "2026-12-26",
+  "words": "49949ad6c7f71222c4978f08346b6b7b3ed4ad9c08fcfb7ed6f9df70a52cb775",
+  "exact": "ca825f528312c98fe45f3639e3c2ab82fb255c309ffeb4622442eaad79ef88fb",
+  "provisions": 200
+ }
+}

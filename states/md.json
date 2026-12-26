@@ -1,0 +1,16 @@
+{
+ "state": "Moldova",
+ "language": "ro",
+ "publisher": "Presidency of the Republic of Moldova (Președinția), republished edition printed by Moldpres in 2024; Monitorul Oficial holds the act",
+ "site": "https://presedinte.md",
+ "laws": "https://www.legis.md",
+ "act": "Constituția Republicii Moldova (1994)",
+ "sample": "https://presedinte.md/app/webroot/Constitutia_RM/Constitutia_2024_ro.pdf",
+ "has": "se consideră parte integrantă a prezentei Constituţii şi reglementează problemele ce ţin de intrarea ei în vigoare.",
+ "official": "The President's edition, with amendments to 20 October 2024; the authentic text is in Monitorul Oficial.",
+ "gazette": {
+  "name": "Monitorul Oficial al Republicii Moldova",
+  "site": "https://monitorul.gov.md"
+ },
+ "note": "www.legis.md (dated editions) answers HTTP 403. Superscript figures in the PDF are law numbers."
+}

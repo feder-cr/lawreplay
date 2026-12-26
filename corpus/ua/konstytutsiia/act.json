@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://ccu.gov.ua/sites/default/files/commemorative_constitution_2021.pdf",
+ "title": "Конституція України",
+ "country": "ua",
+ "language": "uk",
+ "publisher": "Конституційний Суд України",
+ "site": "https://ccu.gov.ua",
+ "official": "Commemorative edition of the Constitutional Court, 2021, with the text as of 1 May 2021; the authentic text is the one published in the official gazettes of Ukraine.",
+ "enacted": "1996-06-28",
+ "gaps": [
+  {
+   "why": "The only copy read is the Constitutional Court's edition with the text as of 1 May 2021; the sites of the Parliament and of the President did not answer a program, so whether anything changed after that day was not checked."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 62,
+ "method": "e8ace2ddd8e2b119",
+ "print": {
+  "day": "2026-12-26",
+  "words": "546c662ca3608c5d7123899256f48e1a201f18a2d17c7a97915a6130a267665d",
+  "exact": "0fd09773d39a87296429c00251b1c5bf65c83327f801a04e16cb3167df6dacb1",
+  "provisions": 198
+ }
+}

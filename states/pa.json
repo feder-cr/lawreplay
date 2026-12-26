@@ -1,0 +1,15 @@
+{
+ "state": "Panama",
+ "language": "es",
+ "publisher": "Ministerio de Gobierno de Panamá",
+ "site": "https://www.mingob.gob.pa",
+ "act": "Constitución Política de la República de Panamá (con reformas de noviembre de 2004)",
+ "sample": "https://www.mingob.gob.pa/wp-content/uploads/2025/10/Constitucion-Politica-de-la-Republica-de-Panama.pdf",
+ "has": "Publicada en la Gaceta oficial N° 25176 del 15 de noviembre de 2004.",
+ "official": "Constitution with the reforms to November 2004, as a PDF by the Ministry of Government.",
+ "gazette": {
+  "name": "Gaceta Oficial",
+  "site": "https://www.gacetaoficial.gob.pa"
+ },
+ "note": "Gaceta Oficial (gacetaoficial.gob.pa) answers with a bot-check page (Incapsula), not the site."
+}

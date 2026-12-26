@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://legimonaco.mc/constitution",
+ "title": "Constitution du 17 décembre 1962 de la Principauté",
+ "country": "mc",
+ "language": "fr",
+ "publisher": "Légimonaco (Gouvernement Princier, Principauté de Monaco)",
+ "site": "https://legimonaco.mc",
+ "official": "Légimonaco, the official legislation service of the Principality, gives the Constitution with its last revision (6 April 2002) and its publication in the Journal de Monaco of 24 December 1962.",
+ "enacted": "1962-12-17",
+ "published": "1962-12-24",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 15,
+ "method": "9416c6398f23d844",
+ "print": {
+  "day": "2026-12-26",
+  "words": "2f8e5066fa5e6033850a81081d68ada5c337a278ce6ac5162170f3c9680cc3f7",
+  "exact": "01d6d7f8b8c16ca7ba7764e79fe8e170c5803e39a93943f9fe9c5cb35b420a7e",
+  "provisions": 110
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.akorda.kz/kz/konstituciya-respubliki-kazahstan-3053339",
+ "title": "Қазақстан Республикасының Конституциясы",
+ "country": "kz",
+ "language": "kk",
+ "publisher": "Қазақстан Республикасының Президенті (ресми сайт, akorda.kz)",
+ "site": "https://www.akorda.kz",
+ "official": "The text on the President's official website, in Kazakh, the state language. The Ministry of Justice database (adilet.zan.kz) is closed to AI agents and was not read.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "33953a6b9e180044",
+ "print": {
+  "day": "2026-12-26",
+  "words": "c522c3d8179e525abdf3aed83e8a58ff7c07e20ac168b36b955ff479112e3675",
+  "exact": "360b6e217a1f452840d5101071281be5d1ffb5e1fb3dcc44754decd9f79556ef",
+  "provisions": 108
+ }
+}

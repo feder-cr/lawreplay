@@ -1,0 +1,17 @@
+{
+ "state": "British Virgin Islands",
+ "language": "en",
+ "publisher": "Attorney General's Chambers, Virgin Islands Laws Online",
+ "site": "https://laws.gov.vg",
+ "laws": "https://laws.gov.vg",
+ "act": "The Virgin Islands Constitution Order 2007",
+ "sample": "https://laws.gov.vg/sites/default/files/2023-07/The%20Virgin%20Islands%20Constitution%20Order%2C%202007.pdf",
+ "has": "Existing offices and officers 116.—(1) Any office established by or under the Virgin Islands (Cons",
+ "past": "none",
+ "official": "Acts, subsidiary legislation, revised laws and the constitution. The site says it is a work in progress and users should check official sources.",
+ "gazette": {
+  "name": "Virgin Islands Official Gazette",
+  "site": "https://eservices.gov.vg/gazette/"
+ },
+ "note": "The constitution page lists the 2007 Order and its 2015 amendment. The 2007 PDF has a text layer."
+}

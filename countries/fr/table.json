@@ -1,0 +1,255 @@
+{
+ "country": "fr",
+ "name": "France",
+ "language": "fr",
+ "publisher": "Conseil constitutionnel",
+ "site": "https://www.conseil-constitutionnel.fr",
+ "official": "The authentic text is the one of the Journal officiel de la République française; this is the Constitutional Council's edition, up to date with the revision of 8 March 2024.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.conseil-constitutionnel.fr/sites/default/files/2024-03/constitution-1958-vingt-cinquieme-revision.pdf",
+   "url": "https://www.conseil-constitutionnel.fr/sites/default/files/2024-03/constitution-1958-vingt-cinquieme-revision.pdf",
+   "title": "Constitution du 4 octobre 1958",
+   "enacted": "1958-10-04",
+   "has": "lorsque la nécessité publique, légalement constatée, l’exige évidemment, et sous la condition d’une juste et préalable indemnité."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@running]",
+    "as": "pagehead"
+   },
+   {
+    "name": "line[@size=10]",
+    "as": "note"
+   },
+   {
+    "name": "line",
+    "re": "^_+$",
+    "as": "rule"
+   },
+   {
+    "name": "line[@size=20]",
+    "re": "^(CHARTE DE L|PREAMBULE DE LA CONSTITUTION|DECLARATION$)",
+    "as": "annexhead"
+   },
+   {
+    "name": "line[@size=20]",
+    "as": "big"
+   },
+   {
+    "name": "line[@size=14]",
+    "re": "^Titre (premier|[IVXL]+( BIS)?)$",
+    "as": "titlehead"
+   },
+   {
+    "name": "line",
+    "re": "^ARTICLE (PREMIER|1er|\\d)",
+    "as": "arthead"
+   },
+   {
+    "name": "line[@size=14][@bold]",
+    "re": "^[IVX]+$",
+    "as": "arthead"
+   },
+   {
+    "group": "document",
+    "before": "body",
+    "starts": [
+     {
+      "match": "annexhead",
+      "as": "annex"
+     }
+    ]
+   },
+   {
+    "name": "annex[.~=^PREAMBULE]/line",
+    "re": "^\\d{1,2}\\. ",
+    "as": "first"
+   },
+   {
+    "name": "annex[.~=^PREAMBULE]/line",
+    "as": "flow"
+   },
+   {
+    "name": "line[@x~=^(72|73|81|82|88|89|100|153)$]",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "re": "^PRÉAMBULE$",
+    "as": "caption"
+   },
+   {
+    "mark": "arthead",
+    "re": "ARTICLE (?:PREMIER|1er|\\d+(?:-\\d+)?)\\.?|[IVX]+$",
+    "as": "no"
+   },
+   {
+    "group": [
+     "body",
+     "annex"
+    ],
+    "before": "top",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "title"
+     },
+     {
+      "match": "arthead",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": "art",
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   },
+   {
+    "group": "top",
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     },
+     {
+      "match": "caption",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "body/top",
+    "name": "preamble"
+   },
+   {
+    "match": "title[.~=^Titre premier ]",
+    "name": "title_I"
+   },
+   {
+    "match": "title",
+    "kind": "title",
+    "id": "titlehead",
+    "re": "^Titre ([IVXL]+(?: BIS)?)$"
+   },
+   {
+    "match": "annex[.~=^CHARTE]",
+    "name": "charte_2004"
+   },
+   {
+    "match": "annex[.~=^PREAMBULE]",
+    "name": "preambule_1946"
+   },
+   {
+    "match": "annex[.~=^DECLARATION]",
+    "name": "declaration_1789"
+   },
+   {
+    "match": "body/art[.~=^ARTICLE PREMIER]",
+    "name": "art_1"
+   },
+   {
+    "match": "body/art",
+    "kind": "art",
+    "id": "arthead/no",
+    "re": "ARTICLE (\\d+(?:-\\d+)?)\\."
+   },
+   {
+    "match": "annex/art[.~=^ARTICLE PREMIER]",
+    "name": "art_I",
+    "nest": true
+   },
+   {
+    "match": "annex/art[.~=^ARTICLE 1er]",
+    "name": "art_1",
+    "nest": true
+   },
+   {
+    "match": "annex/art",
+    "kind": "art",
+    "id": "arthead/no",
+    "re": "(?:ARTICLE )?(\\d+|[IVX]+)",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "pagehead",
+    "role": "out",
+    "why": "running header with the date of the last revision, and page number"
+   },
+   {
+    "match": "note",
+    "role": "out",
+    "why": "publisher's note in square brackets on when article 88-5 does not apply (from the transitional provision of a revising law)",
+    "keep": true
+   },
+   {
+    "match": "rule",
+    "role": "out",
+    "why": "line of underscores between the preamble and article 1"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "titlehead",
+    "role": "num"
+   },
+   {
+    "match": "title/big",
+    "role": "heading"
+   },
+   {
+    "match": "annexhead",
+    "role": "heading"
+   },
+   {
+    "match": "annex/top/big",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "annex",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "caption",
+   "big"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "flow",
+   "big",
+   "arthead",
+   "annexhead",
+   "caption",
+   "titlehead"
+  ]
+ }
+}

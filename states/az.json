@@ -1,0 +1,16 @@
+{
+ "state": "Azerbaijan",
+ "language": "az",
+ "publisher": "e-qanun.az, Azərbaycan Respublikasının Ədliyyə Nazirliyi",
+ "site": "https://e-qanun.az",
+ "laws": "https://e-qanun.az",
+ "act": "Azərbaycan Respublikasının Konstitusiyası",
+ "sample": "https://frameworks.e-qanun.az/0/f_897.html",
+ "has": "Azərbaycan Respublikası Konstitusiyasına əlavələr təklif edilə bilməz.",
+ "official": "Consolidated text with the referendum changes of 2002, 2009 and 2016.",
+ "gazette": {
+  "name": "Azərbaycan Respublikasının Qanunvericilik Toplusu",
+  "site": "https://e-qanun.az"
+ },
+ "note": "e-qanun.az itself is a JavaScript app; the text is a static Word page (windows-1251) at frameworks.e-qanun.az/0/f_897.html, with the amendments in endnotes."
+}

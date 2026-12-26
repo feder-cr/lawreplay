@@ -1,0 +1,17 @@
+{
+ "state": "Indonesia",
+ "language": "id",
+ "publisher": "Constitutional Court of the Republic of Indonesia (Mahkamah Konstitusi), its booklet of the constitution and the court's own act",
+ "site": "https://www.mkri.id",
+ "laws": "https://peraturan.go.id",
+ "act": "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 (with the four amendments of 1999-2002)",
+ "sample": "https://www.mkri.id/public/content/infoumum/regulation/pdf/UUD%2045%2C%20UU%20MK%2C%20UU%20MK%20perubahan%20baru.pdf",
+ "has": "terdiri atas Pembukaan dan pasal-pasal",
+ "past": "none",
+ "official": "The Court's single-text edition, made for reading: the constitution and the four amendments in one text; the official texts are those printed separately.",
+ "gazette": {
+  "name": "Lembaran Negara Republik Indonesia",
+  "site": "https://peraturan.go.id"
+ },
+ "note": "PDF of 47 MB. The Finance Ministry's smaller copy leaves out words and breaks others with spaces. mpr.go.id, dpr.go.id and peraturan.bpk.go.id answer HTTP 403."
+}

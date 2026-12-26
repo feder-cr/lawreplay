@@ -1,0 +1,17 @@
+{
+ "state": "Slovenia",
+ "language": "sl",
+ "publisher": "PISRS, Pravno-informacijski sistem Republike Slovenije",
+ "site": "https://pisrs.si",
+ "laws": "https://pisrs.si/pregledPredpisa?id=USTA1",
+ "act": "Ustava Republike Slovenije (Uradni list RS, št. 33/91-I)",
+ "sample": "https://pisrs.si/api/datoteke/integracije/590962073",
+ "has": "Predsednik republike mora uredbe z zakonsko močjo predložiti v potrditev državnemu zboru takoj, ko se ta sestane.",
+ "past": "some",
+ "official": "PISRS gives the unofficial consolidated text (neuradno prečiščeno besedilo) of the constitution as a PDF with text, and says that the consolidation is only an informational working tool, for which the body gives no guarantee.",
+ "gazette": {
+  "name": "Uradni list Republike Slovenije",
+  "site": "https://www.uradni-list.si"
+ },
+ "note": "Consolidation št. 12, effective 1 December 2025. pregledPredpisa?id=USTA1 is an Angular app with no text for a program. The original act, Uradni list RS št. 33/91-I, is on uradni-list.si, which has a self-signed certificate."
+}

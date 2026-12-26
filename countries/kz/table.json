@@ -1,0 +1,151 @@
+{
+ "country": "kz",
+ "name": "Kazakhstan",
+ "language": "kk",
+ "publisher": "Қазақстан Республикасының Президенті (ресми сайт, akorda.kz)",
+ "site": "https://www.akorda.kz",
+ "official": "The text on the President's official website, in Kazakh, the state language. The Ministry of Justice database (adilet.zan.kz) is closed to AI agents and was not read.",
+ "acts": [
+  {
+   "key": "konstituciya",
+   "id": "https://www.akorda.kz/kz/konstituciya-respubliki-kazahstan-3053339",
+   "url": "https://www.akorda.kz/kz/konstituciya-respubliki-kazahstan-3053339",
+   "title": "Қазақстан Республикасының Конституциясы",
+   "has": "Конституция күшіне енген күні қолданыста болатын Қазақстан Республикасының"
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {
+    "name": "article",
+    "as": "law"
+   },
+   {
+    "name": "law/p",
+    "re": "^(І|I|V|X)+ бөлім$",
+    "as": "parthead"
+   },
+   {
+    "name": "law/p",
+    "re": "^\\d+-бап$",
+    "as": "arthead"
+   },
+   {
+    "group": "law",
+    "before": "front",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "arthead",
+      "as": "art"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "front",
+    "name": "preamble"
+   },
+   {
+    "match": "part[.^=І бөлім]",
+    "name": "part_I"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead",
+    "re": "^([IVX]+) бөлім"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead",
+    "re": "^(\\d+)-бап"
+   }
+  ],
+  "roles": [
+   {
+    "match": "arthead",
+    "role": "num"
+   },
+   {
+    "match": "parthead",
+    "role": "num"
+   },
+   {
+    "match": "part/p",
+    "role": "heading"
+   },
+   {
+    "match": "front",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "title",
+    "role": "out",
+    "why": "title of the web page"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "menus of the website"
+   },
+   {
+    "match": "div[@id=desktop_flag]",
+    "role": "out",
+    "why": "banner of the website"
+   },
+   {
+    "match": "div[@id=mobile_flag]",
+    "role": "out",
+    "why": "banner of the website"
+   },
+   {
+    "match": "section[@id=category_block]",
+    "role": "out",
+    "why": "menus of the website"
+   },
+   {
+    "match": "h2",
+    "role": "out",
+    "why": "heading of the web page, which repeats the name of the act"
+   },
+   {
+    "match": "div[@class=mt-5]/span",
+    "role": "out",
+    "why": "buttons of the website"
+   },
+   {
+    "match": "div[@class=col-4 showblock]",
+    "role": "out",
+    "why": "side column with the website's news"
+   },
+   {
+    "match": "footer",
+    "role": "out",
+    "why": "footer of the website"
+   }
+  ],
+  "blocks": [
+   "p",
+   "br"
+  ],
+  "spaced": [
+   "p"
+  ]
+ }
+}

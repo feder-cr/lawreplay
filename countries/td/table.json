@@ -1,0 +1,234 @@
+{
+ "country": "td",
+ "name": "Chad",
+ "language": "fr",
+ "publisher": "Présidence de la République du Tchad",
+ "site": "https://presidence.td",
+ "official": "The Presidency's PDF of the constitution approved by referendum on 17 December 2023, before the revision of 3 October 2025. The file does not say that it is the authentic text.",
+ "by_hand": "its site answers HTTP 403 to the machines of GitHub; from a home connection it works",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://presidence.td/wp-content/uploads/2024/06/Constitution.pdf",
+   "url": "https://presidence.td/wp-content/uploads/2024/06/Constitution.pdf",
+   "title": "Constitution de la République du Tchad",
+   "enacted": "2023-12-17",
+   "has": "la présente Constitution abroge dès sa promulgation la Charte de transition",
+   "outdated": "A constitutional law of 3 October 2025, promulgated on 8 October 2025, revised the Constitution of 29 December 2023 (the Presidency's news page https://presidence.td/constitution-le-chef-de-letat-promulgue-la-loi-fondamentale/24691/). This file does not have that revision, and no consolidated text of it was found on the Presidency's site."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "line[@size=10]",
+    "re": "^\\d{1,2}$",
+    "as": "pagenumber"
+   },
+   {
+    "name": "page[@n=1]/line",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n=2]/line",
+    "as": "contents"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "raise": "sup"
+   },
+   {
+    "name": "line[@bold][@size=14]",
+    "re": "^PREAMBULE$",
+    "as": "preamblehead"
+   },
+   {
+    "name": "line[@bold][@size=14]",
+    "re": "^TITRE [IVX]+ :",
+    "as": "titlehead"
+   },
+   {
+    "name": "line[@bold][@size=14]",
+    "re": "^Chapitre [IVX]+ :",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line",
+    "re": "^Article \\d+(er|l)? ?:",
+    "as": "articlehead"
+   },
+   {
+    "name": "line",
+    "re": "^- ",
+    "as": "item"
+   },
+   {
+    "name": "line[@gap~=^(2|3|4|5|6|7|8|9)\\d$]",
+    "as": "first",
+    "re": "^[^a-zàâéèêîôûç]"
+   },
+   {
+    "name": "line[@gap^=-]",
+    "re": "^([A-ZÉÀ]|- )",
+    "as": "first"
+   },
+   {
+    "mark": "titlehead",
+    "re": "TITRE [IVX]+ :",
+    "as": "no"
+   },
+   {
+    "mark": "chapterhead",
+    "re": "Chapitre [IVX]+ :",
+    "as": "no"
+   },
+   {
+    "mark": "articlehead",
+    "re": "Article \\d+(er|l)? ?:",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "title"
+     }
+    ]
+   },
+   {
+    "group": "title",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": [
+     "title",
+     "chapter"
+    ],
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "art"
+     },
+     {
+      "match": "chapter",
+      "as": "part"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "art"
+    ],
+    "starts": [
+     {
+      "match": "item",
+      "as": "li"
+     },
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   },
+   {
+    "group": "li",
+    "starts": [
+     {
+      "match": "line[@x~=^7\\d$]",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "title",
+    "kind": "title",
+    "id": "titlehead/no",
+    "re": "TITRE ([IVX]+)"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "nest": true,
+    "id": "chapterhead/no",
+    "re": "Chapitre ([IVX]+)"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "articlehead/no",
+    "re": "(\\d+)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "pagenumber",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "title page of the edition"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "preamblehead",
+    "role": "heading"
+   },
+   {
+    "match": "titlehead",
+    "role": "heading"
+   },
+   {
+    "match": "title/line[@size=14]",
+    "role": "heading"
+   },
+   {
+    "match": "chapterhead",
+    "role": "heading"
+   },
+   {
+    "match": "document",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "li"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "item"
+  ]
+ }
+}

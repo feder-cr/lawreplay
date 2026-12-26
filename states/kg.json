@@ -1,0 +1,16 @@
+{
+ "state": "Kyrgyzstan",
+ "language": "ru",
+ "publisher": "Кабинет Министров Кыргызской Республики",
+ "site": "https://www.gov.kg",
+ "laws": "https://cbd.minjust.gov.kg",
+ "act": "Конституция Кыргызской Республики",
+ "sample": "https://www.gov.kg/ru/p/constitution",
+ "has": "Порядок создания судов аксакалов, их полномочия и деятельность определяются законом.",
+ "official": "The Russian text on the site of the Cabinet of Ministers; the page does not say up to which amendment it goes. Kyrgyz is the state language.",
+ "gazette": {
+  "name": "Централизованный банк данных правовой информации",
+  "site": "https://cbd.minjust.gov.kg"
+ },
+ "note": "cbd.minjust.gov.kg edition pages are JavaScript shells; the Constitution of 2021 is at /1-2/edition/1202952/ru there (Kyrgyz: /kg), with older editions of the 1993 text."
+}

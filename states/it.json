@@ -1,0 +1,16 @@
+{
+ "state": "Italy",
+ "language": "it",
+ "publisher": "Normattiva, Istituto Poligrafico e Zecca dello Stato",
+ "site": "https://dati.normattiva.it/",
+ "laws": "https://www.normattiva.it/",
+ "act": "Costituzione della Repubblica Italiana",
+ "sample": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:costituzione:1947-12-27",
+ "past": "every version",
+ "official": "The gazette (Gazzetta Ufficiale) is authentic; this text is not.",
+ "licence": "CC BY 4.0",
+ "gazette": {
+  "name": "Gazzetta Ufficiale della Repubblica Italiana",
+  "site": "https://www.gazzettaufficiale.it"
+ }
+}

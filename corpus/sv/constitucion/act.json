@@ -1,0 +1,51 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.asamblea.gob.sv/sites/default/files/2026-05/1.%20CONSTITUCI%C3%93N%20DE%20LA%20REP%C3%9ABLICA.pdf",
+ "title": "Constitución de la República de El Salvador",
+ "country": "sv",
+ "language": "es",
+ "publisher": "Asamblea Legislativa de El Salvador",
+ "site": "https://www.asamblea.gob.sv",
+ "licence": "Todos los derechos reservados, Asamblea Legislativa de El Salvador",
+ "official": "Constitution with its reforms, as the Assembly publishes it. The Diario Oficial is authentic.",
+ "enacted": "1983-12-15",
+ "published": "1983-12-16",
+ "known_errors": [
+  {
+   "at": "art_75",
+   "why": "the text layer of the PDF gives the digit 1 where the page shows a small o (font WPTypographicSymbols): the items read 11- to 41- where the page shows 1o- to 4o-"
+  },
+  {
+   "at": "art_133",
+   "why": "the text layer of the PDF gives the digit 1 where the page shows a small o (font WPTypographicSymbols): the items read 11- to 41- where the page shows 1o- to 4o-"
+  },
+  {
+   "at": "art_152",
+   "why": "the text layer of the PDF gives the digit 1 where the page shows a small o (font WPTypographicSymbols): the items read 11- to 51- where the page shows 1o- to 5o-"
+  },
+  {
+   "at": "art_195",
+   "why": "the same font gives the digit 0 where the page shows a small a: the text reads 20 Y 40 where the page shows 2a Y 4a"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 59,
+ "method": "9ce1078330125d4b",
+ "print": {
+  "day": "2026-12-26",
+  "words": "60da8e6a9122e54bfbbb93a3aad2b059c650b84d528f69f71fd42884009d852c",
+  "exact": "5f91420248941375e1ab1cbe377a993019fc239bff6af1d759e3545cedbdf90b",
+  "provisions": 312
+ }
+}

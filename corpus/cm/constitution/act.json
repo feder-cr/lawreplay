@@ -1,0 +1,62 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://conseilconstitutionnel.cm/constitution/",
+ "title": "Constitution de la République du Cameroun",
+ "country": "cm",
+ "language": "fr",
+ "publisher": "Conseil constitutionnel du Cameroun",
+ "site": "https://conseilconstitutionnel.cm",
+ "official": "The Constitutional Council's own web page of the Constitution, as updated in 2026; not the Journal officiel, where the constitutional laws are published. The site says that only documents published there are authoritative.",
+ "enacted": "1972-06-02",
+ "gaps": [
+  {
+   "why": "In articles 6, 10, 14, 15, 51 and 53 the page prints wording that was replaced next to the new one, some of it marked \"(nouveau 2026)\" or \"(modifié 2026)\". Both are kept as printed."
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "art_6",
+   "why": "Para. 2 keeps 'renouvelable une fois' before 'Il est rééligible'; para. 5 is printed both before and after the amendment of 2026 (with the old item a), and the old one reads 'quarante cent vingt jours'."
+  },
+  {
+   "at": "art_10",
+   "why": "Paragraphs 1, 2 and 3 are each printed twice: the old wording and then the one marked '(modifié 2026)'."
+  },
+  {
+   "at": "art_14",
+   "why": "Para. 3 a prints the old and the new order of the months of the sessions, run together."
+  },
+  {
+   "at": "art_15",
+   "why": "Para. 4 prints 'soixante' next to 'cent vingt'."
+  },
+  {
+   "at": "art_51",
+   "why": "Para. 1 prints both 'neuf ans non renouvelable' and 'six ans éventuellement renouvelable'."
+  },
+  {
+   "at": "art_53",
+   "why": "The second item of para. 1 is printed twice: the old wording and then the one marked '(modifié 2026)'."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 7,
+ "method": "6d42afd412179ade",
+ "print": {
+  "day": "2026-12-26",
+  "words": "d80ac29ab54c37a5a88d7019c2dca5f434b9dcee730e84badd61ad9c5f6a0ae3",
+  "exact": "bc2c8a8f0f1c3eb95d19658a13f6efee2e0b171bb5e77ebef4b8d40d77b4fdb5",
+  "provisions": 87
+ }
+}

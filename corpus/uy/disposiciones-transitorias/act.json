@@ -1,0 +1,30 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.impo.com.uy/bases/disposiciones-transitorias-especiales-constitucion/1967-1967",
+ "title": "Disposiciones Transitorias y Especiales de la Constitución de la República",
+ "country": "uy",
+ "language": "es",
+ "publisher": "IMPO, Centro de Información Oficial",
+ "site": "https://www.impo.com.uy",
+ "official": "IMPO's updated text; the authentic text is the one of the Diario Oficial.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 1,
+ "method": "4dafe9c0515bd331",
+ "print": {
+  "day": "2026-12-26",
+  "words": "1bea286f16a3a9ea16725ab216967e1112520e1a5c2cf4ad35979777fe9df054",
+  "exact": "cc7ce17b82ee639080be62fb23e660e579afa69fa4f29d90d5ab06b1e981f054",
+  "provisions": 30
+ }
+}

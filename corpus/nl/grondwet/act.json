@@ -1,0 +1,44 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://wetten.overheid.nl/BWBR0001840",
+ "title": "Grondwet voor het Koninkrijk der Nederlanden",
+ "country": "nl",
+ "language": "nl",
+ "publisher": "KOOP, Basiswettenbestand (BWB)",
+ "site": "https://repository.officiele-overheidspublicaties.nl/bwb/",
+ "official": "The gazette (Staatsblad) is authentic; the consolidated text is for information.",
+ "same_as": [
+  "BWBR0001840"
+ ],
+ "enacted": "1815-08-24",
+ "gaps": [
+  {
+   "to": "2002-03-21",
+   "why": "the publisher's dated versions start on 21 March 2002: what already read the same then is dated that day"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2002-03-21",
+  "to": "2023-02-22",
+  "days": 11
+ },
+ "causes": {
+  "changes": 29,
+  "words": 27,
+  "named": 26
+ },
+ "index": {
+  "listed": 176,
+  "in_force": 147,
+  "gone": 29
+ },
+ "notes": 1,
+ "method": "a7affa11ad87f333",
+ "print": {
+  "day": "2023-02-22",
+  "words": "d88b7149a1367ed6665e4fa27ce7bc4f8c4702eb52c914c6d00727a2d1215de6",
+  "exact": "61378112fa35a8f99d596d1d5486bf851c74680a0bce195cc8edb349c180578a",
+  "provisions": 164
+ }
+}

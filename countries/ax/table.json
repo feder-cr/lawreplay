@@ -1,0 +1,43 @@
+{
+ "country": "ax",
+ "name": "Åland Islands",
+ "language": "sv",
+ "publisher": "Justitieministeriet (Ministry of Justice of Finland), Finlex",
+ "site": "https://www.finlex.fi/",
+ "licence": "No copyright in laws and decrees (upphovsrättslagen 404/1961, 9 §)",
+ "official": "The Statute Book of Finland (Finlands författningssamling) is the official publication; the consolidated text (uppdaterad lagstiftning) is not authoritative.",
+ "acts": [
+  {"key": "sjalvstyrelselagen", "id": "http://data.finlex.fi/eli/sd/1991/1144/ajantasa", "same_as": ["1144/1991"], "title": "Självstyrelselag för Åland", "enacted": "1991-08-16", "number": "1991/1144",
+   "has": "Om landskapet inte tillhandahåller områden, är staten oförhindrad att utan landskapets medverkan förvärva behövlig mark.",
+   "gaps": [{"from": "1995-01-01", "to": "2015-09-01", "why": "the publisher has the act as first published and the consolidated versions from 1 September 2015, none in between: each change is dated by the amending act that the consolidated text names on the provision, with the day that act came into force"}]}
+ ],
+ "read": {
+  "format": "xml",
+  "arrange": [{"unwrap": "paragraph/content/p"}],
+  "blocks": ["p", "subsection", "paragraph", "intro"], "spaced": ["num"],
+  "provisions": [
+   {"match": "act/preface", "name": "preface"},
+   {"match": "act/preamble", "name": "preamble"},
+   {"match": "body//chapter", "id": "@eId", "re": "(chp_\\d+[a-z]*)(v\\d{8})?$", "from": "@from"},
+   {"match": "body//section", "id": "@eId", "re": "(sec_\\d+[a-z]*)(v\\d{8})?$", "from": "@from"},
+   {"match": "hcontainer[@name=entryIntoForce]", "id": "@eId", "from": "@from"}
+  ],
+  "roles": [
+   {"match": "meta", "role": "out", "why": "metadata"},
+   {"match": "hcontainer[@name=noteAuthorial]", "role": "out", "why": "note added by the publisher", "keep": true},
+   {"match": "section//content/p[.~=^\\d+( ?\\w)? § har upphävts genom L \\S+\\.$]", "role": "gone", "why": "repeal notice"},
+   {"match": "hcontainer[@name=preliminaryWork]", "role": "out", "why": "references to the preparatory works, added by the publisher"},
+   {"match": "hcontainer[@name=entryIntoForce]/content/p[.~=^RP \\d+/\\d{2,4}(,|$)]", "role": "out", "why": "references to the preparatory works, added by the publisher"},
+   {"match": "hcontainer[@name=signatures]", "role": "out", "why": "place, day and signatures under the act as first published; not a provision, and the consolidated text does not print them"},
+   {"match": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]/heading", "role": "out", "why": "heading the publisher puts over the entry into force provisions of the amending acts"},
+   {"match": "hcontainer[@name=entryIntoForce]/heading", "role": "out", "why": "label added by the publisher: day and number of the amending act whose provisions follow", "keep": true},
+   {"match": "preface/p/docNumber", "role": "num"},
+   {"match": "preface/p/docTitle", "role": "heading"},
+   {"match": "preamble", "role": "text"},
+   {"match": "chapter/num", "role": "num"}, {"match": "chapter/heading", "role": "heading"},
+   {"match": "section/num", "role": "num"}, {"match": "section/heading", "role": "heading"},
+   {"match": "section", "role": "text"},
+   {"match": "hcontainer[@name=entryIntoForce]", "role": "text"}
+  ]
+ }
+}

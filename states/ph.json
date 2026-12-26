@@ -1,0 +1,10 @@
+{
+ "state": "Philippines",
+ "publisher": "Official Gazette (Presidential Communications Office)",
+ "site": "https://www.officialgazette.gov.ph",
+ "gazette": {
+  "name": "Official Gazette of the Republic of the Philippines",
+  "site": "https://www.officialgazette.gov.ph"
+ },
+ "note": "officialgazette.gov.ph answers HTTP 403. robots.txt of congress.gov.ph closes it to automated readers. lawphil.net is not an official source."
+}

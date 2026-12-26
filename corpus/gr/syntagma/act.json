@@ -1,0 +1,43 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://api.et.gr/apiFEK/1/2019/211/pdf",
+ "title": "Σύνταγμα της Ελλάδας",
+ "country": "gr",
+ "language": "el",
+ "publisher": "Εθνικό Τυπογραφείο (National Printing House), Εφημερίδα της Κυβερνήσεως (ΦΕΚ)",
+ "site": "https://search.et.gr",
+ "official": "The National Printing House publishes the Government Gazette. The revising resolutions say that in case of doubt the only authentic text of a revised provision is the one they voted, and of a provision not revised the katharevousa text.",
+ "gaps": [
+  {
+   "from": "1975-06-11",
+   "to": "2019-11-27",
+   "why": "The record begins with the revision of 2019. The issues of 2001 and 2008 (FEK A 85/2001, FEK A 120/2008) are not read yet: the first stores its Greek letters as Latin signs, the second cuts words at the end of a line with a minus sign that the reader does not know as a hyphen."
+  }
+ ],
+ "known_errors": [
+  {
+   "at": "preamble",
+   "why": "Here and in many provisions the gazette sets Latin letters that look like Greek ones inside Greek words; they are repeated as printed."
+  }
+ ],
+ "history": {
+  "kind": "some version published by the source",
+  "from": "2019-11-28",
+  "to": "2019-11-28",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "9396c43f3d915578",
+ "print": {
+  "day": "2019-11-28",
+  "words": "2396245cb4d5e56a1af37296654cf6b6e55677f62e13d18bf23741d63169c221",
+  "exact": "b98b5baec50e573834a0f81e3c6a38413ec0a702aa354847859cce8838fee54a",
+  "provisions": 153
+ }
+}

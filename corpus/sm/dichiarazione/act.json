@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.gov.sm/pub1/GovSM/dam/jcr:4c83a7bd-1304-4d7f-b023-5320f04987c3/Principi%20fond%20ordinamento%20samm.pdf",
+ "title": "Dichiarazione dei diritti dei cittadini e dei principi fondamentali dell'ordinamento sammarinese",
+ "country": "sm",
+ "language": "it",
+ "publisher": "Governo della Repubblica di San Marino",
+ "site": "https://www.gov.sm",
+ "official": "Consolidated text, for documentation only; the authentic text is the one of the Bollettino Ufficiale.",
+ "enacted": "1974-07-08",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 22,
+ "method": "70e0f1be23f6c04a",
+ "print": {
+  "day": "2026-12-26",
+  "words": "faf6f1a8bd408d8c7a062c93c79a2fd60f04ccd63a595a6b058d79150f859e39",
+  "exact": "c52a2b8bfe9b96342ad1d0532b7174fca641c0b274fe80f5dd1a03031a0949d3",
+  "provisions": 40
+ }
+}

@@ -1,0 +1,404 @@
+{
+ "country": "bz",
+ "name": "Belize",
+ "language": "en",
+ "publisher": "Attorney General's Ministry of Belize",
+ "site": "https://agm.gov.bz",
+ "official": "Revised Edition 2020 of the Substantive Laws of Belize, showing the law as at 31 December 2020, printed by authority of the Government of Belize.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://agm.gov.bz/uploads/laws/6aa0784753c95_CAP_04_Belize_Constitution_Act.pdf",
+   "url": "https://agm.gov.bz/uploads/laws/6aa0784753c95_CAP_04_Belize_Constitution_Act.pdf",
+   "title": "Belize Constitution Act, Chapter 4",
+   "enacted": "1981-09-21",
+   "has": "to receive reasonable compensation within a reasonable time in accordance with the law authorising the acquisition of such property",
+   "known_errors": [
+    {
+     "at": "sec_1",
+     "why": "the margin title of section 2, \"Constitution is supreme law.\", is printed on the page before, beside section 1(2), and reads here as part of its heading"
+    },
+    {
+     "at": "sec_2",
+     "why": "its margin title is printed on the page before, beside section 1(2)"
+    },
+    {
+     "at": "sec_86",
+     "why": "the copy prints no margin title"
+    },
+    {
+     "at": "sec_144",
+     "why": "the copy prints \"effecttual\""
+    }
+   ],
+   "outdated": "It is the Revised Edition 2020, showing the law as at 31 December 2020. Later amendments, among them Act No. 6 of 2021 (Ninth Amendment) and Act No. 25 of 2022 (Tenth Amendment, Senior Courts), are not in it."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "columns": [],
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2|3|4)$]/line",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n~=^(5|6|7|8|9|10|11|12)$]/line",
+    "as": "contents"
+   },
+   {
+    "name": "page/line[@size=9][@y~=^(5\\d\\d|6\\d\\d)$]",
+    "as": "footer"
+   },
+   {
+    "name": "page/line[@size=24]",
+    "as": "footer"
+   },
+   {
+    "name": "page/line[@size=14][@y~=^(7\\d|8\\d)$]",
+    "as": "footer"
+   },
+   {
+    "name": "page[@n=13]/line[@size=8]",
+    "as": "amendedby"
+   },
+   {
+    "name": "page[@n=34]/line[@y=454]",
+    "as": "pretitle"
+   },
+   {
+    "name": "page[@n=52]/line[@y=283]",
+    "as": "pretitle"
+   },
+   {
+    "name": "page[@n=52]/line[@y=296]",
+    "as": "joinedhead"
+   },
+   {
+    "name": "page[@n=60]/line[@y=547]",
+    "as": "pretitle"
+   },
+   {
+    "name": "page[@n=61]/line[@y=104]",
+    "as": "joinedhead"
+   },
+   {
+    "name": "page[@n=160]/line[@y=559]",
+    "as": "pretitle"
+   },
+   {
+    "name": "page[@n=161]/line[@y=104]",
+    "as": "joinedhead"
+   },
+   {
+    "name": "page[@n=34]/line[@y=464]",
+    "as": "joinedhead"
+   },
+   {
+    "name": "page[@n=42]/line[@y=346]",
+    "as": "pretitle"
+   },
+   {
+    "name": "page[@n=42]/line[@y=356]",
+    "as": "joinedhead"
+   },
+   {
+    "name": "page[@n=86]/line[@y=223]",
+    "as": "pretitle"
+   },
+   {
+    "name": "page[@n=86]/line[@y=236]",
+    "as": "joinedhead"
+   },
+   {
+    "name": "page[@n=95]/line[@y=211]",
+    "as": "pretitle"
+   },
+   {
+    "name": "page[@n=95]/line[@y=224]",
+    "as": "joinedhead"
+   },
+   {
+    "name": "page[@n=110]/line[@y=259]",
+    "as": "pretitle"
+   },
+   {
+    "name": "page[@n=110]/line[@y=272]",
+    "as": "joinedhead"
+   },
+   {
+    "name": "page[@n=128]/line[@y=187]",
+    "as": "pretitle"
+   },
+   {
+    "name": "page[@n=128]/line[@y=200]",
+    "as": "joinedhead"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "document/line[@size=8]",
+    "re": "^(\\d+ of \\d{4}\\.?$|S\\.I\\.|CAP\\. \\d|of 2011\\.$|2002\\.$)",
+    "as": "cite"
+   },
+   {
+    "name": "document/line[@size=8]",
+    "as": "sidenote"
+   },
+   {
+    "name": "document/line[@size=11]",
+    "re": "^PART [IVX]+$",
+    "as": "parthead"
+   },
+   {
+    "name": "document/line[@size=11]",
+    "re": "^Division \\d+$",
+    "as": "divhead"
+   },
+   {
+    "name": "document/line[@size=11.5]",
+    "re": "^SCHEDULE \\d+$",
+    "as": "schedhead"
+   },
+   {
+    "name": "document/line",
+    "re": "^(The State and The Constitution|Protection of Fundamental Rights and Freedoms|Citizenship|The Governor-General|The Executive|The Legislature|The House of Representatives|The Senate|Bills|The Judiciary|The Public Services Commission|The Security Services Commission|Discipline Cases|Finance|Miscellaneous|Transitional Provisions|Utilities|Public, Security, Judicial and Legal Services Commissions|Pension Laws and Pension Rights of Public Officers)$",
+    "as": "parttitle"
+   },
+   {
+    "name": "document/line",
+    "re": "^(\\(\\d+[A-Z]?\\) |\\([a-z]{1,3}\\) |\\([ivx]+\\) |Provided |NOW, |WHEREAS )",
+    "as": "first"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "schedhead",
+      "as": "sched"
+     }
+    ]
+   },
+   {
+    "name": "part/line[@size=11][@x~=^(16\\d|17\\d)$]",
+    "re": "^\\d{1,3}[A-Z]?\\.",
+    "as": "articlehead"
+   },
+   {
+    "mark": "part/articlehead",
+    "re": "\\d{1,3}[A-Z]?\\.",
+    "as": "no"
+   },
+   {
+    "mark": "part/joinedhead",
+    "re": "\\d{1,3}[A-Z]?\\.",
+    "as": "no"
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "divhead",
+      "as": "div"
+     },
+     {
+      "match": "pretitle",
+      "as": "art"
+     },
+     {
+      "match": "articlehead",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": "div",
+    "starts": [
+     {
+      "match": "pretitle",
+      "as": "art"
+     },
+     {
+      "match": "articlehead",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "name": "art/line[@size=11][@gap~=^(2\\d|3\\d)$][@y~=^(115|116|117|118|119|12\\d|13\\d|14\\d|15\\d|16\\d|17\\d|18\\d|19\\d|2\\d\\d|3\\d\\d|4\\d\\d|5\\d\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "top/line[@size=11][@gap~=^(2\\d|3\\d)$][@y~=^(115|116|117|118|119|12\\d|13\\d|14\\d|15\\d|16\\d|17\\d|18\\d|19\\d|2\\d\\d|3\\d\\d|4\\d\\d|5\\d\\d)$]",
+    "as": "first"
+   },
+   {
+    "group": [
+     "top",
+     "art",
+     "sched"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead",
+    "re": "PART ([IVX]+)"
+   },
+   {
+    "match": "div",
+    "kind": "div",
+    "id": "divhead",
+    "re": "Division (\\d+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "sec",
+    "id": "*//no",
+    "re": "(\\d+[A-Z]?)\\."
+   },
+   {
+    "match": "sched",
+    "kind": "sched",
+    "id": "schedhead",
+    "re": "SCHEDULE (\\d+)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "title pages and the note on the Revised Edition, added by the Law Revision Commissioner"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "arrangement of sections"
+   },
+   {
+    "match": "footer",
+    "role": "out",
+    "why": "running head, footer and page number"
+   },
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "running head, footer and page number"
+   },
+   {
+    "match": "amendedby",
+    "role": "out",
+    "why": "list of the Acts and Statutory Instruments that amended the Constitution, added by the Revised Edition",
+    "keep": true
+   },
+   {
+    "match": "cite",
+    "role": "out",
+    "why": "margin reference to the amending Act or Statutory Instrument, added by the Revised Edition",
+    "keep": true
+   },
+   {
+    "match": "articlehead[.~=^\\d+A?\\. Repealed\\.$]",
+    "role": "gone",
+    "why": "repealed section, still printed"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "sidenote",
+    "role": "heading"
+   },
+   {
+    "match": "pretitle",
+    "role": "heading"
+   },
+   {
+    "match": "parthead",
+    "role": "num"
+   },
+   {
+    "match": "divhead",
+    "role": "num"
+   },
+   {
+    "match": "schedhead",
+    "role": "num"
+   },
+   {
+    "match": "parttitle",
+    "role": "heading"
+   },
+   {
+    "match": "sched/line[@size=11.5]",
+    "role": "heading"
+   },
+   {
+    "match": "sched/line[.~=^.Section \\d+]",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "sched",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "div",
+    "role": "text"
+   }
+  ],
+  "clean": [
+   {
+    "re": "(?<=supreme law\\.) ?11\\s*$",
+    "why": "amendment reference printed in the margin after the title"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "articlehead",
+   "joinedhead",
+   "sidenote",
+   "pretitle",
+   "cite",
+   "parthead",
+   "divhead",
+   "schedhead",
+   "parttitle"
+  ]
+ }
+}

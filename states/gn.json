@@ -1,0 +1,17 @@
+{
+ "state": "Guinea",
+ "language": "fr",
+ "publisher": "Secrétariat Général du Gouvernement (Journal officiel de la République de Guinée)",
+ "site": "https://journal-officiel.sgg.gov.gn",
+ "laws": "https://journal-officiel.sgg.gov.gn/fr/recherche.html",
+ "act": "Constitution de la République de Guinée (2025)",
+ "sample": "https://journal-officiel.sgg.gov.gn/JO/2025/guinee-jo-2025-12-sp-3.pdf",
+ "has": "La présente Constitution, approuvée par référendum, entre en vigueur à compter de sa date de promulgation",
+ "past": "none",
+ "official": "Special issue of the Journal officiel (September 2025) with the constitution adopted by referendum on 21 September 2025 and decree D/2025/176 of 26 September 2025 that promulgates it.",
+ "gazette": {
+  "name": "Journal officiel de la République de Guinée",
+  "site": "https://journal-officiel.sgg.gov.gn"
+ },
+ "note": "PDF with a text layer in two columns. Its text has line-end hyphens and two words cut at a page foot. It replaces the Charte de la transition of 2021."
+}

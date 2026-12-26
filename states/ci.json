@@ -1,0 +1,17 @@
+{
+ "state": "Côte d'Ivoire",
+ "language": "fr",
+ "publisher": "Présidence de la République de Côte d'Ivoire",
+ "site": "https://www.presidence.ci",
+ "laws": "https://www.sgg.gouv.ci",
+ "act": "Loi n° 2016-886 du 8 novembre 2016 portant Constitution de la République de Côte d'Ivoire",
+ "sample": "https://www.presidence.ci/wp-content/uploads/2025/06/Constitution-livret-ok.pdf",
+ "has": "La présente Constitution entre en vigueur à compter du jour de sa promulgation par le Président de la République",
+ "past": "some",
+ "official": "The booklet printed by the Imprimerie nationale, on the Presidency's site, which also has the constitutions of 1960 and 2000.",
+ "forbids": "REPRODUCTION INTERDITE",
+ "gazette": {
+  "name": "Journal officiel de la République de Côte d'Ivoire",
+  "site": "https://www.sgg.gouv.ci"
+ }
+}

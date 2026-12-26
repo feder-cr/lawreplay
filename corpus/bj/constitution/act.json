@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://courconstitutionnelle.bj/files/documents/1677952525_constitution_de_.pdf",
+ "title": "Constitution de la République du Bénin",
+ "country": "bj",
+ "language": "fr",
+ "publisher": "Cour constitutionnelle du Bénin",
+ "site": "https://courconstitutionnelle.bj",
+ "official": "The Constitutional Court's copy of the Constitution of 11 December 1990 as revised by Law 2019-40 of 7 November 2019.",
+ "enacted": "1990-12-11",
+ "outdated": "The Constitution was revised on 17 December 2025 (Loi n° 2025-20), and the Secrétariat Général du Gouvernement and the Court publish that revision only as scans; this text stops at the revision of 2019.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "6226b293a7ee936b",
+ "print": {
+  "day": "2026-12-26",
+  "words": "b7c7761cddaa651b4770b6e6aea14f437ee8dde46f36a185be6d421d963f6f5a",
+  "exact": "bda4915a40429d53dab9036d8ee03268519b4b2cf86cdbcf27f9d96692ce2aa3",
+  "provisions": 195
+ }
+}

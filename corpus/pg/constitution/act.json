@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://parliament.gov.pg/wp-content/uploads/2026/04/PNG-CONSTITUTION.pdf",
+ "title": "Constitution of the Independent State of Papua New Guinea",
+ "country": "pg",
+ "language": "en",
+ "publisher": "Parliament of Papua New Guinea",
+ "site": "https://parliament.gov.pg",
+ "official": "Parliament's own copy of the Constitution; its certification line is blank, so it is not shown as an authentic copy.",
+ "enacted": "1975-08-15",
+ "outdated": "The copy does not contain the Constitutional Amendment No. 49 of March 2025 (declaration of Papua New Guinea as a Christian country), so its preamble is older than the one in force.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 19,
+ "method": "35638886d27e817a",
+ "print": {
+  "day": "2026-12-26",
+  "words": "5c0c5987f8e47faafa6f24059e315c3f453c30388463352e85b82e6914efb08d",
+  "exact": "5fa58f62066d96f453418ccc511b7410bece43e23af7e9cbbe8600552d939fc0",
+  "provisions": 529
+ }
+}

@@ -1,0 +1,298 @@
+{
+ "country": "sm",
+ "name": "San Marino",
+ "language": "it",
+ "publisher": "Governo della Repubblica di San Marino",
+ "site": "https://www.gov.sm",
+ "official": "Consolidated text, for documentation only; the authentic text is the one of the Bollettino Ufficiale.",
+ "acts": [
+  {
+   "key": "dichiarazione",
+   "id": "https://www.gov.sm/pub1/GovSM/dam/jcr:4c83a7bd-1304-4d7f-b023-5320f04987c3/Principi%20fond%20ordinamento%20samm.pdf",
+   "url": "https://www.gov.sm/pub1/GovSM/dam/jcr:4c83a7bd-1304-4d7f-b023-5320f04987c3/Principi%20fond%20ordinamento%20samm.pdf",
+   "title": "Dichiarazione dei diritti dei cittadini e dei principi fondamentali dell'ordinamento sammarinese",
+   "enacted": "1974-07-08",
+   "has": "dalla pubblicazione del presente decreto reggenziale."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "group": "page[@n=1]",
+    "starts": [
+     {
+      "match": "line[.~=^Testo coordinato]",
+      "as": "cover"
+     }
+    ]
+   },
+   {
+    "name": "line[@running]",
+    "as": "pagehead"
+   },
+   {
+    "name": "line[@size=10]",
+    "as": "fnline"
+   },
+   {
+    "name": "fnline/sup",
+    "as": "fnno"
+   },
+   {
+    "name": "fnline",
+    "re": "^\\d+ (Testo originario|Il decreto|Gli Allegati)",
+    "as": "fnstart"
+   },
+   {
+    "group": "page",
+    "starts": [
+     {
+      "match": "fnstart",
+      "as": "fnote"
+     }
+    ]
+   },
+   {
+    "mark": "fnstart",
+    "re": "\\d+",
+    "as": "fnid"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line",
+    "re": "^ALTRE NORME$",
+    "as": "altrehead"
+   },
+   {
+    "name": "line",
+    "re": "^(LEGGE|DECRETO REGGENZIALE) .*[Nn]\\. ?\\d+$",
+    "as": "lawhead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Art\\. ?\\d+",
+    "as": "arthead"
+   },
+   {
+    "name": "line",
+    "re": "^Norma Transitoria\\d\\d$",
+    "as": "normahead"
+   },
+   {
+    "name": "line",
+    "re": "^(\\(.*\\)|Norma Transitoria)$",
+    "as": "caption"
+   },
+   {
+    "name": "line",
+    "re": "^Preambolo",
+    "as": "title"
+   },
+   {
+    "name": "line[@x~=^(92|93)$]",
+    "as": "first"
+   },
+   {
+    "name": "line",
+    "re": "^(\\d+\\. |[a-z]\\) |[a-z]\\. |- |“)",
+    "as": "first"
+   },
+   {
+    "group": "arthead",
+    "before": "no",
+    "starts": [
+     {
+      "match": "sup",
+      "as": "after"
+     }
+    ]
+   },
+   {
+    "group": "document",
+    "before": "body",
+    "starts": [
+     {
+      "match": "altrehead",
+      "as": "altre"
+     }
+    ]
+   },
+   {
+    "group": "altre",
+    "starts": [
+     {
+      "match": "lawhead",
+      "as": "atto"
+     }
+    ]
+   },
+   {
+    "group": [
+     "body",
+     "atto"
+    ],
+    "before": "top",
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "normahead",
+      "as": "norma"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "art"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     },
+     {
+      "match": "title",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "footnotes": [
+   {
+    "mark": "sup",
+    "to": ".",
+    "note": "fnote",
+    "id": "fnstart/fnid/fnno",
+    "drop": "^ *\\d+ "
+   }
+  ],
+  "provisions": [
+   {
+    "match": "body/top",
+    "name": "preamble"
+   },
+   {
+    "match": "body/art",
+    "kind": "art",
+    "id": "arthead/no",
+    "re": "Art\\. ?(\\d+(?:[- ]bis)?)"
+   },
+   {
+    "match": "norma",
+    "name": "norma_transitoria"
+   },
+   {
+    "match": "altre",
+    "name": "altre_norme"
+   },
+   {
+    "match": "atto",
+    "kind": "atto",
+    "id": "top/lawhead",
+    "re": "(\\d{1,2} [A-Za-z]+ \\d{4} [Nn]\\. ?\\d+)"
+   },
+   {
+    "match": "atto/art",
+    "kind": "art",
+    "id": "arthead/no",
+    "re": "Art\\. ?(\\d+)",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "pagehead",
+    "role": "out",
+    "why": "page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "publisher's statement of the laws put together in the consolidated text, and list of the laws cited"
+   },
+   {
+    "match": "sup",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "fnote",
+    "role": "out",
+    "why": "publisher's footnote with the original wording and the amending law"
+   },
+   {
+    "match": "fnline",
+    "role": "out",
+    "why": "publisher's footnote with the original wording and the amending law, continued from the page before",
+    "keep": true
+   },
+   {
+    "match": "arthead",
+    "role": "num"
+   },
+   {
+    "match": "normahead",
+    "role": "heading"
+   },
+   {
+    "match": "art/caption",
+    "role": "heading"
+   },
+   {
+    "match": "lawhead",
+    "role": "num"
+   },
+   {
+    "match": "altrehead",
+    "role": "heading"
+   },
+   {
+    "match": "atto/top/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "atto/top/caption",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "norma",
+    "role": "text"
+   },
+   {
+    "match": "atto",
+    "role": "text"
+   },
+   {
+    "match": "altre",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "caption",
+   "arthead",
+   "normahead",
+   "lawhead",
+   "altrehead",
+   "title"
+  ]
+ }
+}

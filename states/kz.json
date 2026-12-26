@@ -1,0 +1,17 @@
+{
+ "state": "Kazakhstan",
+ "language": "kk",
+ "publisher": "President of the Republic of Kazakhstan (official website, akorda.kz)",
+ "site": "https://www.akorda.kz",
+ "laws": "https://www.akorda.kz/ru/official_documents/constitution",
+ "act": "Қазақстан Республикасының Конституциясы (2026)",
+ "sample": "https://www.akorda.kz/kz/konstituciya-respubliki-kazahstan-3053339",
+ "has": "Конституция күшіне енген күні қолданыста болатын Қазақстан Республикасының",
+ "past": "none",
+ "official": "The President's website publishes the Constitution adopted by referendum in 2026, in force from 1 July 2026, in Kazakh, Russian and English.",
+ "gazette": {
+  "name": "Әділет",
+  "site": "https://adilet.zan.kz"
+ },
+ "note": "The English file on parlam.kz is the 1995 Constitution, replaced on 1 July 2026. robots.txt closes Adilet to AI agents."
+}

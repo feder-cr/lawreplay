@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://osp.gov.gh/media/Resources/Ghana_Constitution.pdf",
+ "title": "The Constitution of the Republic of Ghana, 1992 (as amended to 1996)",
+ "country": "gh",
+ "language": "en",
+ "publisher": "Office of the Special Prosecutor (Republic of Ghana)",
+ "site": "https://osp.gov.gh",
+ "official": "A compilation (the pages carry the mark of the publisher Oceana) that the Office of the Special Prosecutor puts on its site; not the Official Gazette.",
+ "enacted": "1992-04-28",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 9,
+ "method": "20b8425fd174bd9f",
+ "print": {
+  "day": "2026-12-26",
+  "words": "656a86ace6179b96bfbc56a96e5a6c0035d5c81f93c4cf744ab188f839b66019",
+  "exact": "736293a04eaa29f76604b188eca313e15e425b01b473aac4e70a2e5720d3293c",
+  "provisions": 403
+ }
+}

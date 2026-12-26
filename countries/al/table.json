@@ -1,0 +1,86 @@
+{
+ "country": "al",
+ "name": "Albania",
+ "language": "sq",
+ "publisher": "Kuvendi i Republikës së Shqipërisë",
+ "site": "https://www.parlament.al",
+ "official": "The consolidated text in the file store of the Assembly; it lists the amending laws and prints notes on them. The Official Gazette (Fletorja Zyrtare) is authentic.",
+ "acts": [
+  {
+   "key": "kushtetuta",
+   "id": "https://kuvendiwebfiles.blob.core.windows.net/webfiles/kushtetuta.pdf",
+   "url": "https://kuvendiwebfiles.blob.core.windows.net/webfiles/kushtetuta.pdf",
+   "title": "Kushtetuta e Republikës së Shqipërisë",
+   "enacted": "1998-10-21",
+   "has": "Kjo Kushtetutë hyn në fuqi me shpalljen nga Presidenti i Republikës."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {"unwrap": "page"},
+   {"name": "line[@size=10]", "as": "footnote"},
+   {"name": "line", "re": "^\\(Shfuqizuar", "as": "repealed"},
+   {"name": "line", "re": "^\\((Ndryshuar|Shtuar)", "as": "note"},
+   {"name": "line", "re": "^(nr\\. \\d+/\\d{4}, datë|\\d+/\\d{4}, datë [\\d.]+\\)$|[\\d.]+\\)$|paragrafi 2 me ligjin nr\\. )", "as": "note"},
+   {"name": "line", "re": "^PJESA E [A-ZËÇ]+$", "as": "parthead"},
+   {"name": "line", "re": "^KREU [IVX]+$", "as": "chaphead"},
+   {"name": "line[@x~=^2(7|8)\\d$]", "re": "^Neni \\d+(/[a-zçë\\d]+)?$", "as": "arthead"},
+   {"name": "line[@x~=^2(8|9)\\d$]", "re": "^Neni [A-ZÇË]{1,2}$", "as": "anxhead"},
+   {"name": "line", "re": "^ANEKS$", "as": "annexhead"},
+   {"name": "line[@bold]", "re": "^Dispozita kalimtare të parashikuara me ligjin", "as": "transhead"},
+   {"name": "line[@bold]", "re": "^datë 13\\.1\\.2007$", "as": "transmore"},
+   {"name": "line[@bold]", "re": "^Miratuar me ligjin nr\\. 8417", "as": "signed"},
+   {"name": "line", "re": "^VENDOSIM KËTË KUSHTETUTË", "as": "first"},
+   {"name": "line[@x~=^(9\\d|10\\d)$]", "re": "[a-zçë]|^\\d", "as": "first"},
+   {"group": "document", "before": "top", "starts": [
+     {"match": "parthead", "as": "part"},
+     {"match": "transhead", "as": "trans"},
+     {"match": "signed", "as": "adopt"},
+     {"match": "annexhead", "as": "annex"}
+   ]},
+   {"group": "part", "starts": [{"match": "chaphead", "as": "chap"}]},
+   {"group": ["chap", "part"], "starts": [{"match": "arthead", "as": "art"}]},
+   {"group": "annex", "starts": [{"match": "anxhead", "as": "anxart"}]},
+   {"group": ["art", "anxart", "top", "trans", "adopt"], "starts": [{"match": "first", "as": "p"}]}
+  ],
+  "provisions": [
+   {"match": "top", "name": "preamble"},
+   {"match": "part", "kind": "part", "id": "parthead", "re": "PJESA E (\\S+)"},
+   {"match": "chap", "kind": "chp", "id": "chaphead", "re": "KREU ([IVX]+)", "nest": true},
+   {"match": "art[.~=^Neni 6/1( |$)]", "name": "art_6-1"},
+   {"match": "art[.~=^Neni 179/1( |$)]", "name": "art_179-1"},
+   {"match": "art", "kind": "art", "id": "arthead", "re": "Neni (\\d+(/[a-zçë]+)?)"},
+   {"match": "trans", "name": "transitional_2007"},
+   {"match": "adopt", "name": "adoption"},
+   {"match": "annex", "name": "annex"},
+   {"match": "anxart", "kind": "art", "id": "anxhead", "re": "Neni (\\S+)", "nest": true}
+  ],
+  "roles": [
+   {"match": "line[@running]", "role": "out", "why": "page number"},
+   {"match": "sup", "role": "out", "why": "footnote mark"},
+   {"match": "footnote", "role": "out", "why": "footnote of the edition to the title: the law that approved the constitution, which the closing lines of the act also say"},
+   {"match": "note", "role": "out", "why": "note of the consolidated edition on the law that changed or added the text", "keep": true},
+   {"match": "repealed", "role": "gone"},
+   {"match": "parthead", "role": "num"},
+   {"match": "chaphead", "role": "num"},
+   {"match": "arthead", "role": "num"},
+   {"match": "anxhead", "role": "num"},
+   {"match": "annexhead", "role": "num"},
+   {"match": "transhead", "role": "heading"},
+   {"match": "transmore", "role": "heading"},
+   {"match": "part/line", "role": "heading"},
+   {"match": "chap/line", "role": "heading"},
+   {"match": "annex/line", "role": "heading"},
+   {"match": "anxart/line[@bold]", "role": "heading"},
+   {"match": "top", "role": "text"},
+   {"match": "part", "role": "text"},
+   {"match": "art", "role": "text"},
+   {"match": "trans", "role": "text"},
+   {"match": "adopt", "role": "text"},
+   {"match": "annex", "role": "text"}
+  ],
+  "blocks": ["p", "signed"],
+  "spaced": ["line", "first", "arthead", "anxhead", "parthead", "chaphead", "annexhead", "transhead", "transmore", "signed"]
+ }
+}

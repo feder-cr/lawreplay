@@ -1,0 +1,379 @@
+{
+ "country": "ao",
+ "name": "Angola",
+ "language": "pt",
+ "publisher": "Tribunal Constitucional (Edição Especial Actualizada 2022)",
+ "site": "https://tribunalconstitucional.ao",
+ "official": "The Diário da República is the official gazette; this is the Constitutional Court's special updated edition of the 2010 Constitution, with the amendments of Lei n.º 18/21.",
+ "acts": [
+  {
+   "key": "constituicao",
+   "id": "https://tribunalconstitucional.ao/media/d11gvf0z/edicao-especial-actualizada-2022.pdf",
+   "url": "https://tribunalconstitucional.ao/media/d11gvf0z/edicao-especial-actualizada-2022.pdf",
+   "title": "Constituição da República de Angola",
+   "enacted": "2010-02-03",
+   "has": "O direito ordinário anterior à entrada em vigor da Constituição mantém-se, desde que não seja contrário à Constituição."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2|3|4)$]/line",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n~=^(5|6)$]/line",
+    "as": "foreword"
+   },
+   {
+    "name": "page[@n~=^(7|8|9|10|11|12|13|14|15|16)$]/line",
+    "as": "contents"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^TÍTULO [IVXL]+$",
+    "as": "titlehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^CAPÍTULO [IVXL]+$",
+    "as": "chapterhead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^SECÇÃO [IVXL]+$",
+    "as": "sectionhead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Artigo \\d+\\.º(-A)?$",
+    "as": "articlehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^ANEXO [IVX]+$",
+    "as": "annexhead"
+   },
+   {
+    "name": "line",
+    "re": "^LEGISLADORES CONSTITUINTES$",
+    "as": "legishead"
+   },
+   {
+    "mark": "articlehead",
+    "re": "Artigo \\d+\\.º(-A)?",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "annexhead",
+      "as": "annex"
+     },
+     {
+      "match": "legishead",
+      "as": "legislators"
+     }
+    ]
+   },
+   {
+    "name": "document/line",
+    "re": "^Vista e aprovada pela Assembleia",
+    "as": "sighead"
+   },
+   {
+    "group": "document",
+    "before": "preamble",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "titlesec"
+     },
+     {
+      "match": "sighead",
+      "as": "signatures"
+     },
+     {
+      "match": "annex",
+      "as": "back"
+     },
+     {
+      "match": "legislators",
+      "as": "back"
+     }
+    ]
+   },
+   {
+    "group": "titlesec",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     }
+    ]
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "sectionhead",
+      "as": "section"
+     }
+    ]
+   },
+   {
+    "group": [
+     "titlesec",
+     "chapter",
+     "section"
+    ],
+    "starts": [
+     {
+      "match": "articlehead",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "name": "preamble/line",
+    "re": "^(Nós,|Cientes|Tendo recebido|Cônscios|Destacando|Invocando|Inspirados|Revestidos|Decididos|Determinados|Relembrando|Reafirmando|Conscientes|Empenhando-nos|Assim,|Fiéis|Comprometidos|Aprovamos)",
+    "as": "first"
+   },
+   {
+    "name": "art/line",
+    "re": "^(\\d+\\.|\\w\\w?\\)) ?-? ",
+    "as": "first"
+   },
+   {
+    "name": "annex/line",
+    "re": "^(\\w\\)-|No centro|A roda dentada|Na base|Na parte inferior)",
+    "as": "first"
+   },
+   {
+    "name": "annex[.~=^ANEXO III]/line",
+    "re": "^(?!Vista|e, na|30 de|O Presidente|Dias dos)",
+    "as": "verse"
+   },
+   {
+    "name": "annex/line",
+    "re": "^(Vista e aprovada|O Presidente)",
+    "as": "first"
+   },
+   {
+    "name": "signatures/line",
+    "re": "^(Vista e aprovada|O Presidente)",
+    "as": "first"
+   },
+   {
+    "name": "legislators/line",
+    "re": "^(Vista e aprovada|O Presidente|In Memoriam|MEMBROS DA|Carlos Maria|Participaram|Fernando da Piedade Dias dos Santos -|Abílio J)",
+    "as": "first"
+   },
+   {
+    "group": [
+     "preamble",
+     "art",
+     "annex",
+     "signatures",
+     "legislators"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preamble",
+    "name": "preamble"
+   },
+   {
+    "match": "titlesec",
+    "kind": "tit",
+    "id": "titlehead",
+    "re": "TÍTULO ([IVXL]+)"
+   },
+   {
+    "match": "chapter",
+    "kind": "chp",
+    "id": "chapterhead",
+    "re": "CAPÍTULO ([IVXL]+)",
+    "nest": true
+   },
+   {
+    "match": "section",
+    "kind": "sec",
+    "id": "sectionhead",
+    "re": "SECÇÃO ([IVXL]+)",
+    "nest": true
+   },
+   {
+    "match": "art[.~=^Artigo 107\\.º-A]",
+    "name": "art_107-A"
+   },
+   {
+    "match": "art[.~=^Artigo 116\\.º-A]",
+    "name": "art_116-A"
+   },
+   {
+    "match": "art[.~=^Artigo 132\\.º-A]",
+    "name": "art_132-A"
+   },
+   {
+    "match": "art[.~=^Artigo 198\\.º-A]",
+    "name": "art_198-A"
+   },
+   {
+    "match": "art[.~=^Artigo 200\\.º-A]",
+    "name": "art_200-A"
+   },
+   {
+    "match": "art[.~=^Artigo 212\\.º-A]",
+    "name": "art_212-A"
+   },
+   {
+    "match": "art[.~=^Artigo 241\\.º-A]",
+    "name": "art_241-A"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "articlehead/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "annex",
+    "kind": "annex",
+    "id": "annexhead",
+    "re": "ANEXO ([IVX]+)"
+   },
+   {
+    "match": "signatures",
+    "name": "signatures"
+   },
+   {
+    "match": "legislators",
+    "name": "constituent-legislators"
+   }
+  ],
+  "roles": [
+   {
+    "match": "*[@running]",
+    "role": "out",
+    "why": "running header and page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "motto, imprint and title page of the edition"
+   },
+   {
+    "match": "foreword",
+    "role": "out",
+    "why": "introductory note by the President of the Constitutional Court"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "art/line[@bold][.~=^\\[Revogado]",
+    "role": "gone",
+    "why": "repealed by Lei n.º 18/21, and the number is still printed"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "titlehead",
+    "role": "num"
+   },
+   {
+    "match": "chapterhead",
+    "role": "num"
+   },
+   {
+    "match": "sectionhead",
+    "role": "num"
+   },
+   {
+    "match": "annexhead",
+    "role": "num"
+   },
+   {
+    "match": "articlehead",
+    "role": "heading"
+   },
+   {
+    "match": "preamble/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "titlesec/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "section/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "art/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "annex/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "preamble",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "annex",
+    "role": "text"
+   },
+   {
+    "match": "signatures",
+    "role": "text"
+   },
+   {
+    "match": "legislators",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "verse",
+   "legishead"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "articlehead",
+   "titlehead",
+   "chapterhead",
+   "sectionhead",
+   "annexhead",
+   "sighead",
+   "no"
+  ]
+ }
+}

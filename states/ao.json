@@ -1,0 +1,17 @@
+{
+ "state": "Angola",
+ "language": "pt",
+ "publisher": "Tribunal Constitucional (Edição Especial Actualizada 2022)",
+ "site": "https://tribunalconstitucional.ao",
+ "laws": "https://minjusdh.gov.ao/web/documentos?type=Legisla%C3%A7%C3%A3o",
+ "act": "Constituição da República de Angola",
+ "sample": "https://tribunalconstitucional.ao/media/d11gvf0z/edicao-especial-actualizada-2022.pdf",
+ "has": "O direito ordinário anterior à entrada em vigor da Constituição mantém-se, desde que não seja contrário à Constituição.",
+ "past": "none",
+ "official": "The Constitutional Court's special updated edition of the 2010 Constitution, with the amendments of Lei 18/21, Feb 2022.",
+ "gazette": {
+  "name": "Diário da República",
+  "site": "https://www.imprensanacional.gov.ao"
+ },
+ "note": "One PDF with text layer, about 234,000 characters, including the annexes. The ministry list is a page of links to PDFs."
+}

@@ -1,0 +1,15 @@
+{
+ "state": "Dominica",
+ "language": "en",
+ "publisher": "Government of the Commonwealth of Dominica (Government Portal)",
+ "site": "https://dominica.gov.dm",
+ "laws": "https://dominica.gov.dm/laws-of-dominica",
+ "act": "The Commonwealth of Dominica Constitution Order, Chapter 1:01",
+ "sample": "https://dominica.gov.dm/laws/chapters/chap1-01.pdf",
+ "past": "none",
+ "official": "Revised Laws of Dominica 1990, Acts and Statutory Rules and Orders 1991-2009, as PDF files.",
+ "gazette": {
+  "name": "Commonwealth of Dominica Official Gazette"
+ },
+ "note": "The sample is a scanned PDF (3.8 MB) with no text layer."
+}

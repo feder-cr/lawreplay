@@ -1,0 +1,39 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.legislation.gov.au/C2004Q00685",
+ "title": "Commonwealth of Australia Constitution Act (The Constitution)",
+ "country": "au",
+ "language": "en",
+ "publisher": "Office of Parliamentary Counsel (Federal Register of Legislation)",
+ "site": "https://www.legislation.gov.au",
+ "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+ "official": "Acts and their compilations as registered on the government's Federal Register of Legislation. A compilation shows the law as amended; the amending Acts themselves are what was enacted.",
+ "same_as": [
+  "C2004Q00685"
+ ],
+ "enacted": "1900-07-09",
+ "history": {
+  "kind": "every version published by the source",
+  "from": "1901-01-01",
+  "to": "1977-07-29",
+  "days": 7
+ },
+ "causes": {
+  "changes": 9,
+  "words": 9,
+  "named": 9
+ },
+ "index": {
+  "listed": 152,
+  "in_force": 152,
+  "gone": 0
+ },
+ "notes": 2,
+ "method": "27b9e6722e7134f7",
+ "print": {
+  "day": "1977-07-29",
+  "words": "1974118302a7e3996a9895b268de22bdee5498f0bf2b6b386621e2f37dc87238",
+  "exact": "90018fa980830666acb2707f9ecd8f536e31317053db997403a9d8d09efc5deb",
+  "provisions": 154
+ }
+}

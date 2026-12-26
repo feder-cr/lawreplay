@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.bermudalaws.bm/Laws/Consolidated%20Law/1968/Bermuda%20Constitution%20Order%201968",
+ "title": "Bermuda Constitution Order 1968",
+ "country": "bm",
+ "language": "en",
+ "publisher": "Attorney-General's Chambers, Government of Bermuda (Bermuda Laws Online)",
+ "site": "https://www.bermudalaws.bm",
+ "licence": "Crown copyright, the Government of Bermuda, all rights reserved (disclaimer of the site)",
+ "official": "Consolidated law as amended, on Bermuda Laws Online, the Government's own site.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 47,
+ "method": "820e335e9a8e1157",
+ "print": {
+  "day": "2026-12-26",
+  "words": "01112dbe378ff5d0613d9074f76557f9cfb6f7a9a299ba90761bf288a1ed4307",
+  "exact": "3cc7b7403c3d509e39db48343f6311866afe12951424e80a47ca0ccb737ba8e1",
+  "provisions": 184
+ }
+}

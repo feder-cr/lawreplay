@@ -1,0 +1,11 @@
+{
+ "state": "Madagascar",
+ "publisher": "CNLEGIS, national legislation service of Madagascar",
+ "site": "https://cnlegis.gov.mg",
+ "laws": "https://cnlegis.gov.mg",
+ "gazette": {
+  "name": "Journal officiel de la République de Madagascar",
+  "site": "https://cnlegis.gov.mg"
+ },
+ "note": "robots.txt closes cnlegis.gov.mg and assemblee-nationale.mg (National Assembly) to AI agents."
+}

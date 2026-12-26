@@ -1,0 +1,49 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.retsinformation.dk/eli/lta/1996/459",
+ "title": "Lov om forbud mod forskelsbehandling på arbejdsmarkedet m.v.",
+ "country": "dk",
+ "language": "da",
+ "publisher": "Retsinformation (Civilstyrelsen)",
+ "site": "https://www.retsinformation.dk",
+ "official": "Retsinformation is the Danish state's legal information system; acts and consolidated acts are announced in Lovtidende.",
+ "same_as": [
+  "https://www.retsinformation.dk/eli/lta/2008/1349",
+  "https://www.retsinformation.dk/eli/lta/2017/1001",
+  "https://www.retsinformation.dk/eli/lta/2024/399"
+ ],
+ "enacted": "1996-06-12",
+ "dates": "edition",
+ "gaps": [
+  {
+   "why": "The record begins with the consolidation LBK nr 1349 of 2008. The act of 1996 and the consolidation of 2005 have no text in the publisher's XML."
+  },
+  {
+   "why": "A change between two consolidations appears with the later one, dated by the day it was signed. The days of effect are in the commencement provisions that the act prints at its end: for LBK nr 1001 of 2017 lov nr. 1489 of 2014 (1 January 2015, one item 1 January 2016), for LBK nr 399 of 2024 lov nr. 2591 of 2021 (1 January 2022) and lov nr. 372 of 2022 (1 July 2022)."
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2009-01-01",
+  "to": "2024-04-05",
+  "days": 3
+ },
+ "causes": {
+  "changes": 22,
+  "words": 21,
+  "named": 10
+ },
+ "index": {
+  "listed": 23,
+  "in_force": 23,
+  "gone": 0
+ },
+ "notes": 15,
+ "method": "1b1722d1c3b10a4e",
+ "print": {
+  "day": "2024-04-05",
+  "words": "8ac3edf9332de96d3e3a47611f9855f35832e91fdd2a1ada2b82e4da1b6c700f",
+  "exact": "d3079d38daade42e83d29d962db5a2ca8c5521df72686ef8752904567db97c8c",
+  "provisions": 33
+ }
+}

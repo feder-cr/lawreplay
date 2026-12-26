@@ -1,0 +1,36 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=1&lang=ENG",
+ "title": "Constitution of the Republic of Korea",
+ "country": "kr",
+ "language": "en",
+ "publisher": "Korea Legislation Research Institute (한국법제연구원)",
+ "site": "https://elaw.klri.re.kr",
+ "official": "The English translation of the Korea Legislation Research Institute, a government research institute. Only the Korean text is the law.",
+ "enacted": "1987-10-29",
+ "gaps": [
+  {
+   "why": "This is an English translation, not the Korean text that is the law."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "d8e77146675df05c",
+ "print": {
+  "day": "2026-12-26",
+  "words": "e12b071bd8096bd673c930570511bf41575ba20d6fc1a3f1e0422638dd92b3aa",
+  "exact": "61c5aafa7221d232110c755e060c1df61707939ee9ba6b637bd2dcca7f59a1c2",
+  "provisions": 154
+ }
+}

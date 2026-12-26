@@ -1,0 +1,430 @@
+{
+ "country": "tt",
+ "name": "Trinidad and Tobago",
+ "language": "en",
+ "publisher": "Law Revision Commission (laws.gov.tt)",
+ "site": "https://laws.gov.tt",
+ "official": "Online versions are unofficial; the printed revised edition is the official text.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://laws.gov.tt/pdf/Constitution.pdf",
+   "url": "https://laws.gov.tt/pdf/Constitution.pdf",
+   "title": "Constitution of the Republic of Trinidad and Tobago Act, Chapter 1:01",
+   "enacted": "1976-03-29",
+   "known_errors": [
+    {
+     "at": "sched__sec_54",
+     "why": "the copy prints \"l37\", with the letter l, for section 137"
+    }
+   ],
+   "has": "Any action which by virtue of any provision of this Constitution may not be enquired into by any Court",
+   "outdated": "The publisher's consolidated copy (pages of L.R.O. 1/2009 to 1/2013) does not show the later amending acts that its site lists for this chapter, No. 14 of 2024 and No. 6 of 2025, the second of which amends section 17(3) of the Constitution from a day to be fixed by Proclamation."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "columns": [],
+  "arrange": [
+   {
+    "name": "page[@n~=^(1|2|3|4)$]/line",
+    "as": "actfront"
+   },
+   {
+    "name": "page[@n~=^(1(6|7|8|9)|2(0|1|2|3|4|5|6))$]/line",
+    "as": "schedfront"
+   },
+   {
+    "name": "page[@n~=^(13(4|5|6|7|8|9)|1(4|5|6|7|8|9)\\d|(2|3|4|5|6|7|8|9)\\d\\d)$]/line",
+    "as": "subsidiary"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "document/line[@size=8]",
+    "as": "footnote",
+    "re": "^([*†]|not yet been made at the Revision Date\\.$)"
+   },
+   {
+    "name": "document/line[@size=8][@x~=^(119|12(0|1|2)|43\\d|44\\d)$]",
+    "as": "margin"
+   },
+   {
+    "name": "margin",
+    "as": "ref",
+    "re": "^(\\[\\d.*|\\d+ of \\d{4}.*|\\d+/\\d{4}\\]?\\.|Ch\\. \\d.*|10 ?& ?11 Eliz\\. 2|[cC]\\. \\d+\\.|VI c\\. \\d+\\.|3 & 4 Will\\. 4|11 and 12 Geo\\.|\\d{4} c\\. \\d+\\.|1962 No\\. 1875|S\\.I\\. ?1962|No\\. 1875|\\(U\\.K\\.\\)\\.|(First|Third) Schedule\\.|Second|Schedule\\.|Commencement\\.|Preamble\\.)$"
+   },
+   {
+    "name": "document/line[@size=11]",
+    "as": "header",
+    "re": "^(\\d{1,3} The Constitution|The Constitution \\d{1,3}|\\d{1,3} Chap\\. 1:01 of Trinidad and Tobago|of Trinidad and Tobago|Constitution of the Republic|Chap\\. 1:01 \\d{1,3})$"
+   },
+   {
+    "name": "document/line[@bold][@size=10][@x=240]",
+    "as": "acthead",
+    "re": "^CHAPTER 1:01$"
+   },
+   {
+    "name": "document/line[@bold][@size=12]",
+    "as": "consthead",
+    "re": "^THE CONSTITUTION OF THE REPUBLIC OF$"
+   },
+   {
+    "name": "document/line[@bold][@size=9]",
+    "as": "chapterhead",
+    "re": "^CHAPTER \\d{1,2}A?$"
+   },
+   {
+    "name": "document/line[@bold][@size=9]",
+    "as": "parthead",
+    "re": "^PART [IVX]+$"
+   },
+   {
+    "name": "document/line[@bold][@size=9]",
+    "as": "subhead",
+    "re": "^(ESTABLISHMENT|THE SENATE|THE HOUSE OF REPRESENTATIVES|GENERAL|PUBLIC SERVICE COMMISSION|POLICE SERVICE COMMISSION|TEACHING SERVICE COMMISSION|GENERAL PROVISIONS ON SERVICE COMMISSIONS)$"
+   },
+   {
+    "name": "document/line[@bold][@size=11]",
+    "as": "subhead",
+    "re": "^(PRELIMINARY|THE COURT OF APPEAL|APPOINTMENT OF JUDGES|PENSIONS|SPECIAL OFFICES)$"
+   },
+   {
+    "name": "document/line[@bold][@size=11]",
+    "as": "schedhead",
+    "re": "^(FIRST|SECOND|THIRD) SCHEDULE$"
+   },
+   {
+    "name": "document/line[@bold][@size=12]",
+    "as": "sechead",
+    "re": "^\\*?\\d{1,3}[A-D]?\\. "
+   },
+   {
+    "name": "document/line[@x~=^(1(3|4|5|6|7|8|9)\\d|2\\d\\d)$]",
+    "as": "first",
+    "re": "^\\*?\\([0-9a-z]{1,4}[A-Z]?\\) "
+   },
+   {
+    "name": "document/line",
+    "as": "first",
+    "re": "^(\\*?†?“|Provided |Now, |NOW, |And whereas |WHEREAS |Whereas |I[,.] A\\.B\\.)"
+   },
+   {
+    "name": "document/line[@size=10]",
+    "as": "first",
+    "re": "^\\d{1,2}\\. "
+   },
+   {
+    "name": "document/line",
+    "as": "first",
+    "re": "^Ch\\. 28:02\\. \\(c\\) "
+   },
+   {
+    "name": "document/line[@bold][@size=9]",
+    "as": "first",
+    "re": "^FORM OF OATH "
+   },
+   {
+    "name": "document/margin",
+    "as": "secref",
+    "re": "^(Section \\d|Sections \\d|107, 117, 126,$|131\\.$)"
+   },
+   {
+    "mark": "sechead",
+    "re": "\\*?\\d{1,3}[A-D]?\\.",
+    "as": "no"
+   },
+   {
+    "group": "document",
+    "starts": [
+     {
+      "match": "acthead",
+      "as": "act"
+     },
+     {
+      "match": "consthead",
+      "as": "const"
+     }
+    ],
+    "before": "front"
+   },
+   {
+    "group": "act",
+    "starts": [
+     {
+      "match": "sechead",
+      "as": "sec"
+     }
+    ],
+    "before": "actpre"
+   },
+   {
+    "group": "const",
+    "starts": [
+     {
+      "match": "chapterhead",
+      "as": "chapter"
+     },
+     {
+      "match": "schedhead",
+      "as": "schedule"
+     }
+    ],
+    "before": "lead"
+   },
+   {
+    "group": "lead",
+    "starts": [
+     {
+      "match": "subhead",
+      "as": "div"
+     },
+     {
+      "match": "sechead",
+      "as": "csec"
+     }
+    ],
+    "before": "recitals"
+   },
+   {
+    "group": "chapter",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "subhead",
+      "as": "div"
+     },
+     {
+      "match": "sechead",
+      "as": "csec"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "subhead",
+      "as": "div"
+     },
+     {
+      "match": "sechead",
+      "as": "csec"
+     }
+    ]
+   },
+   {
+    "group": [
+     "actpre",
+     "sec",
+     "recitals",
+     "csec",
+     "schedule"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "actpre",
+    "name": "preamble"
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "sechead/no",
+    "re": "(\\d+[A-D]?)"
+   },
+   {
+    "match": "recitals",
+    "name": "sched__preamble"
+   },
+   {
+    "match": "div",
+    "kind": "sched__div",
+    "id": "subhead",
+    "re": "(.+)"
+   },
+   {
+    "match": "chapter",
+    "kind": "sched__chp",
+    "id": "chapterhead",
+    "re": "CHAPTER (\\w+)"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parthead",
+    "re": "PART ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "csec",
+    "kind": "sched__sec",
+    "id": "sechead/no",
+    "re": "(\\d+[A-D]?)"
+   },
+   {
+    "match": "schedule",
+    "kind": "sched__sched",
+    "id": "schedhead",
+    "re": "^(\\w+) SCHEDULE"
+   }
+  ],
+  "roles": [
+   {
+    "match": "*[@running]",
+    "role": "out",
+    "why": "running head and page number of the revised edition"
+   },
+   {
+    "match": "header",
+    "role": "out",
+    "why": "running head of the page"
+   },
+   {
+    "match": "actfront",
+    "role": "out",
+    "why": "cover, list of authorised pages, index of subsidiary legislation, publisher's notes and arrangement of sections of the Act"
+   },
+   {
+    "match": "schedfront",
+    "role": "out",
+    "why": "cover, list of amending acts, publisher's notes and arrangement of sections of the Constitution"
+   },
+   {
+    "match": "subsidiary",
+    "role": "out",
+    "why": "subsidiary legislation made under the Constitution, separate instruments printed after it"
+   },
+   {
+    "match": "footnote",
+    "role": "out",
+    "why": "footnote of the publisher",
+    "keep": true
+   },
+   {
+    "match": "ref",
+    "role": "out",
+    "why": "note in the margin on an amending act or another law",
+    "keep": true
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "secref",
+    "role": "out",
+    "why": "note in the margin of a schedule naming the section that its forms belong to",
+    "keep": true
+   },
+   {
+    "match": "schedule//margin",
+    "role": "text"
+   },
+   {
+    "match": "margin",
+    "role": "heading"
+   },
+   {
+    "match": "chapterhead",
+    "role": "num"
+   },
+   {
+    "match": "parthead",
+    "role": "num"
+   },
+   {
+    "match": "schedhead",
+    "role": "num"
+   },
+   {
+    "match": "subhead",
+    "role": "heading"
+   },
+   {
+    "match": "chapter/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "part/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "schedule/line[@bold][@size=11]",
+    "role": "heading"
+   },
+   {
+    "match": "acthead",
+    "role": "heading"
+   },
+   {
+    "match": "consthead",
+    "role": "heading"
+   },
+   {
+    "match": "actpre/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "recitals/line[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "actpre",
+    "role": "text"
+   },
+   {
+    "match": "sec",
+    "role": "text"
+   },
+   {
+    "match": "recitals",
+    "role": "text"
+   },
+   {
+    "match": "csec",
+    "role": "text"
+   },
+   {
+    "match": "schedule",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "margin",
+   "sechead",
+   "chapterhead",
+   "parthead",
+   "subhead",
+   "schedhead",
+   "consthead",
+   "acthead"
+  ],
+  "clean": [
+   {
+    "re": "[*†]",
+    "why": "mark of a footnote"
+   },
+   {
+    "re": "Ch\\. 28:02\\. (?=\\(c\\) is mentally ill)",
+    "why": "reference to another law printed in the margin, run into the line by the PDF"
+   }
+  ]
+ }
+}

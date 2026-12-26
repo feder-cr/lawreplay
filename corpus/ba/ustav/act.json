@@ -1,0 +1,35 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.ustavnisud.ba/uploads/documents/ustav-bih-bs_1611076095.pdf",
+ "title": "Ustav Bosne i Hercegovine",
+ "country": "ba",
+ "language": "bs",
+ "publisher": "Ustavni sud Bosne i Hercegovine",
+ "site": "https://www.ustavnisud.ba",
+ "official": "The Constitutional Court's edition; the file calls itself a translation into Bosnian (Prijevod na bosanski jezik) and names the Office of the High Representative as its source. Amendment I is from the Službeni glasnik BiH 25/09.",
+ "gaps": [
+  {
+   "why": "This is a translation: the constitution is Annex 4 of the General Framework Agreement, and the Court's file calls its Bosnian text a translation (Prijevod na bosanski jezik). Amendment I is printed after the annexes and is not worked into Article VI."
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 3,
+ "method": "18208c7c8f78ba95",
+ "print": {
+  "day": "2026-12-26",
+  "words": "443a8b620e1adf9b0e4d9298f42fe6b76c7ad10c5ac5a34d1e6535debaa73313",
+  "exact": "a4db1bec003734875bbe4baceabfb6b9c980d48344c335fcdc1f3406d7a1e969",
+  "provisions": 18
+ }
+}

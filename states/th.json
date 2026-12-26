@@ -1,0 +1,12 @@
+{
+ "state": "Thailand",
+ "language": "th",
+ "publisher": "Office of the Council of State (Krisdika)",
+ "site": "https://www.krisdika.go.th",
+ "laws": "https://www.krisdika.go.th",
+ "gazette": {
+  "name": "ราชกิจจานุเบกษา",
+  "site": "https://ratchakitcha.soc.go.th"
+ },
+ "note": "The site has a self-signed certificate. The Royal Gazette (ratchakitcha.soc.go.th), whose Thai text is authoritative, answers HTTP 403. Krisdika publishes English translations, some marked unofficial."
+}

@@ -1,0 +1,31 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://parliament.gov.ck/wp-content/uploads/2022/07/Cook-Islands-Constitution-1965_consolidated-version.pdf",
+ "title": "Constitution of the Cook Islands",
+ "country": "ck",
+ "language": "en",
+ "publisher": "Parliament of the Cook Islands",
+ "site": "https://parliament.gov.ck",
+ "official": "Consolidated version kept online by the Parliament of the Cook Islands.",
+ "outdated": "This consolidation stops at the amendments of 1993-94 (No. 16). Later amendments, up to Constitution Amendment (No. 30) Act 2026, are not in it (the overseas seat, for one, has been abolished). The newer consolidation on the Parliament's site (June 2022) is a scan without text.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 65,
+ "method": "8a7b8ebb8cd98d61",
+ "print": {
+  "day": "2026-12-26",
+  "words": "b3cff14a6b0026c7f94930ed6a3dac375407a684fcceae60080bce627db4c2a5",
+  "exact": "2d56ad3a5ded2d67ab8e392e9f0ed68ba3acdb368fd181f47b8c7d3a2fd73379",
+  "provisions": 125
+ }
+}

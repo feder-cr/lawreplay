@@ -1,0 +1,38 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.parlamento.mz/wp-content/uploads/2022/08/Constittuicao_Republica.pdf",
+ "title": "Constituição da República de Moçambique",
+ "country": "mz",
+ "language": "pt",
+ "publisher": "Assembleia da República de Moçambique",
+ "site": "https://www.parlamento.mz",
+ "official": "The Parliament's manual edition of the Constitution as revised in 2018, listed as in force on its site. The authentic text is that of the Boletim da República, of which the Parliament offers a scan.",
+ "enacted": "2004-11-16",
+ "outdated": "The point revision of 2023 (article 311, on the first district elections) is not in this file: paragraph 3 of article 311 still says that they take place in 2024. No text of that revision was found on the Parliament's site.",
+ "known_errors": [
+  {
+   "at": "conclusions",
+   "why": "the edition prints the day of promulgation as 16 November 2014; the Assembly approved the text on 16 November 2004, and the President who signs it left office in 2005"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "466254bf0d5c1d84",
+ "print": {
+  "day": "2026-12-26",
+  "words": "cabef07a15d24241300e3c23713da0d35cb6082f4e389183156a2274e0dadf27",
+  "exact": "fdfcf65cb5e8b3876fe91489525094d4dc5a0088cf8e527a961368ac6ff65409",
+  "provisions": 372
+ }
+}

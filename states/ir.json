@@ -1,0 +1,17 @@
+{
+ "state": "Iran",
+ "language": "fa",
+ "publisher": "Guardian Council (شورای نگهبان), Research Institute's news and information site",
+ "site": "https://www.shora-gc.ir",
+ "laws": "https://dotic.ir",
+ "act": "قانون اساسی جمهوری اسلامی ایران (1979, revised 1989)",
+ "sample": "https://www.shora-gc.ir/fa/news/4707",
+ "has": "با اتكاء به آراء عمومی و دین و مذهب رسمی ایران تغییرناپذیر است",
+ "past": "none",
+ "official": "The Guardian Council's own site; the Council is the body that interprets the constitution. Not the Official Gazette.",
+ "gazette": {
+  "name": "روزنامه رسمی جمهوری اسلامی ایران",
+  "site": "https://www.rrk.ir"
+ },
+ "note": "HTML news page with all 177 articles, numbered in Persian words. Its linked PDF adds the Council's interpretive opinions (not law text)."
+}

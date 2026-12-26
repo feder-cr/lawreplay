@@ -1,0 +1,17 @@
+{
+ "state": "Pakistan",
+ "language": "en",
+ "publisher": "Ministry of Law and Justice (Pakistan Code)",
+ "site": "https://pakistancode.gov.pk",
+ "laws": "https://pakistancode.gov.pk/LGu0xAD.php",
+ "act": "Constitution of the Islamic Republic of Pakistan",
+ "sample": "https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf",
+ "has": "For the purposes of the Constitution, a person who acts in an office shall not be regarded as the successor to the person who held that office",
+ "past": "none",
+ "official": "The Ministry of Law and Justice's collection of federal laws. The site says its content is for information only and under review; the original source is the relevant Gazette notification.",
+ "gazette": {
+  "name": "The Gazette of Pakistan",
+  "site": "https://www.pcp.gov.pk"
+ },
+ "note": "Laws in alphabetical (LGu0xAD.php) and chronological (LGu0xBD.php) lists; one PDF per act. Federal Gazette notifications at https://drs.molaw.gov.pk/Home"
+}

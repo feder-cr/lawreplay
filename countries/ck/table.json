@@ -1,0 +1,542 @@
+{
+ "country": "ck",
+ "name": "Cook Islands",
+ "language": "en",
+ "publisher": "Parliament of the Cook Islands",
+ "site": "https://parliament.gov.ck",
+ "official": "Consolidated version kept online by the Parliament of the Cook Islands.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://parliament.gov.ck/wp-content/uploads/2022/07/Cook-Islands-Constitution-1965_consolidated-version.pdf",
+   "url": "https://parliament.gov.ck/wp-content/uploads/2022/07/Cook-Islands-Constitution-1965_consolidated-version.pdf",
+   "title": "Constitution of the Cook Islands",
+   "has": "The words of the National Anthem of the Cook Islands, (\"Te Atua Mou E\"), shall be as follows:",
+   "outdated": "This consolidation stops at the amendments of 1993-94 (No. 16). Later amendments, up to Constitution Amendment (No. 30) Act 2026, are not in it (the overseas seat, for one, has been abolished). The newer consolidation on the Parliament's site (June 2022) is a scan without text."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^THE CONSTITUTION$",
+    "as": "bodyhead"
+   },
+   {
+    "group": "document",
+    "before": "front",
+    "starts": [
+     {
+      "match": "bodyhead",
+      "as": "main"
+     }
+    ]
+   },
+   {
+    "name": "main/line",
+    "re": "^(The words? ?[\"“]|The heading preceding|The (First|Second|Fourth) Schedule was|The name of the Legislative Assembly|(Article|Articles|Subclause|Subclauses|Subcl|Part|Clause|Paragraph|Paragraphs|Section)\\b.{0,90}\\b(was|were)\\b|This (Article|Part)\\b.{0,40}\\b(was|were)\\b|In (subcl|paras?|subclause)\\b.{0,60}\\bwords?\\b|\"(Act|Court of Appeal|Enactment)\": )",
+    "as": "notestart"
+   },
+   {
+    "name": "main/line",
+    "re": "^FIRST SCHEDULE$",
+    "as": "s1head"
+   },
+   {
+    "name": "main/line",
+    "re": "^SECOND SCHEDULE$",
+    "as": "s2head"
+   },
+   {
+    "name": "main/line",
+    "re": "^THIRD SCHEDULE$",
+    "as": "s3head"
+   },
+   {
+    "name": "main/line",
+    "re": "^FOURTH SCHEDULE$",
+    "as": "s4head"
+   },
+   {
+    "group": "main",
+    "starts": [
+     {
+      "match": "s1head",
+      "as": "sch1"
+     },
+     {
+      "match": "s2head",
+      "as": "sch2"
+     },
+     {
+      "match": "s3head",
+      "as": "sch3"
+     },
+     {
+      "match": "s4head",
+      "as": "sch4"
+     }
+    ]
+   },
+   {
+    "name": "main/line[@bold]",
+    "re": "^\\[?PART [IVXA]+$",
+    "as": "parthead"
+   },
+   {
+    "name": "main/line[@bold][@x~=^\\d\\d\\d$][@gap~=^(25|26|27|28|29|3\\d|4\\d)$]",
+    "re": "^(?!THE PARLIAMENT)\\[?[A-Z][A-Z ,'’]+$",
+    "as": "divhead"
+   },
+   {
+    "name": "main/line[@bold][@x~=^\\d\\d$]",
+    "as": "arthead"
+   },
+   {
+    "name": "main/line",
+    "re": "^7(8|9) Repealed by",
+    "as": "artrep"
+   },
+   {
+    "name": "main/line[@gap~=^(25|26|27|28|29|3\\d|4\\d)$]",
+    "re": "^\\[*\\d+[A-Z]{0,2}\\.? \\[*(\\(|[A-Z\"“'])",
+    "as": "artline"
+   },
+   {
+    "name": "main/line[@y~=^(75|89)$]",
+    "re": "^\\[*\\d+[A-Z]{0,2}\\.? \\[*(\\(|[A-Z\"“'])",
+    "as": "artline"
+   },
+   {
+    "name": "main/line[@gap~=^(18|19|2\\d|3\\d|4\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "main/line",
+    "re": "^(\\([0-9a-z]{1,4}\\) |\\[\\(\\d|Provided )",
+    "as": "first"
+   },
+   {
+    "name": "main/line",
+    "re": "^\\[{0,2}[\"“][A-Z][^\"”]{0,40}[\"”].{0,60}\\b(means|where it appears)\\b",
+    "as": "first"
+   },
+   {
+    "name": "main/line",
+    "re": "^\\[?\"(To reside|Legislative Assembly)\"",
+    "as": "first"
+   },
+   {
+    "name": "sch1/line",
+    "re": "^((FIRST|SECOND|THIRD|FOURTH) SCHEDULE$|\\(Article \\d+[A-Z]?\\)$|NAMES AND BOUNDARIES|TOGETHER COMPRISING|AITUTAKI, MANUAE, AND|AND THE ISLANDS? OF|CRIMES DISQUALIFYING|THE COOK ISLANDS ENSIGN$|THE NATIONAL ANTHEM OF|CONSTITUENCIES COMPRISING|OF AITUTAKI, MANUAE|TE-AU-O-TU$|RAROTONGA AND PALMERSTON$|CRIMES AGAINST THE STATE, AND|SLAVERY, PIRACY|CRIMES AFFECTING THE|OF LAW AND JUSTICE$)",
+    "as": "schline"
+   },
+   {
+    "name": "sch2/line",
+    "re": "^((FIRST|SECOND|THIRD|FOURTH) SCHEDULE$|\\(Article \\d+[A-Z]?\\)$|NAMES AND BOUNDARIES|TOGETHER COMPRISING|AITUTAKI, MANUAE, AND|AND THE ISLANDS? OF|CRIMES DISQUALIFYING|THE COOK ISLANDS ENSIGN$|THE NATIONAL ANTHEM OF|CONSTITUENCIES COMPRISING|OF AITUTAKI, MANUAE|TE-AU-O-TU$|RAROTONGA AND PALMERSTON$|CRIMES AGAINST THE STATE, AND|SLAVERY, PIRACY|CRIMES AFFECTING THE|OF LAW AND JUSTICE$)",
+    "as": "schline"
+   },
+   {
+    "name": "sch3/line",
+    "re": "^((FIRST|SECOND|THIRD|FOURTH) SCHEDULE$|\\(Article \\d+[A-Z]?\\)$|NAMES AND BOUNDARIES|TOGETHER COMPRISING|AITUTAKI, MANUAE, AND|AND THE ISLANDS? OF|CRIMES DISQUALIFYING|THE COOK ISLANDS ENSIGN$|THE NATIONAL ANTHEM OF|CONSTITUENCIES COMPRISING|OF AITUTAKI, MANUAE|TE-AU-O-TU$|RAROTONGA AND PALMERSTON$|CRIMES AGAINST THE STATE, AND|SLAVERY, PIRACY|CRIMES AFFECTING THE|OF LAW AND JUSTICE$)",
+    "as": "schline"
+   },
+   {
+    "name": "sch4/line",
+    "re": "^((FIRST|SECOND|THIRD|FOURTH) SCHEDULE$|\\(Article \\d+[A-Z]?\\)$|NAMES AND BOUNDARIES|TOGETHER COMPRISING|AITUTAKI, MANUAE, AND|AND THE ISLANDS? OF|CRIMES DISQUALIFYING|THE COOK ISLANDS ENSIGN$|THE NATIONAL ANTHEM OF|CONSTITUENCIES COMPRISING|OF AITUTAKI, MANUAE|TE-AU-O-TU$|RAROTONGA AND PALMERSTON$|CRIMES AGAINST THE STATE, AND|SLAVERY, PIRACY|CRIMES AFFECTING THE|OF LAW AND JUSTICE$)",
+    "as": "schline"
+   },
+   {
+    "name": "sch1/line[@bold]",
+    "re": "^\\[*PART [IVX0-9]+$",
+    "as": "spartline"
+   },
+   {
+    "name": "sch2/line[@bold]",
+    "re": "^PART [IVX]+$",
+    "as": "spartline"
+   },
+   {
+    "name": "sch1/line",
+    "re": "^(The words? ?[\"“]|The heading preceding|The (First|Second|Fourth) Schedule was|The name of the Legislative Assembly|(Article|Articles|Subclause|Subclauses|Subcl|Part|Clause|Paragraph|Paragraphs|Section)\\b.{0,90}\\b(was|were)\\b|This (Article|Part)\\b.{0,40}\\b(was|were)\\b|In (subcl|paras?|subclause)\\b.{0,60}\\bwords?\\b|\"(Act|Court of Appeal|Enactment)\": )",
+    "as": "notestart"
+   },
+   {
+    "name": "sch2/line",
+    "re": "^(The words? ?[\"“]|The heading preceding|The (First|Second|Fourth) Schedule was|The name of the Legislative Assembly|(Article|Articles|Subclause|Subclauses|Subcl|Part|Clause|Paragraph|Paragraphs|Section)\\b.{0,90}\\b(was|were)\\b|This (Article|Part)\\b.{0,40}\\b(was|were)\\b|In (subcl|paras?|subclause)\\b.{0,60}\\bwords?\\b|\"(Act|Court of Appeal|Enactment)\": )",
+    "as": "notestart"
+   },
+   {
+    "name": "sch3/line",
+    "re": "^(The words? ?[\"“]|The heading preceding|The (First|Second|Fourth) Schedule was|The name of the Legislative Assembly|(Article|Articles|Subclause|Subclauses|Subcl|Part|Clause|Paragraph|Paragraphs|Section)\\b.{0,90}\\b(was|were)\\b|This (Article|Part)\\b.{0,40}\\b(was|were)\\b|In (subcl|paras?|subclause)\\b.{0,60}\\bwords?\\b|\"(Act|Court of Appeal|Enactment)\": )",
+    "as": "notestart"
+   },
+   {
+    "name": "sch4/line",
+    "re": "^(The words? ?[\"“]|The heading preceding|The (First|Second|Fourth) Schedule was|The name of the Legislative Assembly|(Article|Articles|Subclause|Subclauses|Subcl|Part|Clause|Paragraph|Paragraphs|Section)\\b.{0,90}\\b(was|were)\\b|This (Article|Part)\\b.{0,40}\\b(was|were)\\b|In (subcl|paras?|subclause)\\b.{0,60}\\bwords?\\b|\"(Act|Court of Appeal|Enactment)\": )",
+    "as": "notestart"
+   },
+   {
+    "name": "sch1/line[@gap~=^(18|19|2\\d|3\\d|4\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "sch2/line[@gap~=^(18|19|2\\d|3\\d|4\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "sch3/line[@gap~=^(18|19|2\\d|3\\d|4\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "sch4/line[@gap~=^(18|19|2\\d|3\\d|4\\d)$]",
+    "as": "first"
+   },
+   {
+    "name": "sch1/line",
+    "re": "^(\\([ivx]+\\) |[A-Z][A-Za-z]+$)",
+    "as": "first"
+   },
+   {
+    "name": "sch2/line",
+    "re": "^Section \\d",
+    "as": "first"
+   },
+   {
+    "name": "sch3/line[@bold]",
+    "as": "first"
+   },
+   {
+    "name": "sch4/line[@x~=^2\\d\\d$]",
+    "as": "first"
+   },
+   {
+    "mark": "parthead",
+    "re": "\\[?PART [IVXA]+",
+    "as": "no"
+   },
+   {
+    "mark": "artline",
+    "re": "\\[*\\d+[A-Z]{0,2}",
+    "as": "no"
+   },
+   {
+    "mark": "artrep",
+    "re": "\\d+",
+    "as": "no"
+   },
+   {
+    "mark": "spartline",
+    "re": "\\[*PART [IVX0-9]+",
+    "as": "no"
+   },
+   {
+    "mark": "s1head",
+    "re": "FIRST SCHEDULE",
+    "as": "no"
+   },
+   {
+    "mark": "s2head",
+    "re": "SECOND SCHEDULE",
+    "as": "no"
+   },
+   {
+    "mark": "s3head",
+    "re": "THIRD SCHEDULE",
+    "as": "no"
+   },
+   {
+    "mark": "s4head",
+    "re": "FOURTH SCHEDULE",
+    "as": "no"
+   },
+   {
+    "group": "main",
+    "starts": [
+     {
+      "match": "parthead",
+      "as": "parth"
+     },
+     {
+      "match": "divhead",
+      "as": "divh"
+     },
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "artrep",
+      "as": "art"
+     },
+     {
+      "match": "sch1",
+      "as": "schedules"
+     }
+    ]
+   },
+   {
+    "group": [
+     "sch1",
+     "sch2"
+    ],
+    "starts": [
+     {
+      "match": "spartline",
+      "as": "spart"
+     }
+    ]
+   },
+   {
+    "group": [
+     "art",
+     "parth",
+     "divh",
+     "spart",
+     "sch1",
+     "sch2",
+     "sch3",
+     "sch4"
+    ],
+    "starts": [
+     {
+      "match": "notestart",
+      "as": "note"
+     }
+    ]
+   },
+   {
+    "group": "main",
+    "starts": [
+     {
+      "match": "parth",
+      "as": "part"
+     },
+     {
+      "match": "schedules",
+      "as": "end"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "divh",
+      "as": "division"
+     }
+    ]
+   },
+   {
+    "group": [
+     "art",
+     "spart",
+     "sch3",
+     "sch4",
+     "sch2",
+     "sch1"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     },
+     {
+      "match": "artline",
+      "as": "p"
+     },
+     {
+      "match": "note",
+      "as": "note"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "main/bodyhead",
+    "name": "preamble"
+   },
+   {
+    "match": "part[.^=PART V THE COOK ISLANDS PUBLIC SERVICE]",
+    "name": "part_V-bis"
+   },
+   {
+    "match": "part",
+    "kind": "part",
+    "id": "parth/parthead/no",
+    "re": "PART ([IVXA]+)"
+   },
+   {
+    "match": "division",
+    "kind": "div",
+    "id": "divh/divhead",
+    "re": "^\\[?(.+)$"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "p/artline/no",
+    "re": "(\\d+[A-Z]*)"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "artrep/no",
+    "re": "(\\d+)"
+   },
+   {
+    "match": "sch1",
+    "name": "sched_1"
+   },
+   {
+    "match": "sch2",
+    "name": "sched_2"
+   },
+   {
+    "match": "sch3",
+    "name": "sched_3"
+   },
+   {
+    "match": "sch4",
+    "name": "sched_4"
+   },
+   {
+    "match": "spart",
+    "kind": "part",
+    "id": "spartline/no",
+    "re": "PART ([IVX]+|11)",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "line[@running]",
+    "role": "out",
+    "why": "running header and page number"
+   },
+   {
+    "match": "front",
+    "role": "out",
+    "why": "cover page and table of contents (Analysis) of the publisher"
+   },
+   {
+    "match": "note",
+    "role": "out",
+    "why": "editorial note on the amendments, added by the publisher",
+    "keep": true
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "bodyhead",
+    "role": "heading"
+   },
+   {
+    "match": "parth/line",
+    "role": "heading"
+   },
+   {
+    "match": "parth/parthead",
+    "role": "heading"
+   },
+   {
+    "match": "parth/first",
+    "role": "heading"
+   },
+   {
+    "match": "divh/divhead",
+    "role": "heading"
+   },
+   {
+    "match": "divh/line",
+    "role": "heading"
+   },
+   {
+    "match": "divh/first",
+    "role": "heading"
+   },
+   {
+    "match": "art[.~=^7(8|9) Repealed by]",
+    "role": "gone",
+    "why": "article repealed, only its notice is printed"
+   },
+   {
+    "match": "arthead",
+    "role": "heading"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "schline",
+    "role": "heading"
+   },
+   {
+    "match": "s1head",
+    "role": "heading"
+   },
+   {
+    "match": "s2head",
+    "role": "heading"
+   },
+   {
+    "match": "s3head",
+    "role": "heading"
+   },
+   {
+    "match": "s4head",
+    "role": "heading"
+   },
+   {
+    "match": "spartline",
+    "role": "heading"
+   },
+   {
+    "match": "sch1",
+    "role": "text"
+   },
+   {
+    "match": "sch2",
+    "role": "text"
+   },
+   {
+    "match": "sch3",
+    "role": "text"
+   },
+   {
+    "match": "sch4",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "arthead",
+   "schline"
+  ],
+  "spaced": [
+   "line",
+   "first",
+   "artline",
+   "arthead",
+   "parthead",
+   "divhead",
+   "schline",
+   "spartline",
+   "bodyhead",
+   "s1head",
+   "s2head",
+   "s3head",
+   "s4head",
+   "notestart",
+   "artrep"
+  ]
+ }
+}

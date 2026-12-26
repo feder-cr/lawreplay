@@ -1,0 +1,12 @@
+{
+ "state": "Canada",
+ "publisher": "Department of Justice Canada",
+ "site": "https://laws-lois.justice.gc.ca",
+ "laws": "https://github.com/justicecanada/laws-lois-xml",
+ "official": "Consolidated Acts and regulations of Canada, published by the Department of Justice as XML in its GitHub repository.",
+ "gazette": {
+  "name": "Canada Gazette",
+  "site": "https://gazette.gc.ca"
+ },
+ "note": "robots.txt closes Justice Laws to AI agents; raw.githubusercontent.com and api.github.com are open. One XML file per act: eng/acts/<chapter>.xml (French fra/lois/<chapter>.xml). Past versions, from 2021 on, are the commits that changed it; lims:current-date in the file gives the day it is current to. The Constitution Acts are not there. Licence: Open Government Licence - Canada."
+}

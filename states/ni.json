@@ -1,0 +1,16 @@
+{
+ "state": "Nicaragua",
+ "language": "es",
+ "publisher": "Asamblea Nacional de la República de Nicaragua (Normas Jurídicas, Digesto)",
+ "site": "http://legislacion.asamblea.gob.ni",
+ "laws": "http://legislacion.asamblea.gob.ni/normaweb.nsf",
+ "act": "Constitución Política de la República de Nicaragua (texto íntegro, 2025)",
+ "sample": "http://legislacion.asamblea.gob.ni/Normaweb.nsf/b34f77cd9d23625e06257265005d21fa/76aede617857465d06258c360052b2e4",
+ "has": "Este texto contiene las modificaciones aprobadas por la Ley N°. 1234, Ley de Reforma Parcial",
+ "official": "Text of the Constitution of 18 February 2025, without the January 2026 reform of Arts. 23 and 25. The consolidated text is in the Digesto's Anexo IV (vigentes).",
+ "gazette": {
+  "name": "La Gaceta, Diario Oficial",
+  "site": "https://www.lagaceta.gob.ni"
+ },
+ "note": "The 1974 Constitution is another record (Anexo III). Normaweb's main page is drawn by script; use the records."
+}

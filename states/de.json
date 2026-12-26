@@ -1,0 +1,17 @@
+{
+ "state": "Germany",
+ "language": "de",
+ "publisher": "Deutscher Bundestag",
+ "site": "https://www.bundestag.de",
+ "laws": "https://www.gesetze-im-internet.de/aktuell.html",
+ "act": "Grundgesetz für die Bundesrepublik Deutschland",
+ "sample": "https://www.bundestag.de/parlament/aufgaben/rechtsgrundlagen/grundgesetz",
+ "has": "verliert seine Gültigkeit an dem Tage, an dem eine Verfassung in Kraft tritt",
+ "past": "none",
+ "official": "The gazette (Bundesgesetzblatt) is authentic; this is the Bundestag's copy of the Basic Law on its website.",
+ "gazette": {
+  "name": "Bundesgesetzblatt",
+  "site": "https://www.recht.bund.de"
+ },
+ "note": "gesetze-im-internet.de (Federal Ministry of Justice) has all federal laws as XML, /<law>/xml.zip, but does not answer GitHub's machines (connections time out)."
+}

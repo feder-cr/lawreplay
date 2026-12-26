@@ -1,0 +1,44 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.constitutionalcommission.ky/upimages/educationdoc/FINALCaymanIslandsConstitutionOrder2009ConsolidatedwithAmendments_1717439877_1717439877.pdf",
+ "title": "The Constitution of the Cayman Islands",
+ "country": "ky",
+ "language": "en",
+ "publisher": "Constitutional Commission of the Cayman Islands",
+ "site": "https://www.constitutionalcommission.ky",
+ "official": "An unofficial consolidation for information of the Constitution (Schedule 2 to the Order of 2009) with the amendments of 2016 and 2020, published by the Constitutional Commission; the authentic texts are the statutory instruments. It writes Parliament where they said Legislative Assembly.",
+ "known_errors": [
+  {
+   "at": "sec_37",
+   "why": "the copy prints \"ofState\" as one word"
+  },
+  {
+   "at": "sec_93",
+   "why": "the copy prints \"ofelections\" as one word"
+  },
+  {
+   "at": "sec_122",
+   "why": "the copy prints \"ofindividuals\" as one word"
+  }
+ ],
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 15,
+ "method": "aef6dfe43a3bf210",
+ "print": {
+  "day": "2026-12-26",
+  "words": "2551b7b9d89315e05bf73cfbda422388815a98f995823fdcaf316ee20751cd53",
+  "exact": "f90a802838c8e5ec58bcde3c2b93617818bf4caef144e5fd737d5c4933b8e4d4",
+  "provisions": 147
+ }
+}

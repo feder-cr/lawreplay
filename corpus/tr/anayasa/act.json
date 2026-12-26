@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2709.pdf",
+ "title": "Türkiye Cumhuriyeti Anayasası",
+ "country": "tr",
+ "language": "tr",
+ "publisher": "Mevzuat Bilgi Sistemi",
+ "site": "https://www.mevzuat.gov.tr",
+ "official": "The consolidated text of the official legislation information system (mevzuat.gov.tr); the authentic texts are those published in the Resmî Gazete.",
+ "enacted": "1982-10-18",
+ "published": "1982-11-09",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 104,
+ "method": "59f0cff259062752",
+ "print": {
+  "day": "2026-12-26",
+  "words": "4cbd4de626a6ccf669289cef0686b3a8d1cee49ef6e1ea3d245dfb83811a66aa",
+  "exact": "6bf35754dae77db6d7a609ade12b2f14cacb34b73d6a4053bd8b03d3954ab727",
+  "provisions": 196
+ }
+}

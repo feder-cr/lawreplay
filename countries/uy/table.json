@@ -1,0 +1,242 @@
+{
+ "country": "uy",
+ "name": "Uruguay",
+ "language": "es",
+ "publisher": "IMPO, Centro de Información Oficial",
+ "site": "https://www.impo.com.uy",
+ "official": "IMPO's updated text; the authentic text is the one of the Diario Oficial.",
+ "acts": [
+  {
+   "key": "constitucion",
+   "id": "https://www.impo.com.uy/bases/constitucion/1967-1967",
+   "url": "https://www.impo.com.uy/bases/constitucion/1967-1967",
+   "title": "Constitución de la República Oriental del Uruguay",
+   "has": "no dejarán de aplicarse por falta de la reglamentación respectiva, sino que ésta será suplida"
+  },
+  {
+   "key": "disposiciones-transitorias",
+   "id": "https://www.impo.com.uy/bases/disposiciones-transitorias-especiales-constitucion/1967-1967",
+   "url": "https://www.impo.com.uy/bases/disposiciones-transitorias-especiales-constitucion/1967-1967",
+   "title": "Disposiciones Transitorias y Especiales de la Constitución de la República",
+   "has": "no generará indemnización por lucro cesante, reembolsándose"
+  }
+ ],
+ "read": {
+  "format": "html",
+  "encoding": "latin-1",
+  "blocks": [
+   "p",
+   "clausehead"
+  ],
+  "arrange": [
+   {
+    "lines": "h3/pre"
+   },
+   {
+    "unwrap": "h3/pre"
+   },
+   {
+    "unwrap": "h3"
+   },
+   {
+    "name": "line",
+    "re": "^SECCION ",
+    "as": "sechead"
+   },
+   {
+    "name": "line",
+    "re": "^CAPITULO ",
+    "as": "chaphead"
+   },
+   {
+    "name": "line",
+    "re": "^DISPOSICIONES TRANSITORIAS",
+    "as": "transhead"
+   },
+   {
+    "group": "body/div/div/div/div",
+    "starts": [
+     {
+      "match": "sechead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": "sec",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": "chap",
+    "starts": [
+     {
+      "match": "h4",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "name": "body/div/div/div/div/pre/p",
+    "re": "^[A-Z]['´\"]?\\) ",
+    "as": "clausehead"
+   },
+   {
+    "unwrap": "body/div/div/div/div/pre[.~=^A\\)]"
+   },
+   {
+    "mark": "clausehead",
+    "re": "[A-Z]['´\"]?\\)",
+    "as": "no"
+   },
+   {
+    "group": "body/div/div/div/div",
+    "starts": [
+     {
+      "match": "transhead",
+      "as": "transtitle"
+     },
+     {
+      "match": "clausehead",
+      "as": "clause"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "sechead",
+    "re": "^SECCION ([IVXL]+) "
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chaphead",
+    "re": "^CAPITULO (\\w+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "h4",
+    "re": "Art.culo (\\d+( bis)?)"
+   },
+   {
+    "match": "transtitle",
+    "name": "preface"
+   },
+   {
+    "match": "clause[.~=^V´\\)]",
+    "name": "disp_V-prime"
+   },
+   {
+    "match": "clause[.~=^Z'\\)]",
+    "name": "disp_Z-prime"
+   },
+   {
+    "match": "clause[.~=^Z\"\\)]",
+    "name": "disp_Z-second"
+   },
+   {
+    "match": "clause",
+    "kind": "disp",
+    "id": "clausehead/no",
+    "re": "^([A-Z])\\)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "head/title",
+    "role": "out",
+    "why": "title of the web page"
+   },
+   {
+    "match": "script",
+    "role": "out",
+    "why": "script of the web page"
+   },
+   {
+    "match": "style",
+    "role": "out",
+    "why": "style of the web page"
+   },
+   {
+    "match": "nav",
+    "role": "out",
+    "why": "menu of the web page"
+   },
+   {
+    "match": "h1",
+    "role": "out",
+    "why": "head of the IMPO page: name of the document"
+   },
+   {
+    "match": "button",
+    "role": "out",
+    "why": "button of the web page: how IMPO keeps its documents up to date"
+   },
+   {
+    "match": "h5",
+    "role": "out",
+    "why": "head of the IMPO page: day of publication"
+   },
+   {
+    "match": "pre[@class=italica]",
+    "role": "out",
+    "why": "note of IMPO: who last worded the article, where it is cited",
+    "keep": true
+   },
+   {
+    "match": "a[@id=refsarticulo]",
+    "role": "out",
+    "why": "link of the web page: what refers to this article"
+   },
+   {
+    "match": "a[@id=ayudaDocumento]",
+    "role": "out",
+    "why": "help button of the web page"
+   },
+   {
+    "match": "no",
+    "role": "num"
+   },
+   {
+    "match": "sechead",
+    "role": "head",
+    "split": "^(SECCION [IVXL]+) - (.*)$"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "transhead",
+    "role": "heading"
+   },
+   {
+    "match": "h4",
+    "role": "num"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "clause",
+    "role": "text"
+   }
+  ],
+  "clean": [
+   {
+    "re": "\\(\\*\\)",
+    "why": "mark of a note of IMPO"
+   }
+  ]
+ }
+}

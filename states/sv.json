@@ -1,0 +1,17 @@
+{
+ "state": "El Salvador",
+ "language": "es",
+ "publisher": "Asamblea Legislativa de El Salvador",
+ "site": "https://www.asamblea.gob.sv",
+ "laws": "https://www.asamblea.gob.sv/leyes-y-decretos/decretos-por-anios",
+ "act": "Constitución de la República de El Salvador",
+ "sample": "https://www.asamblea.gob.sv/sites/default/files/2026-05/1.%20CONSTITUCI%C3%93N%20DE%20LA%20REP%C3%9ABLICA.pdf",
+ "has": "LA CONSTITUCIÓN ENTRÓ EN VIGENCIA EL 20 DE DICIEMBRE DE 1983.",
+ "official": "Constitution with the reform decrees listed in its index (D. L. and D. O. numbers, dated), as the Assembly publishes it.",
+ "licence": "Todos los derechos reservados, Asamblea Legislativa de El Salvador (page footer)",
+ "gazette": {
+  "name": "Diario Oficial",
+  "site": "https://www.diariooficial.gob.sv"
+ },
+ "note": "PDF with text. The reform decrees are footnotes at its end, numbered (1) to (34)."
+}

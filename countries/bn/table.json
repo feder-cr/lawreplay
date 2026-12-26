@@ -1,0 +1,117 @@
+{
+ "country": "bn",
+ "name": "Brunei",
+ "language": "en",
+ "publisher": "Attorney General's Chambers, Brunei Darussalam",
+ "site": "https://www.agc.gov.bn",
+ "official": "Revised Edition 2022 of the Laws of Brunei, published by the Attorney General's Chambers.",
+ "acts": [
+  {
+   "key": "constitution",
+   "id": "https://www.agc.gov.bn/wp-content/uploads/2026/07/CONST.-I-2022-ED-CONSTITUTION-OF-BRUNEI-DARUSSALAM.pdf",
+   "url": "https://www.agc.gov.bn/wp-content/uploads/2026/07/CONST.-I-2022-ED-CONSTITUTION-OF-BRUNEI-DARUSSALAM.pdf",
+   "title": "Constitution of Brunei Darussalam",
+   "enacted": "1959-09-29",
+   "has": "all the powers conferred upon him by the Law Revision Act"
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "columns": [],
+  "arrange": [
+   {"name": "page[@n~=^(1|2)$]/line", "as": "cover"},
+   {"name": "page[@n~=^(3|4|5|6|7|8|9|10)$]/line", "as": "contents"},
+   {"unwrap": "page"},
+   {"name": "line[@running]", "as": "header"},
+   {"name": "line", "re": "^SCHEDULE — \\(continued\\)$", "as": "header"},
+   {"name": "line", "re": "^\\[(S|E) \\d+/\\d{4}\\]$", "as": "amendnote"},
+   {"name": "line[@x~=^7(1|2)$]", "re": "^(\\*+(Article|As at|Clauses)|suspended by the Constitution|Order, 2006 \\(S 15/2006\\)|has, pursuant to the Constitution|advise His Majesty in connection|under Clause \\(1\\) of Article 9|this Reprint\\. These|Darussalam \\(Suspension\\) Order|21st February 2006\\.$)", "as": "fnote"},
+   {"name": "line", "re": "^Commencement:$", "as": "commhead"},
+   {"name": "line[@bold]", "re": "^Confirmation$", "as": "confhead"},
+   {"name": "line", "re": "^PART \\d+[A-Z]?$", "as": "parthead"},
+   {"name": "line[@bold]", "re": "^SCHEDULE \\d+$", "as": "schedhead"},
+   {"name": "line", "re": "^FORM \\d+$", "as": "formhead"},
+   {"name": "line", "re": "^(FORMS|PROVISIONS RELATING TO LEGISLATIVE COUNCIL|LIST OF SPECIFIED OFFICES|\\(Articles? [^a-z]*\\)( and .*)?)$", "as": "schtitle"},
+   {"name": "line[@bold]", "re": "^\\d+[A-Z]?\\. (Repealed|No Article|— )", "as": "goneline"},
+   {"name": "line[@bold]", "re": "^\\*?\\d+[A-Z]?\\. ", "as": "artline"},
+   {"name": "line[@bold][@x~=^7(0|1|2)$][@gap~=^(-\\d+|(2|3|4|5|6|7|8|9)\\d)$]", "re": "^[A-Z]", "as": "marg"},
+   {"name": "line[@bold][@x~=^7(0|1|2)$]", "re": "^[A-Za-z]", "as": "margc"},
+   {"name": "line[@x~=^7(1|2)$]", "re": "^(\\(1\\) of section|“)", "as": "cont"},
+   {"name": "line[@x~=^7(1|2)$][@y~=^(79|80|81)$]", "as": "cont"},
+   {"name": "line[@y~=^(79|80|81)$]", "re": "^([a-z]|His Consort or)", "as": "cont"},
+   {"name": "line", "re": "^(\\*{0,3}\\(\\w+\\)|“|\\d+\\. )", "as": "first"},
+   {"name": "line[@x~=^8(5|6)$][@gap~=^1(5|6)$]", "as": "first"},
+   {"name": "line[@gap~=^(1(7|8|9)|(2|3|4|5|6)\\d)$]", "as": "first"},
+   {"mark": "parthead", "re": "PART \\d+[A-Z]?", "as": "no"},
+   {"mark": "artline", "re": "\\*?\\d+[A-Z]?\\.", "as": "no"},
+   {"mark": "goneline", "re": "\\d+[A-Z]?\\.", "as": "no"},
+   {"mark": "schedhead", "re": "SCHEDULE \\d+", "as": "no"},
+   {"mark": "formhead", "re": "FORM \\d+", "as": "no"},
+   {"group": "document", "before": "top", "starts": [
+     {"match": "parthead", "as": "part"},
+     {"match": "schedhead", "as": "schedule"},
+     {"match": "confhead", "as": "confirmation"}
+   ]},
+   {"group": "top", "starts": [
+     {"match": "commhead", "as": "commence"},
+     {"match": "marg", "as": "intro"}
+   ]},
+   {"group": "part", "starts": [
+     {"match": "goneline", "as": "gart"},
+     {"match": "marg", "as": "art"}
+   ]},
+   {"group": "schedule", "starts": [
+     {"match": "marg", "as": "para"},
+     {"match": "formhead", "as": "form"}
+   ]},
+   {"group": "confirmation", "starts": [
+     {"match": "marg", "as": "p"},
+     {"match": "margc", "as": "p"},
+     {"match": "first", "as": "p"}
+   ]},
+   {"group": ["intro", "art", "schedule", "para", "form"], "starts": [
+     {"match": "first", "as": "p"}
+   ]}
+  ],
+  "provisions": [
+   {"match": "top", "name": "preamble"},
+   {"match": "part", "kind": "part", "id": "parthead/no", "re": "PART (\\d+[A-Z]?)"},
+   {"match": "art", "kind": "art", "id": "artline/no", "re": "(\\d+[A-Z]?)"},
+   {"match": "gart", "kind": "art", "id": "goneline/no", "re": "(\\d+[A-Z]?)"},
+   {"match": "schedule", "kind": "sch", "id": "schedhead/no", "re": "SCHEDULE (\\d+)"},
+   {"match": "para", "kind": "para", "id": "artline/no", "re": "(\\d+)", "nest": true},
+   {"match": "form", "kind": "form", "id": "formhead/no", "re": "FORM (\\d+)", "nest": true},
+   {"match": "confirmation", "name": "confirmation"}
+  ],
+  "roles": [
+   {"match": "header", "role": "out", "why": "page header and page number"},
+   {"match": "cover", "role": "out", "why": "cover of the revised edition, with its list of amending orders", "keep": true},
+   {"match": "contents", "role": "out", "why": "table of contents"},
+   {"match": "commence", "role": "out", "why": "commencement note of the revised edition", "keep": true},
+   {"match": "amendnote", "role": "out", "why": "note naming the amending order", "keep": true},
+   {"match": "fnote", "role": "out", "why": "note of the reviser on a suspended provision", "keep": true},
+   {"match": "goneline", "role": "gone", "why": "repealed or missing article, still listed"},
+   {"match": "no", "role": "num"},
+   {"match": "parthead", "role": "heading"},
+   {"match": "schedhead", "role": "heading"},
+   {"match": "formhead", "role": "heading"},
+   {"match": "schtitle", "role": "heading"},
+   {"match": "intro/marg", "role": "text"},
+   {"match": "confirmation//marg", "role": "text"},
+   {"match": "marg", "role": "heading"},
+   {"match": "confirmation//margc", "role": "text"},
+   {"match": "margc", "role": "heading"},
+   {"match": "confhead", "role": "heading"},
+   {"match": "part/line", "role": "heading"},
+   {"match": "part/first", "role": "heading"},
+   {"match": "top", "role": "text"},
+   {"match": "art", "role": "text"},
+   {"match": "part", "role": "text"},
+   {"match": "schedule", "role": "text"},
+   {"match": "confirmation", "role": "text"}
+  ],
+  "clean": [{"re": "\\*+", "why": "footnote mark"}],
+  "blocks": ["p"],
+  "spaced": ["line", "cont", "first", "artline", "parthead", "schedhead", "formhead", "schtitle", "marg", "margc", "confhead", "goneline"]
+ }
+}

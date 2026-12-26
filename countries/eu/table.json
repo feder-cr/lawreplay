@@ -1,0 +1,646 @@
+{
+ "country": "eu",
+ "name": "European Union",
+ "language": "en",
+ "publisher": "Publications Office of the European Union",
+ "site": "https://publications.europa.eu",
+ "official": "The authentic texts are those of the Official Journal of the European Union. The versions of the Treaty on European Union are the Publications Office's consolidations 02016M/TXT, each of which says of itself that it is a documentation tool with no legal effect; the Charter is the text printed in OJ C 202 of 7 June 2016.",
+ "acts": [
+  {
+   "key": "teu",
+   "id": "http://publications.europa.eu/resource/cellar/2021d50a-3468-11e6-969e-01aa75ed71a1",
+   "same_as": [
+    "12016M/TXT"
+   ],
+   "series": "02016M/TXT-",
+   "consolidates": [
+    "12016M/TXT",
+    "12012M/TXT"
+   ],
+   "title": "Treaty on European Union",
+   "enacted": "1992-02-07",
+   "has": "Once the Republic of Croatia has become bound by this Protocol pursuant to Article 2 of the Act concerning the conditions of accession",
+   "some": true,
+   "gaps": [
+    {
+     "to": "2015-12-24",
+     "why": "The record begins with the first consolidation of the series 02016M, of 25 December 2015; the text of the Treaty before that day is not held."
+    }
+   ],
+   "known_errors": [
+    {
+     "at": "prot_38",
+     "why": "The consolidation of 25 December 2015 does not print Protocol No 38 (concerns of the Irish people); that of 1 September 2016 is the first of the series that does, so the record shows it only from that day."
+    }
+   ]
+  },
+  {
+   "key": "charter",
+   "id": "https://publications.europa.eu/resource/cellar/c483a582-2c70-11e6-b497-01aa75ed71a1.0006.03/DOC_1",
+   "url": "https://publications.europa.eu/resource/cellar/c483a582-2c70-11e6-b497-01aa75ed71a1.0006.03/DOC_1",
+   "title": "Charter of Fundamental Rights of the European Union",
+   "has": "Nothing in this Charter shall be interpreted as implying any right to engage in any activity or to perform any act aimed at the destruction"
+  }
+ ],
+ "read": {
+  "format": "html",
+  "arrange": [
+   {
+    "name": "div[@id~=^tis_(I|V|X)+$]",
+    "as": "tit"
+   },
+   {
+    "name": "div[@id~=\\.cpt_\\d+$]",
+    "as": "chp"
+   },
+   {
+    "name": "div[@id~=\\.sct_\\d+$]",
+    "as": "sec"
+   },
+   {
+    "name": "div[@class=eli-subdivision]",
+    "as": "art"
+   },
+   {
+    "name": "div[@id^=anx_]",
+    "as": "anx"
+   },
+   {
+    "name": "div[@class=norm inline-element]",
+    "as": "inline"
+   },
+   {
+    "name": "div[@class=grid-list-column-2]/p[@class=norm]",
+    "as": "cell"
+   },
+   {
+    "name": "div[@class=grid-list-column-2]/div[@class=list]",
+    "as": "cell"
+   },
+   {
+    "name": "inline/p[@class=norm inline-element]",
+    "as": "inline"
+   },
+   {
+    "name": "td/p",
+    "as": "cell"
+   },
+   {
+    "name": "div[@class=list grid-list-column-1]",
+    "as": "col"
+   },
+   {
+    "name": "div[@class=grid-list-column-2]",
+    "as": "col2"
+   },
+   {
+    "group": "div[@class=eli-container]",
+    "before": "preface",
+    "starts": [
+     {
+      "match": "tit[@id=tis_I]",
+      "as": "body"
+     },
+     {
+      "match": "p[@class=norm][.^=IN WITNESS WHEREOF]",
+      "as": "signatures"
+     },
+     {
+      "match": "p[@class=norm][.=PROTOCOLS]",
+      "as": "protocols"
+     },
+     {
+      "match": "p[@class=title-annex-1][.^=PROTOCOL (No]",
+      "as": "prot"
+     },
+     {
+      "match": "p[@class=norm][.^=DECLARATIONS]",
+      "as": "declarations"
+     },
+     {
+      "match": "p[@class=norm][.^=TABLES OF EQUIVALENCES]",
+      "as": "equivalences"
+     }
+    ]
+   },
+   {
+    "group": "body",
+    "starts": [
+     {
+      "match": "p[@class=norm][.^=IN WITNESS WHEREOF]",
+      "as": "signatures"
+     },
+     {
+      "match": "p[@class=norm][.=PROTOCOLS]",
+      "as": "protocols"
+     },
+     {
+      "match": "p[@class=title-annex-1][.^=PROTOCOL (No]",
+      "as": "prot"
+     },
+     {
+      "match": "p[@class=norm][.^=DECLARATIONS]",
+      "as": "declarations"
+     },
+     {
+      "match": "p[@class=norm][.^=TABLES OF EQUIVALENCES]",
+      "as": "equivalences"
+     },
+     {
+      "match": "p[@class=footnote]",
+      "as": "foot"
+     }
+    ]
+   },
+   {
+    "group": "body",
+    "starts": [
+     {
+      "match": "p[@class=norm][.=CONSOLIDATED VERSION OF THE TREATY ON EUROPEAN UNION]",
+      "as": "preface"
+     },
+     {
+      "match": "p[@class=title-division-1][.^=TITLE]",
+      "as": "tit"
+     },
+     {
+      "match": "p[@class=title-division-1][.^=CHAPTER]",
+      "as": "chp"
+     },
+     {
+      "match": "p[@class=title-division-1][.^=SECTION]",
+      "as": "sec"
+     },
+     {
+      "match": "p[@class=title-article-norm]",
+      "as": "art"
+     },
+     {
+      "match": "signatures",
+      "as": "after"
+     }
+    ]
+   },
+   {
+    "group": "prot",
+    "starts": [
+     {
+      "match": "p[@class=title-annex-1][.^=ANNEX]",
+      "as": "anx"
+     }
+    ]
+   },
+   {
+    "group": "prot",
+    "starts": [
+     {
+      "match": "p[@class=title-division-1][.^=TITLE]",
+      "as": "tit"
+     },
+     {
+      "match": "p[@class=title-division-1][.^=PART]",
+      "as": "part"
+     },
+     {
+      "match": "p[@class=title-division-1][.^=CHAPTER]",
+      "as": "chp"
+     },
+     {
+      "match": "p[@class=title-article-norm]",
+      "as": "art"
+     },
+     {
+      "match": "anx",
+      "as": "attached"
+     }
+    ]
+   },
+   {
+    "group": "prot//anx",
+    "starts": [
+     {
+      "match": "p[@class=title-article-norm]",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": "div[@id^=C_2016202EN]",
+    "before": "solemn",
+    "starts": [
+     {
+      "match": "p[@class=ti-grseq-1]",
+      "as": "preface"
+     },
+     {
+      "match": "p[@class=ti-section-1]",
+      "as": "tit"
+     },
+     {
+      "match": "p[@class=ti-art]",
+      "as": "art"
+     },
+     {
+      "match": "p[@class=separator][.=*]",
+      "as": "closing"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "preface",
+    "name": "preamble"
+   },
+   {
+    "match": "solemn",
+    "name": "proclamation"
+   },
+   {
+    "match": "signatures",
+    "name": "signatures"
+   },
+   {
+    "match": "closing",
+    "name": "closing"
+   },
+   {
+    "match": "protocols",
+    "name": "protocols"
+   },
+   {
+    "match": "prot",
+    "kind": "prot",
+    "id": "p[@class=title-annex-1]",
+    "re": "PROTOCOL \\(No (\\d+)\\)"
+   },
+   {
+    "match": "prot/tit",
+    "kind": "tit",
+    "id": "p[@class=title-division-1]",
+    "re": "TITLE ([IVX]+a?)",
+    "nest": true
+   },
+   {
+    "match": "prot/part",
+    "kind": "part",
+    "id": "p[@class=title-division-1]",
+    "re": "PART ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "prot/chp",
+    "kind": "chp",
+    "id": "p[@class=title-division-1]",
+    "re": "CHAPTER ([IVX]+)",
+    "nest": true
+   },
+   {
+    "match": "prot/art[.^=Sole Article]",
+    "name": "art_sole",
+    "nest": true
+   },
+   {
+    "match": "prot/art",
+    "kind": "art",
+    "id": "p[@class=title-article-norm]",
+    "re": "Article (\\d+[a-z]?)",
+    "nest": true
+   },
+   {
+    "match": "prot//anx",
+    "name": "annex",
+    "nest": true
+   },
+   {
+    "match": "prot//anx/art",
+    "kind": "art",
+    "id": "p[@class=title-article-norm]",
+    "re": "Article (\\d+[a-z]?)",
+    "nest": true
+   },
+   {
+    "match": "tit",
+    "kind": "tit",
+    "id": "p[@class=title-division-1]",
+    "re": "TITLE ([IVX]+)"
+   },
+   {
+    "match": "tit",
+    "kind": "tit",
+    "id": "p[@class=ti-section-1]",
+    "re": "TITLE ([IVX]+)"
+   },
+   {
+    "match": "chp",
+    "kind": "chp",
+    "id": "p[@class=title-division-1]",
+    "re": "CHAPTER (\\d+)"
+   },
+   {
+    "match": "sec",
+    "kind": "sec",
+    "id": "p[@class=title-division-1]",
+    "re": "SECTION (\\d+)"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "p[@class=title-article-norm]",
+    "re": "Article (\\d+)"
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "p[@class=ti-art]",
+    "re": "Article (\\d+)"
+   }
+  ],
+  "footnotes": [
+   {
+    "mark": "p[@class=norm]/a[@href~=^#E\\d]",
+    "to": "@href",
+    "note": "p[@class=footnote]",
+    "id": "a/@id",
+    "drop": "^\\( ?\\*?\\d+ ?\\) *"
+   },
+   {
+    "mark": "p[@class=title-article-norm]/a[@href~=^#E\\d]",
+    "to": "@href",
+    "note": "p[@class=footnote]",
+    "id": "a/@id",
+    "drop": "^\\( ?\\*?\\d+ ?\\) *"
+   }
+  ],
+  "roles": [
+   {
+    "match": "body/p[@class=doc-ti]",
+    "role": "out",
+    "why": "title of the publisher's page, above its table of contents"
+   },
+   {
+    "match": "head",
+    "role": "out",
+    "why": "name of the file in the publisher's page"
+   },
+   {
+    "match": "p[@class=reference]",
+    "role": "out",
+    "why": "number and date of the consolidation, printed by the publisher"
+   },
+   {
+    "match": "p[@class=disclaimer]",
+    "role": "out",
+    "why": "the publisher's disclaimer"
+   },
+   {
+    "match": "body/table",
+    "role": "out",
+    "why": "the publisher's title block: the Official Journal's running head, its table of contents, or the list of amending and correcting acts"
+   },
+   {
+    "match": "p[@class=hd-modifiers]",
+    "role": "out",
+    "why": "heading of the publisher's list of amending and correcting acts"
+   },
+   {
+    "match": "div[@class=box]",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "p[@class=no-doc-c]",
+    "role": "out",
+    "why": "number of the text in the Official Journal"
+   },
+   {
+    "match": "table/tbody/tr/td/p[@class=ti-tbl]",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "body/p[@class=ti-tbl]",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "body/div/p[@class=ti-tbl]",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "div/div/table[.~=\\d\\d\\d$]",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "p[@class=arrow]",
+    "role": "out",
+    "why": "mark of the consolidation: which act the words that follow come from"
+   },
+   {
+    "match": "p[@class=modref]",
+    "role": "out",
+    "why": "mark of the consolidation: which act the words that follow come from"
+   },
+   {
+    "match": "a[.~=^(►|▼)]",
+    "role": "out",
+    "why": "mark of the consolidation: which act the words that follow come from"
+   },
+   {
+    "match": "span[.=◄]",
+    "role": "out",
+    "why": "mark of the consolidation: end of amended words"
+   },
+   {
+    "match": "preface/p[@class=norm][.^=CONSOLIDATED VERSION]",
+    "role": "out",
+    "why": "title the publisher gives to the consolidation"
+   },
+   {
+    "match": "declarations",
+    "role": "out",
+    "why": "declarations annexed to the Final Act of the conference that adopted the Treaty of Lisbon, not part of the Treaty"
+   },
+   {
+    "match": "equivalences",
+    "role": "out",
+    "why": "tables of the old and new article numbers of the Treaty of Lisbon, not part of this Treaty"
+   },
+   {
+    "match": "span[@class=italics][.^=(List of plenipotentiaries]",
+    "role": "out",
+    "why": "the publisher's note that it does not print the list of plenipotentiaries"
+   },
+   {
+    "match": "signatures/p[.=(List of signatories not reproduced)]",
+    "role": "out",
+    "why": "the publisher's note that it does not print the signatures"
+   },
+   {
+    "match": "p[@class=footnote]",
+    "role": "out",
+    "why": "footnote of the publisher",
+    "keep": true
+   },
+   {
+    "match": "a[@href~=^#E\\d]",
+    "role": "out",
+    "why": "footnote mark"
+   },
+   {
+    "match": "p[@class=stitle-article-norm][.^=(ex Article]",
+    "role": "out",
+    "why": "old number of the article, which the publisher gives as merely indicative",
+    "keep": true
+   },
+   {
+    "match": "preface/div/p[.=PREAMBLE]",
+    "role": "heading"
+   },
+   {
+    "match": "preface/p[@class=ti-grseq-1]",
+    "role": "heading"
+   },
+   {
+    "match": "solemn/p[@class=doc-ti]",
+    "role": "heading"
+   },
+   {
+    "match": "protocols/p[.=PROTOCOLS]",
+    "role": "heading"
+   },
+   {
+    "match": "prot/p[@class=title-annex-1][.^=PROTOCOL (No]",
+    "role": "num"
+   },
+   {
+    "match": "prot/p[@class=title-annex-1]",
+    "role": "heading"
+   },
+   {
+    "match": "prot/p[@class=title-annex-2]",
+    "role": "heading"
+   },
+   {
+    "match": "p[@class=title-article-norm]",
+    "role": "num"
+   },
+   {
+    "match": "p[@class=ti-art]",
+    "role": "num"
+   },
+   {
+    "match": "p[@class=stitle-article-norm]",
+    "role": "heading"
+   },
+   {
+    "match": "p[@class=sti-art]",
+    "role": "heading"
+   },
+   {
+    "match": "p[@class=title-division-1]",
+    "role": "num"
+   },
+   {
+    "match": "p[@class=title-division-2]",
+    "role": "heading"
+   },
+   {
+    "match": "p[@class=ti-section-1]",
+    "role": "num"
+   },
+   {
+    "match": "p[@class=ti-section-2]",
+    "role": "heading"
+   },
+   {
+    "match": "anx/p[@class=title-annex-1]",
+    "role": "heading"
+   },
+   {
+    "match": "anx/p[@class=title-gr-seq-level-1]",
+    "role": "heading"
+   },
+   {
+    "match": "p[@class=separator]",
+    "role": "out",
+    "why": "ornament of the publication between the articles and the closing sentence"
+   },
+   {
+    "match": "preface",
+    "role": "text"
+   },
+   {
+    "match": "solemn",
+    "role": "text"
+   },
+   {
+    "match": "closing",
+    "role": "text"
+   },
+   {
+    "match": "signatures",
+    "role": "text"
+   },
+   {
+    "match": "prot",
+    "role": "text"
+   },
+   {
+    "match": "protocols",
+    "role": "text"
+   },
+   {
+    "match": "tit",
+    "role": "text"
+   },
+   {
+    "match": "part",
+    "role": "text"
+   },
+   {
+    "match": "chp",
+    "role": "text"
+   },
+   {
+    "match": "sec",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "anx",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p",
+   "div",
+   "tr"
+  ],
+  "spaced": [
+   "span",
+   "td",
+   "div",
+   "p",
+   "inline",
+   "cell",
+   "col",
+   "col2"
+  ],
+  "clean": [
+   {
+    "re": "\\(\\s*$",
+    "why": "opening bracket of a footnote mark"
+   },
+   {
+    "re": "^\\)\\s*$",
+    "why": "closing bracket of a footnote mark"
+   }
+  ]
+ }
+}

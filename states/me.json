@@ -1,0 +1,14 @@
+{
+ "state": "Montenegro",
+ "language": "cnr",
+ "publisher": "Službeni list Crne Gore (Official Gazette of Montenegro)",
+ "site": "https://www.sluzbenilist.me",
+ "laws": "https://www.sluzbenilist.me",
+ "act": "Ustav Crne Gore (Službeni list CG, br. 1/2007; amendments 38/2013)",
+ "official": "The Official Gazette publishes the acts and partly consolidated texts.",
+ "gazette": {
+  "name": "Službeni list Crne Gore",
+  "site": "https://www.sluzbenilist.me"
+ },
+ "note": "robots.txt closes sluzbenilist.me and the parliament's skupstina.me to AI agents. Unofficial copies: a University of Montenegro PDF (ucg.ac.me, to amendment XVI of 2013) and Paragraf.me (updated to 31.3.2021)."
+}

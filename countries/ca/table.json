@@ -1,0 +1,60 @@
+{
+ "country": "ca", "name": "Canada", "language": "en",
+ "publisher": "Department of Justice Canada", "site": "https://github.com/justicecanada/laws-lois-xml",
+ "licence": "Open Government Licence - Canada (LICENSE.md of the publisher's repository)",
+ "official": "A consolidated act published by the Minister of Justice is evidence of the act and of its contents; where it differs from the original act or an amendment, the original prevails (Legislation Revision and Consolidation Act, s. 31).",
+ "acts": [
+  {"key": "official-languages-act", "file": "O-3.01.xml", "id": "https://laws-lois.justice.gc.ca/eng/acts/O-3.01/", "same_as": ["R.S.C., 1985, c. 31 (4th Supp.)"], "title": "Official Languages Act", "enacted": "1988-07-28",
+   "dates": "A change made after the first version read starts, for a section or a schedule, on the day the publisher says it was last amended (the day the amendment came into force) and, for a heading, on the day its present form came into force. Everything else starts on the day to which the version that first says it is current, not on its day of effect.",
+   "gaps": [{"why": "sections that only amended or repealed other acts (94 to 103 among them) are not reprinted: the publisher prints [Amendments], [Amendment] or [Repeal] in their place"},
+            {"from": "1988-09-15", "to": "2019-06-21", "why": "the publisher's repository starts with the text current to 21 June 2019: earlier changes appear there"},
+            {"from": "2019-06-21", "to": "2026-11-29", "why": "only the eight past versions that the repository has: a text that was changed twice between two of them shows the second change only"}]},
+  {"key": "access-to-information-act", "file": "A-1.xml", "id": "https://laws-lois.justice.gc.ca/eng/acts/A-1/", "same_as": ["R.S.C., 1985, c. A-1"], "title": "Access to Information Act",
+   "skip": ["dc14af939c", "2e9d86e7a6", "6edbad19bf", "c63c6fb64f", "b88cac8855", "f51f6f9c0e", "23e74238b2", "3d429917d6", "5ef00ac931"],
+   "dates": "A change made after the first version read starts, for a section or a schedule, on the day the publisher says it was last amended (the day the amendment came into force) and, for a heading, on the day its present form came into force. Everything else starts on the day to which the version that first says it is current, not on its day of effect.",
+   "gaps": [{"to": "2020-06-28", "why": "the publisher's repository starts with the text current to 28 June 2020: earlier changes appear there"},
+            {"from": "2020-06-28", "to": "2026-11-29", "why": "of the 34 past versions in the repository 25 are read; those committed on 25 August and 14 December 2021, 29 June and 29 August 2022, 1 August 2023, 25 September, 16 October and 13 November 2024 and 12 June 2025 are left out, each close before one that is read: a text changed twice in one such interval shows the second change only"}]}
+ ],
+ "read": {
+  "format": "xml",
+  "blocks": ["Subsection", "Paragraph", "Subparagraph", "Clause", "Subclause", "Definition", "Provision", "MarginalNote", "ContinuedSectionSubsection", "ContinuedParagraph", "ContinuedSubparagraph", "ContinuedDefinition", "ContinuedClause", "row", "BilingualGroup", "BilingualItemEn", "BilingualItemFr", "TitleText", "OriginatingRef", "HistoricalNoteSubItem"],
+  "spaced": ["Label", "entry"],
+  "provisions": [
+   {"match": "Statute/Identification", "name": "preface"},
+   {"match": "Statute/Introduction", "name": "preamble", "from": "*//HistoricalNoteSubItem/@inforce-start-date"},
+   {"match": "Body/Heading[@inforce-start-date~=^(202(1|2|3|4|5|6|7|8|9)|203|204)]", "kind": "hdg", "id": "@fid", "from": "@inforce-start-date"},
+   {"match": "Body/Heading", "kind": "hdg", "id": "@fid"},
+   {"match": "Body/Section[@lastAmendedDate~=^(202(1|2|3|4|5|6|7|8|9)|203|204)]", "kind": "sec", "id": "Label", "from": "@lastAmendedDate"},
+   {"match": "Body/Section", "kind": "sec", "id": "Label"},
+   {"match": "Statute/Schedule[@lastAmendedDate~=^(202(1|2|3|4|5|6|7|8|9)|203|204)]", "kind": "schedule", "id": "ScheduleFormHeading/Label", "re": "^(?i:schedule) (.+)$", "from": "@lastAmendedDate"},
+   {"match": "Statute/Schedule[@lastAmendedDate]", "kind": "schedule", "id": "ScheduleFormHeading/Label", "re": "^(?i:schedule) (.+)$"}
+  ],
+  "roles": [
+   {"match": "HistoricalNote", "role": "out", "why": "historical note: the publisher's references to the amending acts, which form no part of the enactment (Interpretation Act, s. 14)", "keep": true},
+   {"match": "FootnoteRef", "role": "out", "why": "footnote mark added by the publisher"},
+   {"match": "Footnote", "role": "out", "why": "footnote added by the publisher", "keep": true},
+   {"match": "Identification/LimsAuthority", "role": "out", "why": "publisher's metadata: an authority linked to the act"},
+   {"match": "Identification/ShortTitle", "role": "heading"},
+   {"match": "Identification/LongTitle", "role": "text"},
+   {"match": "Identification/RunningHead", "role": "out", "why": "running head of the printed page, added by the publisher"},
+   {"match": "Identification/BillHistory", "role": "out", "why": "date of the consolidation stage, set by the publisher"},
+   {"match": "Identification/Chapter", "role": "out", "why": "chapter number of the act in the statutes: a reference, not part of its text"},
+   {"match": "Identification/ReaderNote", "role": "out", "why": "publisher's note on the enactment of the act", "keep": true},
+   {"match": "Statute/RecentAmendments", "role": "out", "why": "the publisher's list of the recent amending acts"},
+   {"match": "Statute/Schedule[@id=RelatedProvs]", "role": "out", "why": "related provisions: provisions of other, amending acts, reprinted by the publisher after the act; they are not provisions of this act"},
+   {"match": "Statute/Schedule[@id=NifProvs]", "role": "out", "why": "amendments not in force on this day, reprinted by the publisher after the act"},
+   {"match": "Preamble/Provision/MarginalNote", "role": "heading"},
+   {"match": "Statute/Introduction", "role": "text"},
+   {"match": "Body/Heading/Label", "role": "num"},
+   {"match": "Body/Heading/TitleText", "role": "heading"},
+   {"match": "Body/Section/Label", "role": "num"},
+   {"match": "Body/Section/MarginalNote", "role": "heading"},
+   {"match": "Body/Section/Text[.~=^.(Amendment|Amendments|Repeal).$]", "role": "out", "why": "placeholder the publisher prints in place of a section that only amended or repealed other acts: the words of that section are not in the consolidation", "keep": true},
+   {"match": "Body/Section/Text/Repealed", "role": "gone"},
+   {"match": "Body/Section", "role": "text"},
+   {"match": "ScheduleFormHeading/Label", "role": "num"},
+   {"match": "ScheduleFormHeading/TitleText", "role": "heading"},
+   {"match": "Statute/Schedule", "role": "text"}
+  ]
+ }
+}

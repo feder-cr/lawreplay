@@ -1,0 +1,315 @@
+{
+ "country": "md",
+ "name": "Moldova",
+ "language": "ro",
+ "publisher": "Președinția Republicii Moldova",
+ "site": "https://presedinte.md",
+ "official": "The President's edition of the republished Constitution (Moldpres, 2024); Monitorul Oficial is authentic.",
+ "by_hand": "its site closes the connection to the machines of GitHub; from a home connection it works",
+ "acts": [
+  {
+   "key": "constitutia",
+   "id": "https://presedinte.md/app/webroot/Constitutia_RM/Constitutia_2024_ro.pdf",
+   "url": "https://presedinte.md/app/webroot/Constitutia_RM/Constitutia_2024_ro.pdf",
+   "title": "Constituția Republicii Moldova",
+   "enacted": "1994-07-29",
+   "has": "se consideră parte integrantă a prezentei Constituţii şi reglementează problemele ce ţin de intrarea ei în vigoare."
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "raise": "sup"
+   },
+   {
+    "name": "page[@n=1]/line",
+    "as": "cover"
+   },
+   {
+    "name": "page[@n=2]/line",
+    "re": "^(\\* Republicată|Modificată şi completată|Legea nr|HCC|LP\\d)",
+    "as": "amendlist"
+   },
+   {
+    "name": "page[@n=2]/line",
+    "as": "imprint"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "line[@running]",
+    "as": "runhead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Titlul [IVX]+",
+    "as": "titlehead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Capitolul [IVX]+",
+    "as": "chaphead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Sec[ţț]iunea ",
+    "as": "sechead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Art(i)?colul \\d+",
+    "as": "arthead"
+   },
+   {
+    "name": "line[@bold]",
+    "re": "^Articolul [IVX]+$",
+    "as": "romhead"
+   },
+   {
+    "name": "line",
+    "re": "^CUPRINS$",
+    "as": "tochead"
+   },
+   {
+    "name": "line",
+    "re": "^Imprimat la ",
+    "as": "printer"
+   },
+   {
+    "name": "line",
+    "re": "^(NOI, |PORNIND |AVÂND |NĂZUIND |CONSIDERÂND |FIIND |REAFIRMÂND |RECONFIRMÂND |DECLARÂND |adoptăm )",
+    "as": "first"
+   },
+   {
+    "name": "line[@bold]",
+    "as": "hline"
+   },
+   {
+    "name": "line[@x~=^6(4|5|6|7|8)$]",
+    "as": "first"
+   },
+   {
+    "group": "document",
+    "before": "top",
+    "starts": [
+     {
+      "match": "titlehead",
+      "as": "title"
+     },
+     {
+      "match": "tochead",
+      "as": "contents"
+     },
+     {
+      "match": "printer",
+      "as": "colophon"
+     }
+    ]
+   },
+   {
+    "group": "title",
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chap",
+     "title"
+    ],
+    "starts": [
+     {
+      "match": "sechead",
+      "as": "sect"
+     }
+    ]
+   },
+   {
+    "group": [
+     "sect",
+     "chap",
+     "title"
+    ],
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     },
+     {
+      "match": "romhead",
+      "as": "rom"
+     }
+    ]
+   },
+   {
+    "group": [
+     "top",
+     "art",
+     "rom"
+    ],
+    "starts": [
+     {
+      "match": "first",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "title",
+    "kind": "title",
+    "id": "titlehead",
+    "re": "Titlul ([IVX]+[¹²]?)$"
+   },
+   {
+    "match": "chap",
+    "kind": "chp",
+    "id": "chaphead",
+    "re": "Capitolul ([IVX]+[¹²]?)$"
+   },
+   {
+    "match": "sect",
+    "kind": "sec",
+    "id": "sechead",
+    "re": "Sec[ţț]iunea (?:a )?(\\d+)",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead",
+    "re": "Art(?:i)?colul (\\d+[¹²]?)(?: - abrogat\\.)?$"
+   },
+   {
+    "match": "rom",
+    "kind": "art",
+    "id": "romhead",
+    "re": "Articolul ([IVX]+)$",
+    "nest": true
+   }
+  ],
+  "roles": [
+   {
+    "match": "runhead",
+    "role": "out",
+    "why": "running header and page number"
+   },
+   {
+    "match": "cover",
+    "role": "out",
+    "why": "cover of the edition"
+   },
+   {
+    "match": "amendlist",
+    "role": "out",
+    "why": "note of the edition: the laws that changed the Constitution",
+    "keep": true
+   },
+   {
+    "match": "imprint",
+    "role": "out",
+    "why": "library catalogue data of the edition"
+   },
+   {
+    "match": "contents",
+    "role": "out",
+    "why": "table of contents"
+   },
+   {
+    "match": "colophon",
+    "role": "out",
+    "why": "printer's colophon"
+   },
+   {
+    "match": "titlehead",
+    "role": "num"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "sechead",
+    "role": "num"
+   },
+   {
+    "match": "arthead[.~=abrogat\\.$]",
+    "role": "gone"
+   },
+   {
+    "match": "arthead",
+    "role": "num"
+   },
+   {
+    "match": "romhead",
+    "role": "num"
+   },
+   {
+    "match": "title/hline",
+    "role": "heading"
+   },
+   {
+    "match": "chap/hline",
+    "role": "heading"
+   },
+   {
+    "match": "sect/hline",
+    "role": "heading"
+   },
+   {
+    "match": "art/hline",
+    "role": "heading"
+   },
+   {
+    "match": "rom/hline",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "title",
+    "role": "text"
+   },
+   {
+    "match": "chap",
+    "role": "text"
+   },
+   {
+    "match": "sect",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   },
+   {
+    "match": "rom",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "first",
+   "titlehead",
+   "chaphead",
+   "sechead",
+   "arthead",
+   "romhead",
+   "hline"
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "state": "Senegal",
+ "language": "fr",
+ "publisher": "Primature (Gouvernement du Sénégal)",
+ "site": "https://primature.sn",
+ "laws": "https://primature.sn/publications/lois-et-reglements",
+ "act": "Loi n° 2001-03 du 22 janvier 2001 portant Constitution, modifiée",
+ "sample": "https://primature.sn/publications/lois-et-reglements/loi-ndeg-2001-03-du-22-janvier-2001-portant-constitution-modifiee",
+ "has": "La révision est définitive après avoir été approuvée par référendum.",
+ "official": "Primature page giving the Constitution as modified, with its amendments in the text.",
+ "gazette": {
+  "name": "Journal officiel de la République du Sénégal",
+  "site": "http://www.jo.gouv.sn"
+ },
+ "note": "HTML page. The site also has pages 'Mises à jour de la constitution' and 'Historique'."
+}

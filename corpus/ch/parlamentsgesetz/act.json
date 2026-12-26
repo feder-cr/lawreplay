@@ -1,0 +1,46 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://fedlex.data.admin.ch/eli/cc/2003/510",
+ "title": "Bundesgesetz über die Bundesversammlung (Parlamentsgesetz)",
+ "country": "ch",
+ "language": "de",
+ "publisher": "Federal Chancellery, Fedlex",
+ "site": "https://www.fedlex.admin.ch/",
+ "licence": "No copyright (art. 5 Copyright Act); reuse is free under the conditions of art. 49 Publications Ordinance (SR 170.512.1)",
+ "official": "This is not an official publication. Only the publication by the Federal Chancellery is authoritative.",
+ "same_as": [
+  "SR 171.10"
+ ],
+ "enacted": "2002-12-13",
+ "gaps": [
+  {
+   "from": "2003-08-01",
+   "to": "2020-12-11",
+   "why": "the publisher has no XML for the versions before 11 December 2020 (only PDF): what changed in them appears as the text of that day"
+  }
+ ],
+ "history": {
+  "kind": "every version published by the source",
+  "from": "2020-12-11",
+  "to": "2027-01-01",
+  "days": 16
+ },
+ "causes": {
+  "changes": 44,
+  "words": 36,
+  "named": 29
+ },
+ "index": {
+  "listed": 195,
+  "in_force": 192,
+  "gone": 3
+ },
+ "notes": 221,
+ "method": "ff039e14ad404190",
+ "print": {
+  "day": "2027-01-01",
+  "words": "7c1d88acd4440aff454333e484d7cb6471017926a6acce06f9e87b560b81f05c",
+  "exact": "f7dd94a4c49e07e5c09ca1fc9ceac2779e3dacf70025ca5e70f274215ddfc8b8",
+  "provisions": 252
+ }
+}

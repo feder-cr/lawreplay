@@ -1,0 +1,16 @@
+{
+ "state": "Cuba",
+ "language": "es",
+ "publisher": "Asamblea Nacional del Poder Popular",
+ "site": "https://www.parlamentocubano.gob.cu",
+ "act": "Constitución de la República de Cuba (2019)",
+ "sample": "https://www.parlamentocubano.gob.cu/sites/default/files/documento/2026-01/goc-2025-es9_0_1.pdf",
+ "has": "La presente Constitución entra en vigor, una vez proclamada, a partir de su publicación en la Gaceta Oficial de la República",
+ "past": "none",
+ "official": "Gaceta Oficial de la República, Edición Especial No. 9 of 6 November 2025 (GOC-2025-487-ES9): the Constitution of 2019 with the reform of 2025, PDF with text.",
+ "gazette": {
+  "name": "Gaceta Oficial de la República de Cuba",
+  "site": "https://www.gacetaoficial.gob.cu"
+ },
+ "note": "gacetaoficial.gob.cu answers HTTP 403 to automated access; it also holds the constitution."
+}

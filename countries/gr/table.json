@@ -1,0 +1,388 @@
+{
+ "country": "gr",
+ "name": "Greece",
+ "language": "el",
+ "publisher": "Εθνικό Τυπογραφείο (National Printing House), Εφημερίδα της Κυβερνήσεως (ΦΕΚ)",
+ "site": "https://search.et.gr",
+ "official": "The National Printing House publishes the Government Gazette. The revising resolutions say that in case of doubt the only authentic text of a revised provision is the one they voted, and of a provision not revised the katharevousa text.",
+ "acts": [
+  {
+   "key": "syntagma",
+   "id": "https://api.et.gr/apiFEK/1/2019/211/pdf",
+   "title": "Σύνταγμα της Ελλάδας",
+   "has": "σφετερισμός, με οποιονδήποτε τρόπο, της λαϊκής κυριαρχίας και των εξουσιών που απορρέουν από αυτή διώκεται",
+   "some": true,
+   "gaps": [
+    {
+     "from": "1975-06-11",
+     "to": "2019-11-27",
+     "why": "The record begins with the revision of 2019. The issues of 2001 and 2008 (FEK A 85/2001, FEK A 120/2008) are not read yet: the first stores its Greek letters as Latin signs, the second cuts words at the end of a line with a minus sign that the reader does not know as a hyphen."
+    }
+   ],
+   "known_errors": [
+    {
+     "at": "preamble",
+     "why": "Here and in many provisions the gazette sets Latin letters that look like Greek ones inside Greek words; they are repeated as printed."
+    }
+   ],
+   "versions": [
+    {
+     "fek": "2019/211",
+     "day": "2019-11-28",
+     "published": "2019-12-24",
+     "asterisks": 4,
+     "resolution": "25ης Νοεμβρίου 2019 της Θ΄",
+     "why": "resolution of 25 November 2019, points D and E: the revised provisions take effect when the resolution is published (FEK A 187, 28 November 2019)"
+    }
+   ]
+  }
+ ],
+ "read": {
+  "format": "pdf",
+  "arrange": [
+   {
+    "name": "page[@n~=(1|3|5|7|9)$]/line[@size=10][@x~=^(76|77|78|317|318|319)$]",
+    "re": "^(?!\\** ?(Ά|A|Α)ρθρ(ο|o) ?\\d)",
+    "as": "indented"
+   },
+   {
+    "name": "page[@n~=(0|2|4|6|8)$]/line[@size=10][@x~=^(68|69|309|310|311)$]",
+    "re": "^(?!\\** ?(Ά|A|Α)ρθρ(ο|o) ?\\d)",
+    "as": "indented"
+   },
+   {
+    "unwrap": "page"
+   },
+   {
+    "name": "*[@size~=^8(\\.5)?$]",
+    "re": "^\\*+ Με |Βουλής των Ελλήνων\\.+$",
+    "as": "legend"
+   },
+   {
+    "name": "*[@size~=^8$]",
+    "re": "^(Καποδιστρίου|Τηλ\\. Κέντρο|Κείμενα προς δημοσίευση)",
+    "as": "imprint"
+   },
+   {
+    "name": "line[@size=36]",
+    "as": "masthead"
+   },
+   {
+    "name": "line[@size=80]",
+    "as": "masthead"
+   },
+   {
+    "name": "line[@size=19]",
+    "as": "masthead"
+   },
+   {
+    "name": "*[@size=11]",
+    "re": "^\\d{4}$",
+    "as": "masthead"
+   },
+   {
+    "name": "*[@size=10]",
+    "re": "^\\d{1,2} \\S+ 20\\d\\d ΤΕΥΧΟΣ ΠΡΩΤΟ Αρ\\. Φύλλου \\d+$",
+    "as": "masthead"
+   },
+   {
+    "name": "*",
+    "re": "^\\** ?(M|Μ)(E|Ε)(P|Ρ)(O|Ο)Σ \\S+$",
+    "as": "parthead"
+   },
+   {
+    "name": "*[@bold]",
+    "re": "^(T|Τ)(M|Μ)(H|Η)(M|Μ)(A|Α) \\S+$",
+    "as": "sechead"
+   },
+   {
+    "name": "*[@bold]",
+    "re": "^(K|Κ)(E|Ε)Φ(A|Α)Λ(A|Α)(I|Ι)(O|Ο) \\S+$",
+    "as": "chaphead"
+   },
+   {
+    "name": "line",
+    "re": "^\\** ?(Ά|A|Α)ρθρ(ο|o) ?\\d+(Α|A)?$",
+    "as": "arthead"
+   },
+   {
+    "name": "*",
+    "re": "^Αθήνα, \\d{1,2} \\S+ 20\\d\\d$",
+    "as": "signed"
+   },
+   {
+    "name": "*",
+    "re": "^«Σ(Y|Υ)(N|Ν)",
+    "as": "acttitle"
+   },
+   {
+    "group": "document",
+    "before": "front",
+    "starts": [
+     {
+      "match": "acttitle",
+      "as": "top"
+     },
+     {
+      "match": "parthead",
+      "as": "part"
+     },
+     {
+      "match": "signed",
+      "as": "back"
+     }
+    ]
+   },
+   {
+    "group": "part",
+    "starts": [
+     {
+      "match": "sechead",
+      "as": "sec"
+     }
+    ]
+   },
+   {
+    "group": [
+     "sec",
+     "part"
+    ],
+    "starts": [
+     {
+      "match": "chaphead",
+      "as": "chap"
+     }
+    ]
+   },
+   {
+    "group": [
+     "chap",
+     "sec",
+     "part"
+    ],
+    "starts": [
+     {
+      "match": "arthead",
+      "as": "art"
+     }
+    ]
+   },
+   {
+    "group": "art",
+    "starts": [
+     {
+      "match": "indented",
+      "as": "p"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "match": "top",
+    "name": "preamble"
+   },
+   {
+    "match": "part[.~=^\\S+ (Π|P)(Ρ|P)]",
+    "kind": "part",
+    "name": "1"
+   },
+   {
+    "match": "part[.~=^\\S+ (Δ|D)]",
+    "kind": "part",
+    "name": "2"
+   },
+   {
+    "match": "part[.~=^\\S+ (Τ|T)(Ρ|P)]",
+    "kind": "part",
+    "name": "3"
+   },
+   {
+    "match": "part[.~=^\\S+ (Τ|T)(Ε|E)]",
+    "kind": "part",
+    "name": "4"
+   },
+   {
+    "match": "sec[.~=^\\S+ (Α|A)]",
+    "kind": "sec",
+    "name": "Α",
+    "nest": true
+   },
+   {
+    "match": "sec[.~=^\\S+ (Β|B)]",
+    "kind": "sec",
+    "name": "Β",
+    "nest": true
+   },
+   {
+    "match": "sec[.~=^\\S+ Γ]",
+    "kind": "sec",
+    "name": "Γ",
+    "nest": true
+   },
+   {
+    "match": "sec[.~=^\\S+ Δ]",
+    "kind": "sec",
+    "name": "Δ",
+    "nest": true
+   },
+   {
+    "match": "sec[.~=^\\S+ (Ε|E)]",
+    "kind": "sec",
+    "name": "Ε",
+    "nest": true
+   },
+   {
+    "match": "sec[.~=^\\S+ Σ]",
+    "kind": "sec",
+    "name": "ΣΤ",
+    "nest": true
+   },
+   {
+    "match": "chap[.~=^\\S+ (Π|P)(Ρ|P)]",
+    "kind": "chp",
+    "name": "1",
+    "nest": true
+   },
+   {
+    "match": "chap[.~=^\\S+ (Δ|D)]",
+    "kind": "chp",
+    "name": "2",
+    "nest": true
+   },
+   {
+    "match": "chap[.~=^\\S+ (Τ|T)(Ρ|P)]",
+    "kind": "chp",
+    "name": "3",
+    "nest": true
+   },
+   {
+    "match": "chap[.~=^\\S+ (Τ|T)(Ε|E)]",
+    "kind": "chp",
+    "name": "4",
+    "nest": true
+   },
+   {
+    "match": "chap[.~=^\\S+ (Π|P)(Ε|E)]",
+    "kind": "chp",
+    "name": "5",
+    "nest": true
+   },
+   {
+    "match": "chap[.~=^\\S+ (Ε|E)(Κ|K)]",
+    "kind": "chp",
+    "name": "6",
+    "nest": true
+   },
+   {
+    "match": "art",
+    "kind": "art",
+    "id": "arthead",
+    "re": "(\\d+(Α|A)?)"
+   }
+  ],
+  "roles": [
+   {
+    "match": "*[@running]",
+    "role": "out",
+    "why": "running header of the gazette with its page number"
+   },
+   {
+    "match": "masthead",
+    "role": "out",
+    "why": "masthead of the gazette issue and its first page number"
+   },
+   {
+    "match": "legend",
+    "role": "out",
+    "why": "the gazette's note at the foot of a page saying which revision its asterisks stand for"
+   },
+   {
+    "match": "imprint",
+    "role": "out",
+    "why": "address and barcode of the National Printing House"
+   },
+   {
+    "match": "front",
+    "role": "out",
+    "why": "the order of the President of Parliament to publish the text, printed before it"
+   },
+   {
+    "match": "back",
+    "role": "out",
+    "why": "place, day and signature of the President of Parliament under the order to publish"
+   },
+   {
+    "match": "*[.~=^\\** ?\\(Το άρθρο \\d+ καταργείται]",
+    "role": "gone",
+    "why": "notice that the article is repealed, still printed"
+   },
+   {
+    "match": "arthead",
+    "role": "num"
+   },
+   {
+    "match": "parthead",
+    "role": "num"
+   },
+   {
+    "match": "sechead",
+    "role": "num"
+   },
+   {
+    "match": "chaphead",
+    "role": "num"
+   },
+   {
+    "match": "acttitle",
+    "role": "heading"
+   },
+   {
+    "match": "part/*[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "sec/*[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "chap/*[@bold]",
+    "role": "heading"
+   },
+   {
+    "match": "top",
+    "role": "text"
+   },
+   {
+    "match": "art",
+    "role": "text"
+   }
+  ],
+  "blocks": [
+   "p"
+  ],
+  "spaced": [
+   "line",
+   "indented",
+   "arthead",
+   "parthead",
+   "sechead",
+   "chaphead",
+   "acttitle"
+  ],
+  "clean": [
+   {
+    "re": "\\*+",
+    "why": "the gazette's asterisks: they mark which revision changed the point"
+   },
+   {
+    "re": "«(?=Σ(Y|Υ)(N|Ν))",
+    "why": "quotation mark that opens the text quoted in the order to publish"
+   },
+   {
+    "re": "(?<=με τη βία\\.)»",
+    "why": "quotation mark that closes the text quoted in the order to publish"
+   }
+  ]
+ }
+}

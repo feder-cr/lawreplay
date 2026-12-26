@@ -1,0 +1,17 @@
+{
+ "state": "Djibouti",
+ "language": "fr",
+ "publisher": "Présidence de la République de Djibouti",
+ "site": "https://www.presidence.dj",
+ "laws": "https://www.presidence.dj/page/ejo",
+ "act": "Constitution de la République de Djibouti",
+ "sample": "https://www.presidence.dj/page/constitution",
+ "has": "La présente Constitution est enregistrée et publiée, en français et en arabe au Journal Officiel de la République de Djibouti",
+ "past": "none",
+ "official": "Text on the Presidency site; Article 93 says it is published in French and Arabic in the Journal Officiel, the French text being authoritative.",
+ "gazette": {
+  "name": "Journal officiel de la République de Djibouti",
+  "site": "https://www.journalofficiel.dj"
+ },
+ "note": "e-JO lists texts by gazette date. The constitution page has one anchor per title and an article index."
+}

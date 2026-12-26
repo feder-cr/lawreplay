@@ -1,0 +1,12 @@
+{
+ "state": "Somalia",
+ "language": "en",
+ "publisher": "Federal Parliament of Somalia",
+ "site": "https://parliament.gov.so",
+ "laws": "https://parliament.gov.so/legislation-4/",
+ "act": "Provisional Constitution of the Federal Republic of Somalia (2012)",
+ "sample": "https://parliament.gov.so/wp-content/uploads/2024/12/Provisional-Constitution-2012.pdf",
+ "has": "The Transitional Federal Charter ceases to exist upon the dissolution of the National Constituent Assembly.",
+ "official": "The Parliament's English file of the 2012 Provisional Constitution. It is not the text in force.",
+ "note": "Superseded: villasomalia.gov.so says a new Constitution was signed on 8 March 2026 and gives no text. parliament.gov.so pages answer HTTP 500; the PDF opens."
+}

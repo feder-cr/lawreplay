@@ -1,0 +1,12 @@
+{
+ "state": "Gambia",
+ "language": "en",
+ "publisher": "National Assembly of The Gambia",
+ "site": "https://assembly.gm",
+ "laws": "https://assembly.gm/documents/type/acts",
+ "official": "Acts & Laws section of the National Assembly: about 179 acts, each on its own page with a PDF to download. The PDFs are scans with no text layer.",
+ "gazette": {
+  "name": "The Gambia Gazette"
+ },
+ "note": "Each act is at https://assembly.gm/documents/<id>, with /download for the PDF. The 1997 Constitution as amended is not here, only the 2009 amendment act (two parts)."
+}

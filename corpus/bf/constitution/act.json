@@ -1,0 +1,32 @@
+{
+ "lawreplay": "0.1",
+ "id": "https://legiburkina.gov.bf/documents/b157d74c-23a1-4025-a8d6-0061e83df0c2/visualiser",
+ "title": "Constitution du Burkina Faso",
+ "country": "bf",
+ "language": "fr",
+ "publisher": "LégiBurkina (Burkina Faso)",
+ "site": "https://legiburkina.gov.bf",
+ "official": "The edition of the Assemblée nationale published on LégiBurkina: the Constitution adopted by referendum on 2 June 1991, revised by laws up to 2015, with footnotes on each amendment.",
+ "enacted": "1991-06-02",
+ "outdated": "LégiBurkina lists a later revision, Loi n°004-2026/ALT du 20 janvier 2026, published only as a scan; this text stops at the revision of 2015.",
+ "history": {
+  "kind": "today only",
+  "from": "2026-12-26",
+  "to": "2026-12-26",
+  "days": 1
+ },
+ "causes": {
+  "changes": 0,
+  "words": 0,
+  "named": 0
+ },
+ "index": null,
+ "notes": 0,
+ "method": "75c198b8cc19bceb",
+ "print": {
+  "day": "2026-12-26",
+  "words": "3959c02b4becd53a747a875a83938a3b51dfdbd4e6927d4945bae78c9f6123ec",
+  "exact": "a7492d007e19867bb0ef1c4a3f6b6445166d06de93b9e1e0172297825826e098",
+  "provisions": 201
+ }
+}
