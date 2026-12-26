@@ -1,13 +1,13 @@
-name: law
+name: leggi
 on:
   schedule: [{cron: "37 3 * * *"}, {cron: "17 4 2 * *"}]          # every night what changed; once a month everything, from zero
   workflow_dispatch:
-    inputs: {what: {type: choice, options: [night, everything], default: night}}
-concurrency: {group: "law-${{ github.event.schedule || inputs.what }}"}
+    inputs: {what: {type: choice, options: [notte, tutto], default: notte}}
+concurrency: {group: "leggi-${{ github.event.schedule || inputs.what }}"}
 permissions: {contents: read}
 jobs:
-  night:
-    if: github.event.schedule == '37 3 * * *' || inputs.what == 'night'
+  notte:
+    if: github.event.schedule == '37 3 * * *' || inputs.what == 'notte'
     runs-on: ubuntu-latest
     timeout-minutes: 330
     permissions: {contents: write}
@@ -16,13 +16,13 @@ jobs:
         with: {repository: feder-cr/lawreplay, path: engine}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - name: What changed since the last run, as commits
+      - name: Che cosa è cambiato, come commit
         run: |
           git clone --bare --depth 1 --no-single-branch "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" law
           cd engine && python -m lawreplay nation it update ../law
       - run: git -C law push --atomic origin main state
   plan:
-    if: github.event.schedule == '17 4 2 * *' || inputs.what == 'everything'
+    if: github.event.schedule == '17 4 2 * *' || inputs.what == 'tutto'
     runs-on: ubuntu-latest
     outputs: {sources: "${{ steps.s.outputs.sources }}"}
     steps:

@@ -44,10 +44,14 @@ def _safe(s):
     return re.sub(r"^(?=[#>+-])", r"\\", re.sub(r"([\\`*_<\[\]])", r"\\\1", s))
 
 
+def _whole(state):
+    return "".join(map(_body, state)) if state else body(state)
+
+
 def page(act, state):
     """The file of an act on one day."""
     out = [f"# {act.name}", *([_safe(act.title)] if act.title else []), f"[{act.id}]({act.link})" if act.link else act.id, "---"]
-    return "\n\n".join(out) + "\n" + body(state)
+    return "\n\n".join(out) + "\n" + _whole(state)
 
 
 def body(state):
@@ -62,16 +66,34 @@ def body(state):
                 out[-1] += " " + _safe(x)
             elif x:
                 out.append(_safe(x))
-    return "".join(f"\n{x}\n" for x in out) or "\n*Nessuna disposizione in vigore. · No provision in force.*\n"
+    return "".join(f"\n{x}\n" for x in out) or ("" if state else "\n*Nessuna disposizione in vigore. · No provision in force.*\n")
+
+
+def _each(work):
+    """Do it once for each provision: from one version to the next most of them are the very same object."""
+    done = {}
+
+    def once(p):
+        if id(p) not in done:
+            if len(done) > 200_000:
+                done.clear()
+            done[id(p)] = p, work(p)                # the provision is kept, so that nothing else can take its id
+        return done[id(p)][1]
+    return once
+
+
+_words = _each(lambda p: words(printed(p)))
+_body = _each(lambda p: body([p]))
+_true = _each(lambda p: words(_body(p).replace("\\", "")) == _words(p))
 
 
 def said(state):
-    return "".join(words(printed(p)) for p in state)
+    return "".join(map(_words, state))
 
 
 def _proved(state):
     """The file says what the source says: every letter, in the same order."""
-    return not state or words(body(state).replace("\\", "")) == said(state)
+    return all(map(_true, state))
 
 
 # ---- what changed
@@ -83,7 +105,7 @@ def changes(versions):
         days[v.day] = v._replace(by=list(dict.fromkeys([*days[v.day].by, *v.by]))) if v.day in days else v
     old = None
     for v in sorted(days.values(), key=lambda v: v.day):
-        now = {p["at"]: words(printed(p)) for p in v.state}
+        now = {p["at"]: _words(p) for p in v.state}
         what = None if old is None else [at for at in dict.fromkeys([*now, *old]) if now.get(at) != old.get(at)]
         if what is None or what:
             yield v, what
@@ -292,7 +314,7 @@ def leaves(state, call=str, width=3):
     """{path: bytes} of an act on one day: a file for each provision, and an index in the order of the law."""
     files, index = {}, []
     for p in state:
-        path, text = shelf(p["at"], call, width), body([p]).strip("\n")
+        path, text = shelf(p["at"], call, width), _body(p).strip("\n")
         while path in files:                        # two parts of a law, each with its own article 1
             path = path[:-3] + "_.md"
         files[path] = (text + "\n").encode()
@@ -316,7 +338,7 @@ def alone(act, versions, problems, repo, last, about=None, **say):
     """Makes the repository of one law (`about`: its first files), or adds to it what is new. Gives back the new commits."""
     if problems:
         raise ValueError("\n".join(problems[:20]))
-    if any(not _proved([p]) for v in versions for p in v.state):
+    if not all(_proved(v.state) for v in versions):
         raise ValueError(f"{act.path}: a file does not say what the source says")
     rows = single(act, versions, width=max([3, *(len(m[1]) for v in versions for p in v.state if (m := re.search(r"art_(\d+)", p["at"])))]), **say)
     done = None if about else kept(repo)[0].get(act.path)
@@ -401,10 +423,13 @@ def main(cc, what, args, jobs, cache, expect=0):
         name, out = args
         pathlib.Path(cache).mkdir(parents=True, exist_ok=True)
         zipped = here.archive(name, cache)
-        todo = [(cc, zipped, *a) for a in here.inside(zipped)]
+        todo, none = [(cc, zipped, *a) for a in here.inside(zipped)], here.empty(zipped)
+        if len(todo) + len(none) < expect:          # what was prepared does not hold everything: ask for the rest, one by one
+            more, silent = here.rest(name, zipped, cache)
+            todo += [(cc, z, *a) for z in more for a in here.inside(z)]
+            none += silent
         with multiprocessing.Pool(jobs) as pool:
             count, bad = pack(pool.imap(_one, todo, 4), out)
-        none = here.empty(zipped)
         (pathlib.Path(out) / "empty.txt").write_text("".join(p + "\n" for p in none), "utf-8")
         if count["acts"] + len(none) < expect:
             bad.append(f"the publisher's catalogue holds {expect} acts, here there are {count['acts']}")

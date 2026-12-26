@@ -53,6 +53,7 @@ class Nation(unittest.TestCase):
             state = [{"at": "a", "text": text}]
             self.assertEqual(words(N.body(state).replace("\\", "")), words(text))
             self.assertTrue(N._proved(state))
+        self.assertTrue(N._proved([{"at": "a", "heading": "-"}, {"at": "b", "text": "x"}]))       # a heading that is only a dash
         self.assertIn("\n1. Text of the comma\n", N.body([{"at": "a", "text": "1.\nText of the comma"}]))
 
     def test_the_next_run_adds_only_what_is_new(self):
@@ -138,10 +139,12 @@ class Italy(unittest.TestCase):
         self.assertIn("The source gives the text of 2020-02-20 cut short", rows[1]["text"])
 
     def test_two_acts_never_have_one_path(self):
-        got = self.it.paths([("LEGGE_19900807_241", "a"), ("DECRETO_19970301_5", "b"), ("DECRETO_19970402_5", "c"), ("DECRETO_19970402_6", "d"),
-                             ("DECRETO_19970402_6", "e"), ("DECRETO_19970402_0", "F1"), ("COSTITUZIONE_19471227_0", "047U0001")])
+        got = self.it.paths([("LEGGE_19900807_241", "a", "1990"), ("DECRETO_19970301_5", "b", "1"), ("DECRETO_19970402_5", "c", "1"), ("DECRETO_19970402_6", "d", "1"),
+                             ("DECRETO_19970402_6", "e", "1"), ("DECRETO_19970402_0", "F1", "1"), ("COSTITUZIONE_19471227_0", "047U0001", "1"),
+                             ("REGIO DECRETO_19030101_7", "G", "1903-01-20"), ("REGIO DECRETO_19030101_7", "G", "1903-02-20")])
         self.assertEqual(sorted(got.values()), ["costituzione.md", "decreto/1997/5-03-01.md", "decreto/1997/5-04-02.md", "decreto/1997/6-d.md",
-                                                "decreto/1997/6-e.md", "decreto/1997/f1.md", "legge/1990/241.md"])
+                                                "decreto/1997/6-e.md", "decreto/1997/f1.md", "legge/1990/241.md",
+                                                "regio-decreto/1903/7-g-1903-01-20.md", "regio-decreto/1903/7-g-1903-02-20.md"])
 
     def _act(self, *texts, wrap=lambda b: b):
         """An act with one article, a version for each text."""

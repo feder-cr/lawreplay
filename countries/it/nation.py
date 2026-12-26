@@ -58,14 +58,15 @@ def path(folder, code):
 
 
 def paths(acts):
-    """{(folder, code): path}, with the day, or the code, for the few that would have the same name."""
+    """{(folder, code, day of the gazette): path}, with the day, or the code, or both, for the few that would have the same name."""
     out, taken = {}, {}
     for a in sorted(acts):
-        taken.setdefault(path(*a), []).append(a)
+        taken.setdefault(path(*a[:2]), []).append(a)
     for p, same in taken.items():
         if len(same) > 1:
-            byday = [f"{p[:-3]}-{f.rsplit('_', 2)[1][4:6]}-{f.rsplit('_', 2)[1][6:]}.md" for f, _ in same]
-            out.update((a, d if byday.count(d) == 1 else f"{p[:-3]}-{a[1].lower()}.md") for a, d in zip(same, byday))
+            byday = [f"{p[:-3]}-{a[0].rsplit('_', 2)[1][4:6]}-{a[0].rsplit('_', 2)[1][6:]}.md" for a in same]
+            bycode = [f"{p[:-3]}-{a[1].lower()}.md" for a in same]
+            out.update((a, d if byday.count(d) == 1 else c if bycode.count(c) == 1 else f"{c[:-3]}-{a[2]}.md") for a, d, c in zip(same, byday, bycode))
         else:
             out[same[0]] = p
     return out
@@ -76,11 +77,47 @@ def _meta(data, prop):
     return " ".join(html.unescape(m[1]).split()) if m else ""
 
 
+CHUNK = re.compile(r"<(doc|article)\b([^>]*)>(.*?)</\1>", re.S)
+
+
+META = re.compile(r"<meta>.*?</meta>", re.S)
+EVENT = re.compile(r"<(?:passiveRef|eventRef)\b[^>]*/>")
+
+
+def _once(text, known):
+    """The document with every article marked, and with those read already left empty: a code has 400 versions, nearly all the same."""
+    def mark(m):
+        inside = m[3]
+        if m[2].endswith("/") or f"<{m[1]} " in inside or f"<{m[1]}>" in inside:       # one inside the other: read as it is
+            return m[0]
+        key = hashlib.sha256(m[0].encode()).hexdigest()
+        return f'<{m[1]}{m[2]} once="{key}">{"" if key in known else inside}</{m[1]}>'
+    # of the metadata, which are not law and can be two thirds of a file, only the acts that changed this one are read
+    return CHUNK.sub(mark, META.sub(lambda m: "<meta>" + "".join(EVENT.findall(m[0])) + "</meta>", text))
+
+
+def _state(r, known):
+    """The provisions of a reading made on such a document, in order, those read already included."""
+    here, mine = {p.at: p for p in r.provisions}, {id(n) for n in r.nodes.values()}
+    state = []
+    for at, node in r.nodes.items():
+        key, p = node.attrs.get("once"), here.get(at)
+        if key in known:
+            fields = known[key]
+        else:
+            fields = p.fields() if p and not p.gone else None
+            if key and sum(id(n) in mine for n in node.every()) == 1:
+                known[key] = fields
+        if fields:
+            state.append((at, fields))
+    return state
+
+
 def act(folder, code, names, load, where, table, source):
     """One act: `names` are its files, one for every version the publisher gives, and `load` opens one."""
     names = sorted(names, key=lambda n: int(FILE.search(n)[5]))
     days = {m[4] for m in map(FILE.search, names) if m[4]}
-    versions, bad, before, head, same, lost = [], [], {}, None, {}, []
+    versions, bad, before, head, same, lost, known = [], [], {}, None, {}, [], {}
     for name in names:
         data = load(name)
         if not re.match(rb"(\xef\xbb\xbf)?\s*<", data):        # a few files of the archives are still in base64
@@ -91,7 +128,7 @@ def act(folder, code, names, load, where, table, source):
             continue
         text = data.decode("utf-8")
         try:
-            root = parse(data, "xml")
+            root = parse(_once(text, known).encode(), "xml")
             r = read(root, table["read"])
         except Exception as e:                      # one broken file must not hide the others
             bad.append(f"{name}: {e!r}"[:300])
@@ -99,21 +136,20 @@ def act(folder, code, names, load, where, table, source):
         bad += [f"{name}: {u}" for u in r.unknown[:3]]
         if r.all != r.kept + sum(r.left.values()):
             bad.append(f"{name}: {r.all} letters, {r.kept + sum(r.left.values())} accounted for")
-        if not r.provisions:
+        state = []
+        for at, fields in _state(r, known):         # an article is the same object until it changes
+            now = {"at": at, **fields}
+            if same.get(at) != now:
+                same[at] = now
+            state.append(same[at])
+        if not state and not r.nodes:
             bad.append(f"{name}: no provision found")
         events = source._events(root)
         new = {k: v for k, v in events.items() if k not in before}
         later = {k for k, v in new.items() if m[4] and m[4] < source._after(v, 15) in days}
-        before = {k: v for k, v in events.items() if k not in later}
+        before |= {k: v for k, v in events.items() if k not in later}
         began = re.search(r"<FRBRExpression>.*?<FRBRdate date=\"(\d{4}-\d\d-\d\d)\"", text, re.S)
         day = m[4] or (began[1] if began and began[1] > "1800" else m[1])
-        state = []
-        for p in r.provisions:
-            if not p.gone:                          # an article is the same object until it changes: a code has 400 versions
-                now = {"at": p.at, **p.fields()}
-                if same.get(p.at) != now:
-                    same[p.at] = now
-                state.append(same[p.at])
         versions.append(Version(day, state, sorted(k for k in new if k not in later) if m[4] else [], hashlib.sha256(data).hexdigest(), tuple(lost)))
         lost = []
         urn = re.search(r'<FRBRalias name="urn:nir" value="([^"]+)"', text)
@@ -132,6 +168,7 @@ SAY = {"label": label, "call": call, "words_for": ("nuova", "abrogata", "legge n
 READY = {"PRD": "Regi decreti", "PPR": "DPR", "PLL": "Decreti Legislativi", "PLC": "Leggi costituzionali",
          "PLG": "Decreti legislativi luogotenenziali", "RDL": "Regi decreti legislativi"}
 CUT = 1 << 20                                       # bytes: where the publisher cuts a few files of its archives
+HEAVY = {"PDL": 700}                               # kinds with long acts and many versions: what is prepared cannot be taken up where it stopped
 LIMIT = 4500                                        # acts in one request: the publisher takes at most 7000
 
 
@@ -161,10 +198,10 @@ def sources():
         if kind in READY or len(years) < 2 and not (years and years[0][0]):
             out.append((kind, found["numeroAttiTrovati"]))
             continue
-        first, n = years[0][0], 0
+        first, n, most = years[0][0], 0, HEAVY.get(kind, LIMIT)
         for (y, k), after in zip(years, [*years[1:], (9999, LIMIT + 1)]):
             n += k
-            if n + after[1] > LIMIT:
+            if n + after[1] > most:
                 out.append((f"{kind}-{first}-{y if after[0] < 9999 else 9999}", n))
                 first, n = after[0], 0
     return out
@@ -241,17 +278,55 @@ def inside(zipped):
     acts = collections.defaultdict(list)
     for n in zipfile.ZipFile(zipped).namelist():
         if m := FILE.search(n):
-            acts[n.split("/")[0], m[2]].append(n)
+            acts[n.split("/")[0], m[2], m[1]].append(n)         # one code can be of two acts, printed in gazettes of two years
         elif n.endswith(".xml"):
             raise ValueError(f"a file with another kind of name: {n}")
     where = paths(acts)
-    return [(*a, where[a], names) for a, names in acts.items()]
+    return [(a[0], a[1], where[a], names) for a, names in acts.items()]
 
 
 def empty(zipped):
     """The acts that the catalogue lists and the publisher gives with no text: to be asked for again every night."""
     names = zipfile.ZipFile(zipped).namelist()
     return sorted(path(f, "") for f in {n.split("/")[0] for n in names} - {n.split("/")[0] for n in names if n.endswith(".xml")})
+
+
+def missing(name, zipped):
+    """The acts that the catalogue lists in a source, and that the zip prepared for it does not hold at all: [catalogue's words for it]."""
+    names = zipfile.ZipFile(zipped).namelist()
+    have = {(m[2], m[1]) for m in map(FILE.search, names) if m}
+    bare = {n.split("/")[0] for n in names}
+    kind, *years = name.split("-")
+    out, page, got = [], 1, 0
+    while True:
+        r = _search(filtriMap={"codice_tipo_provvedimento": kind}, paginazione={"paginaCorrente": str(page), "numeroElementiPerPagina": "1000"},
+                    **({"dataInizioEmanazione": f"{int(years[0]):04}-01-01", "dataFineEmanazione": f"{int(years[1]):04}-12-31"} if years else {}))
+        got += len(r["listaAtti"])
+        out += [a for a in r["listaAtti"] if (a["codiceRedazionale"], a["dataGU"]) not in have and _folder(a) not in bare]
+        if got >= r["numeroAttiTrovati"] or not r["listaAtti"]:
+            return out
+        page += 1
+
+
+def rest(name, zipped, folder):
+    """The acts that are missing, asked for one by one: (zips, paths of those that have no text)."""
+    gone, zips, silent = missing(name, zipped), [], []
+    if len(gone) > 50:
+        raise ValueError(f"{name}: {len(gone)} acts of the catalogue are not in what the publisher prepared")
+    for a in gone:
+        to = os.path.join(folder, f"rest-{a['codiceRedazionale']}-{a['dataGU']}.zip")
+        if not os.path.exists(to):
+            prepared({"filtriMap": {"codice_tipo_provvedimento": name.split("-")[0]}, "annoProvvedimento": int(a["annoProvvedimento"]),
+                      "numeroProvvedimento": int(a["numeroProvvedimento"])}, to)
+        if inside(to):
+            zips.append(to)
+        else:
+            silent.append(path(_folder(a), a["codiceRedazionale"]))
+    return zips, silent
+
+
+def _folder(a):
+    return f"{a['denominazioneAtto']}_{a['annoProvvedimento']}{int(a['meseProvvedimento'] or 0):02}{int(a['giornoProvvedimento'] or 0):02}_{a['numeroProvvedimento']}"
 
 
 def fresh(since, today):

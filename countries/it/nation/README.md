@@ -1,6 +1,6 @@
-# italy-law
+# Tutte le leggi italiane
 
-**Le leggi italiane come un repository Git: ogni file è una legge, ogni commit è un cambio di legge.**
+**Tutte le leggi dello Stato in un repository Git: ogni file è una legge, ogni commit è un cambio di legge.**
 
 *Italian law as a Git repository: a file is a law, a commit is a change of it. [In English](#in-english)*
 
@@ -16,16 +16,13 @@ Normattiva conserva. Ogni notte il repository chiede che cosa è cambiato e aggi
 
 ## Da dove cominciare
 
-| | |
-|---|---|
-| [Costituzione](costituzione.md) | [la sua storia](../../commits/main/costituzione.md) |
-| [Codice civile](regio-decreto/1942/262.md) | [la sua storia](../../commits/main/regio-decreto/1942/262.md) |
-| [Codice penale](regio-decreto/1930/1398.md) | [la sua storia](../../commits/main/regio-decreto/1930/1398.md) |
-| [Codice di procedura civile](regio-decreto/1940/1443.md) | [la sua storia](../../commits/main/regio-decreto/1940/1443.md) |
-| [Codice di procedura penale](decreto-del-presidente-della-repubblica/1988/447.md) | [la sua storia](../../commits/main/decreto-del-presidente-della-repubblica/1988/447.md) |
-| [Codice della strada](decreto-legislativo/1992/285.md) | [la sua storia](../../commits/main/decreto-legislativo/1992/285.md) |
+Le leggi più usate hanno anche un repository tutto loro, dove ogni articolo è un file con la sua storia:
+[Costituzione](https://github.com/leggi-italiane/costituzione), [Codice penale](https://github.com/leggi-italiane/codice-penale),
+[Codice civile](https://github.com/leggi-italiane/codice-civile), [Codice della strada](https://github.com/leggi-italiane/codice-della-strada),
+[Codice del processo amministrativo](https://github.com/leggi-italiane/codice-del-processo-amministrativo) e
+[le altre](https://github.com/orgs/leggi-italiane/repositories).
 
-Le altre stanno in `tipo/anno/numero.md`: la legge 241 del 1990 è [`legge/1990/241.md`](legge/1990/241.md).
+Qui ogni legge sta in `tipo/anno/numero.md`: la legge 241 del 1990 è [`legge/1990/241.md`](legge/1990/241.md).
 
 ```sh
 git log --oneline -- legge/1990/241.md                       # tutte le volte che è cambiata
