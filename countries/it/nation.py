@@ -1,4 +1,4 @@
-"""All the law of Italy: Normattiva's ready-made archives, and what it prepares on request for the acts they lack."""
+"""All the law of Italy: what Normattiva prepares on request, kind by kind and some years at a time."""
 import base64
 import collections
 import datetime
@@ -11,7 +11,6 @@ import pathlib
 import re
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 import zipfile
 
@@ -165,10 +164,8 @@ def act(folder, code, names, load, where, table, source):
 
 API = "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1"
 SAY = {"label": label, "call": call, "words_for": ("nuova", "abrogata", "legge non indicata dalla fonte", "testo corretto dalla fonte")}
-READY = {"PRD": "Regi decreti", "PPR": "DPR", "PLL": "Decreti Legislativi", "PLC": "Leggi costituzionali",
-         "PLG": "Decreti legislativi luogotenenziali", "RDL": "Regi decreti legislativi"}
 CUT = 1 << 20                                       # bytes: where the publisher cuts a few files of its archives
-HEAVY = {"PDL": 700}                               # kinds with long acts and many versions: what is prepared cannot be taken up where it stopped
+HEAVY = {"PLL": 150, "PDL": 700, "PPR": 3000, "PRD": 3500}     # long acts with many versions: what is prepared cannot be taken up where it stopped
 LIMIT = 4500                                        # acts in one request: the publisher takes at most 7000
 
 
@@ -189,13 +186,14 @@ def _search(**what):
 
 
 def sources():
-    """[(name, how many acts the publisher's catalogue holds there)]: a ready archive for a kind of act, or years of a kind."""
+    """[(name, how many acts the publisher's catalogue holds there)]: a kind of act, or years of one. The publisher has ready-made
+    archives too, and they are not used: many files in them were made months ago, and do not hold what came in between."""
     kinds = [k["label"] for k in _kinds()]
     out = []
     for kind in kinds:
         found = _search(filtriMap={"codice_tipo_provvedimento": kind})
         years = sorted((int(y["codice"]), y["valore"]) for y in found["facetMap"].get("anno_provvedimento", []))
-        if kind in READY or len(years) < 2 and not (years and years[0][0]):
+        if len(years) < 2 and not (years and years[0][0]):
             out.append((kind, found["numeroAttiTrovati"]))
             continue
         first, n, most = years[0][0], 0, HEAVY.get(kind, LIMIT)
@@ -264,9 +262,6 @@ def archive(name, folder):
     if os.path.exists(to):
         return to
     kind, *years = name.split("-")
-    if kind in READY:
-        return _save(API + "/collections/download/collection-preconfezionata?" +
-                     urllib.parse.urlencode({"nome": READY[kind], "formato": "AKN", "formatoRichiesta": "M"}), to)
     what = {"filtriMap": {"codice_tipo_provvedimento": kind}}
     if years:
         what |= {"dataInizioEmanazione": f"{int(years[0]):04}-01-01", "dataFineEmanazione": f"{int(years[1]):04}-12-31"}
