@@ -352,6 +352,9 @@ The same record, for all the acts of a state at once, in the form that people wh
 - a change already decided is committed on the day it takes effect, not before;
 - if the source prints a past text differently from how it did, that is one more commit, dated the day it was seen, that says so.
 
+One act can have a repository of its own, with the same commits: there a file is a provision, so that each has its own history, and `INDICE.md`
+(or the word for it in the language of the law) lists them in the order of the act.
+
 The branch `state` holds what the next run has to know: for each act the day and the fingerprint of its last commit (`acts/`), the changes to
 come (`later.tsv`) and the day of the last run. `python -m lawreplay nation` makes such a repository, adds what is new, and compares it with the
 source read again from zero.

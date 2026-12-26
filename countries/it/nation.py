@@ -4,8 +4,10 @@ import collections
 import datetime
 import hashlib
 import html
+import http.client
 import json
 import os
+import pathlib
 import re
 import time
 import urllib.error
@@ -20,8 +22,13 @@ from lawreplay.tree import parse
 
 MONTHS = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
 FILE = re.compile(r"(?:^|/)(\d{4}-\d\d-\d\d)_([^_/]+)_(ORIGINALE|VIGENZA_(\d{4}-\d\d-\d\d))_V(\d+)\.xml$")
+GREAT = re.compile("presidente|repubblica|consiglio|capo provvisorio|stato|capo del governo|duce|ministro segretario")
 KNOWN = {"047U0001": "Costituzione", "030U1398": "Codice penale", "042U0262": "Codice civile", "040U1443": "Codice di procedura civile",
          "088G0492": "Codice di procedura penale", "092G0306": "Codice della strada", "042U0327": "Codice della navigazione"}
+
+
+# The laws with a repository of their own in the organisation italy-law: {repository: (folder, code)}
+LAWS = json.loads((pathlib.Path(__file__).parent / "laws.json").read_text("utf-8"))
 
 
 def label(urn, short=False):
@@ -29,7 +36,7 @@ def label(urn, short=False):
     m = re.fullmatch(r"urn:nir:[^:]+:([^:]+):(\d{4})-(\d\d)-(\d\d)(?:;(.+))?", urn)
     if not m:
         return urn
-    kind, number = m[1].replace(".", " ").capitalize(), m[5] if m[5] and re.match(r"\d", m[5]) else None
+    kind, number = GREAT.sub(lambda g: g[0].title().replace(" Del", " del"), m[1].replace("decreto.legge", "decreto-legge").replace(".", " ").capitalize()), m[5] if m[5] and re.match(r"\d", m[5]) else None
     if short:
         return f"{kind} {number}/{m[2]}" if number else f"{kind} {m[4]}/{m[3]}/{m[2]}"
     return f"{kind} {int(m[4])} {MONTHS[int(m[3]) - 1]} {m[2]}" + (f", n. {number}" if number else "")
@@ -73,12 +80,16 @@ def act(folder, code, names, load, where, table, source):
     """One act: `names` are its files, one for every version the publisher gives, and `load` opens one."""
     names = sorted(names, key=lambda n: int(FILE.search(n)[5]))
     days = {m[4] for m in map(FILE.search, names) if m[4]}
-    versions, bad, before, head, same = [], [], {}, None, {}
+    versions, bad, before, head, same, lost = [], [], {}, None, {}, []
     for name in names:
         data = load(name)
         if not re.match(rb"(\xef\xbb\xbf)?\s*<", data):        # a few files of the archives are still in base64
             data = base64.b64decode(data)
-        m, text = FILE.search(name), data.decode("utf-8")
+        m = FILE.search(name)
+        if len(data) == CUT and b"</akomaNtoso>" not in data[-99:] and name != names[-1]:
+            lost.append(m[4] or m[1])               # the publisher cut it; the next one holds its changes, and says so
+            continue
+        text = data.decode("utf-8")
         try:
             root = parse(data, "xml")
             r = read(root, table["read"])
@@ -103,13 +114,14 @@ def act(folder, code, names, load, where, table, source):
                 if same.get(p.at) != now:
                     same[p.at] = now
                 state.append(same[p.at])
-        versions.append(Version(day, state, sorted(k for k in new if k not in later) if m[4] else [], hashlib.sha256(data).hexdigest()))
+        versions.append(Version(day, state, sorted(k for k in new if k not in later) if m[4] else [], hashlib.sha256(data).hexdigest(), tuple(lost)))
+        lost = []
         urn = re.search(r'<FRBRalias name="urn:nir" value="([^"]+)"', text)
         head = head or (urn[1] if urn else "", _meta(text, "eli:title"))
     urn, title = head or ("", "")
     kind, day, number = folder.rsplit("_", 2)
     plain = urn or f"urn:nir:stato:{kind.lower().replace(' ', '.')}:{day[:4]}-{day[4:6]}-{day[6:]};{number}"
-    name = KNOWN.get(code) or label(plain, short=True)
+    name = KNOWN.get(code) or next((spoken(n) for n, f in LAWS.items() if f == folder), None) or label(plain, short=True)
     return Act(where, plain, name, title.strip("[] "), f"https://www.normattiva.it/uri-res/N2Ls?{plain}"), versions, bad
 
 
@@ -119,6 +131,7 @@ API = "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1"
 SAY = {"label": label, "call": call, "words_for": ("nuova", "abrogata", "legge non indicata dalla fonte", "testo corretto dalla fonte")}
 READY = {"PRD": "Regi decreti", "PPR": "DPR", "PLL": "Decreti Legislativi", "PLC": "Leggi costituzionali",
          "PLG": "Decreti legislativi luogotenenziali", "RDL": "Regi decreti legislativi"}
+CUT = 1 << 20                                       # bytes: where the publisher cuts a few files of its archives
 LIMIT = 4500                                        # acts in one request: the publisher takes at most 7000
 
 
@@ -128,7 +141,7 @@ def _post(path, data, method="POST"):
         try:
             with urllib.request.urlopen(ask, timeout=90) as r:
                 return r.read().decode("utf-8")
-        except (OSError, urllib.error.HTTPError) as e:
+        except (OSError, http.client.HTTPException) as e:
             if getattr(e, "code", 500) < 500 or attempt == 4:
                 raise
             time.sleep(5 * 2 ** attempt)
@@ -140,8 +153,7 @@ def _search(**what):
 
 def sources():
     """[(name, how many acts the publisher's catalogue holds there)]: a ready archive for a kind of act, or years of a kind."""
-    with urllib.request.urlopen(urllib.request.Request(API + "/tipologiche/denominazione-atto", headers={"User-Agent": AGENT}), timeout=60) as r:
-        kinds = [k["label"] for k in json.load(r)]
+    kinds = [k["label"] for k in _kinds()]
     out = []
     for kind in kinds:
         found = _search(filtriMap={"codice_tipo_provvedimento": kind})
@@ -173,7 +185,7 @@ def _save(url, to):
             if e.code != 416 and e.code < 500:
                 raise
             os.path.exists(to) and os.remove(to)
-        except (OSError, zipfile.BadZipFile):
+        except (OSError, http.client.HTTPException, zipfile.BadZipFile):
             pass
         time.sleep(10)
     raise OSError(f"{url} does not come whole")
@@ -203,7 +215,7 @@ def prepared(what, to, patience=5 * 3600):
                 return prepared(what, to, end - time.time())
             if e.code < 500:
                 raise
-        except OSError:
+        except (OSError, http.client.HTTPException):
             pass
         time.sleep(20)
     raise TimeoutError(f"Normattiva has not prepared {what}")
@@ -258,8 +270,7 @@ def found(since, today, due, acts, folder, read):
     os.makedirs(folder, exist_ok=True)
     known = {a["codiceRedazionale"]: a for a in fresh(since, today).values()}
     asks = {(a["denominazioneAtto"], a["annoProvvedimento"], a["numeroProvvedimento"]) for a in known.values()}
-    slugs = {k["value"]: k["label"] for k in json.loads(urllib.request.urlopen(urllib.request.Request(
-        API + "/tipologiche/denominazione-atto", headers={"User-Agent": AGENT}), timeout=60).read())}
+    slugs = {k["value"]: k["label"] for k in _kinds()}
     plain = {path(f"{v}_19000101_1", "x").split("/")[0]: v for v in slugs}
     for p in due:
         if p == "costituzione.md":
@@ -279,3 +290,66 @@ def found(since, today, due, acts, folder, read):
             for f, code, where, names in inside(zipped):
                 same = [q for q in acts if q == where or q.startswith(where[:-3] + "-")]
                 yield read(f, code, names, z.read, same[0] if len(same) == 1 else where)
+
+
+# ---- a repository for one law
+
+ALL = "leggi-italiane/tutte-le-leggi"               # the repository of every law: it knows every night which ones changed
+
+
+def law(name, folder, read, done=None):
+    """One of LAWS: (Act, versions, problems), or None if nothing changed since `done` (path, day, print). A zip that holds the act can be
+    in `folder` already; if not, the publisher is asked for that act alone."""
+    wanted = LAWS[name]
+    if done:
+        shelf = f"https://raw.githubusercontent.com/{ALL}/state/acts/{done[0].rsplit('/', 1)[0].replace('/', '-') if '/' in done[0] else 'acts'}.tsv"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(shelf, headers={"User-Agent": AGENT}), timeout=60) as r:
+                rows = [x.split("\t") for x in r.read().decode("utf-8").splitlines()]
+            if [done[1], done[2]] in [r[1:3] for r in rows if r[0] == done[0]]:
+                return None
+        except urllib.error.HTTPError as e:         # that repository is not there yet: ask the publisher
+            if e.code != 404:
+                raise
+    os.makedirs(folder, exist_ok=True)
+    zips = [] if done else [os.path.join(folder, z) for z in sorted(os.listdir(folder)) if z.endswith(".zip")]
+    has = [z for z in zips if any(n.startswith(wanted + "/") for n in zipfile.ZipFile(z).namelist())]
+    if not has:
+        kind, day, number = wanted.rsplit("_", 2)
+        label_of = {k["value"]: k["label"] for k in _kinds()}[kind]
+        what = {"filtriMap": {"codice_tipo_provvedimento": label_of}}
+        if day != "00000":
+            what |= {"annoProvvedimento": int(day[:4]), "numeroProvvedimento": int(number)}
+        to = os.path.join(folder, f"law-{name}.zip")
+        if os.path.exists(to):
+            os.remove(to)
+        has = [prepared(what, to)]
+    with zipfile.ZipFile(has[0]) as z:
+        f, code, where, names = next(a for a in inside(has[0]) if a[0] == wanted)
+        return read(f, code, names, z.read, where)
+
+
+def _kinds():
+    with urllib.request.urlopen(urllib.request.Request(API + "/tipologiche/denominazione-atto", headers={"User-Agent": AGENT}), timeout=60) as r:
+        return json.load(r)
+
+
+def first_files(name, act):
+    """The page and the workflow of the repository of a law."""
+    here = pathlib.Path(__file__).parent / "legge"
+    said = {"nome": spoken(name), "titolo": act.title, "link": act.link, "minuto": str(sorted(LAWS).index(name) % 60)}
+    out = {}
+    for f in sorted(here.rglob("*")):
+        if f.is_file():
+            text = f.read_text("utf-8")
+            for k, v in said.items():
+                text = text.replace("{{" + k + "}}", v)
+            out[f.relative_to(here).as_posix()] = text.encode()
+    return out
+
+
+def spoken(name):
+    """codice-dell-ambiente -> Codice dell'ambiente"""
+    s = re.sub(r"\b(dell|sull|d|l)-(?=[aeiou])", r"\1'", name).replace("-", " ")
+    s = s.replace("proprieta", "proprietà").replace("opportunita", "opportunità").replace("disabilita", "disabilità").replace("maternita", "maternità").replace("paternita", "paternità")
+    return "IVA" if s == "iva" else s[0].upper() + s[1:]

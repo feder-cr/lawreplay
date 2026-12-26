@@ -24,7 +24,8 @@ FRONT = {"preface", "preamble", "conclusions"}
 ALONE = re.compile(r"\(?[0-9a-z]{1,4}(-[a-z]+)?[.)]+")
 FIRST = datetime.datetime(1970, 1, 1, tzinfo=datetime.timezone.utc)
 Act = collections.namedtuple("Act", "path id name title link")                      # name: what people call it
-Version = collections.namedtuple("Version", "day state by src")                     # state: the provisions in force, in order
+Version = collections.namedtuple("Version", "day state by src lost", defaults=[()])         # state: the provisions in force, in order;
+# lost: days just before whose documents the publisher gives cut short, so that their changes are in this version
 
 
 def clear(folder):
@@ -53,7 +54,7 @@ def body(state):
     out = []
     for p in state:
         lines = (p.get("text") or "").split("\n")
-        head = [p[k] for k in ("num", "heading") if p.get(k)] or ([lines.pop(0)] if len(lines[0]) < 40 and len(lines) > 1 and not ALONE.fullmatch(lines[0]) else [])
+        head = [p[k] for k in ("num", "heading") if words(p.get(k) or "")] or ([lines.pop(0)] if len(lines[0]) < 40 and len(lines) > 1 and not ALONE.fullmatch(lines[0]) else [])
         if head:
             out.append(" · ".join(map(_safe, head)) if p["at"] in FRONT else f"## {' · '.join(map(_safe, head))}")
         for x in lines:
@@ -100,6 +101,7 @@ def commit(act, v, what, call=str, label=str, words_for=("new", "repealed", "not
     title = f"{v.day} {act.name}, {title}"
     who = " + ".join(map(label, v.by[:2])) + (f" + {len(v.by) - 2}" if len(v.by) > 2 else "") if v.by else act.name if what is None else words_for[2]
     text = (title if len(title) <= 160 else title[:157].rsplit(" ", 1)[0] + "...") + "\n\n" + "".join(f"{label(b)}\n" for b in v.by) + ("\n" if v.by else "") + \
+        "".join(f"The source gives the text of {d} cut short: what changed on that day is in this commit.\n" for d in v.lost) + ("\n" if v.lost else "") + \
         f"In-force: {v.day}\n" + "".join(f"Changed-by: {b}\n" for b in v.by) + f"Act: {act.id}\nWords: {sha(said(v.state))}\nSource: {v.src}\n"
     return {"day": v.day, "path": act.path, "who": re.sub(r"[<>\n]", "", who), "text": text, "print": sha(said(v.state))}
 
@@ -169,6 +171,8 @@ def stream(rows, git, ref="refs/heads/main", parent=None, files=None, n=0):
         for path, data in (files or {}).items():
             out.append(f"M 100644 inline {_path(path)}\ndata {len(data)}\n".encode() + data + b"\n")
         parent = files = None
+        for path, data in r.get("puts", {}).items():
+            out.append(f"D {_path(path)}\n".encode() if data is None else f"M 100644 inline {_path(path)}\ndata {len(data)}\n".encode() + data + b"\n")
         if "data" in r:
             out.append(f"M 100644 inline {_path(r['path'])}\ndata {len(r['data'])}\n".encode() + r["data"] + b"\n")
         elif r.get("blob"):
@@ -275,6 +279,65 @@ def update(repo, found, today, **say):
     return rows, bad
 
 
+# ---- a repository for one law: a file is an article, so that each has a history of its own
+
+def shelf(at, call=str, width=3):
+    """The file of a provision: art_9 -> articoli/art-009.md, so that they stand in order."""
+    m = re.fullmatch(r"(?:.*__)?art_(\d+)(.*)", at)
+    name = f"art-{int(m[1]):0{width}}{m[2]}" if m else at
+    return ("" if m else "altro/") + re.sub(r"[^\w.~-]+", "-", name) + ".md"
+
+
+def leaves(state, call=str, width=3):
+    """{path: bytes} of an act on one day: a file for each provision, and an index in the order of the law."""
+    files, index = {}, []
+    for p in state:
+        path, text = shelf(p["at"], call, width), body([p]).strip("\n")
+        while path in files:                        # two parts of a law, each with its own article 1
+            path = path[:-3] + "_.md"
+        files[path] = (text + "\n").encode()
+        first = " ".join(text.split("\n")[0].lstrip("# ").split()).replace("[", "").replace("]", "")
+        index.append(f"- [{call(p['at']) if p['at'] in FRONT or len(first) > 120 else first}]({path})")
+    return {**files, "INDICE.md": ("# Indice\n\n" + "\n".join(index) + "\n").encode()}
+
+
+def single(act, versions, call, label, words_for, width=3):
+    """The commits of one law, each with the files that it changes."""
+    rows, was = [], {}
+    for v, what in changes(versions):
+        now = leaves(v.state, call, width)
+        puts = {p: d for p, d in now.items() if was.get(p) != d} | {p: None for p in was if p not in now}
+        rows.append({**commit(act, v, what, call, label, words_for), "puts": puts, "files": now})
+        was = now
+    return rows
+
+
+def alone(act, versions, problems, repo, last, about=None, **say):
+    """Makes the repository of one law (`about`: its first files), or adds to it what is new. Gives back the new commits."""
+    if problems:
+        raise ValueError("\n".join(problems[:20]))
+    if any(not _proved([p]) for v in versions for p in v.state):
+        raise ValueError(f"{act.path}: a file does not say what the source says")
+    rows = single(act, versions, width=max([3, *(len(m[1]) for v in versions for p in v.state if (m := re.search(r"art_(\d+)", p["at"])))]), **say)
+    done = None if about else kept(repo)[0].get(act.path)
+    new = [r for r in rows if r["day"] <= last and (not done or r["day"] > done[1])]
+    if done:
+        now = [r for r in rows if r["day"] <= done[1]]
+        if now and now[-1]["print"] != done[2]:     # a past text, printed in another way than before: every file as it is now
+            text = commit(act, versions[0]._replace(day=last, by=[]), [], **say)["text"].split("\n")[0].replace(f"{act.name}, ", f"{act.name}, {say['words_for'][3]}", 1)
+            new.insert(0, {"day": last, "who": "lawreplay", "print": now[-1]["print"], "puts": now[-1]["files"],
+                           "text": f"{text}\n\nIn-force: {now[-1]['day']}\nAct: {act.id}\nWords: {now[-1]['print']}\n"})
+    if about:
+        subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(repo)], check=True)
+        _import(repo, [{"day": "1861-01-01", "who": "lawreplay", "text": "How this repository works\n"}, *new], files=about)
+    elif new:
+        head = subprocess.run(["git", "-C", str(repo), "rev-parse", "refs/heads/main"], capture_output=True, text=True, check=True).stdout.strip()
+        _import(repo, new, parent=head)
+    row = [act.path, new[-1]["day"], new[-1]["print"]] if new else done
+    keep(repo, {act.path: row}, {act.path: r["day"] for r in reversed(rows) if r["day"] > last}, last)
+    return new
+
+
 def differences(repo, pieces, last):
     """Read again from the source, whole: what the repository says that the source does not, and the other way round."""
     acts, later, _ = kept(repo)
@@ -367,4 +430,15 @@ def main(cc, what, args, jobs, cache, expect=0):
         print(f"since {last}: {len(found)} acts read, {len(rows)} new commits, {len(bad)} problems")
         print("\n".join([r["text"].split("\n")[0] for r in rows] + bad))
         return int(bool(bad))
+    if what == "law":
+        name, repo = args
+        there = pathlib.Path(repo).exists()
+        done = next(iter(kept(repo)[0].values())) if there else None
+        found = here.law(name, cache, lambda *a: here.act(*a, table, source), done)
+        if not found:
+            print(f"{name}: as it was")
+            return 0
+        rows = alone(*found, repo, today, None if there else here.first_files(name, found[0]), **here.SAY)
+        print(f"{name}: {len(rows)} new commits", *(r["text"].split("\n")[0] for r in rows[-5:]), sep="\n")
+        return 0
     raise ValueError(what)

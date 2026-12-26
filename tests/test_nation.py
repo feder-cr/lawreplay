@@ -82,6 +82,20 @@ class Nation(unittest.TestCase):
         self.assertTrue(N.update(repo, [(act, versions, ["a letter is lost"])], "2021-01-02", **SAY)[1])
         self.assertEqual(git(repo, "rev-parse", "main", "state"), before)
 
+    def test_a_repository_for_one_law_has_a_file_for_each_article(self):
+        act, versions, bad = law(("1948-01-01", {"art_1": "Uno.", "art_9": "Nove.", "art_9~2": "Altro nove."}),
+                                 ("2022-03-09", {"art_1": "Uno.", "art_9": "Nove e ambiente."}, "urn:c"))
+        say = {**SAY, "label": str, "call": str}
+        repo = self.dir / "one"
+        self.assertEqual(len(N.alone(act, versions, bad, repo, "2022-12-31", {"README.md": b"# x\n"}, **say)), 2)
+        self.assertEqual(git(repo, "log", "--format=%an", "main", "--", "art-009.md").split("\n")[:-1], ["urn:c", "Law 1/1990"])
+        self.assertEqual(git(repo, "log", "--format=%an", "main", "--", "art-001.md").split("\n")[:-1], ["Law 1/1990"])
+        self.assertEqual(git(repo, "ls-tree", "--name-only", "main").split(), ["INDICE.md", "README.md", "art-001.md", "art-009.md"])
+        self.assertEqual(N.alone(act, versions, bad, repo, "2023-01-01", **say), [])
+        more = [*versions, versions[1]._replace(day="2023-01-02", state=[{"at": "art_1", "text": "Uno bis."}])]
+        self.assertEqual([r["day"] for r in N.alone(act, more, bad, repo, "2023-01-02", **say)], ["2023-01-02"])
+        self.assertEqual(git(repo, "ls-tree", "--name-only", "main").split(), ["INDICE.md", "README.md", "art-001.md"])
+
     def test_reading_everything_again_finds_what_differs(self):
         repo = self.build(law(("1980-01-01", {"1": "A"})))
         other = law(("1980-01-01", {"1": "Z"})), law(("1981-01-01", {"1": "M"}), path="law/1981/3.md")
@@ -112,6 +126,17 @@ class Italy(unittest.TestCase):
         self.assertEqual(self.it.label("urn:nir:stato:legge:1990-08-07;241", short=True), "Legge 241/1990")
         self.assertEqual([self.it.call(a) for a in ("art_9", "att__art_240-bis", "preface")], ["art. 9", "art. 240-bis", "premessa"])
 
+        self.assertEqual(self.it.label("urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633", short=True), "Decreto del Presidente della Repubblica 633/1972")
+
+    def test_a_file_cut_by_the_publisher_is_said_in_the_next_commit(self):
+        whole = [("1990-09-02", "Uno."), ("2020-02-20", "Due."), ("2020-07-17", "Tre.")]
+        n = iter(range(9))
+        cut = lambda b: b.replace(b"</akomaNtoso>", b"").ljust(self.it.CUT, b" ") if next(n) == 1 else b
+        act, versions, bad = self._act(*whole, wrap=cut)
+        rows = N.made(act, versions, bad, **self.it.SAY)[2]
+        self.assertEqual((bad, [r["day"] for r in rows]), ([], ["1990-09-02", "2020-07-17"]))
+        self.assertIn("The source gives the text of 2020-02-20 cut short", rows[1]["text"])
+
     def test_two_acts_never_have_one_path(self):
         got = self.it.paths([("LEGGE_19900807_241", "a"), ("DECRETO_19970301_5", "b"), ("DECRETO_19970402_5", "c"), ("DECRETO_19970402_6", "d"),
                              ("DECRETO_19970402_6", "e"), ("DECRETO_19970402_0", "F1"), ("COSTITUZIONE_19471227_0", "047U0001")])
@@ -123,21 +148,21 @@ class Italy(unittest.TestCase):
         files = {}
         for n, (day, text) in enumerate(texts):
             kind = f"VIGENZA_{day}" if n else "ORIGINALE"
-            files[f"LEGGE_19900807_241/1990-08-18_090G0294_{kind}_V{n}.xml"] = wrap(
-                f'''<akomaNtoso><act><meta><identification><FRBRWork><FRBRalias name="urn:nir" value="urn:nir:stato:legge:1990-08-07;241"/></FRBRWork>
+            files[f"LEGGE_19900807_999/1990-08-18_090G0999_{kind}_V{n}.xml"] = wrap(
+                f'''<akomaNtoso><act><meta><identification><FRBRWork><FRBRalias name="urn:nir" value="urn:nir:stato:legge:1990-08-07;999"/></FRBRWork>
                 <FRBRExpression><FRBRdate date="{day}" name=""/></FRBRExpression></identification></meta><body><article eId="art_1"><num>Art. 1.</num>
                 <paragraph><content><p>{text}</p></content></paragraph></article></body></act></akomaNtoso>'''.encode())
-        return self.it.act("LEGGE_19900807_241", "090G0294", list(files), files.get, "legge/1990/241.md", self.table, self.source)
+        return self.it.act("LEGGE_19900807_999", "090G0999", list(files), files.get, "legge/1990/999.md", self.table, self.source)
 
     def test_an_act_from_the_files_of_the_publisher(self):
         import base64
         for wrap in (lambda b: b, base64.b64encode):                    # some files of the archives are in base64
             act, versions, bad = self._act(("1990-09-02", "Uno."), ("2005-01-01", "((Due.))"), ("2025-05-09", "((PROVVEDIMENTO ABROGATO DALLA L. 7 APRILE 2025, N. 56))"),
                                            wrap=wrap)
-            self.assertEqual((bad, act.name), ([], "Legge 241/1990"))
+            self.assertEqual((bad, act.name), ([], "Legge 999/1990"))
             rows = N.made(act, versions, bad, **self.it.SAY)[2]
             self.assertEqual([r["text"].split("\n")[0] for r in rows],
-                             ["1990-09-02 Legge 241/1990, nuova", "2005-01-01 Legge 241/1990, art. 1", "2025-05-09 Legge 241/1990, abrogata"])
+                             ["1990-09-02 Legge 999/1990, nuova", "2005-01-01 Legge 999/1990, art. 1", "2025-05-09 Legge 999/1990, abrogata"])
 
 
 if __name__ == "__main__":

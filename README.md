@@ -18,6 +18,10 @@ day. It is two things:
 | [corpus/](corpus) | the acts built here, with every version the source publishes |
 | [NEW_COUNTRY.md](NEW_COUNTRY.md) | how to add a country, with two files |
 
+**The same thing for a whole state, in git itself:** [leggi-italiane](https://github.com/leggi-italiane/tutte-le-leggi) holds every act of the Italian State since
+1861. A file is a law, a commit is a change of it, and its author is the law that made the change. `python -m lawreplay nation` makes such a
+repository and adds, every night, what is new ([SPEC.md](SPEC.md), section 9).
+
 Others already keep large archives of law in git, each in its own way. What is still missing is a common way to say
 whether a copy is complete, one's own or another's. That is the part done here.
 
@@ -60,6 +64,7 @@ python -m lawreplay show it/costituzione 1990-01-01 art_9          # an article 
 python -m lawreplay log it/costituzione art_117                    # every change to it, and the act that made it
 python -m lawreplay compare it/costituzione 2026-12-26 copy.md     # what somebody else's copy lacks, and has in excess
 python -m lawreplay git it/costituzione ./constitution             # the same history as a git repository
+python -m lawreplay nation gb join ./united-kingdom-law             # all the acts of a state here, one commit for each change
 python -m lawreplay run es                                         # fetch, build and check a country again
 python -m lawreplay scout fr ke                                    # is the law of these states still where the list says
 ```
