@@ -236,6 +236,7 @@ guide asks for a pause between requests, `pause` is that number of seconds; if i
 | `provisions` | which elements are provisions, and their names: `match`, then `name`, or `id` (where the number is), `re` (group 1 is the number), `kind` (the Akoma Ntoso prefix), `nest` (prefix with the enclosing provision), `from`, `scope`. First rule that fits wins. An element that fits and has no number is an error, unless the rule says `maybe` |
 | `versions` | for documents that hold several versions of a provision: `match`, `from`, `published`, `by` |
 | `roles` | what the text of an element is: `num`, `heading`, `head` (both in one string, with `split`), `text`, `gone` (a notice that the provision is repealed, or not yet in force), or `out` with `why` and, for a note worth keeping (2.5), `keep`. First rule that fits an element wins; the nearest element with a role decides, but nothing inside an `out` comes back |
+| `same_name` | `count` for a source whose acts can have two provisions with one name (two annexes, each with its article 1): the second is `NAME~2`. Without it, that is an error |
 | `clean` | marks the publisher adds inside the text: `re` and `why`. With `rest`, everything from the mark to the end of the provision; with `keep`, as above |
 | `footnotes` | notes printed away from the text, hung from a mark in it: `mark` fits the mark and `to` reads the name it points to; `note` fits the note and `id` reads its name (a leading `#` is dropped); `drop` is its own number, which means nothing elsewhere. The note goes to the provision that holds the mark (2.5); its own element is `out` |
 | `blocks`, `spaced`, `newline_is_break` | what starts a new line, what is set apart by a space, whether a line break in the source is one |
@@ -337,7 +338,25 @@ An implementation, in any language, conforms if it reproduces every case in `vec
 `verify/verify.pl` is a second implementation of sections 3, 4, 5 and 7, in another language, written from this document
 by someone who had not seen the first.
 
-## 9. Known limits of 0.1
+## 9. A whole state as a git repository
+
+The same record, for all the acts of a state at once, in the form that people who write programs already know:
+
+- **a file is an act**; it holds the provisions in force, in order, as Markdown. The letters and digits of the file, after its line `---`,
+  are the `words` (3.2) of the act;
+- **a commit is a new version of one act**, made only if its `words` change. Commits are in order of the day on which they take effect, across all acts;
+- **the author** is the act that made the change, as the source names it; if the source names none, the commit says so;
+- **the date** is the day of effect at 12:00 UTC. Git holds no date before 1970: the title of every commit begins with the real day;
+- the message ends with `In-force:` (the day), `Changed-by:` (one for each act), `Act:` (its identifier), `Words:` (the first fingerprint of
+  the act on that day) and `Source:` (the SHA-256 of the document it was read from);
+- a change already decided is committed on the day it takes effect, not before;
+- if the source prints a past text differently from how it did, that is one more commit, dated the day it was seen, that says so.
+
+The branch `state` holds what the next run has to know: for each act the day and the fingerprint of its last commit (`acts/`), the changes to
+come (`later.tsv`) and the day of the last run. `python -m lawreplay nation` makes such a repository, adds what is new, and compares it with the
+source read again from zero.
+
+## 10. Known limits of 0.1
 
 - The unit is the provision the publisher versions (an article, a section). Paragraphs inside it have no name.
 - A notice that a part of a provision was repealed ("paragraph repealed by...") stays in the text as printed.

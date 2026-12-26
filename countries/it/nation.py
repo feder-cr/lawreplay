@@ -1,0 +1,281 @@
+"""All the law of Italy: Normattiva's ready-made archives, and what it prepares on request for the acts they lack."""
+import base64
+import collections
+import datetime
+import hashlib
+import html
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
+
+from lawreplay.fetch import AGENT
+from lawreplay.nation import Act, Version
+from lawreplay.read import read
+from lawreplay.tree import parse
+
+MONTHS = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
+FILE = re.compile(r"(?:^|/)(\d{4}-\d\d-\d\d)_([^_/]+)_(ORIGINALE|VIGENZA_(\d{4}-\d\d-\d\d))_V(\d+)\.xml$")
+KNOWN = {"047U0001": "Costituzione", "030U1398": "Codice penale", "042U0262": "Codice civile", "040U1443": "Codice di procedura civile",
+         "088G0492": "Codice di procedura penale", "092G0306": "Codice della strada", "042U0327": "Codice della navigazione"}
+
+
+def label(urn, short=False):
+    """urn:nir:stato:legge:1990-08-07;241 -> Legge 7 agosto 1990, n. 241 (or Legge 241/1990)."""
+    m = re.fullmatch(r"urn:nir:[^:]+:([^:]+):(\d{4})-(\d\d)-(\d\d)(?:;(.+))?", urn)
+    if not m:
+        return urn
+    kind, number = m[1].replace(".", " ").capitalize(), m[5] if m[5] and re.match(r"\d", m[5]) else None
+    if short:
+        return f"{kind} {number}/{m[2]}" if number else f"{kind} {m[4]}/{m[3]}/{m[2]}"
+    return f"{kind} {int(m[4])} {MONTHS[int(m[3]) - 1]} {m[2]}" + (f", n. {number}" if number else "")
+
+
+def call(at):
+    """What a provision is called: att__art_240-bis -> art. 240-bis."""
+    kind, _, name = at.rpartition("_")
+    return f"art. {name}" if kind.endswith("art") else {"preface": "premessa", "preamble": "preambolo", "conclusions": "firme"}.get(at, name.replace("-", " ") if name else at)
+
+
+def path(folder, code):
+    """LEGGE_19900807_241 -> legge/1990/241.md"""
+    if code == "047U0001":
+        return "costituzione.md"
+    kind, day, number = folder.rsplit("_", 2)
+    slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+    return f"{slug(kind)}/{day[:4]}/{slug(number) if re.search('[1-9]', number) else code.lower()}.md"
+
+
+def paths(acts):
+    """{(folder, code): path}, with the day, or the code, for the few that would have the same name."""
+    out, taken = {}, {}
+    for a in sorted(acts):
+        taken.setdefault(path(*a), []).append(a)
+    for p, same in taken.items():
+        if len(same) > 1:
+            byday = [f"{p[:-3]}-{f.rsplit('_', 2)[1][4:6]}-{f.rsplit('_', 2)[1][6:]}.md" for f, _ in same]
+            out.update((a, d if byday.count(d) == 1 else f"{p[:-3]}-{a[1].lower()}.md") for a, d in zip(same, byday))
+        else:
+            out[same[0]] = p
+    return out
+
+
+def _meta(data, prop):
+    m = re.search(r'<nrdfa:span content="([^"]*)"[^>]*property="' + prop + '"', data)
+    return " ".join(html.unescape(m[1]).split()) if m else ""
+
+
+def act(folder, code, names, load, where, table, source):
+    """One act: `names` are its files, one for every version the publisher gives, and `load` opens one."""
+    names = sorted(names, key=lambda n: int(FILE.search(n)[5]))
+    days = {m[4] for m in map(FILE.search, names) if m[4]}
+    versions, bad, before, head, same = [], [], {}, None, {}
+    for name in names:
+        data = load(name)
+        if not re.match(rb"(\xef\xbb\xbf)?\s*<", data):        # a few files of the archives are still in base64
+            data = base64.b64decode(data)
+        m, text = FILE.search(name), data.decode("utf-8")
+        try:
+            root = parse(data, "xml")
+            r = read(root, table["read"])
+        except Exception as e:                      # one broken file must not hide the others
+            bad.append(f"{name}: {e!r}"[:300])
+            continue
+        bad += [f"{name}: {u}" for u in r.unknown[:3]]
+        if r.all != r.kept + sum(r.left.values()):
+            bad.append(f"{name}: {r.all} letters, {r.kept + sum(r.left.values())} accounted for")
+        if not r.provisions:
+            bad.append(f"{name}: no provision found")
+        events = source._events(root)
+        new = {k: v for k, v in events.items() if k not in before}
+        later = {k for k, v in new.items() if m[4] and m[4] < source._after(v, 15) in days}
+        before = {k: v for k, v in events.items() if k not in later}
+        began = re.search(r"<FRBRExpression>.*?<FRBRdate date=\"(\d{4}-\d\d-\d\d)\"", text, re.S)
+        day = m[4] or (began[1] if began and began[1] > "1800" else m[1])
+        state = []
+        for p in r.provisions:
+            if not p.gone:                          # an article is the same object until it changes: a code has 400 versions
+                now = {"at": p.at, **p.fields()}
+                if same.get(p.at) != now:
+                    same[p.at] = now
+                state.append(same[p.at])
+        versions.append(Version(day, state, sorted(k for k in new if k not in later) if m[4] else [], hashlib.sha256(data).hexdigest()))
+        urn = re.search(r'<FRBRalias name="urn:nir" value="([^"]+)"', text)
+        head = head or (urn[1] if urn else "", _meta(text, "eli:title"))
+    urn, title = head or ("", "")
+    kind, day, number = folder.rsplit("_", 2)
+    plain = urn or f"urn:nir:stato:{kind.lower().replace(' ', '.')}:{day[:4]}-{day[4:6]}-{day[6:]};{number}"
+    name = KNOWN.get(code) or label(plain, short=True)
+    return Act(where, plain, name, title.strip("[] "), f"https://www.normattiva.it/uri-res/N2Ls?{plain}"), versions, bad
+
+
+# ---- where the acts are. No act is in two sources, and two acts with one name are always in the same one.
+
+API = "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1"
+SAY = {"label": label, "call": call, "words_for": ("nuova", "abrogata", "legge non indicata dalla fonte", "testo corretto dalla fonte")}
+READY = {"PRD": "Regi decreti", "PPR": "DPR", "PLL": "Decreti Legislativi", "PLC": "Leggi costituzionali",
+         "PLG": "Decreti legislativi luogotenenziali", "RDL": "Regi decreti legislativi"}
+LIMIT = 4500                                        # acts in one request: the publisher takes at most 7000
+
+
+def _post(path, data, method="POST"):
+    ask = urllib.request.Request(API + path, json.dumps(data).encode(), {"Content-Type": "application/json", "User-Agent": AGENT}, method=method)
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(ask, timeout=90) as r:
+                return r.read().decode("utf-8")
+        except (OSError, urllib.error.HTTPError) as e:
+            if getattr(e, "code", 500) < 500 or attempt == 4:
+                raise
+            time.sleep(5 * 2 ** attempt)
+
+
+def _search(**what):
+    return json.loads(_post("/ricerca/avanzata", {"orderType": "recente", "paginazione": {"paginaCorrente": "1", "numeroElementiPerPagina": "100"}, **what}))
+
+
+def sources():
+    """[(name, how many acts the publisher's catalogue holds there)]: a ready archive for a kind of act, or years of a kind."""
+    with urllib.request.urlopen(urllib.request.Request(API + "/tipologiche/denominazione-atto", headers={"User-Agent": AGENT}), timeout=60) as r:
+        kinds = [k["label"] for k in json.load(r)]
+    out = []
+    for kind in kinds:
+        found = _search(filtriMap={"codice_tipo_provvedimento": kind})
+        years = sorted((int(y["codice"]), y["valore"]) for y in found["facetMap"].get("anno_provvedimento", []))
+        if kind in READY or len(years) < 2 and not (years and years[0][0]):
+            out.append((kind, found["numeroAttiTrovati"]))
+            continue
+        first, n = years[0][0], 0
+        for (y, k), after in zip(years, [*years[1:], (9999, LIMIT + 1)]):
+            n += k
+            if n + after[1] > LIMIT:
+                out.append((f"{kind}-{first}-{y if after[0] < 9999 else 9999}", n))
+                first, n = after[0], 0
+    return out
+
+
+def _save(url, to):
+    """A large file, taken up again where it stopped."""
+    for attempt in range(20):
+        have = os.path.getsize(to) if os.path.exists(to) else 0
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT, **({"Range": f"bytes={have}-"} if have else {})}), timeout=120) as r:
+                with open(to, "ab" if r.status == 206 else "wb") as f:
+                    while part := r.read(1 << 20):
+                        f.write(part)
+            zipfile.ZipFile(to).close()
+            return to
+        except urllib.error.HTTPError as e:
+            if e.code != 416 and e.code < 500:
+                raise
+            os.path.exists(to) and os.remove(to)
+        except (OSError, zipfile.BadZipFile):
+            pass
+        time.sleep(10)
+    raise OSError(f"{url} does not come whole")
+
+
+class _Stay(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *_):
+        return None
+
+
+def prepared(what, to, patience=5 * 3600):
+    """Ask for every version of the acts that fit, wait until the zip is ready, take it."""
+    token = _post("/ricerca-asincrona/nuova-ricerca", {"formato": "AKN", "tipoRicerca": "A", "modalita": "C", "richiestaExport": "M",
+                                                       "dataVigenza": time.strftime("%Y-%m-%d"), "parametriRicerca": what}).strip('" \n')
+    _post("/ricerca-asincrona/conferma-ricerca", {"token": token}, "PUT")
+    look, end = urllib.request.build_opener(_Stay), time.time() + patience
+    while time.time() < end:
+        try:
+            with look.open(urllib.request.Request(f"{API}/ricerca-asincrona/check-status/{token}",
+                                                  headers={"User-Agent": AGENT, "Accept": "application/json, text/plain, */*"}), timeout=60) as r:
+                r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 303:
+                return _save(e.headers["x-ipzs-location"], to)
+            if b"rifiutata" in e.read():            # its queue is full, or it gave up: ask again, later
+                time.sleep(300)
+                return prepared(what, to, end - time.time())
+            if e.code < 500:
+                raise
+        except OSError:
+            pass
+        time.sleep(20)
+    raise TimeoutError(f"Normattiva has not prepared {what}")
+
+
+def archive(name, folder):
+    """The zip of a source, on disk."""
+    to = os.path.join(folder, f"{name}.zip")
+    if os.path.exists(to):
+        return to
+    kind, *years = name.split("-")
+    if kind in READY:
+        return _save(API + "/collections/download/collection-preconfezionata?" +
+                     urllib.parse.urlencode({"nome": READY[kind], "formato": "AKN", "formatoRichiesta": "M"}), to)
+    what = {"filtriMap": {"codice_tipo_provvedimento": kind}}
+    if years:
+        what |= {"dataInizioEmanazione": f"{int(years[0]):04}-01-01", "dataFineEmanazione": f"{int(years[1]):04}-12-31"}
+    return prepared(what, to)
+
+
+def inside(zipped):
+    """[(folder, code, path, names)] for every act of a zip."""
+    acts = collections.defaultdict(list)
+    for n in zipfile.ZipFile(zipped).namelist():
+        if m := FILE.search(n):
+            acts[n.split("/")[0], m[2]].append(n)
+        elif n.endswith(".xml"):
+            raise ValueError(f"a file with another kind of name: {n}")
+    where = paths(acts)
+    return [(*a, where[a], names) for a, names in acts.items()]
+
+
+def empty(zipped):
+    """The acts that the catalogue lists and the publisher gives with no text: to be asked for again every night."""
+    names = zipfile.ZipFile(zipped).namelist()
+    return sorted(path(f, "") for f in {n.split("/")[0] for n in names} - {n.split("/")[0] for n in names if n.endswith(".xml")})
+
+
+def fresh(since, today):
+    """The acts that the publisher says are new, or changed, from a day on: requests for `prepared`."""
+    back = (datetime.date.fromisoformat(since) - datetime.timedelta(days=7)).isoformat()       # it can say so some days late
+    changed = json.loads(_post("/ricerca/aggiornati", {"dataInizioAggiornamento": back + "T00:00:00.000Z", "dataFineAggiornamento": today + "T23:59:59.000Z"}))
+    new = _search(dataInizioPubProvvedimento=back, dataFinePubProvvedimento=today)
+    for r in (changed, new):
+        if len(r["listaAtti"]) < r["numeroAttiTrovati"]:
+            raise ValueError(f"{r['numeroAttiTrovati']} acts, and only {len(r['listaAtti'])} in the list")
+    return {a["codiceRedazionale"]: a for a in changed["listaAtti"] + new["listaAtti"]}
+
+
+def found(since, today, due, acts, folder, read):
+    """The acts to read again: new or changed since `since`, or with a change that comes into force by now (`due`: paths)."""
+    os.makedirs(folder, exist_ok=True)
+    known = {a["codiceRedazionale"]: a for a in fresh(since, today).values()}
+    asks = {(a["denominazioneAtto"], a["annoProvvedimento"], a["numeroProvvedimento"]) for a in known.values()}
+    slugs = {k["value"]: k["label"] for k in json.loads(urllib.request.urlopen(urllib.request.Request(
+        API + "/tipologiche/denominazione-atto", headers={"User-Agent": AGENT}), timeout=60).read())}
+    plain = {path(f"{v}_19000101_1", "x").split("/")[0]: v for v in slugs}
+    for p in due:
+        if p == "costituzione.md":
+            asks.add(("COSTITUZIONE", "1947", "0"))
+        else:
+            kind, year, name = p[:-3].split("/")
+            asks.add((plain[kind], year, name.split("-")[0]))
+    for n, (kind, year, number) in enumerate(sorted(asks)):
+        what = {"filtriMap": {"codice_tipo_provvedimento": slugs[kind]}}
+        if kind != "COSTITUZIONE":
+            what |= {"annoProvvedimento": int(year), **({"numeroProvvedimento": int(number)} if number.isdigit() and int(number) else {})}
+        to = os.path.join(folder, f"act-{today}-{n}.zip")
+        if os.path.exists(to):
+            os.remove(to)
+        zipped = prepared(what, to)
+        with zipfile.ZipFile(zipped) as z:
+            for f, code, where, names in inside(zipped):
+                same = [q for q in acts if q == where or q.startswith(where[:-3] + "-")]
+                yield read(f, code, names, z.read, same[0] if len(same) == 1 else where)

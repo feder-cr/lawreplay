@@ -124,7 +124,10 @@ def read(root, table):
             p = Provision(at, day(pick(node, rule["from"])) if rule.get("from") else None,
                           scope=pick(node, rule["scope"]) if rule.get("scope") else None)
             if at in seen and seen[at] is not node:
-                r.unknown.append(f"two provisions are both called {at}")
+                if table.get("same_name") != "count":
+                    r.unknown.append(f"two provisions are both called {at}")
+                else:                               # a law with two parts, each with its own article 1
+                    at = p.at = next(x for x in (f"{at}~{n}" for n in range(2, 9999)) if x not in seen)
             seen[at] = node
             r.nodes[at] = node
             r.provisions.append(p)

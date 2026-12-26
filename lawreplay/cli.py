@@ -5,7 +5,7 @@ import re
 import sys
 import time
 
-from . import arrange, build, check, compare, gitlog, lists, log as L, read, scout
+from . import arrange, build, check, compare, gitlog, lists, log as L, nation, read, scout
 from .fetch import away
 from .text import line, printed
 
@@ -123,7 +123,17 @@ def main(argv=None):
     g = sub.add_parser("git", help="write the history of an act as a git repository")
     g.add_argument("act")
     g.add_argument("folder", type=pathlib.Path)
+    n = sub.add_parser("nation", help="all the law of a state as a git repository, one commit for each change")
+    n.add_argument("country")
+    n.add_argument("what", choices=["sources", "read", "join", "differences", "update"])
+    n.add_argument("args", nargs="*", help="read SOURCE OUT; join PIECE... REPOSITORY; differences REPOSITORY PIECE...; update REPOSITORY")
+    n.add_argument("--jobs", type=int, default=4)
+    n.add_argument("--cache", default=".sources/nation")
+    n.add_argument("--expect", type=int, default=0, help="how many acts the publisher's own catalogue holds in this source")
     o = a.parse_args(argv)
+
+    if o.cmd == "nation":
+        return nation.main(o.country, o.what, o.args, o.jobs, o.cache, o.expect)
 
     if o.cmd == "run":
         try:

@@ -12,7 +12,7 @@
    "ask": {"filtriMap": {"codice_tipo_provvedimento": "PRD"}, "numeroProvvedimento": 1398, "annoProvvedimento": 1930}}
  ],
  "read": {
-  "format": "xml", "newline_is_break": true,
+  "format": "xml", "newline_is_break": true, "same_name": "count",
   "blocks": ["p", "paragraph", "point", "list", "tr", "br"], "spaced": ["td", "th", "num"],
   "provisions": [
    {"match": "body//article", "id": "@eId"},
@@ -29,8 +29,10 @@
    {"match": "meta", "role": "out", "why": "metadata"},
    {"match": "authorialNote", "role": "out", "why": "editorial note", "keep": true},
    {"match": "paragraph[.~=^-{5,} ?AGGIORNAMENTO]", "role": "out", "why": "editorial note", "keep": true},
+   {"match": "paragraph[.~=^(\\d+\\. )?(\\s|\\()*PROVVEDIMENTO (INTERAMENTE )?ABROGATO]", "role": "gone", "why": "repeal notice"},
    {"match": "paragraph[.~=^(\\s|\\()*ARTICOLO (INTERAMENTE )?ABROGATO]", "role": "gone", "why": "repeal notice"},
    {"match": "attachment/doc//paragraph[.~=^(.{0,60} )?Art\\. ?\\S+( \\w{2,12})?\\.? \\(*ARTICOLO (INTERAMENTE |DA RITENERSI )?(ABROGATO|SOPPRESSO)]", "role": "gone", "why": "repeal notice"},
+   {"match": "attachment/doc//paragraph[.~=^(.{0,120} )?\\(*PROVVEDIMENTO (INTERAMENTE )?ABROGATO]", "role": "gone", "why": "repeal notice"},
    {"match": "article/num", "role": "num"}, {"match": "article/heading", "role": "heading"},
    {"match": "chapter/num", "role": "num"}, {"match": "chapter/heading", "role": "heading"},
    {"match": "title/num", "role": "num"}, {"match": "title/heading", "role": "heading"},
