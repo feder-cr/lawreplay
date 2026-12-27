@@ -1,0 +1,66 @@
+{
+ "index": [
+  "ÍNDICE.md",
+  "Índice"
+ ],
+ "other": "otros",
+ "nothing": "*Ninguna disposición en vigor.*",
+ "how": "Cómo funciona este repositorio",
+ "cut": "La fuente da el texto del {d} incompleto: lo que cambió ese día está en este commit.",
+ "description": "{name} como repositorio Git: un archivo por disposición, un commit por cada cambio de la ley.",
+ "words_for": [
+  "primera versión de la fuente",
+  "derogada",
+  "la fuente no indica la norma modificadora",
+  "texto corregido por la fuente"
+ ],
+ "workflow": {
+  "file": "ley",
+  "name": "ley",
+  "job": "noche",
+  "step": "Qué ha cambiado, como commits"
+ },
+ "kinds": {
+  "art": [
+   "art. {n}",
+   "art-{n}"
+  ]
+ },
+ "names": {
+  "preambulo": "preámbulo",
+  "firma": "firma"
+ },
+ "rules": [
+  [
+   "s(\\d+)",
+   "Sección {0}.ª"
+  ]
+ ],
+ "readme": {
+  "lead": "{name} como repositorio Git: cada disposición es un archivo, cada commit es un cambio de la ley.",
+  "to": "Para...",
+  "read": "leer",
+  "index": "el índice",
+  "order": ", en el orden de la ley",
+  "all": "ver todos los cambios",
+  "commits": "los commits",
+  "authors": ": el autor de cada uno es la norma que decidió el cambio",
+  "one": "ver la historia de una disposición",
+  "open_file": "abre su archivo y pulsa *History*",
+  "words": "ver qué cambió, palabra por palabra",
+  "open_commit": "abre un commit",
+  "not_official": "**Este no es el texto oficial.** Solo es auténtica la publicación oficial. El texto procede de [{publisher}]({link}). Licencia: {licence}. No es asesoramiento jurídico.",
+  "dates": "**Las fechas.** Git no admite fechas anteriores a 1970: el día real, en que el cambio entra en vigor, encabeza el título de cada commit.",
+  "change": "**Qué es un cambio.** Hay un commit cuando cambia al menos una palabra. Las notas de la fuente, la puntuación y los espacios no cuentan.",
+  "who": "**Quién lo decidió.** Si la fuente no indica la norma, el commit lo dice.",
+  "night": "**Cada noche** el repositorio toma lo que LawReplay ha leído en la fuente y añade los commits que faltan.",
+  "footer": "Las demás leyes están en [{organisation}]({link}). El programa y el estándar están en [LawReplay](https://github.com/feder-cr/lawreplay).",
+  "licence_unknown": "véanse las condiciones de la fuente",
+  "outdated": "**La propia copia oficial está desactualizada:** {why}",
+  "gaps": "**No está todo:** algunos textos o partes de esta ley faltan en la fuente o en esta copia; [el registro indica cuáles]({link}).",
+  "dates_published": "**Atención a las fechas:** la fuente fecha los cambios por el día de su publicación, no por el de su entrada en vigor.",
+  "dates_enacted": "**Atención a las fechas:** la fuente fecha los cambios por el día de su aprobación, no por el de su entrada en vigor.",
+  "dates_edition": "**Atención a las fechas:** un cambio lleva la fecha de la primera edición que lo muestra, y entró en vigor entonces o antes.",
+  "dates_other": "**Atención a las fechas:** {why}"
+ }
+}

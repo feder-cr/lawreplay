@@ -10,11 +10,11 @@ SAY = {"label": str, "call": lambda at: at.replace("__", " ").replace("_", " "),
        "words_for": ("as first published by the source", "repealed", "act not named by the source", "text corrected by the source")}
 
 
-def acts(cc):
-    """[(Act, versions, problems)] of a state."""
+def acts(cc, only=None):
+    """[(Act, versions, problems)] of a state, or of the one act in the folder `only`."""
     out = []
     for where in sorted((ROOT / "corpus" / cc).iterdir()):
-        if not (where / "act.json").exists():
+        if only and where.name != only or not (where / "act.json").exists():
             continue
         act = json.loads((where / "act.json").read_text("utf-8"))
         log = [json.loads(x) for x in (where / "log.jsonl").read_text("utf-8").splitlines()]

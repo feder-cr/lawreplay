@@ -1,0 +1,28 @@
+{
+ "organisation": "laws-of-the-european-union",
+ "language": "en",
+ "repositories": {
+  "charter": "charter-of-fundamental-rights-of-the-european-union",
+  "teu": "treaty-on-european-union"
+ },
+ "qualified": "prot_.+__.+",
+ "articles": [
+  "art"
+ ],
+ "kinds": {
+  "art": [
+   "Article {n}",
+   "article-{n}"
+  ],
+  "sec": [
+   "Section {n}",
+   "section-{n}"
+  ]
+ },
+ "rules": [
+  [
+   "art_sole",
+   "Sole Article"
+  ]
+ ]
+}

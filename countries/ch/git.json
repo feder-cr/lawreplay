@@ -1,0 +1,37 @@
+{
+ "organisation": "gesetze-der-schweiz",
+ "language": "de",
+ "repositories": {
+  "bundesverfassung": "bundesverfassung-der-schweizerischen-eidgenossenschaft",
+  "parlamentsgesetz": "parlamentsgesetz"
+ },
+ "names": {
+  "parlamentsgesetz": "Parlamentsgesetz"
+ },
+ "articles": [
+  "art"
+ ],
+ "kinds": {
+  "sec": [
+   "{n}. Abschnitt",
+   "abschnitt-{n}"
+  ]
+ },
+ "rules": [
+  [
+   "art_(\\d+)_([a-z])_(\\d+)_([a-z])",
+   "Art. {0}{1} und {2}{3}"
+  ],
+  [
+   "disp_u(\\d+)",
+   "Übergangsbestimmungen {0}"
+  ]
+ ],
+ "cite": [
+  [
+   "https://fedlex\\.data\\.admin\\.ch/eli/oc/(\\d{4})/(\\d+)",
+   "AS \\1 \\2"
+  ]
+ ],
+ "licence": "Kein urheberrechtlicher Schutz (Art. 5 URG); Weiterverwendung frei unter den Bedingungen von Art. 49 Publikationsverordnung (SR 170.512.1)"
+}

@@ -1,0 +1,14 @@
+{
+ "organisation": "laws-of-australia",
+ "language": "en",
+ "repositories": {
+  "constitution": "commonwealth-of-australia-constitution-act",
+  "inslm-act-2010": "independent-national-security-legislation-monitor-act-2010"
+ },
+ "cite": [
+  [
+   "https://www\\.legislation\\.gov\\.au/C(\\d{4})A0*(\\d+)",
+   "Act No. \\2, \\1"
+  ]
+ ]
+}

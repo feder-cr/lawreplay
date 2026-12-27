@@ -1,0 +1,68 @@
+{
+ "index": [
+  "TURINYS.md",
+  "Turinys"
+ ],
+ "other": "kita",
+ "nothing": "*Nėra galiojančių nuostatų.*",
+ "how": "Kaip veikia ši saugykla",
+ "cut": "Šaltinis {d} tekstą pateikia nebaigtą: kas tą dieną pasikeitė, matyti šiame commit.",
+ "description": "{name} kaip Git saugykla: kiekvienas straipsnis yra failas, kiekvienas įstatymo pakeitimas yra commit.",
+ "words_for": [
+  "pirmoji šaltinio redakcija",
+  "panaikinta",
+  "keičiantis teisės aktas šaltinyje nenurodytas",
+  "šaltinis ištaisė tekstą"
+ ],
+ "workflow": {
+  "file": "istatymas",
+  "name": "įstatymas",
+  "job": "naktis",
+  "step": "Kas pasikeitė, kaip commit"
+ },
+ "kinds": {
+  "art": [
+   "{n} straipsnis",
+   "straipsnis-{n}"
+  ],
+  "chp": [
+   "{n} skyrius",
+   "skyrius-{n}"
+  ]
+ },
+ "names": {
+  "preface": "antraštė",
+  "preamble": "preambulė",
+  "signatures": "parašai",
+  "annex": "priedas",
+  "chp_final": "baigiamosios nuostatos"
+ },
+ "superscript": true,
+ "readme": {
+  "lead": "{name} kaip Git saugykla: kiekvienas straipsnis yra failas, kiekvienas commit yra įstatymo pakeitimas.",
+  "to": "Norint...",
+  "read": "skaityti",
+  "index": "turinys",
+  "order": ", įstatymo tvarka",
+  "all": "matyti visus pakeitimus",
+  "commits": "commit sąrašas",
+  "authors": ": kiekvieno autorius yra teisės aktas, nutaręs pakeisti",
+  "one": "matyti vieno straipsnio istoriją",
+  "open_file": "atverkite failą ir spauskite *History*",
+  "words": "matyti žodis į žodį, kas pasikeitė",
+  "open_commit": "atverkite commit",
+  "not_official": "**Tai nėra oficialus tekstas.** Autentiškas yra tik oficialiai paskelbtas tekstas. Tekstas paimtas iš [{publisher}]({link}). Licencija: {licence}. Tai nėra teisinė konsultacija.",
+  "dates": "**Datos.** Git nesaugo datų iki 1970 m.: tikroji diena, kurią pakeitimas įsigalioja, rašoma kiekvieno commit antraštės pradžioje.",
+  "change": "**Kas yra pakeitimas.** Commit sukuriamas, kai pasikeičia bent vienas žodis. Šaltinio pastabos, skyryba ir tarpai neskaičiuojami.",
+  "who": "**Kas nusprendė.** Jei šaltinis nenurodo teisės akto, tai pasakyta commit.",
+  "night": "**Kiekvieną naktį** saugykla perima tai, ką LawReplay perskaitė šaltinyje, ir prideda trūkstamus commit.",
+  "footer": "Kiti įstatymai yra [{organisation}]({link}). Programa ir standartas yra [LawReplay](https://github.com/feder-cr/lawreplay).",
+  "licence_unknown": "žr. šaltinio sąlygas",
+  "outdated": "**Pati oficiali kopija yra pasenusi:** {why}",
+  "gaps": "**Čia ne viskas:** kai kurių šio įstatymo redakcijų ar dalių nėra šaltinyje arba šioje kopijoje; [kurių, nurodyta įraše]({link}).",
+  "dates_published": "**Dėmesio dėl datų:** šaltinis pakeitimus datuoja paskelbimo, o ne įsigaliojimo diena.",
+  "dates_enacted": "**Dėmesio dėl datų:** šaltinis pakeitimus datuoja priėmimo, o ne įsigaliojimo diena.",
+  "dates_edition": "**Dėmesio dėl datų:** pakeitimas turi pirmojo jį rodančio leidimo datą ir įsigaliojo tą dieną arba anksčiau.",
+  "dates_other": "**Dėmesio dėl datų:** {why}"
+ }
+}

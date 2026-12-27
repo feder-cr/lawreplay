@@ -1,0 +1,82 @@
+{
+ "index": [
+  "OBSAH.md",
+  "Obsah"
+ ],
+ "other": "ostatné",
+ "nothing": "*Žiadne ustanovenie nie je účinné.*",
+ "how": "Ako funguje tento repozitár",
+ "cut": "Zdroj uvádza text z {d} neúplný: čo sa v ten deň zmenilo, je v tomto commite.",
+ "description": "{name} ako Git repozitár: súbor pre každý článok a paragraf, commit pre každú zmenu zákona.",
+ "words_for": [
+  "prvé znenie v zdroji",
+  "zrušené",
+  "zdroj neuvádza meniaci predpis",
+  "text opravený zdrojom"
+ ],
+ "workflow": {
+  "file": "zakon",
+  "name": "zákon",
+  "job": "noc",
+  "step": "Čo sa zmenilo, ako commity"
+ },
+ "kinds": {
+  "art": [
+   "Čl. {n}",
+   "článok-{n}"
+  ],
+  "sec": [
+   "§ {n}",
+   "paragraf-{n}"
+  ],
+  "chp": [
+   "Hlava {n}",
+   "hlava-{n}"
+  ],
+  "dvs": [
+   "Oddiel {n}",
+   "oddiel-{n}"
+  ],
+  "grp": [
+   "{n}",
+   "skupina-{n}"
+  ],
+  "footnote": [
+   "poznámka {n}",
+   "poznamka-{n}"
+  ]
+ },
+ "names": {
+  "preface": "nadpis",
+  "preamble": "preambula",
+  "conclusions": "záver",
+  "annex": "príloha"
+ },
+ "readme": {
+  "lead": "{name} ako Git repozitár: každé ustanovenie je súbor, každý commit je zmena zákona.",
+  "to": "Ak chcete...",
+  "read": "čítať",
+  "index": "obsah",
+  "order": ", v poradí zákona",
+  "all": "vidieť všetky zmeny",
+  "commits": "commity",
+  "authors": ": autorom každého je predpis, ktorý o zmene rozhodol",
+  "one": "vidieť históriu jedného ustanovenia",
+  "open_file": "otvorte jeho súbor a zvoľte *History*",
+  "words": "vidieť slovo po slove, čo sa zmenilo",
+  "open_commit": "otvorte commit",
+  "not_official": "**Toto nie je úradné znenie.** Záväzné je len úradné vyhlásenie. Text pochádza z [{publisher}]({link}). Licencia: {licence}. Nie je to právne poradenstvo.",
+  "dates": "**Dátumy.** Git neuchováva dátumy pred rokom 1970: skutočný deň účinnosti zmeny stojí na začiatku názvu každého commitu.",
+  "change": "**Čo je zmena.** Commit vznikne, keď sa zmení aspoň jedno slovo. Poznámky zdroja, interpunkcia a medzery sa nerátajú.",
+  "who": "**Kto o nej rozhodol.** Ak zdroj predpis neuvádza, commit to povie.",
+  "night": "**Každú noc** repozitár preberie, čo LawReplay prečítal zo zdroja, a doplní chýbajúce commity.",
+  "footer": "Ďalšie zákony sú v [{organisation}]({link}). Program a štandard sú v [LawReplay](https://github.com/feder-cr/lawreplay).",
+  "licence_unknown": "pozri podmienky zdroja",
+  "outdated": "**Samotná úradná kópia je zastaraná:** {why}",
+  "gaps": "**Nie je tu všetko:** niektoré znenia alebo časti zákona chýbajú v zdroji alebo v tejto kópii; [záznam uvádza ktoré]({link}).",
+  "dates_published": "**Pozor na dátumy:** zdroj datuje zmeny dňom vyhlásenia, nie dňom účinnosti.",
+  "dates_enacted": "**Pozor na dátumy:** zdroj datuje zmeny dňom prijatia, nie dňom účinnosti.",
+  "dates_edition": "**Pozor na dátumy:** zmena má deň prvého vydania, ktoré ju ukazuje, a nadobudla účinnosť vtedy alebo skôr.",
+  "dates_other": "**Pozor na dátumy:** {why}"
+ }
+}

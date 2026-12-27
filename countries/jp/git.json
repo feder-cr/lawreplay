@@ -1,0 +1,30 @@
+{
+ "organisation": "nihon-no-horitsu",
+ "language": "ja",
+ "repositories": {
+  "constitution": "nihonkoku-kenpo",
+  "national-holidays-act": "kokumin-no-shukujitsu-ni-kansuru-horitsu"
+ },
+ "cite": [
+  [
+   "https://laws\\.e-gov\\.go\\.jp/law/1(?:0(\\d)|(\\d\\d))AC\\d0*([1-9]\\d*)",
+   "明治\\1\\2年法律第\\3号"
+  ],
+  [
+   "https://laws\\.e-gov\\.go\\.jp/law/2(?:0(\\d)|(\\d\\d))AC\\d0*([1-9]\\d*)",
+   "大正\\1\\2年法律第\\3号"
+  ],
+  [
+   "https://laws\\.e-gov\\.go\\.jp/law/3(?:0(\\d)|(\\d\\d))AC\\d0*([1-9]\\d*)",
+   "昭和\\1\\2年法律第\\3号"
+  ],
+  [
+   "https://laws\\.e-gov\\.go\\.jp/law/4(?:0(\\d)|(\\d\\d))AC\\d0*([1-9]\\d*)",
+   "平成\\1\\2年法律第\\3号"
+  ],
+  [
+   "https://laws\\.e-gov\\.go\\.jp/law/5(?:0(\\d)|(\\d\\d))AC\\d0*([1-9]\\d*)",
+   "令和\\1\\2年法律第\\3号"
+  ]
+ ]
+}

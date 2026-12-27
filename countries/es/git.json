@@ -1,0 +1,9 @@
+{
+ "organisation": "leyes-de-espana",
+ "language": "es",
+ "repositories": {
+  "constitucion": "constitucion-espanola",
+  "ley-19-2013-transparencia": "ley-19-2013-de-transparencia-acceso-a-la-informacion-publica-y-buen-gobierno"
+ },
+ "numbered": "(?!art_).*"
+}

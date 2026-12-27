@@ -1,0 +1,78 @@
+{
+ "index": [
+  "ÍNDICE.md",
+  "Índice"
+ ],
+ "other": "outros",
+ "nothing": "*Nenhuma disposição em vigor.*",
+ "how": "Como funciona este repositório",
+ "cut": "A fonte apresenta o texto de {d} incompleto: o que mudou nesse dia está neste commit.",
+ "description": "{name} como repositório Git: um arquivo por artigo, um commit por cada mudança da lei.",
+ "words_for": [
+  "primeira versão da fonte",
+  "revogada",
+  "a fonte não indica a norma alteradora",
+  "texto corrigido pela fonte"
+ ],
+ "workflow": {
+  "file": "lei",
+  "name": "lei",
+  "job": "noite",
+  "step": "O que mudou, como commits"
+ },
+ "kinds": {
+  "art": [
+   "art. {n}",
+   "art-{n}"
+  ],
+  "tit": [
+   "Título {n}",
+   "titulo-{n}"
+  ],
+  "cap": [
+   "Capítulo {n}",
+   "capitulo-{n}"
+  ],
+  "sec": [
+   "Seção {n}",
+   "secao-{n}"
+  ],
+  "sub": [
+   "Subseção {n}",
+   "subsecao-{n}"
+  ]
+ },
+ "names": {
+  "preambulo": "preâmbulo",
+  "ementa": "ementa",
+  "fecho": "fecho",
+  "assinaturas": "assinaturas"
+ },
+ "readme": {
+  "lead": "{name} como repositório Git: cada artigo é um arquivo, cada commit é uma mudança da lei.",
+  "to": "Para...",
+  "read": "ler",
+  "index": "o índice",
+  "order": ", na ordem da lei",
+  "all": "ver todas as mudanças",
+  "commits": "os commits",
+  "authors": ": o autor de cada um é a norma que decidiu a mudança",
+  "one": "ver a história de um artigo",
+  "open_file": "abra o arquivo e clique em *History*",
+  "words": "ver o que mudou, palavra por palavra",
+  "open_commit": "abra um commit",
+  "not_official": "**Este não é o texto oficial.** Somente a publicação oficial é autêntica. O texto vem de [{publisher}]({link}). Licença: {licence}. Não é aconselhamento jurídico.",
+  "dates": "**As datas.** O Git não aceita datas anteriores a 1970: o dia verdadeiro da mudança abre o título de cada commit.",
+  "change": "**O que é uma mudança.** Há um commit quando muda pelo menos uma palavra. As notas da fonte, a pontuação e os espaços não contam.",
+  "who": "**Quem decidiu.** Se a fonte não indica a norma, o commit o diz.",
+  "night": "**Toda noite** o repositório recebe o que o LawReplay leu na fonte e acrescenta os commits que faltam.",
+  "footer": "As outras leis estão em [{organisation}]({link}). O programa e o padrão estão em [LawReplay](https://github.com/feder-cr/lawreplay).",
+  "licence_unknown": "ver os termos da fonte",
+  "outdated": "**A própria cópia oficial está desatualizada:** {why}",
+  "gaps": "**Nem tudo está aqui:** alguns textos ou partes desta lei faltam na fonte ou nesta cópia; [o registro diz quais]({link}).",
+  "dates_published": "**Atenção às datas:** a fonte data as mudanças pelo dia da publicação, não pelo da entrada em vigor.",
+  "dates_enacted": "**Atenção às datas:** a fonte data as mudanças pelo dia em que foram promulgadas, não pelo da entrada em vigor.",
+  "dates_edition": "**Atenção às datas:** uma mudança tem a data da primeira edição que a mostra, e passou a valer nesse dia ou antes.",
+  "dates_other": "**Atenção às datas:** {why}"
+ }
+}

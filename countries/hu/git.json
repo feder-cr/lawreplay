@@ -1,0 +1,18 @@
+{
+ "organisation": "magyarorszag-torvenyei",
+ "language": "hu",
+ "repositories": {
+  "alaptorveny": "magyarorszag-alaptorvenye",
+  "cimer": "2011-evi-ccii-torveny"
+ },
+ "names": {
+  "cimer": "2011. évi CCII. törvény"
+ },
+ "numbered": "chp_.+",
+ "rules": [
+  [
+   "part_ALAPVETÉS__art_([A-Z])",
+   "{0}) cikk"
+  ]
+ ]
+}

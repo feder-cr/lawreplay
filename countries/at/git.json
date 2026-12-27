@@ -1,0 +1,11 @@
+{
+ "organisation": "gesetze-oesterreichs",
+ "language": "de",
+ "repositories": {
+  "datenschutzgesetz": "datenschutzgesetz",
+  "staatsgrundgesetz-1867": "staatsgrundgesetz-ueber-die-allgemeinen-rechte-der-staatsbuerger"
+ },
+ "names": {
+  "datenschutzgesetz": "Datenschutzgesetz"
+ }
+}

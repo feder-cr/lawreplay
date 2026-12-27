@@ -1,0 +1,69 @@
+{
+ "index": [
+  "MUNDARIJA.md",
+  "Mundarija"
+ ],
+ "other": "boshqa",
+ "nothing": "*Amaldagi qoida yoʻq.*",
+ "how": "Ushbu repozitoriy qanday ishlaydi",
+ "cut": "Manba {d} kungi matnni toʻliq bermaydi: oʻsha kuni nima oʻzgargani shu commitda.",
+ "description": "{name} Git repozitoriysi sifatida: har bir modda alohida fayl, qonunning har bir oʻzgarishi alohida commit.",
+ "words_for": [
+  "manbadagi dastlabki tahrir",
+  "oʻz kuchini yoʻqotgan",
+  "manbada oʻzgartiruvchi hujjat koʻrsatilmagan",
+  "matn manba tomonidan tuzatilgan"
+ ],
+ "workflow": {
+  "file": "qonun",
+  "name": "qonun",
+  "job": "tun",
+  "step": "Nima oʻzgardi, commitlar koʻrinishida"
+ },
+ "kinds": {
+  "art": [
+   "{n}-modda",
+   "modda-{n}"
+  ],
+  "chp": [
+   "{n}-bob",
+   "bob-{n}"
+  ],
+  "part": [
+   "{n}-boʻlim",
+   "bolim-{n}"
+  ]
+ },
+ "names": {
+  "preface": "sarlavha",
+  "preamble": "muqaddima",
+  "conclusions": "yakuniy qism"
+ },
+ "readme": {
+  "lead": "{name} Git repozitoriysi sifatida: har bir modda alohida fayl, har bir commit qonundagi bitta oʻzgarish.",
+  "to": "Maqsad...",
+  "read": "oʻqish",
+  "index": "mundarija",
+  "order": ", qonundagi tartibda",
+  "all": "barcha oʻzgarishlarni koʻrish",
+  "commits": "commitlar",
+  "authors": ": har birining muallifi oʻzgarishni qabul qilgan hujjat",
+  "one": "bitta moddaning tarixini koʻrish",
+  "open_file": "uning faylini oching va *History* tugmasini bosing",
+  "words": "nima oʻzgarganini soʻzma-soʻz koʻrish",
+  "open_commit": "commitni oching",
+  "not_official": "**Bu rasmiy matn emas.** Faqat rasmiy eʼlon qilingan matn haqiqiy hisoblanadi. Matn manbasi: [{publisher}]({link}). Litsenziya: {licence}. Bu huquqiy maslahat emas.",
+  "dates": "**Sanalar.** Git 1970-yildan oldingi sanalarni saqlamaydi: oʻzgarish kuchga kiradigan haqiqiy kun har bir commit sarlavhasining boshida yoziladi.",
+  "change": "**Oʻzgarish nima.** Kamida bitta soʻz oʻzgarganda commit yaratiladi. Manba izohlari, tinish belgilari va boʻshliqlar hisobga olinmaydi.",
+  "who": "**Kim qaror qilgan.** Manbada hujjat koʻrsatilmagan boʻlsa, commit buni aytadi.",
+  "night": "**Har kecha** repozitoriy LawReplay manbadan oʻqigan maʼlumotni oladi va yetishmayotgan commitlarni qoʻshadi.",
+  "footer": "Boshqa qonunlar [{organisation}]({link}) da. Dastur va standart [LawReplay](https://github.com/feder-cr/lawreplay) da.",
+  "licence_unknown": "manba shartlariga qarang",
+  "outdated": "**Rasmiy nusxaning oʻzi eskirgan:** {why}",
+  "gaps": "**Bu yerda hammasi yoʻq:** qonunning ayrim tahrirlari yoki qismlari manbada yoki ushbu nusxada yetishmaydi; [qaysilari ekani yozuvda koʻrsatilgan]({link}).",
+  "dates_published": "**Sanalarga eʼtibor bering:** manba oʻzgarishlarni kuchga kirgan kun emas, eʼlon qilingan kun bilan belgilaydi.",
+  "dates_enacted": "**Sanalarga eʼtibor bering:** manba oʻzgarishlarni kuchga kirgan kun emas, qabul qilingan kun bilan belgilaydi.",
+  "dates_edition": "**Sanalarga eʼtibor bering:** oʻzgarish uni birinchi koʻrsatgan nashr sanasiga ega boʻlib, oʻsha kuni yoki undan oldin kuchga kirgan.",
+  "dates_other": "**Sanalarga eʼtibor bering:** {why}"
+ }
+}

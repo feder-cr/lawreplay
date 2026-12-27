@@ -1,0 +1,46 @@
+{
+ "organisation": "leis-do-brasil",
+ "language": "pt",
+ "repositories": {
+  "constituicao": "constituicao-da-republica-federativa-do-brasil",
+  "lei-13709-2018": "lei-geral-de-protecao-de-dados-pessoais"
+ },
+ "names": {
+  "lei-13709-2018": "Lei Geral de Proteção de Dados Pessoais"
+ },
+ "parts": true,
+ "cite": [
+  [
+   "urn:lex:br:federal:emenda\\.constitucional:(\\d{4})-(\\d\\d)-(\\d\\d);(\\d+)",
+   "Emenda Constitucional nº \\4 de \\3/\\2/\\1"
+  ],
+  [
+   "urn:lex:br:federal:emenda\\.constitucional\\.revisao:(\\d{4})-(\\d\\d)-(\\d\\d);(\\d+)",
+   "Emenda Constitucional de Revisão nº \\4 de \\3/\\2/\\1"
+  ],
+  [
+   "urn:lex:br:federal:lei:(\\d{4})-(\\d\\d)-(\\d\\d);(\\d+)",
+   "Lei nº \\4 de \\3/\\2/\\1"
+  ],
+  [
+   "urn:lex:br:federal:lei\\.complementar:(\\d{4})-(\\d\\d)-(\\d\\d);(\\d+)",
+   "Lei Complementar nº \\4 de \\3/\\2/\\1"
+  ],
+  [
+   "urn:lex:br:federal:medida\\.provisoria:(\\d{4})-(\\d\\d)-(\\d\\d);(\\d+)",
+   "Medida Provisória nº \\4 de \\3/\\2/\\1"
+  ],
+  [
+   "urn:lex:br:federal:decreto\\.lei:(\\d{4})-(\\d\\d)-(\\d\\d);(\\d+)",
+   "Decreto-Lei nº \\4 de \\3/\\2/\\1"
+  ],
+  [
+   "urn:lex:br:federal:decreto:(\\d{4})-(\\d\\d)-(\\d\\d);(\\d+)",
+   "Decreto nº \\4 de \\3/\\2/\\1"
+  ],
+  [
+   "(.+?) \\((?:Seq\\. \\d+|Diário Oficial).*",
+   "\\1"
+  ]
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "organisation": "laws-of-malta",
+ "language": "en",
+ "repositories": {
+  "constitution": "constitution-of-malta",
+  "immigration": "immigration-act"
+ },
+ "cite": [
+  [
+   "([IVXLCDM]+)\\.(\\d{4})",
+   "Act \\1 of \\2"
+  ]
+ ]
+}

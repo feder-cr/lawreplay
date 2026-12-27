@@ -1,0 +1,14 @@
+{
+ "organisation": "alands-lagar",
+ "language": "sv",
+ "repositories": {
+  "sjalvstyrelselagen": "sjalvstyrelselag-for-aland"
+ },
+ "cite": [
+  [
+   "/akn/fi/act/statute/(\\d{4})/0*(\\d+).*",
+   "\\2/\\1"
+  ]
+ ],
+ "licence": "Lagar och förordningar omfattas inte av upphovsrätt (upphovsrättslagen 404/1961, 9 §)"
+}

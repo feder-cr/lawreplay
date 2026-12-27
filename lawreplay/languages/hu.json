@@ -1,0 +1,88 @@
+{
+ "index": [
+  "TARTALOM.md",
+  "Tartalom"
+ ],
+ "other": "egyéb",
+ "nothing": "*Nincs hatályos rendelkezés.*",
+ "how": "Hogyan működik ez a tároló",
+ "cut": "A forrás a(z) {d} napi szöveget csonkán adja: az aznapi változások ebben a commitban vannak.",
+ "description": "{name} Git-tárolóként: minden cikk és paragrafus egy fájl, a törvény minden változása egy commit.",
+ "words_for": [
+  "a forrás első szövege",
+  "hatályon kívül helyezve",
+  "a forrás nem nevezi meg a módosító jogszabályt",
+  "a forrás javította a szöveget"
+ ],
+ "workflow": {
+  "file": "torveny",
+  "name": "törvény",
+  "job": "éjszaka",
+  "step": "Mi változott, commitokként"
+ },
+ "kinds": {
+  "art": [
+   "{n}. cikk",
+   "cikk-{n}"
+  ],
+  "sec": [
+   "{n}. §",
+   "paragrafus-{n}"
+  ],
+  "chp": [
+   "{n}. fejezet",
+   "fejezet-{n}"
+  ],
+  "subchp": [
+   "{n}. alcím",
+   "alcim-{n}"
+  ],
+  "annex": [
+   "{n}. melléklet",
+   "melleklet-{n}"
+  ],
+  "point": [
+   "{n}. pont",
+   "pont-{n}"
+  ],
+  "division": [
+   "{n}. rész",
+   "resz-{n}"
+  ],
+  "part": [
+   "{n}",
+   "{n}"
+  ]
+ },
+ "names": {
+  "preamble": "preambulum",
+  "closing": "záradék"
+ },
+ "readme": {
+  "lead": "{name} Git-tárolóként: minden rendelkezés egy fájl, minden commit a törvény egy változása.",
+  "to": "Ha szeretné...",
+  "read": "elolvasni",
+  "index": "tartalomjegyzék",
+  "order": ", a törvény sorrendjében",
+  "all": "látni minden változást",
+  "commits": "commitok",
+  "authors": ": mindegyik szerzője a változásról döntő jogszabály",
+  "one": "látni egy rendelkezés történetét",
+  "open_file": "nyissa meg a fájlt, és válassza a *History* gombot",
+  "words": "látni szóról szóra, mi változott",
+  "open_commit": "nyisson meg egy commitot",
+  "not_official": "**Ez nem a hivatalos szöveg.** Kizárólag a hivatalos kihirdetés hiteles. A szöveg forrása: [{publisher}]({link}). Licenc: {licence}. Ez nem jogi tanácsadás.",
+  "dates": "**A dátumok.** A Git nem tárol 1970 előtti dátumot: a valódi nap, amikor a változás hatályba lép, minden commit címének elején áll.",
+  "change": "**Mi számít változásnak.** Commit akkor készül, ha legalább egy szó megváltozik. A forrás jegyzetei, az írásjelek és a szóközök nem számítanak.",
+  "who": "**Ki döntött róla.** Ha a forrás nem nevezi meg a jogszabályt, a commit ezt jelzi.",
+  "night": "**Minden éjjel** a tároló átveszi, amit a LawReplay a forrásból beolvasott, és pótolja a hiányzó commitokat.",
+  "footer": "A többi törvény itt található: [{organisation}]({link}). A program és a szabvány: [LawReplay](https://github.com/feder-cr/lawreplay).",
+  "licence_unknown": "lásd a forrás feltételeit",
+  "outdated": "**A hivatalos példány maga is elavult:** {why}",
+  "gaps": "**Nem minden van itt:** a törvény egyes szövegei vagy részei hiányoznak a forrásból vagy ebből a másolatból; [a nyilvántartás megmondja, melyek]({link}).",
+  "dates_published": "**Figyelem a dátumoknál:** a forrás a változásokat a kihirdetés, nem a hatálybalépés napjával keltezi.",
+  "dates_enacted": "**Figyelem a dátumoknál:** a forrás a változásokat az elfogadás, nem a hatálybalépés napjával keltezi.",
+  "dates_edition": "**Figyelem a dátumoknál:** a változás az őt először mutató kiadás napját viseli, és akkor vagy korábban lépett hatályba.",
+  "dates_other": "**Figyelem a dátumoknál:** {why}"
+ }
+}

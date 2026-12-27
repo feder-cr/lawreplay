@@ -54,7 +54,11 @@ def page(act, state):
     return "\n\n".join(out) + "\n" + _whole(state)
 
 
-def body(state):
+NOTHING = "*Nessuna disposizione in vigore. · No provision in force.*"
+CUT_SHORT = "The source gives the text of {d} cut short: what changed on that day is in this commit."
+
+
+def body(state, nothing=NOTHING):
     out = []
     for p in state:
         lines = (p.get("text") or "").split("\n")
@@ -66,7 +70,7 @@ def body(state):
                 out[-1] += " " + _safe(x)
             elif x:
                 out.append(_safe(x))
-    return "".join(f"\n{x}\n" for x in out) or ("" if state else "\n*Nessuna disposizione in vigore. · No provision in force.*\n")
+    return "".join(f"\n{x}\n" for x in out) or ("" if state else f"\n{nothing}\n")
 
 
 def _each(work):
@@ -112,18 +116,23 @@ def changes(versions):
         old = now
 
 
-def commit(act, v, what, call=str, label=str, words_for=("new", "repealed", "not said by the source", "as the source prints it now")):
-    """One commit, as a line of the list."""
+def commit(act, v, what, call=str, label=str, words_for=("new", "repealed", "not said by the source", "as the source prints it now"),
+           cut=CUT_SHORT, folds=False):
+    """One commit, as a line of the list. `folds`: provisions, and acts, that are called the same are named once."""
     if what is None:
         title = f"{words_for[0]}" + (f": {act.title}" if act.title else "")
     elif all(p["at"] in FRONT for p in v.state):     # only the names of who signed it are left
         title = words_for[1]
     else:
-        title = ", ".join(map(call, what[:5])) + (f" +{len(what) - 5}" if len(what) > 5 else "")
+        named = list(dict.fromkeys(map(call, what))) if folds else what
+        title = ", ".join(named[:5] if folds else map(call, named[:5])) + (f" +{len(named) - 5}" if len(named) > 5 else "")
     title = f"{v.day} {act.name}, {title}"
-    who = " + ".join(map(label, v.by[:2])) + (f" + {len(v.by) - 2}" if len(v.by) > 2 else "") if v.by else act.name if what is None else words_for[2]
-    text = (title if len(title) <= 160 else title[:157].rsplit(" ", 1)[0] + "...") + "\n\n" + "".join(f"{label(b)}\n" for b in v.by) + ("\n" if v.by else "") + \
-        "".join(f"The source gives the text of {d} cut short: what changed on that day is in this commit.\n" for d in v.lost) + ("\n" if v.lost else "") + \
+    cited = [label(b) for b in v.by]
+    if folds:                                                   # one act, written in two ways by the source
+        cited = list(dict.fromkeys(cited))
+    who = " + ".join(cited[:2]) + (f" + {len(cited) - 2}" if len(cited) > 2 else "") if v.by else act.name if what is None else words_for[2]
+    text = (title if len(title) <= 160 else title[:157].rsplit(" ", 1)[0] + "...") + "\n\n" + "".join(f"{b}\n" for b in cited) + ("\n" if v.by else "") + \
+        "".join(cut.format(d=d) + "\n" for d in v.lost) + ("\n" if v.lost else "") + \
         f"In-force: {v.day}\n" + "".join(f"Changed-by: {b}\n" for b in v.by) + f"Act: {act.id}\nWords: {sha(said(v.state))}\nSource: {v.src}\n"
     return {"day": v.day, "path": act.path, "who": re.sub(r"[<>\n]", "", who), "text": text, "print": sha(said(v.state))}
 
@@ -303,55 +312,84 @@ def update(repo, found, today, **say):
 
 # ---- a repository for one law: a file is an article, so that each has a history of its own
 
-def shelf(at, call=str, width=3):
+def shelf(at, call=str, width=3, other="altro"):
     """The file of a provision: art_9 -> articoli/art-009.md, so that they stand in order."""
     m = re.fullmatch(r"(?:.*__)?art_(\d+)(.*)", at)
     name = f"art-{int(m[1]):0{width}}{m[2]}" if m else at
-    return ("" if m else "altro/") + re.sub(r"[^\w.~-]+", "-", name) + ".md"
+    return ("" if m else other + "/") + re.sub(r"[^\w.~-]+", "-", name) + ".md"
 
 
-def leaves(state, call=str, width=3):
+class Shape:
+    """How the repository of one law is laid out, and the words in it that are not of the law. As it stands here: Italy.
+    A repository in another language is a subclass (lawreplay/law.py)."""
+    index, heading, other = "INDICE.md", "Indice", "altro"
+    nothing = ""                                    # in the index, when no provision is in force
+    how, cut, folds = "How this repository works", CUT_SHORT, False
+
+    def width(self, versions):
+        """How many figures the number of an article takes, so that the files stand in order."""
+        return max([3, *(len(m[1]) for v in versions for p in v.state if (m := re.search(r"art_(\d+)", p["at"])))])
+
+    def units(self, state):
+        """[(key, [provisions])]: what each file holds."""
+        return [(p["at"], [p]) for p in state]
+
+    def path(self, at, width):
+        return shelf(at, width=width, other=self.other)
+
+    def text(self, at, parts):
+        return _body(parts[0]).strip("\n")
+
+    def proved(self, state):
+        """The files say what the source says: every letter."""
+        return _proved(state)
+
+
+ITALY = Shape()
+
+
+def leaves(state, call=str, width=3, shape=ITALY):
     """{path: bytes} of an act on one day: a file for each provision, and an index in the order of the law."""
     files, index = {}, []
-    for p in state:
-        path, text = shelf(p["at"], call, width), _body(p).strip("\n")
+    for at, parts in shape.units(state):
+        path, text = shape.path(at, width), shape.text(at, parts)
         while path in files:                        # two parts of a law, each with its own article 1
             path = path[:-3] + "_.md"
         files[path] = (text + "\n").encode()
         first = " ".join(text.split("\n")[0].lstrip("# ").split()).replace("[", "").replace("]", "")
-        index.append(f"- [{call(p['at']) if p['at'] in FRONT or len(first) > 120 else first}]({path})")
-    return {**files, "INDICE.md": ("# Indice\n\n" + "\n".join(index) + "\n").encode()}
+        index.append(f"- [{call(at) if at in FRONT or len(first) > 120 else first}]({path})")
+    return {**files, shape.index: (f"# {shape.heading}\n\n" + ("\n".join(index) or shape.nothing) + "\n").encode()}
 
 
-def single(act, versions, call, label, words_for, width=3):
+def single(act, versions, call, label, words_for, width=3, shape=ITALY):
     """The commits of one law, each with the files that it changes."""
     rows, was = [], {}
     for v, what in changes(versions):
-        now = leaves(v.state, call, width)
+        now = leaves(v.state, call, width, shape)
         puts = {p: d for p, d in now.items() if was.get(p) != d} | {p: None for p in was if p not in now}
-        rows.append({**commit(act, v, what, call, label, words_for), "puts": puts, "files": now})
+        rows.append({**commit(act, v, what, call, label, words_for, shape.cut, shape.folds), "puts": puts, "files": now})
         was = now
     return rows
 
 
-def alone(act, versions, problems, repo, last, about=None, **say):
+def alone(act, versions, problems, repo, last, about=None, shape=ITALY, **say):
     """Makes the repository of one law (`about`: its first files), or adds to it what is new. Gives back the new commits."""
     if problems:
         raise ValueError("\n".join(problems[:20]))
-    if not all(_proved(v.state) for v in versions):
+    if not all(shape.proved(v.state) for v in versions):
         raise ValueError(f"{act.path}: a file does not say what the source says")
-    rows = single(act, versions, width=max([3, *(len(m[1]) for v in versions for p in v.state if (m := re.search(r"art_(\d+)", p["at"])))]), **say)
+    rows = single(act, versions, width=shape.width(versions), shape=shape, **say)
     done = None if about else kept(repo)[0].get(act.path)
     new = [r for r in rows if r["day"] <= last and (not done or r["day"] > done[1])]
     if done:
         now = [r for r in rows if r["day"] <= done[1]]
         if now and now[-1]["print"] != done[2]:     # a past text, printed in another way than before: every file as it is now
-            text = commit(act, versions[0]._replace(day=last, by=[]), [], **say)["text"].split("\n")[0].replace(f"{act.name}, ", f"{act.name}, {say['words_for'][3]}", 1)
+            text = commit(act, versions[0]._replace(day=last, by=[]), [], cut=shape.cut, **say)["text"].split("\n")[0].replace(f"{act.name}, ", f"{act.name}, {say['words_for'][3]}", 1)
             new.insert(0, {"day": last, "who": "lawreplay", "print": now[-1]["print"], "puts": now[-1]["files"],
                            "text": f"{text}\n\nIn-force: {now[-1]['day']}\nAct: {act.id}\nWords: {now[-1]['print']}\n"})
     if about:
         subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(repo)], check=True)
-        _import(repo, [{"day": "1861-01-01", "who": "lawreplay", "text": "How this repository works\n"}, *new], files=about)
+        _import(repo, [{"day": "1861-01-01", "who": "lawreplay", "text": shape.how + "\n"}, *new], files=about)
     elif new:
         head = subprocess.run(["git", "-C", str(repo), "rev-parse", "refs/heads/main"], capture_output=True, text=True, check=True).stdout.strip()
         _import(repo, new, parent=head)
@@ -400,7 +438,12 @@ def _one(job):
 
 def main(cc, what, args, jobs, cache, expect=0):
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
-    from . import build, record
+    from . import build, law, record
+    if what == "law" and (build.ROOT / "countries" / cc / "git.json").exists():       # one law of the corpus, in its language
+        name, repo = args
+        rows = law.make(cc, name, repo, today)
+        print(f"{name}: {len(rows)} new commits" if rows else f"{name}: as it was", *(r["text"].split("\n")[0] for r in rows[-5:]), sep="\n")
+        return 0
     if not (build.ROOT / "countries" / cc / "nation.py").exists():          # the acts of the corpus, and nothing to fetch
         repo, = args
         if what == "join":

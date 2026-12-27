@@ -1,0 +1,18 @@
+{
+ "organisation": "zakony-slovenskej-republiky",
+ "language": "sk",
+ "repositories": {
+  "ustava": "ustava-slovenskej-republiky",
+  "zakon-211-2000": "zakon-o-slobode-informacii"
+ },
+ "names": {
+  "zakon-211-2000": "Zákon o slobode informácií"
+ },
+ "numbered": "(chp|dvs|grp)_.+",
+ "cite": [
+  [
+   "https://static\\.slov-lex\\.sk/static/SK/ZZ/(\\d{4})/(\\d+)/",
+   "\\2/\\1 Z. z."
+  ]
+ ]
+}

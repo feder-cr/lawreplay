@@ -1,0 +1,77 @@
+{
+ "index": [
+  "INDHOLD.md",
+  "Indhold"
+ ],
+ "other": "øvrigt",
+ "nothing": "*Ingen bestemmelse i kraft.*",
+ "how": "Sådan virker dette arkiv",
+ "cut": "Kilden gengiver teksten af {d} afkortet: det, der blev ændret den dag, står i denne commit.",
+ "description": "{name} som Git-arkiv: en fil for hver paragraf, en commit for hver ændring af loven.",
+ "words_for": [
+  "kildens første udgave",
+  "ophævet",
+  "ændringsloven er ikke nævnt i kilden",
+  "teksten rettet af kilden"
+ ],
+ "workflow": {
+  "file": "lov",
+  "name": "lov",
+  "job": "nat",
+  "step": "Hvad der er ændret, som commits"
+ },
+ "kinds": {
+  "sec": [
+   "§ {n}",
+   "paragraf-{n}"
+  ],
+  "chp": [
+   "Kapitel {n}",
+   "kapitel-{n}"
+  ],
+  "part": [
+   "Afsnit {n}",
+   "afsnit-{n}"
+  ],
+  "annex": [
+   "Bilag {n}",
+   "bilag-{n}"
+  ],
+  "ikraft": [
+   "ikrafttrædelse {n}",
+   "ikrafttraedelse-{n}"
+  ]
+ },
+ "names": {
+  "preamble": "indledning",
+  "signatures": "underskrifter",
+  "final": "slutformel"
+ },
+ "readme": {
+  "lead": "{name} som Git-arkiv: hver paragraf er en fil, hver commit er en ændring af loven.",
+  "to": "For at...",
+  "read": "læse",
+  "index": "indholdet",
+  "order": ", i lovens rækkefølge",
+  "all": "se alle ændringer",
+  "commits": "commits",
+  "authors": ": forfatteren er den lov, der vedtog ændringen",
+  "one": "se en paragrafs historie",
+  "open_file": "åbn filen og vælg *History*",
+  "words": "se ord for ord, hvad der blev ændret",
+  "open_commit": "åbn en commit",
+  "not_official": "**Dette er ikke den officielle tekst.** Kun den officielle kundgørelse er gældende. Teksten kommer fra [{publisher}]({link}). Licens: {licence}. Det er ikke juridisk rådgivning.",
+  "dates": "**Datoerne.** Git kan ikke gemme datoer før 1970: den virkelige dag, hvor ændringen træder i kraft, står først i titlen på hver commit.",
+  "change": "**Hvad en ændring er.** Der laves en commit, når mindst ét ord ændres. Kildens noter, tegnsætning og mellemrum tæller ikke.",
+  "who": "**Hvem der besluttede den.** Hvis kilden ikke nævner loven, siger commit'en det.",
+  "night": "**Hver nat** henter arkivet det, LawReplay har læst i kilden, og tilføjer de commits, der mangler.",
+  "footer": "Andre love findes i [{organisation}]({link}). Programmet og standarden findes i [LawReplay](https://github.com/feder-cr/lawreplay).",
+  "licence_unknown": "se kildens vilkår",
+  "outdated": "**Den officielle udgave er selv forældet:** {why}",
+  "gaps": "**Ikke alt er med:** nogle ordlyde eller dele af loven mangler i kilden eller i denne kopi; [registret viser hvilke]({link}).",
+  "dates_published": "**Bemærk datoerne:** kilden daterer ændringer efter den dag, de blev offentliggjort, ikke den dag, de trådte i kraft.",
+  "dates_enacted": "**Bemærk datoerne:** kilden daterer ændringer efter den dag, de blev vedtaget, ikke den dag, de trådte i kraft.",
+  "dates_edition": "**Bemærk datoerne:** en ændring har datoen for den første udgave, der viser den, og trådte i kraft da eller tidligere.",
+  "dates_other": "**Bemærk datoerne:** {why}"
+ }
+}

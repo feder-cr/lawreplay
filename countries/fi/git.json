@@ -1,0 +1,15 @@
+{
+ "organisation": "suomen-lait",
+ "language": "fi",
+ "repositories": {
+  "perustuslaki": "suomen-perustuslaki",
+  "yhdenvertaisuuslaki": "yhdenvertaisuuslaki"
+ },
+ "cite": [
+  [
+   "/akn/fi/act/statute/(\\d{4})/0*(\\d+).*",
+   "\\2/\\1"
+  ]
+ ],
+ "licence": "Lait ja asetukset eivät ole tekijänoikeuden kohteena (tekijänoikeuslaki 404/1961, 9 §)"
+}

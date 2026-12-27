@@ -1,0 +1,70 @@
+{
+ "index": [
+  "INNEHÅLL.md",
+  "Innehåll"
+ ],
+ "other": "övrigt",
+ "nothing": "*Ingen bestämmelse i kraft.*",
+ "how": "Så fungerar detta arkiv",
+ "cut": "Källan återger texten av den {d} avkortad: det som ändrades den dagen finns i denna commit.",
+ "description": "{name} som Git-arkiv: en fil för varje paragraf, en commit för varje ändring av lagen.",
+ "words_for": [
+  "första lydelsen i källan",
+  "upphävd",
+  "ändringsförfattningen nämns inte i källan",
+  "texten rättad av källan"
+ ],
+ "workflow": {
+  "file": "lag",
+  "name": "lag",
+  "job": "natt",
+  "step": "Vad som ändrats, som commits"
+ },
+ "kinds": {
+  "sec": [
+   "{n} §",
+   "paragraf-{n}"
+  ],
+  "chp": [
+   "{n} kap.",
+   "kapitel-{n}"
+  ]
+ },
+ "names": {
+  "preface": "rubrik",
+  "preamble": "ingress"
+ },
+ "rules": [
+  [
+   "entryIntoForce_(\\d{4})0*([1-9]\\d*)",
+   "ikraftträdande {1}/{0}"
+  ]
+ ],
+ "readme": {
+  "lead": "{name} som Git-arkiv: varje paragraf är en fil, varje commit är en ändring av lagen.",
+  "to": "För att...",
+  "read": "läsa",
+  "index": "innehållet",
+  "order": ", i lagens ordning",
+  "all": "se alla ändringar",
+  "commits": "commits",
+  "authors": ": författare är den författning som beslutade ändringen",
+  "one": "se en paragrafs historia",
+  "open_file": "öppna filen och välj *History*",
+  "words": "se vad som ändrats, ord för ord",
+  "open_commit": "öppna en commit",
+  "not_official": "**Detta är inte den officiella texten.** Endast den officiella publikationen gäller. Texten kommer från [{publisher}]({link}). Licens: {licence}. Det är inte juridisk rådgivning.",
+  "dates": "**Datumen.** Git kan inte lagra datum före 1970: den verkliga dagen, då ändringen träder i kraft, står först i rubriken till varje commit.",
+  "change": "**Vad en ändring är.** En commit skapas när minst ett ord ändras. Källans noter, skiljetecken och mellanslag räknas inte.",
+  "who": "**Vem som beslutade.** Om källan inte nämner författningen, säger commiten det.",
+  "night": "**Varje natt** hämtar arkivet det som LawReplay har läst i källan och lägger till de commits som saknas.",
+  "footer": "Andra lagar finns i [{organisation}]({link}). Programmet och standarden finns i [LawReplay](https://github.com/feder-cr/lawreplay).",
+  "licence_unknown": "se källans villkor",
+  "outdated": "**Den officiella versionen är själv föråldrad:** {why}",
+  "gaps": "**Allt finns inte här:** vissa lydelser eller delar av lagen saknas i källan eller i denna kopia; [vilka framgår av registret]({link}).",
+  "dates_published": "**Obs om datumen:** källan daterar ändringar efter den dag de publicerades, inte den dag de trädde i kraft.",
+  "dates_enacted": "**Obs om datumen:** källan daterar ändringar efter den dag de antogs, inte den dag de trädde i kraft.",
+  "dates_edition": "**Obs om datumen:** en ändring har datumet för den första utgåvan som visar den, och trädde i kraft då eller tidigare.",
+  "dates_other": "**Obs om datumen:** {why}"
+ }
+}

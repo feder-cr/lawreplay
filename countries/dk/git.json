@@ -1,0 +1,11 @@
+{
+ "organisation": "danmarks-love",
+ "language": "da",
+ "repositories": {
+  "databeskyttelsesloven": "databeskyttelsesloven",
+  "forskelsbehandlingsloven": "lov-om-forbud-mod-forskelsbehandling-paa-arbejdsmarkedet-mv"
+ },
+ "names": {
+  "databeskyttelsesloven": "Databeskyttelsesloven"
+ }
+}

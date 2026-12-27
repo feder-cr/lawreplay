@@ -1,0 +1,70 @@
+{
+ "index": [
+  "SISÄLLYS.md",
+  "Sisällys"
+ ],
+ "other": "muut",
+ "nothing": "*Yhtään säännöstä ei ole voimassa.*",
+ "how": "Näin tämä arkisto toimii",
+ "cut": "Lähde antaa päivän {d} tekstin katkaistuna: sinä päivänä tapahtuneet muutokset ovat tässä commitissa.",
+ "description": "{name} Git-arkistona: tiedosto jokaista pykälää kohti, commit jokaista lain muutosta kohti.",
+ "words_for": [
+  "lähteen ensimmäinen versio",
+  "kumottu",
+  "lähde ei mainitse muutossäädöstä",
+  "lähde on oikaissut tekstin"
+ ],
+ "workflow": {
+  "file": "laki",
+  "name": "laki",
+  "job": "yö",
+  "step": "Mitä on muuttunut, commiteina"
+ },
+ "kinds": {
+  "sec": [
+   "{n} §",
+   "pykälä-{n}"
+  ],
+  "chp": [
+   "{n} luku",
+   "luku-{n}"
+  ]
+ },
+ "names": {
+  "preface": "nimike",
+  "preamble": "johtolause"
+ },
+ "rules": [
+  [
+   "entryIntoForce_(\\d{4})0*([1-9]\\d*)",
+   "voimaantulo {1}/{0}"
+  ]
+ ],
+ "readme": {
+  "lead": "{name} Git-arkistona: jokainen pykälä on tiedosto, jokainen commit on lain muutos.",
+  "to": "Haluatko...",
+  "read": "lukea",
+  "index": "sisällysluettelo",
+  "order": ", lain järjestyksessä",
+  "all": "nähdä kaikki muutokset",
+  "commits": "commitit",
+  "authors": ": kunkin tekijä on säädös, jolla muutos päätettiin",
+  "one": "nähdä yhden pykälän historian",
+  "open_file": "avaa tiedosto ja valitse *History*",
+  "words": "nähdä sana sanalta, mikä muuttui",
+  "open_commit": "avaa commit",
+  "not_official": "**Tämä ei ole virallinen teksti.** Vain virallinen julkaisu on todistusvoimainen. Teksti on lähteestä [{publisher}]({link}). Käyttölupa: {licence}. Tämä ei ole oikeudellista neuvontaa.",
+  "dates": "**Päivämäärät.** Git ei tunne päivämääriä ennen vuotta 1970: todellinen päivä, jona muutos tulee voimaan, on jokaisen commitin otsikon alussa.",
+  "change": "**Mikä on muutos.** Commit syntyy, kun vähintään yksi sana muuttuu. Lähteen huomautuksia, välimerkkejä ja välilyöntejä ei lasketa.",
+  "who": "**Kuka päätti.** Jos lähde ei mainitse säädöstä, commit kertoo sen.",
+  "night": "**Joka yö** arkisto ottaa sen, mitä LawReplay on lukenut lähteestä, ja lisää puuttuvat commitit.",
+  "footer": "Muut lait ovat kohteessa [{organisation}]({link}). Ohjelma ja standardi ovat kohteessa [LawReplay](https://github.com/feder-cr/lawreplay).",
+  "licence_unknown": "katso lähteen ehdot",
+  "outdated": "**Virallinen versio on itsessään vanhentunut:** {why}",
+  "gaps": "**Kaikki ei ole tässä:** joitakin lain sanamuotoja tai osia puuttuu lähteestä tai tästä kopiosta; [tietueessa kerrotaan mitkä]({link}).",
+  "dates_published": "**Huomaa päivämäärät:** lähde päivää muutokset julkaisupäivän, ei voimaantulopäivän mukaan.",
+  "dates_enacted": "**Huomaa päivämäärät:** lähde päivää muutokset hyväksymispäivän, ei voimaantulopäivän mukaan.",
+  "dates_edition": "**Huomaa päivämäärät:** muutoksen päivä on sen ensimmäisen painoksen päivä, jossa se näkyy; se tuli voimaan silloin tai aiemmin.",
+  "dates_other": "**Huomaa päivämäärät:** {why}"
+ }
+}

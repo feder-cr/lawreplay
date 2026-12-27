@@ -1,0 +1,36 @@
+{
+ "organisation": "laws-of-the-united-kingdom",
+ "language": "en",
+ "repositories": {
+  "human-rights-act-1998": "human-rights-act-1998",
+  "parliament-act-1911": "parliament-act-1911"
+ },
+ "rules": [
+  [
+   "crossheading-(.+)",
+   "crossheading {0}"
+  ],
+  [
+   "schedule-(\\d+)-part-(\\w+?)-crossheading-(.+)",
+   "Schedule {0}, Part {1}, crossheading {2}"
+  ],
+  [
+   "schedule-(\\d+)-crossheading-(.+)",
+   "Schedule {0}, crossheading {1}"
+  ]
+ ],
+ "cite": [
+  [
+   "http://www\\.legislation\\.gov\\.uk/id/ukpga/(\\d{4})/(\\d+)",
+   "\\1 c. \\2"
+  ],
+  [
+   "http://www\\.legislation\\.gov\\.uk/id/uksi/(\\d{4})/(\\d+)",
+   "S.I. \\1/\\2"
+  ],
+  [
+   "http://www\\.legislation\\.gov\\.uk/id/nisr/(\\d{4})/(\\d+)",
+   "S.R. (N.I.) \\1/\\2"
+  ]
+ ]
+}

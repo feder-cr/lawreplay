@@ -1,0 +1,37 @@
+{
+ "organisation": "gesetze-liechtensteins",
+ "language": "de",
+ "repositories": {
+  "gemeindegesetz": "gemeindegesetz",
+  "verfassung": "verfassung-des-fuerstentums-liechtenstein"
+ },
+ "names": {
+  "gemeindegesetz": "Gemeindegesetz",
+  "verfassung": "Verfassung des Fürstentums Liechtenstein"
+ },
+ "articles": [
+  "art"
+ ],
+ "kinds": {
+  "chp": [
+   "{n}. Hauptstück",
+   "hauptstueck-{n}"
+  ],
+  "sec": [
+   "Abschnitt {n}",
+   "abschnitt-{n}"
+  ]
+ },
+ "rules": [
+  [
+   "trans_(\\d{4})-Nr\\.-(\\d+)",
+   "Übergangsbestimmungen LGBl. {0} Nr. {1}"
+  ]
+ ],
+ "cite": [
+  [
+   "https://www\\.gesetze\\.li/chrono/(\\d{4})0*([1-9]\\d*?)000",
+   "LGBl. \\1 Nr. \\2"
+  ]
+ ]
+}

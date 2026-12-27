@@ -1,0 +1,99 @@
+{
+ "index": [
+  "INHALT.md",
+  "Inhalt"
+ ],
+ "other": "weitere",
+ "nothing": "*Keine Bestimmung in Kraft.*",
+ "how": "So funktioniert dieses Repository",
+ "cut": "Die Quelle gibt den Text vom {d} nur unvollständig wieder: Was sich an diesem Tag geändert hat, steht in diesem Commit.",
+ "description": "{name} als Git-Repository: eine Datei je Bestimmung, ein Commit je Änderung des Gesetzes.",
+ "words_for": [
+  "erste Fassung der Quelle",
+  "aufgehoben",
+  "ändernder Rechtsakt in der Quelle nicht genannt",
+  "Text von der Quelle berichtigt"
+ ],
+ "workflow": {
+  "file": "gesetz",
+  "name": "Gesetz",
+  "job": "nacht",
+  "step": "Was sich geändert hat, als Commits"
+ },
+ "kinds": {
+  "art": [
+   "Art. {n}",
+   "art-{n}"
+  ],
+  "sec": [
+   "§ {n}",
+   "paragraf-{n}"
+  ],
+  "chp": [
+   "{n}. Kapitel",
+   "kapitel-{n}"
+  ],
+  "chap": [
+   "{n}. Kapitel",
+   "kapitel-{n}"
+  ],
+  "tit": [
+   "{n}. Titel",
+   "titel-{n}"
+  ],
+  "subsec": [
+   "Unterabschnitt {n}",
+   "unterabschnitt-{n}"
+  ],
+  "subsubsec": [
+   "Unterunterabschnitt {n}",
+   "unterunterabschnitt-{n}"
+  ],
+  "lvl": [
+   "Gliederung {n}",
+   "gliederung-{n}"
+  ],
+  "hdg": [
+   "Überschrift {n}",
+   "ueberschrift-{n}"
+  ],
+  "annex": [
+   "Anhang {n}",
+   "anhang-{n}"
+  ]
+ },
+ "names": {
+  "preface": "Überschrift",
+  "preamble": "Präambel",
+  "conclusions": "Schlussformel",
+  "contents": "Inhaltsverzeichnis",
+  "annex": "Anhang"
+ },
+ "readme": {
+  "lead": "{name} als Git-Repository: Jede Bestimmung ist eine Datei, jeder Commit ist eine Änderung des Gesetzes.",
+  "to": "Um...",
+  "read": "zu lesen",
+  "index": "das Inhaltsverzeichnis",
+  "order": ", in der Reihenfolge des Gesetzes",
+  "all": "alle Änderungen zu sehen",
+  "commits": "die Commits",
+  "authors": ": Autor ist jeweils der Rechtsakt, der die Änderung beschlossen hat",
+  "one": "die Geschichte einer Bestimmung zu sehen",
+  "open_file": "die Datei öffnen und *History* wählen",
+  "words": "Wort für Wort zu sehen, was sich geändert hat",
+  "open_commit": "einen Commit öffnen",
+  "not_official": "**Dies ist nicht der amtliche Text.** Verbindlich ist allein die amtliche Kundmachung. Der Text stammt von [{publisher}]({link}). Lizenz: {licence}. Keine Rechtsberatung.",
+  "dates": "**Die Daten.** Git kennt kein Datum vor 1970: Der tatsächliche Tag, an dem die Änderung in Kraft tritt, steht am Anfang des Titels jedes Commits.",
+  "change": "**Was eine Änderung ist.** Einen Commit gibt es, wenn sich mindestens ein Wort ändert. Anmerkungen der Quelle, Satzzeichen und Leerzeichen zählen nicht.",
+  "who": "**Wer sie beschlossen hat.** Nennt die Quelle den Rechtsakt nicht, so sagt es der Commit.",
+  "night": "**Jede Nacht** übernimmt das Repository, was LawReplay aus der Quelle gelesen hat, und ergänzt die fehlenden Commits.",
+  "footer": "Weitere Gesetze stehen in [{organisation}]({link}). Programm und Standard: [LawReplay](https://github.com/feder-cr/lawreplay).",
+  "licence_unknown": "siehe die Bedingungen der Quelle",
+  "outdated": "**Die amtliche Fassung ist selbst veraltet:** {why}",
+  "gaps": "**Nicht alles ist hier:** Einige Fassungen oder Teile dieses Gesetzes fehlen in der Quelle oder in dieser Kopie; [welche, steht im Verzeichnis]({link}).",
+  "dates_published": "**Achtung bei den Daten:** Die Quelle datiert Änderungen nach dem Tag der Veröffentlichung, nicht des Inkrafttretens.",
+  "dates_enacted": "**Achtung bei den Daten:** Die Quelle datiert Änderungen nach dem Tag des Beschlusses, nicht des Inkrafttretens.",
+  "dates_edition": "**Achtung bei den Daten:** Eine Änderung trägt den Tag der ersten Ausgabe, die sie zeigt; in Kraft trat sie an diesem Tag oder früher.",
+  "dates_other": "**Achtung bei den Daten:** {why}"
+ }
+}

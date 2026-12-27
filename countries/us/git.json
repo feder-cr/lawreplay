@@ -1,0 +1,14 @@
+{
+ "organisation": "laws-of-the-united-states",
+ "language": "en",
+ "repositories": {
+  "1-usc-ch1-rules-of-construction": "title-1-united-states-code-chapter-1-rules-of-construction",
+  "5-usc-ch5-administrative-procedure": "title-5-united-states-code-chapter-5-subchapter-ii-administrative-procedure"
+ },
+ "kinds": {
+  "sec": [
+   "§ {n}",
+   "section-{n}"
+  ]
+ }
+}

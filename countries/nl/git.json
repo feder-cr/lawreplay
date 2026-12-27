@@ -1,0 +1,28 @@
+{
+ "organisation": "wetten-van-nederland",
+ "language": "nl",
+ "repositories": {
+  "awgb": "algemene-wet-gelijke-behandeling",
+  "grondwet": "grondwet-voor-het-koninkrijk-der-nederlanden"
+ },
+ "articles": [
+  "art"
+ ],
+ "numbered": "chp_[A-Za-z].+",
+ "rules": [
+  [
+   "art_Algemene-bepaling",
+   "Algemene bepaling"
+  ]
+ ],
+ "cite": [
+  [
+   "https://zoek\\.officielebekendmakingen\\.nl/stb-(\\d{4})-(\\d+)\\.html",
+   "Stb. \\1, \\2"
+  ],
+  [
+   "Stb\\.(\\d{4})-(\\d+)",
+   "Stb. \\1, \\2"
+  ]
+ ]
+}

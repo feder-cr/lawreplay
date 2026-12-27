@@ -1,0 +1,15 @@
+{
+ "organisation": "lietuvos-istatymai",
+ "language": "lt",
+ "repositories": {
+  "konstitucija": "lietuvos-respublikos-konstitucija",
+  "lygiu-galimybiu-istatymas": "lietuvos-respublikos-lygiu-galimybiu-istatymas"
+ },
+ "numbered": "chp_[IVX]+",
+ "cite": [
+  [
+   "([IVXL]+P?-\\d+)",
+   "Įstatymas Nr. \\1"
+  ]
+ ]
+}
