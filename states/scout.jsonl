@@ -22,8 +22,8 @@
 {"state": "bm", "since": "2026-12-26", "verdict": "built"}
 {"state": "bn", "since": "2026-12-26", "verdict": "built"}
 {"state": "bo", "since": "2026-12-26", "verdict": "built"}
-{"state": "br", "since": "2026-12-26", "verdict": "built"}
-{"state": "bs", "since": "2026-12-26", "verdict": "built"}
+{"state": "br", "since": "2026-12-27", "verdict": "silent"}
+{"state": "bs", "since": "2026-12-27", "verdict": "silent"}
 {"state": "bt", "since": "2026-12-26", "verdict": "built"}
 {"state": "bw", "since": "2026-12-26", "verdict": "down", "why": "its certificate cannot be verified"}
 {"state": "by", "since": "2026-12-26", "verdict": "built"}
@@ -49,7 +49,7 @@
 {"state": "dk", "since": "2026-12-26", "verdict": "built"}
 {"state": "dm", "since": "2026-12-26", "verdict": "scan", "form": "scan", "bytes": 3813599}
 {"state": "do", "since": "2026-12-26", "verdict": "built"}
-{"state": "dz", "since": "2026-12-26", "verdict": "built"}
+{"state": "dz", "since": "2026-12-27", "verdict": "silent"}
 {"state": "ec", "since": "2026-12-26", "verdict": "built"}
 {"state": "ee", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 190507, "letters": 24, "why": "nobody has found an act there yet"}
 {"state": "eg", "since": "2026-12-26", "verdict": "built"}
@@ -90,7 +90,7 @@
 {"state": "iq", "since": "2026-12-26", "verdict": "refused", "why": "HTTP 403"}
 {"state": "ir", "since": "2026-12-26", "verdict": "built"}
 {"state": "is", "since": "2026-12-26", "verdict": "refused", "why": "HTTP 403"}
-{"state": "it", "since": "2026-12-26", "verdict": "built"}
+{"state": "it", "since": "2026-12-27", "verdict": "silent"}
 {"state": "je", "since": "2026-12-26", "verdict": "built"}
 {"state": "jm", "since": "2026-12-26", "verdict": "built"}
 {"state": "jo", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
@@ -109,9 +109,9 @@
 {"state": "la", "since": "2026-12-26", "verdict": "scan", "form": "scan", "bytes": 3279749}
 {"state": "lb", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 61418, "letters": 2479, "why": "nobody has found an act there yet"}
 {"state": "lc", "since": "2026-12-26", "verdict": "built"}
-{"state": "li", "since": "2026-12-26", "verdict": "built"}
+{"state": "li", "since": "2026-12-27", "verdict": "silent"}
 {"state": "lk", "since": "2026-12-26", "verdict": "built"}
-{"state": "lr", "since": "2026-12-26", "verdict": "built"}
+{"state": "lr", "since": "2026-12-27", "verdict": "silent"}
 {"state": "ls", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
 {"state": "lt", "since": "2026-12-26", "verdict": "by hand", "why": "its service answers HTTP 500 to the machines of GitHub; from a home connection it works"}
 {"state": "lu", "since": "2026-12-26", "verdict": "built"}
@@ -139,7 +139,7 @@
 {"state": "na", "since": "2026-12-26", "verdict": "forbids", "form": "pdf", "bytes": 3452975, "letters": 284003, "why": "\"All rights reserved. No part of this publication may be reproduced, stored in a retrieval system or transmitted in any form\""}
 {"state": "ne", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 205381, "letters": 507, "why": "nobody has found an act there yet"}
 {"state": "ng", "since": "2026-12-26", "verdict": "built"}
-{"state": "ni", "since": "2026-12-26", "verdict": "built"}
+{"state": "ni", "since": "2026-12-27", "verdict": "silent"}
 {"state": "nl", "since": "2026-12-26", "verdict": "built"}
 {"state": "no", "since": "2026-12-26", "verdict": "built"}
 {"state": "np", "since": "2026-12-26", "verdict": "built"}
@@ -163,7 +163,7 @@
 {"state": "rw", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 94918, "letters": 3068, "why": "nobody has found an act there yet"}
 {"state": "sa", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
 {"state": "sb", "since": "2026-12-26", "verdict": "other", "why": "nobody has found an act there yet"}
-{"state": "sc", "since": "2026-12-26", "verdict": "built"}
+{"state": "sc", "since": "2026-12-27", "verdict": "silent"}
 {"state": "sd", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 87058, "letters": 6216, "why": "nobody has found an act there yet"}
 {"state": "se", "since": "2026-12-26", "verdict": "built"}
 {"state": "sg", "since": "2026-12-26", "verdict": "other", "form": "text", "bytes": 0, "letters": 0, "why": "the phrase is not in it", "then": "other"}
@@ -186,13 +186,13 @@
 {"state": "tl", "since": "2026-12-26", "verdict": "built"}
 {"state": "tm", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 259485, "letters": 91833, "why": "nobody has found an act there yet"}
 {"state": "tn", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 159, "letters": 0, "why": "nobody has found an act there yet"}
-{"state": "to", "since": "2026-12-26", "verdict": "built"}
+{"state": "to", "since": "2026-12-27", "verdict": "silent"}
 {"state": "tr", "since": "2026-12-26", "verdict": "built"}
 {"state": "tt", "since": "2026-12-26", "verdict": "built"}
 {"state": "tv", "since": "2026-12-26", "verdict": "built"}
 {"state": "tw", "since": "2026-12-26", "verdict": "built"}
 {"state": "tz", "since": "2026-12-26", "verdict": "forbids", "form": "pdf", "bytes": 1088053, "letters": 192566, "why": "\"No part of this book may be reproduced or distributed without permission of OAG.\""}
-{"state": "ua", "since": "2026-12-26", "verdict": "built"}
+{"state": "ua", "since": "2026-12-27", "verdict": "silent"}
 {"state": "ug", "since": "2026-12-26", "verdict": "other", "form": "pdf", "bytes": 4674848, "letters": 273776, "why": "nobody has found an act there yet"}
 {"state": "us", "since": "2026-12-26", "verdict": "built"}
 {"state": "uy", "since": "2026-12-26", "verdict": "built"}
