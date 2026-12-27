@@ -141,9 +141,10 @@ class Italy(unittest.TestCase):
     def test_two_acts_never_have_one_path(self):
         got = self.it.paths([("LEGGE_19900807_241", "a", "1990"), ("DECRETO_19970301_5", "b", "1"), ("DECRETO_19970402_5", "c", "1"), ("DECRETO_19970402_6", "d", "1"),
                              ("DECRETO_19970402_6", "e", "1"), ("DECRETO_19970402_0", "F1", "1"), ("COSTITUZIONE_19471227_0", "047U0001", "1"),
-                             ("REGIO DECRETO_19030101_7", "G", "1903-01-20"), ("REGIO DECRETO_19030101_7", "G", "1903-02-20")])
+                             ("REGIO DECRETO_19030101_7", "G", "1903-01-20"), ("REGIO DECRETO_19030101_7", "G", "1903-02-20"),
+                             ("LEGGE COSTITUZIONALE_19470221_1", "047U0001", "1947-02-28")])
         self.assertEqual(sorted(got.values()), ["costituzione.md", "decreto/1997/5-03-01.md", "decreto/1997/5-04-02.md", "decreto/1997/6-d.md",
-                                                "decreto/1997/6-e.md", "decreto/1997/f1.md", "legge/1990/241.md",
+                                                "decreto/1997/6-e.md", "decreto/1997/f1.md", "legge-costituzionale/1947/1.md", "legge/1990/241.md",
                                                 "regio-decreto/1903/7-g-1903-01-20.md", "regio-decreto/1903/7-g-1903-02-20.md"])
 
     def _act(self, *texts, wrap=lambda b: b):

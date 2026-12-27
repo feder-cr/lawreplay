@@ -45,7 +45,7 @@ def call(at):
 
 def path(folder, code):
     """LEGGE_19900807_241 -> legge/1990/241.md"""
-    if code == "047U0001":
+    if folder.startswith("COSTITUZIONE"):           # its code is also that of two other acts of 1947
         return "costituzione.md"
     kind, day, number = folder.rsplit("_", 2)
     slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
