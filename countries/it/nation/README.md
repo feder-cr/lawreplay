@@ -1,4 +1,4 @@
-# Tutte le leggi italiane
+# Atti normativi della Repubblica italiana
 
 **Tutte le leggi dello Stato in un repository Git: ogni file è una legge, ogni commit è un cambio di legge.**
 
@@ -17,8 +17,8 @@ Normattiva conserva. Ogni notte il repository chiede che cosa è cambiato e aggi
 ## Da dove cominciare
 
 Le leggi più usate hanno anche un repository tutto loro, dove ogni articolo è un file con la sua storia:
-[Costituzione](https://github.com/leggi-italiane/costituzione), [Codice penale](https://github.com/leggi-italiane/codice-penale),
-[Codice civile](https://github.com/leggi-italiane/codice-civile), [Codice della strada](https://github.com/leggi-italiane/codice-della-strada),
+[Costituzione della Repubblica italiana](https://github.com/leggi-italiane/costituzione-della-repubblica-italiana), [Codice penale](https://github.com/leggi-italiane/codice-penale),
+[Codice civile](https://github.com/leggi-italiane/codice-civile), [Nuovo codice della strada](https://github.com/leggi-italiane/nuovo-codice-della-strada),
 [Codice del processo amministrativo](https://github.com/leggi-italiane/codice-del-processo-amministrativo) e
 [le altre](https://github.com/orgs/leggi-italiane/repositories).
 

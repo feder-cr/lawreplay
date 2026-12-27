@@ -19,7 +19,7 @@ git log -p --word-diff -- {{first}}     # what changed, word by word
 ```
 
 - **This is not the official text.** {{official}} Source: [{{publisher}}]({{site}}), {{licence}}.
-- **It is a beginning**: these acts, not yet all the law of the country. For Italy it is all there: [leggi-italiane](https://github.com/leggi-italiane/tutte-le-leggi).
+- **It is a beginning**: these acts, not yet all the law of the country. For Italy it is all there: [leggi-italiane](https://github.com/leggi-italiane/atti-normativi-della-repubblica-italiana).
 - **Dates.** Git holds no date before 1970: the real day opens the title of each commit.
 - **A commit is made only when a word changes.** Notes of the publisher, punctuation and spaces do not count. If the source does not name
   the act that made a change, the commit says so.

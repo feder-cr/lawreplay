@@ -18,7 +18,7 @@ day. It is two things:
 | [corpus/](corpus) | the acts built here, with every version the source publishes |
 | [NEW_COUNTRY.md](NEW_COUNTRY.md) | how to add a country, with two files |
 
-**The same thing for a whole state, in git itself:** [leggi-italiane](https://github.com/leggi-italiane/tutte-le-leggi) holds every act of the Italian State since
+**The same thing for a whole state, in git itself:** [leggi-italiane](https://github.com/leggi-italiane/atti-normativi-della-repubblica-italiana) holds every act of the Italian State since
 1861. A file is a law, a commit is a change of it, and its author is the law that made the change. `python -m lawreplay nation` makes such a
 repository and adds, every night, what is new ([SPEC.md](SPEC.md), section 9).
 
