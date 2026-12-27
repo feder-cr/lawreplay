@@ -4,8 +4,10 @@ import json
 import pathlib
 import subprocess
 import tempfile
+import threading
 import unittest
 import urllib.error
+import zipfile
 from unittest import mock
 
 from lawreplay import nation as N
@@ -140,6 +142,19 @@ class Italy(unittest.TestCase):
         rows = N.made(act, versions, bad, **self.it.SAY)[2]
         self.assertEqual((bad, [r["day"] for r in rows]), ([], ["1990-09-02", "2020-07-17"]))
         self.assertIn("The source gives the text of 2020-02-20 cut short", rows[1]["text"])
+
+    def test_the_requests_of_a_night_wait_together(self):
+        both = threading.Barrier(2, timeout=10)     # one request after the other never gets past it
+
+        def prepared(what, to, **_):
+            both.wait()
+            zipfile.ZipFile(to, "w").close()
+            return to
+
+        news = {n: {"codiceRedazionale": n, "denominazioneAtto": "LEGGE", "annoProvvedimento": "2026", "numeroProvvedimento": n} for n in ("1", "2")}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(self.it, "fresh", lambda *_: news), \
+                mock.patch.object(self.it, "_kinds", lambda: [{"value": "LEGGE", "label": "PLE"}]), mock.patch.object(self.it, "prepared", prepared):
+            self.assertEqual(list(self.it.found("2026-01-01", "2026-01-02", set(), {}, tmp, None)), [])
 
     def test_a_busy_server_is_asked_again(self):
         answers = [urllib.error.HTTPError("u", 503, "Backend.max_conn reached", {}, None), io.BytesIO(b"a.md\t2020-01-01\tx\n")]

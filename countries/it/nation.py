@@ -1,6 +1,7 @@
 """All the law of Italy: what Normattiva prepares on request, kind by kind and some years at a time."""
 import base64
 import collections
+import concurrent.futures
 import datetime
 import hashlib
 import html
@@ -163,6 +164,7 @@ SAY = {"label": label, "call": call, "words_for": ("nuova", "abrogata", "legge n
 CUT = 1 << 20                                       # bytes: where the publisher cuts a few files of its archives
 HEAVY = {"PLL": 150, "PDL": 700, "PPR": 3000, "PRD": 3500}     # long acts with many versions: what is prepared cannot be taken up where it stopped
 LIMIT = 4500                                        # acts in one request: the publisher takes at most 7000
+TOGETHER = 8                                        # requests that wait at the same time
 
 
 def _post(path, data, method="POST"):
@@ -344,18 +346,23 @@ def found(since, today, due, acts, folder, read):
         else:
             kind, year, name = p[:-3].split("/")
             asks.add((plain[kind], year, name.split("-")[0]))
-    for n, (kind, year, number) in enumerate(sorted(asks)):
+    def ask(numbered):
+        n, (kind, year, number) = numbered
         what = {"filtriMap": {"codice_tipo_provvedimento": slugs[kind]}}
         if kind != "COSTITUZIONE":
             what |= {"annoProvvedimento": int(year), **({"numeroProvvedimento": int(number)} if number.isdigit() and int(number) else {})}
         to = os.path.join(folder, f"act-{today}-{n}.zip")
         if os.path.exists(to):
             os.remove(to)
-        zipped = prepared(what, to)
-        with zipfile.ZipFile(zipped) as z:
-            for f, code, where, names in inside(zipped):
-                same = [q for q in acts if q == where or q.startswith(where[:-3] + "-")]
-                yield read(f, code, names, z.read, same[0] if len(same) == 1 else where)
+        return prepared(what, to)
+
+    # one request can wait an hour in the publisher's queue: they wait together
+    with concurrent.futures.ThreadPoolExecutor(TOGETHER) as pool:
+        for zipped in pool.map(ask, enumerate(sorted(asks))):
+            with zipfile.ZipFile(zipped) as z:
+                for f, code, where, names in inside(zipped):
+                    same = [q for q in acts if q == where or q.startswith(where[:-3] + "-")]
+                    yield read(f, code, names, z.read, same[0] if len(same) == 1 else where)
 
 
 # ---- a repository for one law
