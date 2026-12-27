@@ -363,20 +363,30 @@ def found(since, today, due, acts, folder, read):
 ALL = "leggi-italiane/atti-normativi-della-repubblica-italiana"               # the repository of every law: it knows every night which ones changed
 
 
+def _shelf(url):
+    """The rows of a file of the branch `state` of the repository of every law; none if that repository is not there yet."""
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=60) as r:
+                return [x.split("\t") for x in r.read().decode("utf-8").splitlines()]
+        except (OSError, http.client.HTTPException) as e:
+            code = getattr(e, "code", 500)
+            if code == 404:
+                return []
+            if code < 500 and code != 429 or attempt == 5:
+                raise
+            time.sleep(5 * 2 ** attempt)
+
+
 def law(name, folder, read, done=None):
     """One of LAWS: (Act, versions, problems), or None if nothing changed since `done` (path, day, print). A zip that holds the act can be
     in `folder` already; if not, the publisher is asked for that act alone."""
     wanted = LAWS[name]
     if done:
         shelf = f"https://raw.githubusercontent.com/{ALL}/state/acts/{done[0].rsplit('/', 1)[0].replace('/', '-') if '/' in done[0] else 'acts'}.tsv"
-        try:
-            with urllib.request.urlopen(urllib.request.Request(shelf, headers={"User-Agent": AGENT}), timeout=60) as r:
-                rows = [x.split("\t") for x in r.read().decode("utf-8").splitlines()]
-            if [done[1], done[2]] in [r[1:3] for r in rows if r[0] == done[0]]:
-                return None
-        except urllib.error.HTTPError as e:         # that repository is not there yet: ask the publisher
-            if e.code != 404:
-                raise
+        rows = _shelf(shelf)
+        if [done[1], done[2]] in [r[1:3] for r in rows if r[0] == done[0]]:
+            return None
     os.makedirs(folder, exist_ok=True)
     zips = [] if done else [os.path.join(folder, z) for z in sorted(os.listdir(folder)) if z.endswith(".zip")]
     has = [z for z in zips if any(n.startswith(wanted + "/") for n in zipfile.ZipFile(z).namelist())]

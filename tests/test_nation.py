@@ -1,9 +1,12 @@
 """A whole state as a git repository: what a commit is, and that the next run adds only what is new."""
+import io
 import json
 import pathlib
 import subprocess
 import tempfile
 import unittest
+import urllib.error
+from unittest import mock
 
 from lawreplay import nation as N
 from lawreplay.text import words
@@ -137,6 +140,18 @@ class Italy(unittest.TestCase):
         rows = N.made(act, versions, bad, **self.it.SAY)[2]
         self.assertEqual((bad, [r["day"] for r in rows]), ([], ["1990-09-02", "2020-07-17"]))
         self.assertIn("The source gives the text of 2020-02-20 cut short", rows[1]["text"])
+
+    def test_a_busy_server_is_asked_again(self):
+        answers = [urllib.error.HTTPError("u", 503, "Backend.max_conn reached", {}, None), io.BytesIO(b"a.md\t2020-01-01\tx\n")]
+
+        def get(*_, **__):
+            a = answers.pop(0)
+            if isinstance(a, Exception):
+                raise a
+            return a
+
+        with mock.patch("urllib.request.urlopen", get), mock.patch("time.sleep"):
+            self.assertEqual(self.it._shelf("https://example.org/acts.tsv"), [["a.md", "2020-01-01", "x"]])
 
     def test_two_acts_never_have_one_path(self):
         got = self.it.paths([("LEGGE_19900807_241", "a", "1990"), ("DECRETO_19970301_5", "b", "1"), ("DECRETO_19970402_5", "c", "1"), ("DECRETO_19970402_6", "d", "1"),
