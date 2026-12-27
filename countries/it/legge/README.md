@@ -2,7 +2,7 @@
 
 **{{nome}} come un repository Git: ogni articolo è un file, ogni commit è un cambio della legge.**
 
-{{titolo}}
+{{titolo}}{{riferimento}}
 
 | Per... | |
 |---|---|

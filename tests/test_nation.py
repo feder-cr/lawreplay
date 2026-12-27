@@ -134,6 +134,27 @@ class Italy(unittest.TestCase):
 
         self.assertEqual(self.it.label("urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633", short=True), "Decreto del Presidente della Repubblica 633/1972")
 
+    def test_a_repository_is_named_by_words_and_never_by_a_number(self):
+        import re
+        import unicodedata
+
+        def slug(title):
+            letters = "".join(c for c in unicodedata.normalize("NFD", title.lower()) if not unicodedata.combining(c))
+            return re.sub(r"[^a-z0-9]+", "-", letters).strip("-")
+        for name in self.it.LAWS:
+            self.assertEqual(slug(self.it.spoken(name)), name)
+            self.assertLessEqual(len(name), 100, name)                  # GitHub takes no longer name
+            self.assertNotRegex(name, r"\d")
+        self.assertEqual(set(self.it.TITLES) - set(self.it.LAWS), set())
+
+    def test_the_commits_of_a_law_named_by_its_title_cite_it_by_number(self):
+        name = "testo-unico-delle-leggi-di-pubblica-sicurezza"
+        act = N.Act("x.md", "urn:nir:stato:regio.decreto:1931-06-18;773", "", "Approvazione del testo unico.", "https://example.org")
+        page = self.it.first_files(name, act)["README.md"].decode()
+        self.assertIn("# Testo unico delle leggi di pubblica sicurezza", page)
+        self.assertIn("Riferimento: Regio decreto 18 giugno 1931, n. 773.", page)
+        self.assertNotIn("Riferimento", self.it.first_files("codice-penale", act)["README.md"].decode())
+
     def test_a_file_cut_by_the_publisher_is_said_in_the_next_commit(self):
         whole = [("1990-09-02", "Uno."), ("2020-02-20", "Due."), ("2020-07-17", "Tre.")]
         n = iter(range(9))

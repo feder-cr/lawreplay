@@ -23,8 +23,10 @@ from lawreplay.tree import parse
 MONTHS = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
 FILE = re.compile(r"(?:^|/)(\d{4}-\d\d-\d\d)_([^_/]+)_(ORIGINALE|VIGENZA_(\d{4}-\d\d-\d\d))_V(\d+)\.xml$")
 GREAT = re.compile("presidente|repubblica|consiglio|capo provvisorio|stato|capo del governo|duce|ministro segretario")
-# The laws with a repository of their own in the organisation leggi-italiane: {official name: folder}
+# The laws with a repository of their own in the organisation leggi-italiane: {name of the repository: folder}
 LAWS = json.loads((pathlib.Path(__file__).parent / "laws.json").read_text("utf-8"))
+# Those whose name is the words of their official title, not a name like "codice civile": the title, and how the law is cited
+TITLES = json.loads((pathlib.Path(__file__).parent / "titles.json").read_text("utf-8"))
 
 
 def label(urn, short=False):
@@ -153,7 +155,7 @@ def act(folder, code, names, load, where, table, source):
     urn, title = head or ("", "")
     kind, day, number = folder.rsplit("_", 2)
     plain = urn or f"urn:nir:stato:{kind.lower().replace(' ', '.')}:{day[:4]}-{day[4:6]}-{day[6:]};{number}"
-    name = next((spoken(n) for n, f in LAWS.items() if f == folder), None) or label(plain, short=True)
+    name = next((TITLES[n]["cited"] if n in TITLES else spoken(n) for n, f in LAWS.items() if f == folder), None) or label(plain, short=True)
     return Act(where, plain, name, title.strip("[] "), f"https://www.normattiva.it/uri-res/N2Ls?{plain}"), versions, bad
 
 
@@ -420,7 +422,8 @@ def _kinds():
 def first_files(name, act):
     """The page and the workflow of the repository of a law."""
     here = pathlib.Path(__file__).parent / "legge"
-    said = {"nome": spoken(name), "titolo": act.title, "link": act.link, "minuto": str(sorted(LAWS).index(name) % 60)}
+    cited = f"\n\nRiferimento: {TITLES[name]['cited']}." if name in TITLES else ""
+    said = {"nome": spoken(name), "titolo": act.title, "riferimento": cited, "link": act.link, "minuto": str(sorted(LAWS).index(name) % 60)}
     out = {}
     for f in sorted(here.rglob("*")):
         if f.is_file():
@@ -432,11 +435,9 @@ def first_files(name, act):
 
 
 def spoken(name):
-    """codice-dell-ambiente -> Codice dell'ambiente; legge-7-agosto-1990-n-241 -> Legge 7 agosto 1990, n. 241"""
-    m = re.fullmatch(r"(.+?)-(\d+)-(%s)-(\d{4})-n-(\d+)" % "|".join(MONTHS), name)
-    if m:
-        kind = m[1].replace("-", " ").capitalize().replace("presidente della repubblica", "Presidente della Repubblica")
-        return f"{kind} {'1°' if m[2] == '1' else m[2]} {m[3]} {m[4]}, n. {m[5]}"
+    """codice-dell-ambiente -> Codice dell'ambiente; a name made of the official title gives that title back."""
+    if name in TITLES:
+        return TITLES[name]["title"]
     s = re.sub(r"\b(dell|sull|d|l)-(?=[aeiou])", r"\1'", name).replace("-", " ")
     s = s.replace("proprieta", "proprietà").replace("opportunita", "opportunità").replace("repubblica italiana", "Repubblica italiana")
     return s[0].upper() + s[1:]
