@@ -22,6 +22,37 @@ day. It is two things:
 1861. A file is a law, a commit is a change of it, and its author is the law that made the change. `python -m lawreplay nation` makes such a
 repository and adds, every night, what is new ([SPEC.md](SPEC.md), section 9).
 
+**Laws as git repositories, each state in its own language** (a file for each provision, a commit for each change, the law that
+made it as the author):
+
+| State | On GitHub |
+|---|---|
+| Armenia | [hayastani-orenkner](https://github.com/hayastani-orenkner) |
+| Australia | [laws-of-australia](https://github.com/laws-of-australia) |
+| Austria | [gesetze-oesterreichs](https://github.com/gesetze-oesterreichs) |
+| Brazil | [leis-do-brasil](https://github.com/leis-do-brasil) |
+| Canada | [laws-of-canada](https://github.com/laws-of-canada) |
+| Denmark | [danmarks-love](https://github.com/danmarks-love) |
+| European Union | [laws-of-the-european-union](https://github.com/laws-of-the-european-union) |
+| Finland | [suomen-lait](https://github.com/suomen-lait) |
+| Georgia | [sakartvelos-kanonebi](https://github.com/sakartvelos-kanonebi) |
+| Hungary | [magyarorszag-torvenyei](https://github.com/magyarorszag-torvenyei) |
+| Italy | [leggi-italiane](https://github.com/leggi-italiane) |
+| Japan | [nihon-no-horitsu](https://github.com/nihon-no-horitsu) |
+| Liechtenstein | [gesetze-liechtensteins](https://github.com/gesetze-liechtensteins) |
+| Lithuania | [lietuvos-istatymai](https://github.com/lietuvos-istatymai) |
+| Malta | [laws-of-malta](https://github.com/laws-of-malta) |
+| Netherlands | [wetten-van-nederland](https://github.com/wetten-van-nederland) |
+| Slovakia | [zakony-slovenskej-republiky](https://github.com/zakony-slovenskej-republiky) |
+| Spain | [leyes-de-espana](https://github.com/leyes-de-espana) |
+| Switzerland | [gesetze-der-schweiz](https://github.com/gesetze-der-schweiz) |
+| United Kingdom | [laws-of-the-united-kingdom](https://github.com/laws-of-the-united-kingdom) |
+| United States (federal law) | [laws-of-the-united-states](https://github.com/laws-of-the-united-states) |
+| Uzbekistan | [ozbekiston-qonunlari](https://github.com/ozbekiston-qonunlari) |
+| Åland Islands | [alands-lagar](https://github.com/alands-lagar) |
+
+Only Italy has all the acts of the State since 1861 (those Normattiva gives a text of); the others have one or two laws each.
+
 Others already keep large archives of law in git, each in its own way. What is still missing is a common way to say
 whether a copy is complete, one's own or another's. That is the part done here.
 
