@@ -61,7 +61,7 @@
 {"state": "fj", "since": "2026-12-26", "verdict": "built"}
 {"state": "fm", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 13541, "letters": 3538, "why": "nobody has found an act there yet"}
 {"state": "fo", "since": "2026-12-26", "verdict": "built"}
-{"state": "fr", "since": "2026-12-28", "verdict": "silent"}
+{"state": "fr", "since": "2026-12-29", "verdict": "built"}
 {"state": "ga", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
 {"state": "gb", "since": "2026-12-26", "verdict": "built"}
 {"state": "gd", "since": "2026-12-26", "verdict": "built"}
@@ -163,7 +163,7 @@
 {"state": "rw", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 94918, "letters": 3068, "why": "nobody has found an act there yet"}
 {"state": "sa", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
 {"state": "sb", "since": "2026-12-26", "verdict": "other", "why": "nobody has found an act there yet"}
-{"state": "sc", "since": "2026-12-27", "verdict": "silent"}
+{"state": "sc", "since": "2026-12-29", "verdict": "built"}
 {"state": "sd", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 87058, "letters": 6216, "why": "nobody has found an act there yet"}
 {"state": "se", "since": "2026-12-26", "verdict": "built"}
 {"state": "sg", "since": "2026-12-26", "verdict": "other", "form": "text", "bytes": 0, "letters": 0, "why": "the phrase is not in it", "then": "other"}
@@ -189,7 +189,7 @@
 {"state": "to", "since": "2026-12-28", "verdict": "built"}
 {"state": "tr", "since": "2026-12-26", "verdict": "built"}
 {"state": "tt", "since": "2026-12-26", "verdict": "built"}
-{"state": "tv", "since": "2026-12-26", "verdict": "built"}
+{"state": "tv", "since": "2026-12-29", "verdict": "silent"}
 {"state": "tw", "since": "2026-12-26", "verdict": "built"}
 {"state": "tz", "since": "2026-12-26", "verdict": "forbids", "form": "pdf", "bytes": 1088053, "letters": 192566, "why": "\"No part of this book may be reproduced or distributed without permission of OAG.\""}
 {"state": "ua", "since": "2026-12-28", "verdict": "built"}
@@ -207,5 +207,5 @@
 {"state": "xk", "since": "2026-12-26", "verdict": "built"}
 {"state": "ye", "since": "2026-12-26", "verdict": "none"}
 {"state": "za", "since": "2026-12-26", "verdict": "built"}
-{"state": "zm", "since": "2026-12-26", "verdict": "built"}
+{"state": "zm", "since": "2026-12-29", "verdict": "silent"}
 {"state": "zw", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
