@@ -11,21 +11,21 @@
  "history": {
   "kind": "today only",
   "from": "2026-12-26",
-  "to": "2026-12-26",
-  "days": 1
+  "to": "2026-12-30",
+  "days": 2
  },
  "causes": {
-  "changes": 0,
-  "words": 0,
+  "changes": 1,
+  "words": 1,
   "named": 0
  },
  "index": null,
- "notes": 65,
+ "notes": 66,
  "method": "0746d05f643f0069",
  "print": {
-  "day": "2026-12-26",
-  "words": "55d7f718a3f65855aa975e1b1fba640f245c75872cee99824d829aaed460ee27",
-  "exact": "2721e258ac588885246a1f77e71f1e0aed4279558e9d126565da847eea4f5ffc",
+  "day": "2026-12-30",
+  "words": "44018a880c8cf78091b9ce880cb9b5a5894c766ab5ee110d1b4253f756bd5c9d",
+  "exact": "9502994f9db100d2269b99f27efac3cc956f7805d836b95274c5f22566a71b8b",
   "provisions": 95
  }
 }

@@ -11,21 +11,21 @@
  "history": {
   "kind": "every version published by the source",
   "from": "2011-12-31",
-  "to": "2026-07-29",
-  "days": 17
+  "to": "2027-01-01",
+  "days": 19
  },
  "causes": {
-  "changes": 119,
-  "words": 119,
-  "named": 69
+  "changes": 126,
+  "words": 126,
+  "named": 75
  },
  "index": null,
- "notes": 202,
+ "notes": 255,
  "method": "98b3eabfd0d65f67",
  "print": {
-  "day": "2026-07-29",
-  "words": "a3e01231624dc91fe3e3aaf4fc023de57bdfcd779ce2775b6ae680326676f753",
-  "exact": "4b1968c1bd01220ca6f4811f63b169f46001b62b6136beeffef45c743b085d2e",
-  "provisions": 82
+  "day": "2027-01-01",
+  "words": "3aa2d7614b5b2a70becde12afb78a511924f7ec645a2ed786a7f5f0c5f6f4b23",
+  "exact": "259d7d69467a0c2930bc4f0436ba37a424f955277dc5180ba814797f8ea27021",
+  "provisions": 81
  }
 }

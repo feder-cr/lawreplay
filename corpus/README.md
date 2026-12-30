@@ -28,7 +28,7 @@ another document and compared. Each `act.json` says what its record does not hol
 | Bermuda | [Bermuda Constitution Order 1968](bm/constitution) | seen since 2026-12-26 | – | none | `01112dbe378f` |
 | Brunei | [Constitution of Brunei Darussalam](bn/constitution) | seen since 2026-12-26 | – | none | `3c699b34d42f` |
 | Bolivia | [Constitución Política del Estado](bo/constitucion) | seen since 2026-12-26 | – | none | `ba8077a0c29b` |
-| Brazil | [Constituição da República Federativa do Brasil](br/constituicao) | 102, 1988–2026 | 1742 of 1742 | 286 of 286 | `1a33bec031d2` |
+| Brazil | [Constituição da República Federativa do Brasil](br/constituicao) | 102, 1988–2026 | 1753 of 1753 | 286 of 286 | `86125a300a6a` |
 | Brazil | [Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais)](br/lei-13709-2018) | 12, 2018–2026 | 392 of 392 | 94 of 94 | `dadf0763a675` |
 | Bahamas | [The Constitution of the Commonwealth of The Bahamas](bs/constitution) | seen since 2026-12-26 | – | none | `2161c7499f8c` |
 | Bhutan | [The Constitution of the Kingdom of Bhutan](bt/constitution) | seen since 2026-12-26 | – | none | `fdf4f8f19618` |
@@ -85,7 +85,7 @@ another document and compared. Each `act.json` says what its record does not hol
 | Honduras | [Constitución de la República de Honduras](hn/constitucion) | seen since 2026-12-26, **the source's text is old** | – | none | `e6315961012b` |
 | Croatia | [Ustav Republike Hrvatske (pročišćeni tekst)](hr/ustav) | seen since 2026-12-26, **the source's text is old** | – | none | `8bbf16e43d68` |
 | Hungary | [Magyarország Alaptörvénye](hu/alaptorveny) | 27, 2012–2026 | 169 of 192 | none | `59f707da22af` |
-| Hungary | [2011. évi CCII. törvény Magyarország címerének és zászlajának használatáról, valamint álla](hu/cimer) | 17, 2011–2026 | 69 of 119 | none | `a3e01231624d` |
+| Hungary | [2011. évi CCII. törvény Magyarország címerének és zászlajának használatáról, valamint álla](hu/cimer) | 19, 2011–2027 | 75 of 126 | none | `0bd3306afdee` |
 | Indonesia | [Undang-Undang Dasar Negara Republik Indonesia Tahun 1945](id/uud-1945) | seen since 2026-12-26 | – | none | `bb861d6d44af` |
 | Ireland | [Constitution of Ireland](ie/constitution) | seen since 2026-12-26 | – | none | `d8862b9dffcd` |
 | Israel | [Basic-Law: The Government](il/government) | seen since 2026-12-26 | – | none | `d8dc43c95320` |
@@ -95,7 +95,7 @@ another document and compared. Each `act.json` says what its record does not hol
 | Italy | [Codice penale](it/codice-penale) | 247, 1931–2026 | 1089 of 1185 | 1004 of 1004 | `2be484fd97a4` |
 | Italy | [Costituzione della Repubblica Italiana](it/costituzione) | 22, 1948–2023 | 50 of 51 | 157 of 157 | `231258e8f73d` |
 | Italy | [Nuove norme in materia di procedimento amministrativo e di diritto di accesso ai documenti](it/legge-241-1990) | 49, 1990–2026 | 167 of 177 | 51 of 51 | `712103f2a012` |
-| Jersey | [States of Jersey Law 2005](je/states-of-jersey-law) | seen since 2026-12-26 | – | none | `55d7f718a3f6` |
+| Jersey | [States of Jersey Law 2005](je/states-of-jersey-law) | seen since 2026-12-26 | 0 of 1 | none | `44018a880c8c` |
 | Jamaica | [The Jamaica (Constitution) Order in Council 1962](jm/constitution) | seen since 2026-12-26 | – | none | `561343177f43` |
 | Japan | [日本国憲法](jp/constitution) | 1, 1947–1947 | – | none | `61aa5686da17` |
 | Japan | [国民の祝日に関する法律](jp/national-holidays-act) | 3, 2016–2020 | 4 of 4 | none | `09fe2968b8c7` |
