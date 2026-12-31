@@ -12,25 +12,25 @@
  "history": {
   "kind": "every version published by the source",
   "from": "2017-01-04",
-  "to": "2026-06-23",
-  "days": 10
+  "to": "2026-12-25",
+  "days": 11
  },
  "causes": {
-  "changes": 52,
-  "words": 52,
-  "named": 52
+  "changes": 54,
+  "words": 54,
+  "named": 54
  },
  "index": {
   "listed": 41,
   "in_force": 41,
   "gone": 0
  },
- "notes": 60,
+ "notes": 62,
  "method": "24090fb9dd3fe6da",
  "print": {
-  "day": "2026-06-23",
-  "words": "546690664d9d60c0613afc62412ce82359ccc493fb8a545a10cb20d09f48906d",
-  "exact": "4338936b5cf4dfc53a4a15f0e1856733f70b06421faf96b60f25197a76aceb22",
-  "provisions": 49
+  "day": "2026-12-25",
+  "words": "11df0c5fd541708a1242d42f93b6e3a24d5d7bcaa17d2160b005f13e9e36c0d4",
+  "exact": "34f1e7f82f625f32ffd5aae873af683cff46556fb58b9992f5f65441e6b3d2f1",
+  "provisions": 50
  }
 }

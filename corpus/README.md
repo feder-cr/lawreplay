@@ -28,7 +28,7 @@ another document and compared. Each `act.json` says what its record does not hol
 | Bermuda | [Bermuda Constitution Order 1968](bm/constitution) | seen since 2026-12-26 | – | none | `01112dbe378f` |
 | Brunei | [Constitution of Brunei Darussalam](bn/constitution) | seen since 2026-12-26 | – | none | `3c699b34d42f` |
 | Bolivia | [Constitución Política del Estado](bo/constitucion) | seen since 2026-12-26 | – | none | `ba8077a0c29b` |
-| Brazil | [Constituição da República Federativa do Brasil](br/constituicao) | 102, 1988–2026 | 1753 of 1753 | 286 of 286 | `86125a300a6a` |
+| Brazil | [Constituição da República Federativa do Brasil](br/constituicao) | 103, 1988–2026 | 1754 of 1754 | 286 of 286 | `807dd629c4bf` |
 | Brazil | [Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais)](br/lei-13709-2018) | 12, 2018–2026 | 392 of 392 | 94 of 94 | `dadf0763a675` |
 | Bahamas | [The Constitution of the Commonwealth of The Bahamas](bs/constitution) | seen since 2026-12-26 | – | none | `2161c7499f8c` |
 | Bhutan | [The Constitution of the Kingdom of Bhutan](bt/constitution) | seen since 2026-12-26 | – | none | `fdf4f8f19618` |
@@ -172,7 +172,7 @@ another document and compared. Each `act.json` says what its record does not hol
 | Uruguay | [Constitución de la República Oriental del Uruguay](uy/constitucion) | seen since 2026-12-26 | – | none | `17676cd6e299` |
 | Uruguay | [Disposiciones Transitorias y Especiales de la Constitución de la República](uy/disposiciones-transitorias) | seen since 2026-12-26 | – | none | `1bea286f16a3` |
 | Uzbekistan | [Oʻzbekiston Respublikasi Konstitutsiyasi](uz/konstitutsiya) | 2, 2023–2026 | 5 of 5 | 155 of 155 | `bf728d6e6f85` |
-| Uzbekistan | [Korrupsiyaga qarshi kurashish toʻgʻrisida](uz/korrupsiyaga-qarshi-kurashish) | 10, 2017–2026 | 52 of 52 | 41 of 41 | `546690664d9d` |
+| Uzbekistan | [Korrupsiyaga qarshi kurashish toʻgʻrisida](uz/korrupsiyaga-qarshi-kurashish) | 11, 2017–2026 | 54 of 54 | 41 of 41 | `11df0c5fd541` |
 | Vatican City | [Legge fondamentale dello Stato della Città del Vaticano](va/legge-fondamentale) | seen since 2026-12-26 | – | none | `06bec825ae4f` |
 | Saint Vincent and the Grenadines | [The Saint Vincent Constitution Order 1979](vc/constitution) | seen since 2026-12-26 | – | none | `5a7bdfaf62db` |
 | British Virgin Islands | [The Virgin Islands Constitution Order 2007](vg/constitution) | seen since 2026-12-26, **the source's text is old** | – | none | `2666ad27c6f4` |

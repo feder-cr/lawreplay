@@ -28,13 +28,13 @@
  "history": {
   "kind": "every version published by the source",
   "from": "1988-10-05",
-  "to": "2026-12-11",
-  "days": 102
+  "to": "2026-12-29",
+  "days": 103
  },
  "causes": {
-  "changes": 1794,
-  "words": 1753,
-  "named": 1753
+  "changes": 1795,
+  "words": 1754,
+  "named": 1754
  },
  "index": {
   "listed": 286,
@@ -44,9 +44,9 @@
  "notes": 40,
  "method": "e41ed95b4ad51985",
  "print": {
-  "day": "2026-12-11",
-  "words": "86125a300a6a119b6f64fefad7ee703fff7131c8879d1b1c00f510e2ac9d6584",
-  "exact": "174af51e5b42d192b2ebff28f036a73ee616577f6f6016b9ec324c6f47c8a404",
+  "day": "2026-12-29",
+  "words": "807dd629c4bf7bb4e3b0e2bcc6476be939403009cd5fb330b81f440abc950fb0",
+  "exact": "369d67f4f8fdc331a0e547b4e229a2316c120d5f2c02f71134f0ad74616e00ed",
   "provisions": 3170
  }
 }

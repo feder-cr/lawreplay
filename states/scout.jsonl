@@ -40,12 +40,12 @@
 {"state": "cn", "since": "2026-12-26", "verdict": "built"}
 {"state": "co", "since": "2026-12-26", "verdict": "built"}
 {"state": "cr", "since": "2026-12-26", "verdict": "built"}
-{"state": "cu", "since": "2026-12-30", "verdict": "silent"}
+{"state": "cu", "since": "2026-12-31", "verdict": "built"}
 {"state": "cv", "since": "2026-12-26", "verdict": "built"}
 {"state": "cy", "since": "2026-12-26", "verdict": "closed"}
 {"state": "cz", "since": "2026-12-26", "verdict": "built"}
 {"state": "de", "since": "2026-12-26", "verdict": "built"}
-{"state": "dj", "since": "2026-12-30", "verdict": "silent"}
+{"state": "dj", "since": "2026-12-31", "verdict": "built"}
 {"state": "dk", "since": "2026-12-26", "verdict": "built"}
 {"state": "dm", "since": "2026-12-26", "verdict": "scan", "form": "scan", "bytes": 3813599}
 {"state": "do", "since": "2026-12-26", "verdict": "built"}
@@ -65,7 +65,7 @@
 {"state": "ga", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
 {"state": "gb", "since": "2026-12-26", "verdict": "built"}
 {"state": "gd", "since": "2026-12-26", "verdict": "built"}
-{"state": "ge", "since": "2026-12-30", "verdict": "silent"}
+{"state": "ge", "since": "2026-12-31", "verdict": "built"}
 {"state": "gg", "since": "2026-12-26", "verdict": "refused", "why": "HTTP 403"}
 {"state": "gh", "since": "2026-12-26", "verdict": "built"}
 {"state": "gi", "since": "2026-12-26", "verdict": "built"}
@@ -76,7 +76,7 @@
 {"state": "gr", "since": "2026-12-26", "verdict": "built"}
 {"state": "gt", "since": "2026-12-26", "verdict": "built"}
 {"state": "gw", "since": "2026-12-26", "verdict": "built"}
-{"state": "gy", "since": "2026-12-30", "verdict": "silent"}
+{"state": "gy", "since": "2026-12-31", "verdict": "built"}
 {"state": "hk", "since": "2026-12-26", "verdict": "built"}
 {"state": "hn", "since": "2026-12-26", "verdict": "built"}
 {"state": "hr", "since": "2026-12-26", "verdict": "built"}
@@ -96,7 +96,7 @@
 {"state": "jo", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
 {"state": "jp", "since": "2026-12-26", "verdict": "built"}
 {"state": "ke", "since": "2026-12-26", "verdict": "built"}
-{"state": "kg", "since": "2026-12-26", "verdict": "built"}
+{"state": "kg", "since": "2026-12-31", "verdict": "silent"}
 {"state": "kh", "since": "2026-12-26", "verdict": "built"}
 {"state": "ki", "since": "2026-12-26", "verdict": "refused", "why": "HTTP 403"}
 {"state": "km", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 43008, "letters": 1639, "why": "nobody has found an act there yet"}
@@ -153,7 +153,7 @@
 {"state": "pk", "since": "2026-12-26", "verdict": "built"}
 {"state": "pl", "since": "2026-12-26", "verdict": "built"}
 {"state": "ps", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
-{"state": "pt", "since": "2026-12-30", "verdict": "built"}
+{"state": "pt", "since": "2026-12-31", "verdict": "silent"}
 {"state": "pw", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 196020, "letters": 3702, "why": "nobody has found an act there yet"}
 {"state": "py", "since": "2026-12-26", "verdict": "built"}
 {"state": "qa", "since": "2026-12-26", "verdict": "built"}
@@ -163,7 +163,7 @@
 {"state": "rw", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 94918, "letters": 3068, "why": "nobody has found an act there yet"}
 {"state": "sa", "since": "2026-12-26", "verdict": "down", "why": "TimeoutError"}
 {"state": "sb", "since": "2026-12-26", "verdict": "other", "why": "nobody has found an act there yet"}
-{"state": "sc", "since": "2026-12-30", "verdict": "silent"}
+{"state": "sc", "since": "2026-12-31", "verdict": "built"}
 {"state": "sd", "since": "2026-12-26", "verdict": "other", "form": "html", "bytes": 87058, "letters": 6216, "why": "nobody has found an act there yet"}
 {"state": "se", "since": "2026-12-26", "verdict": "built"}
 {"state": "sg", "since": "2026-12-26", "verdict": "other", "form": "text", "bytes": 0, "letters": 0, "why": "the phrase is not in it", "then": "other"}
